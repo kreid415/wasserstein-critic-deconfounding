@@ -37,7 +37,7 @@ The Kantorovich--Rubinstein dual bounds $W_1$ from below for a 1-Lipschitz criti
 \hat B=\arg\min_{B}\;\frac1{K_{\mathrm{pres}}}\sum_{k\ \mathrm{present}} W_2^2(\hat P_k,B),
 \label{eq:s1-bary}
 \end{equation}
-$K_{\mathrm{pres}}$ is the number of batches present. The barycenter has $|\mathcal{B}|$ equally weighted atoms. A free-support fixed-point algorithm, recomputed each step and detached, starts at the minibatch cells, takes at most 10 iterations and stops at $10^{-7}$. A head is active when its batch and target are non-empty. With $\mathcal{H}$ the active heads, the critic takes five updates per encoder step:
+$K_{\mathrm{pres}}$ is the number of batches present. The barycenter has $|\mathcal{B}|$ equally weighted atoms. A free-support fixed-point algorithm starts at the minibatch cells, takes at most 10 iterations and stops at $10^{-7}$. It is recomputed each step and detached. A head is active when its batch and target are non-empty. With $\mathcal{H}$ the active heads, the critic takes five updates per encoder step:
 \begin{equation}
 \min_C\;\mathcal{L}_C=-\frac1{|\mathcal{H}|}\sum_{k\in\mathcal{H}}\hat W_k\;+\;\lambda_{\mathrm{GP}}\,\frac1{|\mathcal{H}|}\sum_{k\in\mathcal{H}}\frac1{|\mathcal{B}_k|}\sum_{i\in\mathcal{B}_k}\Big(\big\lVert\nabla_{x}C_k(\hat x_i)\big\rVert_2-1\Big)^2,\qquad \hat x_i=\varepsilon_i u_i+(1-\varepsilon_i)t_i,
 \label{eq:s1-gp}
