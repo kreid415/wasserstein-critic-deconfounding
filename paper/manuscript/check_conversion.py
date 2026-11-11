@@ -144,11 +144,36 @@ def check_structure(fails):
     if "Additional file 1" not in body:
         fails.append("Additional file 1 is not named in the body text")
     print(f"== first mentions: {', '.join(first)}; keywords: {len(kw)}; placeholders: {len(PLACEHOLDERS)} present")
+    caps = re.findall(r"\\caption\{(.*)\}\n\\label", src)
+    text = src[src.index(r"\section{Background}"):src.index(r"\section*{List of abbreviations}")]
+    print(f"== words (white-space split, commands removed): main text Background to Conclusions {words(text)}, "
+          f"main-figure legends {sum(words(c) for c in caps)}")
+
+
+def words(tex):
+    t = re.sub(r"\\(cite[a-z]*|label|ref)\{[^}]*\}", " ", tex)
+    t = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", " ", t.replace("---", "-").replace("--", "-"))
+    return len(re.sub(r"[{}]", "", t).split())
+
+
+def cite_keys(tex):
+    return {k.strip() for g in re.findall(r"\\cite[a-z]*\{([^}]*)\}", strip_comments(tex)) for k in g.split(",")}
+
+
+def check_citations(fails):
+    before, after = cite_keys(outline_main_text()), cite_keys(MAIN.read_text())
+    bib = set(re.findall(r"@\w+\{([^,\s]+),", (ROOT / "paper/refs.bib").read_text()))
+    if before != after:
+        fails.append(f"cited set changed: dropped {sorted(before - after)}, added {sorted(after - before)}")
+    if after - bib:
+        fails.append(f"keys not in refs.bib: {sorted(after - bib)}")
+    print(f"== citations: {len(after)} keys cited in main.tex, {len(before)} in the outline's main text")
 
 
 def main():
     fails = []
     check_numbers()
+    check_citations(fails)
     check_table_s10(fails)
     check_forbidden(fails)
     check_structure(fails)
