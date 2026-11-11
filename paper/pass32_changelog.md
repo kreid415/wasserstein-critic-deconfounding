@@ -42,7 +42,7 @@ Mean sentence length: main text 32.3 -> 22.1 words (167 -> 236 sentences; longes
 
 Every part keeps, by count, its numerals, number words, negations ("no", "not", "never", "none", "without"), citations,
 pointers to figures, tables, notes and Methods, inline formulas and the defined terms; this was compared per part against the
-base commit after each edit.
+base commit after each edit. Each entry gives the final wording; where a draft's cut was later undone, the entry says so.
 
 **Abstract.** Long sentences split at semicolons and colons; "whether any penalty improves" -> "whether any improves";
 "the highest and the lowest penalty" -> "the highest and lowest penalty". Two ledger anchors fix the word order of two clauses
@@ -52,17 +52,17 @@ base commit after each edit.
 - "...on 1, 0 and 1; scANVI, trained with cell-type labels, scored..." -> "...on 1, 0 and 1. scANVI, trained with cell-type labels, scored..."
 
 **Background.** Nominalisations to verbs, relative clauses removed, semicolon chains of methods split into one sentence per
-method, a category list that repeated the list after it removed, two signpost sentences shortened or removed.
+method, two signpost sentences shortened or removed.
 - "Each must balance the alignment of batches against the preservation of biological signal" -> "Each must balance aligning
   batches against preserving biological signal".
 - "iMAP trained a critic in the form of the Wasserstein generative adversarial network with gradient penalty (WGAN-GP) and
   corrected every dataset towards one anchor dataset that is left unchanged" -> "iMAP trained a Wasserstein generative adversarial
   network with gradient penalty (WGAN-GP) critic and corrected every dataset towards one unchanged anchor dataset".
-- "We benchmark discriminator-, critic-, kernel- and optimal transport-based alignment penalties for batch correction: the JS
-  discriminator, ... compared with standard baselines." -> "We benchmark alignment penalties for batch correction against
-  standard baselines: the JS discriminator, ..." (the four category words named the penalties listed right after them).
-- Removed signpost: "Alignment penalties have limitations in practice." (first sentence of the paragraph that then states the
-  limitations; the earlier wording was "Alignment penalties have limitations that challenge their utility in practice.").
+- "We benchmark discriminator-, critic-, kernel- and optimal transport-based alignment penalties ..." -> "We benchmark
+  discriminator-, critic-, kernel- and OT-based alignment penalties ..."; the rest of the sentence is as before (a draft had removed
+  the four category words and moved "standard baselines"; both were undone, see section f and the last paragraph of this section).
+- Signpost shortened, not removed: "Alignment penalties have limitations that challenge their utility in practice." ->
+  "Alignment penalties have practical limits." (a draft had removed it; the lead put it back in this shorter form).
 
 **Methods.** Long sentences split (the two decoder settings, the edge strengths, the placement rule, the hypervolume, the
 barycenter-critic caveat); abbreviations already defined in Background (JS, MMD, OT) not expanded again; "task and decoder
@@ -71,7 +71,7 @@ collapse rate" -> "the hypervolume cap and the collapse-rate range".
 - "We use two settings: a batch-conditioned setting in which the batch label is fed to the decoder, as scVI is usually run, and an
   unconditioned setting in which ..." -> "We use two settings. The batch-conditioned setting feeds the batch label to the decoder,
   as scVI is usually run. In the unconditioned setting ..."
-- "..., which at the smoothing used is not an estimate of W1." -> "At the smoothing used, the latter does not estimate W1."
+- "..., which at the smoothing used is not an estimate of W1." -> "At the smoothing used, the Sinkhorn divergence does not estimate W1."
 - "Strength has a different scale for each penalty, ..., so we do not compare methods at a fixed strength." -> "Each penalty's
   strength has its own scale, ... We therefore do not compare methods at a fixed strength."
 
@@ -91,27 +91,25 @@ wordy phrases shortened; one same-paragraph restatement removed and one folded i
 two signpost sentences removed: "The design limits what the data can show." (opening the first Limitations paragraph) and
 "Several factors are outside the scope of this comparison." (opening the paragraph that lists the factors held fixed and the
 effect not tested).
-- "The comparison is exploratory: the strengths of the placement and of the replication were chosen ..." -> "The comparison
-  is exploratory. The placement and replication strengths were chosen ...".
-- "Li et al.'s ... penalty (MINE) was not tested here." -> "... was not tested."
+- "the strengths of the placement and of the replication were chosen ..." -> "the placement and replication strengths were
+  chosen ..." (the label that opened this sentence was removed later, section g).
 - "; an illustrative simulation is in Supplementary Note 7" -> "(illustrative simulation in Supplementary Note 7)".
 
-**Conclusions.** The 60-word first sentence split into four; "The following observations" -> "These observations".
+**Conclusions.** The 60-word first sentence split into four.
 
 **Figure legends.** Semicolon lists split; "Rank within each task row (number) for each real task" -> "Rank (number) in each real
 task's row"; "Selection scores are in Supplementary Table S14; the unconditioned decoder is in Supplementary Table S7." ->
 "Selection scores are in Supplementary Table S14, and the unconditioned decoder in Supplementary Table S7."
 
 **Supplementary Notes 1 to 13.** Only words without information: "The set $K_{\mathcal{B}}$ contains batches for which both
-subsets are non-empty." -> "$K_{\mathcal{B}}$ contains batches with both subsets non-empty." (Note 1); "is not the
+subsets are non-empty." -> "The set $K_{\mathcal{B}}$ contains batches with both subsets non-empty." (Note 1); "is not the
 Jensen--Shannon divergence itself" -> "... divergence" (Note 1); "followed by an encoder update on that minibatch" -> "The
 encoder then updates on that minibatch" (Note 2); "The replication prediction and agreement rule are described in
 Supplementary Note 10." -> "Supplementary Note 10 describes the replication prediction and agreement rule." (Note 4); "Each
 value is accompanied by" -> "Each value comes with" (Note 9); "The sweep itself supplied" -> "The sweep supplied" (Note 10); "The
 same procedure is repeated after averaging" -> "This is repeated after averaging" (Note 12); "Their timing is disclosed in
-Supplementary Note 10." -> "Supplementary Note 10 gives their timing." (Note 13). Three pairs of sentences were joined (Note 1:
-the barycenter algorithm with "It is recomputed each step and detached.", and the minibatch with its empirical distributions;
-Note 2: the two switching requirements). Five sentences were split (Note 1 three, Note 2 one, Note 10 one), so that no note's
+Supplementary Note 10." -> "Supplementary Note 10 gives their timing." (Note 13). One pair of sentences was joined (Note 1: the minibatch with its
+empirical distributions; two further joins in a draft, in Notes 1 and 2, were undone after the review, section f). Five sentences were split (Note 1 three, Note 2 one, Note 10 one), so that no note's
 mean sentence length rose.
 
 **Supplementary figure captions.** The key style of the main legends ("star, plain scVI") replaces verbs that only point at a
