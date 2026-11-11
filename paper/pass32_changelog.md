@@ -4,7 +4,7 @@
 - Edited: in `manuscript/main.tex` the abstract, Background, Methods, Results, Discussion (with Limitations), Conclusions and the four figure legends; the prose of Supplementary Notes 1 to 13 (`supp/note1.tex` to `supp/note13.tex`); the supplementary figure captions (`supp/figures.tex`).
 - Not edited, and why: every table caption and Table 1's caption (most table files are written by generators and compared by tests; Table S10 must equal the outline's copy); the subsection "Use of large language models", the List of abbreviations and the Declarations; headings; tables and displayed equations; `outline.tex` and `outline_clean.tex` (the working outline keeps its wording; it shares the supplement files, so its supplement changes with them).
 - Rule for every part (abstract, each section, each legend, each note, the captions file): the same numerals, number words, negations, inline formulas, citations and pointers to figures, tables and notes before and after; no part longer than before; mean sentence length not higher.
-- How the work was run: two independent drafts by Claude Code (claude-opus-5-5, xhigh). The main text is the first draft's; the supplement is the second draft's, which found more filler in the notes and captions. The lead read every changed sentence of both adopted texts against the earlier wording and made the changes listed at the end of section (b). Both drafts stopped short of the 2% the lead had set as the smallest cut for the supplement (0.3% and 1.4%); the notes were rewritten for brevity earlier the same day, and the lead accepts the smaller cut rather than lose content.
+- How the work was run: two independent drafts by Claude Code (claude-opus-5-5, xhigh). The main text is the first draft's; the supplement is the second draft's, which found more filler in the notes and captions. The lead read every changed sentence of both adopted texts against the earlier wording and made the changes listed at the end of section (b). An independent reviewer then compared every changed paragraph (section f). Both drafts stopped short of the 2% the lead had set as the smallest cut for the supplement (0.3% and 1.4%); the notes were rewritten for brevity earlier the same day, and the lead accepts the smaller cut rather than lose content.
 
 ## (a) Word counts and sentence length
 
@@ -13,18 +13,18 @@ Words are white-space words of the printed text (commands, citation keys and lab
 | Part | Words before -> after | Change |
 |---|---|---|
 | Abstract | 330 -> 329 | -0.3% |
-| Background | 984 -> 920 | -6.5% |
-| Methods | 1,782 -> 1,721 | -3.4% |
+| Background | 984 -> 927 | -5.8% |
+| Methods | 1,782 -> 1,728 | -3.0% |
 | Results | 1,464 -> 1,421 | -2.9% |
-| Discussion | 899 -> 850 | -5.5% |
-| Conclusions | 229 -> 227 | -0.9% |
-| **Main text (Background to Conclusions)** | **5,358 -> 5,139** | **-4.1%** |
+| Discussion | 899 -> 851 | -5.3% |
+| Conclusions | 229 -> 228 | -0.4% |
+| **Main text (Background to Conclusions)** | **5,358 -> 5,155** | **-3.8%** |
 | Four figure legends | 309 -> 305 | -1.3% |
-| Supplementary Note 1 | 627 -> 615 | -1.9% |
-| Supplementary Note 2 | 372 -> 366 | -1.6% |
+| Supplementary Note 1 | 627 -> 617 | -1.6% |
+| Supplementary Note 2 | 372 -> 369 | -0.8% |
 | Supplementary Note 3 | 661 -> 660 | -0.2% |
 | Supplementary Note 4 | 289 -> 284 | -1.7% |
-| Supplementary Note 5 | 348 -> 347 | -0.3% |
+| Supplementary Note 5 | 348 -> 348 | +0.0% |
 | Supplementary Note 6 | 355 -> 354 | -0.3% |
 | Supplementary Note 7 | 547 -> 544 | -0.5% |
 | Supplementary Note 8 | 289 -> 288 | -0.3% |
@@ -34,9 +34,9 @@ Words are white-space words of the printed text (commands, citation keys and lab
 | Supplementary Note 12 | 531 -> 527 | -0.8% |
 | Supplementary Note 13 | 370 -> 368 | -0.5% |
 | Supplementary figure captions | 662 -> 619 | -6.5% |
-| **Supplement prose (notes and figure captions)** | **6,252 -> 6,167** | **-1.4%** |
+| **Supplement prose (notes and figure captions)** | **6,252 -> 6,173** | **-1.3%** |
 
-Mean sentence length: main text 32.3 -> 21.7 words (167 -> 239 sentences; longest 107 -> 79 words); supplementary notes 13.6 -> 13.5 words.
+Mean sentence length: main text 32.3 -> 22.1 words (167 -> 236 sentences; longest 107 -> 80 words); supplementary notes 13.6 -> 13.4 words.
 
 ## (b) Kinds of cut, by part
 
@@ -150,10 +150,17 @@ Statements that occur in more than one place; all were kept.
 
 ## (d) What could not be shortened, and why
 
-- Main text: 5,358 -> 5,139 words (-4.1%), not the 10% aimed for. Most sentences are numbers with their conditions, and splitting long sentences costs words back (one subject per new sentence). The larger gain is in sentence length (32.3 -> 21.7 words on average). The statements listed in section (c) occur in more than one place and were all kept; removing repeats is the remaining way to shorten the main text and is the first author's choice.
+- Main text: 5,358 -> 5,155 words (-3.8%), not the 10% aimed for and just under the 4% the lead had set as the smallest cut (the changes after the independent review put 16 words back). Most sentences are numbers with their conditions, and splitting long sentences costs words back (one subject per new sentence). The larger gain is in sentence length (32.3 -> 22.1 words on average). The statements listed in section (c) occur in more than one place and were all kept; removing repeats is the remaining way to shorten the main text and is the first author's choice.
 - Abstract: one word fewer. Its clauses are short claims with numbers, and two ledger anchors ("with the decoder given the batch label or not and three seeds"; "on five new seeds the four within-pair differences") fix two clauses.
-- Supplement prose: 6,252 -> 6,167 words (-1.4%). The notes average 13.6 words a sentence; nearly every word is a number, a definition, a condition, a pointer or part of one of about 150 ledger anchors. Half of the cut is in the figure captions, which now use the key style of the main legends ("star, plain scVI").
+- Supplement prose: 6,252 -> 6,173 words (-1.3%), under the 2% the lead had set. The notes average 13.6 words a sentence; nearly every word is a number, a definition, a condition, a pointer or part of one of about 150 ledger anchors. Half of the cut is in the figure captions, which now use the key style of the main legends ("star, plain scVI").
 - Wording kept for ledger anchors in the main text: "the ranking rested on five real tasks: the pooled critic had the best mean rank, 2.20,"; "standard errors, and 2 of the 11 first places stayed first"; "(median $+0.006$), and 11 of them were smaller than 0.005 in size"; "and at each tool's default size Harmony ... and Scanorama with 100 dimensions on 3 and 1"; "Harmony, Scanorama and sysVI at their placement settings, and PCA with 10 dimensions".
+- Pages: main.pdf and supplement.pdf keep their page counts (page counts are in the command results below).
+
+## (f) Independent review of every changed paragraph
+
+A second reader that did not write the text (Claude Code, specialist RIGOR_REVIEWER, claude-opus-5-5, read-only) compared all 63 changed paragraphs, before against after, for lost, changed, added or unclear content. It found no major problem and 18 minor ones. The lead checked each against the text.
+- Taken up, 15: "the latter" names the Sinkhorn divergence again; "the reference batch lacks some cell types" (not "it"); the remark on Additional file 1 is back inside its parenthesis, so "Both" again follows MMD and OT; "have been widely applied" and "have been used" keep the earlier tense; the first sentence of the last Background paragraph again names the four families of penalty (discriminator-, critic-, kernel- and OT-based); "whole strength range"; the sentence after the agreement rule opens "By this rule,"; two colons that gave a reason are back in the Limitations ("The comparison is exploratory: ...", "... hold for the settings tested: ..."); "(MINE) was not tested here"; "The following observations"; in Note 1 the barycenter sentences, in Note 2 the two switching requirements and in Note 5 "or with new seeds" have their earlier form.
+- Not taken up, 3: the opening sentences "The design limits what the data can show." and "Several factors are outside the scope of this comparison." stay removed, because both paragraphs stand under the heading "Limitations"; JS, MMD and OT are not spelled out a second time in Methods, because Background defines them and the List of abbreviations holds them.
 
 ## (e) Commands run on the final tree, from the repository root, and their last lines
 
@@ -167,12 +174,12 @@ python paper/tools/check_ledger.py
 python paper/manuscript/check_conversion.py
   == new in main.tex: none
   == missing from main.tex: ['2026', '8073', '8595']
-  == words (white-space split, commands removed): main text Background to Conclusions 5243, main-figure legends 305
+  == words (white-space split, commands removed): main text Background to Conclusions 5259, main-figure legends 305
   conversion checks: OK (0 problems)
 python paper/tools/abstract_words.py --tex paper/manuscript/main.tex
   abstract words (final text, markup and placeholders removed): 329; hyphen-split count 343; placeholders dropped: 0 (0 words of placeholder text); limit 350
 python -m pytest -q paper/tools
-  142 passed in 19.07s
+  142 passed in 18.88s
 python paper/manuscript/build.py
   main.pdf: 32 pages, 4 of 4 images embedded
   supplement.pdf: 27 pages, 10 of 10 images embedded
