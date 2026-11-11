@@ -107,7 +107,7 @@ Committed copy of the outputs with checksums: `docs/biology_check/` (`MANIFEST.s
 ### 5.6 Figures, supplement tables and paper text (branch paper; Python of the paper-tools environment)
 ```
 python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of Figure 3, Figure S8 and Table S8)
-python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1, Table S8, Res-4)
+python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
 bash paper/figure_scripts/make_figures.sh          # Figures 1-4 from paper/figure_data (checks its MANIFEST.sha256 first; Pass 27 numbering)
 bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, Figures S1-S9, Tables S6-S7 and S15 (S7-S9 read paper/figure_data only)
@@ -118,7 +118,7 @@ python paper/tools/res2_seed_noise.py             # Pass 23: Res-2 seed-noise co
 python paper/tools/res3_curve_numbers.py          # Pass 23: Res-3 curve numbers
 python paper/tools/res5_label_transfer.py         # Pass 23: Res-5 label transfer per task against plain scVI
 python paper/tools/make_supp_tables.py --check-table4
-python paper/tools/make_supp_supp-analysis.py                         # Table S8 and the label-transfer table of Supplementary Note 9
+python paper/tools/make_supp_supp-analysis.py                         # Table S8 (hypervolume, uncapped hypervolume, non-dominated share; no collapse columns since Pass 33) and the label-transfer table of Supplementary Note 9
 python paper/tools/make_supp_supp-methods.py --collect                # inputs of Tables S1, S2, S4, S5 from $D (paper/figure_data/supp_methods)
 python paper/tools/make_supp_supp-methods.py --check                  # Tables S1, S2, S4 and S5 (run counts) identical to the committed ones
 python paper/tools/make_supp_supp-records.py collect                  # facts of Notes 10-11 from $D and git (paper/supp/supp-records_facts.json)

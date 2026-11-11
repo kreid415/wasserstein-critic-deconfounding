@@ -113,3 +113,83 @@ three BibTeX "empty pages" warnings) are as before.
 
 The second of two drafts was adopted (both by Claude Code, claude-opus-5-5 at xhigh effort; the first had longer sentences and more numerals). Eight sentences were then changed by the lead: in the Background, the sentence on how the adversary and the encoder are updated in turn, the reason a Wasserstein critic still gives a gradient when batches do not overlap, and "We find that" before the preview of the findings; in the Results, the opening of each of the four subsections and of the replication paragraph now states the question asked in varied forms. No number, citation or pointer was changed.
 
+## Step B: supplement
+
+Base commit `cff44d8`. The collapse rate is out of Additional file 1 (the stem "collaps" occurs in no `paper/supp/*.tex` file and not in
+`paper/manuscript/supplement.tex`), and the statements listed in `paper/pass33_displaced.md` now stand in Notes 6, 7, 10 and 12.
+`paper/manuscript/main.tex`, `paper/manuscript_numbers.csv`, `paper/outline.tex`, `paper/outline_clean.tex`, `paper/table1.tex`,
+`CONSTRAINTS.md` and the figures are untouched. Notes other than 5, 6, 7, 10 and 12 are untouched.
+
+### (a) Removed
+
+| Where | What was removed |
+|---|---|
+| `supp/note7.tex` | the paragraph "Collapse." and the paragraph on the illustrative simulation of interval coverage |
+| `supp/note5.tex` | "collapse rates," from the sentence on what non-dominated shares, single-strength placement and the direct biology check retain |
+| `supp/note10.tex` | "Collapse rates used all fitted strengths."; "Collapse intervals assume independence despite shared seed references."; the sentence on the hypervolume cap and main-text collapse range now reads "The hypervolume cap was set to the highest common batch score after examining the uncapped areas. The uncapped hypervolume remains in Supplementary Table S8." |
+| `supp/tableS8.tex` | the columns $n$, Coll. all, $n_c$ and Coll. common (both parts) and the caption sentences on collapse; the table keeps Penalty, HV, HV$_{\mathrm{all}}$ and Non-dom.; `longtable` column specification and every `\multicolumn{8}` are now 4 |
+| `tools/make_supp_supp-analysis.py` | the read of `collapse_common_range.csv`, the collapse columns of `row_s8`, the `collapse_n` entry of the value `make_s8` returns; the assertions on the all-strength collapse counts went with them. Kept: the non-dominated count check, the check that hypervolume is missing exactly where the capped hypervolume is missing, and the check that no fit diverged or gave a non-finite latent (`s.diverged == s.nonfinite_latent == 0`) |
+
+Table S8 was regenerated with `python paper/tools/make_supp_supp-analysis.py`; `note9_table.tex` came out byte for byte as committed.
+Left in place and unused by the manuscript: `paper/tools/collapse_common_range.py`, `paper/tools/make_table1.py`, their tests and data
+files, `paper/table1.tex`. The frozen working outline `paper/outline.tex` still describes the collapse columns in its own text and
+inputs the changed note and table files; it was not updated.
+
+### (b) Where each displaced statement now stands
+
+| Entry of `pass33_displaced.md` | New place |
+|---|---|
+| 1. searches of OpenAlex, arXiv and Europe PMC | `note10.tex`, new last paragraph "Literature search." (no number, so no ledger row) |
+| 2. barycenter critic's lowest biology (0.287 to 0.516), lung example (0.466, 0.397; 0.633, 0.722) | `note7.tex`, new paragraph "Strong settings." |
+| 2. unconditioned-decoder frontier ends (0.007 to 0.029), hypervolume medians (0.086 to 0.102; 0.063), hypervolume and non-dominated share describe other aspects | `note7.tex`, same paragraph |
+| 3. 44 of 55 adjacent pairs, split 17 of 25 and 27 of 30 | `note6.tex`, one sentence at the end of the last paragraph (also prints 44 and 55) |
+| 4. counts above plain scVI (3, 4, 5, 5, 4, 4), the 36 differences ($-0.023$ to $+0.045$, median $+0.006$, 11 below 0.005, seed standard deviations 0.001 to 0.016), transferred strengths | `note7.tex`, new last paragraph, after "Single-strength placement." |
+| 5. marker-gene overlap 0.390 to 0.399, differences at most 0.007 | `note12.tex`, one sentence at the end of the last paragraph |
+| the last five rows of section 3 (published methods) | not moved |
+
+Section 2 also lists $-0.0004$ in signed form; it is not moved (Table S14's caption already says it unsigned).
+Two wording choices: "maximum mean discrepancy, MMD" is spelled out at first use in Note 7, where the note has not defined it;
+"Mean marker-gene overlap over the four tasks with a marker readout" adds the four tasks of Note 12's marker paragraph, from which the
+data row (`task_group==real`, four RNA tasks) follows.
+
+### (c) Ledger
+
+`paper/pass33_numbers.csv` (61 rows), registered in `LEDGERS` of `paper/tools/check_ledger.py` before `manuscript_numbers.csv`. The file
+is added with `git add -f` because `.gitignore` has `*.csv`, as for the other ledgers.
+
+| Rows | What |
+|---|---|
+| `SA7_23` to `SA7_26` | retire the four anchors of the coverage figures in `supp-analysis_numbers.csv` (0.88, 0.83, 0.97, 0.95); the same four rows stay as dependencies of the two `expr=` rows below, as in `pass30_numbers.csv` |
+| `SA7_20`, `SA7_21`, `SA7_26b` | dependency copies, unchanged, location empty |
+| `P33-R01` to `P33-R07` | retire `P30-0273` (0.10), `P30-0280` (20,000), `P30-0283`, `P30-0284`, `P30-0285`, `P30-0286`, `P30-0287` (profiles, 0.3, 0.999, 0.003): same value, source, selector and format, location empty, `supersedes` set |
+| `P33-M01` to `P33-M46` | the numbers moved in part C, each with its new location; source, selector and format copied from the row of `manuscript_numbers.csv` that carried the number (its `MS-` id is in the note), except the counts 3, 4, 5, 5, 4, 4, the smallest, largest and median difference ($-0.023$, 0.045, 0.006), whose only earlier rows were free-text rows of `pass9_numbers.csv` (item 203, path checked only): these have new selectors on the sweep-analysis `transfer_strength.csv` and are now re-read from data |
+| `P24B1110` | dependency copy for the row of 0.007 (marker-gene differences), unchanged |
+
+Rows retired: 11 (4 + 7). Rows added for moved numbers: 46 (12 in "Strong settings", 25 in the placement paragraph, 6 in Note 6, 3 in
+Note 12) plus one dependency row. (The message of the ledger commit says 50; 46 plus the dependency row is right.) No row is deleted
+from an older ledger. After the text commits, `check_ledger.py` failed on exactly these 11 anchors and on no other.
+One change to `check_ledger.py` beyond registering the file: the aggregate `median` (one dictionary entry and the docstring line),
+needed to re-read the median of the 36 differences; no other selector could.
+
+### (d) Tests
+
+No test of an earlier pass failed on the changed supplement files or Table S8 (those that read supplement files do so at their own
+pass's commit with `git show`, or run the generator into a temporary directory). Two existing tests were extended; none was added or
+deleted.
+
+| Test | Change | Reason |
+|---|---|---|
+| `test_check_ledger.py::test_pass12_all_selector_kinds_pass` | one row `med`: median of 0.10, 0.13, 0.25, 0.30 is 0.19 | runs the new `median` aggregate, which no other test runs |
+| `test_supp_analysis.py::test_tables_generate_and_local_global_check_refuses_a_wrong_record` | one assertion: four-column `longtable`, no `multicolumn{8}`, no "Coll" | the generator's new output form; the earlier assertions did not see the columns |
+
+### (e) Commands run and their last lines
+
+| Command | Last line |
+|---|---|
+| `python paper/tools/make_supp_supp-analysis.py` | `wrote .../paper/supp/tableS8.tex .../paper/supp/note9_table.tex` (`{'rows': 96, 'failed': 0} {'rows': 120}`) |
+| `python paper/tools/check_ledger.py` | `ledger check: OK` (`pass33_numbers.csv: 61 values re-read, 0 pointers checked for the path only, 0 failures`) |
+| `python paper/manuscript/check_conversion.py` | `conversion checks: OK (0 problems)` |
+| `python -m pytest -q paper/tools` | `142 passed in 18.99s` |
+| `python paper/manuscript/build.py` | `build: OK (0 problems, 8 notes)` |
+| `python scripts/check_tests.py --base cff44d8` | not run to completion: `check_tests: pytest exited 2; fix failing tests first` (it collects the repository's own tests, which need `torch` and `scanpy`, absent in this environment) |
+
