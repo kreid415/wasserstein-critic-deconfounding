@@ -551,3 +551,8 @@ with 10 dimensions, instead of means over all their scored settings (7, 7, 6 and
   base commit); `142 passed`; `check_tests: OK`. `ledger check: OK`, after five rows of
   `paper/pass24_numbers.csv` that re-read the regenerated `res5_biology.json` were pointed at the preserved earlier summary
   `paper/figure_data/res5_biology_all_settings.json` (no written value changed; see the change log).
+
+
+### Pass 32: shorter text, same content
+
+Request of the first author: reduce the length, cut fluff not content, shorter sentences. Main text (Background to Conclusions) 5,358 -> 5,139 words (-4.1%); mean sentence length 32.3 -> 21.7 words; abstract 330 -> 329; figure legends 309 -> 305; supplement prose (thirteen notes and the figure captions) 6,252 -> 6,167 (-1.4%). Every part keeps its numbers, number words, negations, formulas, citations and pointers; table captions, the paragraph on large language models, the Declarations and the working outline are unchanged. Per-part counts, kinds of cut, the repeats left for the first author and the check results are in `paper/pass32_changelog.md`.

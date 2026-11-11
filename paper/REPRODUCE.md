@@ -242,3 +242,4 @@ check_tests: OK (every changed --src line and branch is tested; no redundant new
 (five rows of `paper/pass24_numbers.csv` read the preserved earlier summary `res5_biology_all_settings.json`; see the change log).
 Both documents and both outline PDFs were built again with tectonic from the saved source zips in empty folders; the changed
 pages were viewed (main.pdf pages 10 and 14; supplement.pdf pages 7, 8 and 19; tracked outline pages 14 and 37).
+Results after Pass 32 (`paper/pass32_changelog.md`; shorter text, same content): main text 5,358 -> 5,139 words, abstract 330 -> 329, supplement prose 6,252 -> 6,167; the commands above were re-run and their last lines are in the change log.
