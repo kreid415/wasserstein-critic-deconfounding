@@ -5,7 +5,7 @@ Penalty strengths multiply losses with different scales, so equal strengths do n
 b^*=b_0+\tfrac12\,(b_{\mathrm{common}}-b_0).
 \label{eq:s5-bstar}
 \end{equation}
-Each curve starts at plain scVI and joins strengths in increasing order, using mean scores over successful fits. Strengths with no successful fits are omitted. Biology is read at the first point equal to $b^*$ within $10^{-9}$, or linearly interpolated in batch score across the first bracket. Later crossings are ignored. If plain scVI's batch score is at or above $b^*$, the curve gives no reading. Every full-seed curve crosses when $b_{\mathrm{common}}>b_0$, but curves with a seed omitted or with new seeds need not cross the fixed target.
+Each curve starts at plain scVI and joins strengths in increasing order, using mean scores over successful fits. Strengths with no successful fits are omitted. Biology is read at the first point equal to $b^*$ within $10^{-9}$, or linearly interpolated in batch score across the first bracket. Later crossings are ignored. If plain scVI's batch score is at or above $b^*$, the curve gives no reading. Every full-seed curve crosses when $b_{\mathrm{common}}>b_0$, but curves with a seed omitted or new seeds need not cross the fixed target.
 
 A pair is low-signal when $b_{\mathrm{common}}-b_0<0.02$, placing $b^*$ less than 0.01 above plain scVI. Three pairs meet this rule, all with the batch-conditioned decoder: immune has scores 0.638 and 0.657, gap 0.019; simulation 1 has 0.812 and 0.819, gap 0.007; simulation 2 has 0.656 and 0.665, gap 0.009. No unconditioned pair is low-signal.
 
