@@ -65,6 +65,7 @@ GOOD = [
     row("minmax", "0.13", "paper/t.csv", "where=task==pan ; col=v ; agg=max"),
     row("uniq", "2", "paper/t.csv", "where=cond==1 ; col=task ; agg=nunique"),
     row("sum", "0.78", "paper/t.csv", "where=cond==1 ; col=v ; agg=sum"),
+    row("med", "0.19", "paper/t.csv", "where=cond==1 ; col=v ; agg=median"),     # four values 0.10, 0.13, 0.25, 0.30: the mean of the middle two
     row("mn", "-0.40", "paper/t.csv", "col=v ; agg=min"),
     row("str", "lung", "paper/t.csv", "where=arm==disc&cond==1 ; col=task ; agg=min"),
     row("pairs", "2", "paper/t.csv", "where=cond==1 ; pairdiff=v ; group=task,cond"),
