@@ -395,3 +395,135 @@ The forbidden-string search of `check_conversion.py` (main.tex and supplement.te
 and `\input` arguments excepted, because they are the bundle paths the build needs) found no commit hash, "commit",
 "branch" (other than "classifier branches"), "Pass ", month with a year, "pre-regist", "registered", `\tbd`, `\res`, `\pp{`,
 "Res-", "Disc-", "Writer's outline" or file path.
+
+
+## Additions by the lead after the conversion run (11 November 2026)
+
+### Commits in this branch
+The commit hashes in the Summary above are those of the worker's own copy of the repository. In this branch the same commits,
+with the same messages and file contents, are 1fc14f0 (was c964356), 673c248 (674cc59), 9c565d1 (d3ac97f), 891615d (3c83075),
+00cdd7e (41b4dac), 8776953 (f8c0b5f), b39f59a (acf4e95) and 6d74a0f (the final CHANGES.md commit). The worker's copy also held
+automatic checkpoint commits of the app's run-log folder; they changed nothing under `paper/` and were not brought over.
+Before them: 7648b32 (tag `manuscript-bmc-base`), the lead's preparation (template files, `build.py`, `BMC_GUIDELINES.md`, the
+abstract locator of `abstract_words.py` with its test). After them: cc9ec07 (number ledger), 89fee70 and 268dd2c (layout), and
+the commit that adds this section.
+
+### How the conversion was run
+- Worker: Claude Code in a guarded loop on a copy of the repository. Attempt 1: claude-sonnet-5-5, effort xhigh. Attempt 2:
+  claude-opus-5-5, effort xhigh. An independent pass/fail check, written by the lead from sections 5 and 7 of the instructions
+  and kept outside the repository, tested each attempt. Before the worker started, the check failed on the untouched tree,
+  rejected two known-wrong patches (a changed number; a kept commit hash and search date) and passed a plain mechanical
+  conversion written by the lead.
+- Both attempts were first marked as failed for one reason, which was a fault of the check and not of the work: the check's
+  rule on which files may change did not ignore the app's run-log folder once the worker's automatic checkpoints had committed
+  it. With that rule corrected, both attempts pass every item. The second attempt is the one in this branch, because it
+  committed after each step of section 4 and removed the stated repeats; the first attempt (one large commit, repeats kept)
+  was used as a second reading: 168 of its 202 sentences are identical to this one's.
+- The lead's reading of the result: `main.tex` has 202 sentences; 115 are word for word from `outline_clean.tex`; the other 87
+  are the headings, lead sentences, list-to-prose paragraphs, pointers and spelling changes listed above. Each was read against
+  its outline sentence. No reworded sentence changes a value or a claim; one wording change to a claim about cited work is
+  listed above for the first author (the iMAP sentence).
+- The check was then tried on this result with deliberate errors: a changed number (0.456 to 0.465) and a date put back; it
+  rejected both.
+
+### Number ledger (section 7 item 3)
+- `paper/tools/make_manuscript_ledger.py` (with `paper/tools/test_make_manuscript_ledger.py`) writes
+  `paper/manuscript_numbers.csv`; `check_ledger.py` lists it last in `LEDGERS`. Output of the script:
+  `paper/manuscript_numbers.csv: 309 superseding rows (160 re-anchored, 130 not printed as a whole token or not distinctive, 18 printed more than once, no clear match, 1 spot kept by another meaning); 23 dependency copies`
+- Every one of the 309 earlier rows whose anchor was in `paper/outline.tex` and that no later ledger had superseded has one
+  superseding row with `written`, `source`, `selector` and `fmt` copied unchanged. 160 rows have a location in `main.tex` (16 of
+  them in the abstract): 113 keep their old anchor, which is printed word for word once in `main.tex`; 47 have a new anchor.
+  149 rows have no location: 94 are values that `main.tex` does not print (Table S10 cells, the removed supplementary listing
+  and outline box), 19 are printed more than once without a clear match, 36 are small counts. Their values are still re-read
+  from the data.
+- Done other than asked: the instructions re-anchor only distinctive values. The script also keeps a location when the old
+  anchor has three or more words, holds the value as a whole token and is printed word for word exactly once (case 1 in the
+  script's first lines). Such a match cannot be a coincidence of small numbers, which is what the rule guards against. New
+  anchors are written for distinctive values only. Rows that checked the same place of the outline from two sources may share a
+  location; rows from different places of the outline never do.
+
+### Layout after viewing every page
+- All 31 pages of `main.pdf` and all 28 pages of `supplement.pdf` of the worker's build were viewed as page images. Two
+  defects were found and fixed, and the changed pages viewed again: (1) "Additional files" was printed between Figure 1 and
+  Figure 2, because the figures floated past it; `main.tex` now loads `placeins` and has `\FloatBarrier` before that section,
+  so the PDF runs references, Figures 1 to 4, Table 1, Additional files (32 pages). (2) The supplement had a page holding only
+  the heading "Supplementary Figures"; the heading was removed (27 pages).
+- The supplement's page numbers were 17 pt from the page edge; `footskip=20pt` moves them up.
+- These edits change no printed text of the manuscript. The page counts in the Summary above (31 and 28) are those before
+  these fixes.
+
+### Not done or not tested
+- The journal compiles with pdfLaTeX (TeX Live 2021). No working pdfLaTeX was available (the installed ones lack their format
+  files), so both documents were built with tectonic only. `main.tex` uses the template class and the packages graphicx,
+  booktabs, array, adjustbox, amsmath, amssymb and placeins.
+- The build log of `main.tex` has "underfull" messages (most of them from the template's double-spaced page filling); they
+  are reported by `build.py` as notes, not failures. There is no overfull box over 1 pt.
+- Nothing was pushed. The five decisions of section 6 are open.
+
+### Check results on the final tree
+Run from the repository root on commit 268dd2c (the tree of this commit differs from it only in this file and
+`paper/REPRODUCE.md`); last lines verbatim.
+
+`python paper/tools/make_manuscript_ledger.py`
+```
+paper/manuscript_numbers.csv: 309 superseding rows (160 re-anchored, 130 not printed as a whole token or not distinctive, 18 printed more than once, no clear match, 1 spot kept by another meaning); 23 dependency copies
+```
+
+`python paper/manuscript/build.py`
+```
+main.pdf: 32 pages, 4 of 4 images embedded
+supplement.pdf: 27 pages, 10 of 10 images embedded
+note: main: 53 underfull boxes (not a failure)
+note: main: BibTeX Warning--empty pages in goodfellow2014generative
+note: main: BibTeX Warning--empty pages in gulrajani2017improved
+note: main: BibTeX Warning--empty pages in cuturi2013sinkhorn
+zip: paper/manuscript/build/wcd_bmc_manuscript_sources.zip (48 files)
+build: OK (0 problems, 4 notes)
+```
+
+`python paper/tools/abstract_words.py --tex paper/manuscript/main.tex`
+```
+abstract words (final text, markup and placeholders removed): 330; hyphen-split count 344; placeholders dropped: 0 (0 words of placeholder text); limit 350
+```
+
+`python -m pytest -q -p no:cacheprovider paper/tools`
+```
+135 passed in 18.44s
+```
+
+`python paper/tools/check_ledger.py`
+```
+paper/manuscript_numbers.csv: 332 values re-read, 0 pointers checked for the path only, 0 failures
+ledger check: OK
+```
+
+`python paper/tools/accept_changes.py --check`
+```
+paper/outline_clean.tex: up to date
+```
+
+`python paper/manuscript/check_conversion.py`
+```
+== citations: 45 keys cited in main.tex, 45 in the outline's main text
+== first mentions: Figure 1, Figure 2, Figure 3, Table 1, Figure 4; keywords: 5; placeholders: 4 present
+== words (white-space split, commands removed): main text Background to Conclusions 5457, main-figure legends 309
+conversion checks: OK (0 problems)
+```
+
+`python scripts/check_tests.py --base manuscript-bmc-base --src paper/tools -- paper/tools`
+```
+check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base manuscript-bmc-base)
+```
+
+`python <independent check kept outside the repository>`
+```
+INFO abstract: 330 words by the check's own count
+INFO abstract: 330 words by paper/tools/abstract_words.py
+INFO numbers: 112 distinct values in main.tex, 115 in the outline's main text; other outline values not printed in main.tex (read by hand): ['2026', '8073', '8595']
+INFO build: main.pdf: 32 pages, 4 of 4 images embedded
+INFO build: supplement.pdf: 27 pages, 10 of 10 images embedded
+INFO build: zip: paper/manuscript/build/wcd_bmc_manuscript_sources.zip (48 files)
+INFO build: build: OK (0 problems, 4 notes)
+INFO tests: 135 passed in 18.38s
+0 failures
+```

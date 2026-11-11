@@ -210,3 +210,26 @@ Wordiness cut in the main text, content kept (`paper/pass22_changelog.md`): `che
 re-read, 0 failures (pass22_numbers.csv re-points 5 rows); `check_tests.py --base 93a209c --src paper/tools`: OK, no WARN; tracked
 PDF 63 pages and clean PDF 54 pages built with tectonic from the saved zip, 13 of 13 figures, no failing log class; main-text pages
 of both PDFs viewed.
+
+
+## 14. Journal manuscript for BMC Bioinformatics (branch manuscript-bmc, 2026-11-11)
+
+`paper/manuscript/main.tex` (manuscript, Springer Nature template) and `paper/manuscript/supplement.tex` (Additional file 1) are
+written from `paper/outline_clean.tex` and the files in `paper/supp/`; `paper/outline.tex` and `paper/outline_clean.tex` are
+unchanged. `paper/manuscript/CHANGES.md` lists every change and the check results; `paper/manuscript/BMC_GUIDELINES.md` holds
+the journal rules read from the live pages. Commands, from the repository root, with the Python that has pandas and pytest:
+
+```
+python paper/manuscript/build.py                      # both PDFs in paper/manuscript/build/bundle/, sources zip, build receipt
+python paper/tools/abstract_words.py --tex paper/manuscript/main.tex
+python paper/manuscript/check_conversion.py           # numbers per paragraph before and after, forbidden strings, structure
+python paper/tools/make_manuscript_ledger.py          # rewrites paper/manuscript_numbers.csv
+python paper/tools/check_ledger.py
+python -m pytest -q paper/tools
+python scripts/check_tests.py --base manuscript-bmc-base --src paper/tools -- paper/tools
+```
+`build.py` needs tectonic, pdfinfo and pdfimages (see its first lines). Results on commit 268dd2c: build: OK (0 problems, 4 notes);
+main.pdf 32 pages with 4 of 4 images, supplement.pdf 27 pages with 10 of 10; abstract 330 words;
+135 passed in 18.26s; ledger check: OK;
+check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base manuscript-bmc-base).
+Both documents were also built with tectonic from the saved sources zip in an empty folder, and every page was viewed.
