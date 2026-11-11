@@ -530,7 +530,7 @@ def first_crossing_biology(s):
     old_rows = s[start:end].splitlines()
     data_rows = [ln for ln in old_rows if " & " in accept(ln) and not ln.startswith("Method &")]
     assert len(data_rows) == 20
-    for old, new in zip(data_rows, table_lines(summarize())):
+    for old, new in zip(data_rows, table_lines(summarize(tool_settings="all"), counts=True)):  # Pass 24 read tools over all settings
         s = s.replace(old, track_row(old, new), 1)
     # the tracked copy shows old and new values side by side, so the table may exceed the text width there;
     # max width shrinks it only when it is too wide (the clean table fits and is unchanged)
@@ -805,7 +805,7 @@ def first_crossing_supplement():
     import pandas as pd
     from biology_check_table import DATA, PEN, LABEL, signed
     old_rows = pd.read_csv(DATA / "biology_check_nearest_any_crossing/tables/summary_by_method.csv")
-    for r in summarize()["rows"]:
+    for r in summarize(tool_settings="all")["rows"]:
         if r["method"] not in PEN:
             continue
         o = old_rows[(old_rows.task_group == "real") & (old_rows.method == r["method"]) & (old_rows.decoder == r["decoder"])].iloc[0]

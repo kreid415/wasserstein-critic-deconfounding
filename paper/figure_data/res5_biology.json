@@ -179,46 +179,46 @@
   {
    "method": "sysvi",
    "decoder": "conditioned",
-   "settings": 6,
-   "seed_sd": 0.02323946633594709,
-   "purity_diff": -0.0404172454971327,
-   "rare_purity_diff": -0.0446723816199379,
-   "rare_lt_recall_diff": -0.07807317472363114,
-   "marker_jaccard": 0.39161876588892036,
-   "marker_jaccard_diff": -0.006919784546974232
+   "settings": 1,
+   "seed_sd": 0.016333306152975333,
+   "purity_diff": -0.03874453936610132,
+   "rare_purity_diff": -0.06202414903035895,
+   "rare_lt_recall_diff": -0.09861344766125063,
+   "marker_jaccard": 0.3929411123843707,
+   "marker_jaccard_diff": -0.0055974380515241
   },
   {
    "method": "harmony",
    "decoder": "none",
-   "settings": 7,
+   "settings": 1,
    "seed_sd": null,
-   "purity_diff": -0.14056045297053693,
-   "rare_purity_diff": -0.23402858557906162,
-   "rare_lt_recall_diff": -0.33012049620704625,
-   "marker_jaccard": 0.36735216413828725,
-   "marker_jaccard_diff": -0.03118638629760751
+   "purity_diff": -0.15811242335656225,
+   "rare_purity_diff": -0.19669070631519825,
+   "rare_lt_recall_diff": -0.2643961159614263,
+   "marker_jaccard": 0.37043381667012915,
+   "marker_jaccard_diff": -0.028104733765765576
   },
   {
    "method": "scanorama",
    "decoder": "none",
-   "settings": 7,
+   "settings": 1,
    "seed_sd": null,
-   "purity_diff": -0.049339408573580955,
-   "rare_purity_diff": -0.07601066245890055,
-   "rare_lt_recall_diff": -0.08652122694828768,
-   "marker_jaccard": 0.3816927990071967,
-   "marker_jaccard_diff": -0.016845751428697885
+   "purity_diff": -0.05816158240103797,
+   "rare_purity_diff": -0.08928033618463686,
+   "rare_lt_recall_diff": -0.09177079825751952,
+   "marker_jaccard": 0.3865263919588142,
+   "marker_jaccard_diff": -0.012012158477080502
   },
   {
    "method": "pca",
    "decoder": "none",
-   "settings": 2,
+   "settings": 1,
    "seed_sd": null,
-   "purity_diff": -0.0207177563834459,
-   "rare_purity_diff": -0.062305572171807946,
-   "rare_lt_recall_diff": -0.0878003665072506,
-   "marker_jaccard": 0.37090636382694575,
-   "marker_jaccard_diff": -0.02763218660894895
+   "purity_diff": -0.044746462566811106,
+   "rare_purity_diff": -0.11765921035814376,
+   "rare_lt_recall_diff": -0.1531083454072723,
+   "marker_jaccard": 0.3736279586411929,
+   "marker_jaccard_diff": -0.0249105917947018
   }
  ],
  "rare_cells": 48,

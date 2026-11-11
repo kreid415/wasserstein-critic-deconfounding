@@ -2,6 +2,8 @@
 
 Run from the tree root: python paper/tools/biology_check_table.py.
 Only summary arithmetic from the existing check; no fits or new readouts.
+Harmony, Scanorama and sysVI are read on each real task at their placement setting (the `lam` of transfer_strength.csv, 10
+dimensions) and PCA at lam=0,dim=10 (Pass 31); tool_settings="all" gives the earlier means over every scored setting (Pass 24).
 """
 import hashlib
 import json
@@ -16,9 +18,21 @@ BASE = ["scvi_adv", "scanvi", "sysvi", "harmony", "scanorama", "pca"]
 LABEL = dict(zip(PEN + ["scvi"] + BASE, ["JS discriminator", "Reference critic", "Pooled critic", "Barycenter critic",
              "MMD", "Sinkhorn", "Plain scVI", "scvi-tools adversary", "scANVI (labels)", "sysVI", "Harmony", "Scanorama", "PCA"]))
 COLS = ["purity_diff", "rare_purity_diff", "rare_lt_recall_diff", "marker_jaccard", "marker_jaccard_diff"]
+TOOLS = ["sysvi", "harmony", "scanorama", "pca"]  # several scored settings; one per task in the placement reading
 
 
-def summarize(data=DATA):
+def placement_setting(transfer, method, task):
+    """The setting label of summary.csv at which a tool is placed against plain scVI on a task (never best_lam)."""
+    if method == "pca":
+        return "lam=0,dim=10"
+    t = transfer[(transfer.family == method) & (transfer.task == task)]
+    assert sorted(t.cond) == [0, 1] and (t.lam == t.lam.iloc[0]).all(), (method, task, t[["cond", "lam"]].values.tolist())
+    return f"lam={t.lam.iloc[0]:g},dim=10"
+
+
+def summarize(data=DATA, tool_settings="placement"):
+    if tool_settings not in ("placement", "all"):
+        raise ValueError(f"tool_settings must be 'placement' or 'all', not {tool_settings!r}")
     run = data / "biology_check_first_crossing"
     record = json.loads((run / "biology_check.json").read_text())
     assert record["strengths"]["sha256"] == hashlib.sha256((data / "first_crossing_strength.csv").read_bytes()).hexdigest()
@@ -27,15 +41,27 @@ def summarize(data=DATA):
     bym = pd.read_csv(run / "tables/summary_by_method.csv")
     for r in summ[summ.method.isin(PEN)].itertuples():
         assert r.lam == strengths.loc[(r.task, int(r.decoder == "conditioned"), r.method), "lam"]
+    transfer = pd.read_csv(data / "transfer_strength.csv") if tool_settings == "placement" else None
     rows = []
     for method in PEN + ["scvi"] + BASE:
         for decoder in bym[bym.method == method].decoder.unique():
             g = bym[(bym.task_group == "real") & (bym.method == method) & (bym.decoder == decoder)]
             s = summ[summ.task.isin(REAL) & (summ.method == method) & (summ.decoder == decoder)]
             assert len(g) and len(s) and g.purity_n.min() >= 5
-            rows.append(dict(method=method, decoder=decoder, settings=len(g),
+            if tool_settings == "placement" and method in TOOLS:
+                picks = []
+                for task in REAL:
+                    p = s[(s.task == task) & (s.setting == placement_setting(transfer, method, task))]
+                    assert len(p) == 1, (method, task, len(p))
+                    picks.append(p)
+                s = pd.concat(picks)
+                assert s.purity_diff_mean.notna().all(), (method, s.task[s.purity_diff_mean.isna()].tolist())
+                means, n = {c: float(s[c + "_mean"].mean()) for c in COLS}, 1
+            else:
+                means, n = {c: float(g[c].mean()) for c in COLS}, len(g)
+            rows.append(dict(method=method, decoder=decoder, settings=n,
                              seed_sd=None if s.purity_diff_sd.isna().all() else float(s.purity_diff_sd.mean()),
-                             **{c: float(g[c].mean()) for c in COLS}))
+                             **means))
     rare = summ[summ.task.isin(REAL) & summ.method.isin(PEN) & summ.rare_purity_diff_mean.notna()]
     ft = pd.read_csv(run / "tables/lung_fit_types.csv")
     ion = ft[(ft.celltype == "Ionocytes") & (ft.method == "discriminator") & (ft.decoder == "conditioned")]
@@ -49,7 +75,8 @@ def signed(x):
     return "$0.000$" if abs(x) < 0.0005 else f"${x:+.3f}$"
 
 
-def table_lines(summary):
+def table_lines(summary, counts=False):
+    """Table S10 rows; counts=True adds each baseline's number of settings in parentheses (the Pass 24 table)."""
     rows = []
     for method in PEN + ["scvi"] + BASE:
         for decoder in ("conditioned", "unconditioned", "none"):
@@ -58,7 +85,7 @@ def table_lines(summary):
                 continue
             r = g[0]
             name = LABEL[method] if decoder != "unconditioned" else ""
-            if method in BASE:
+            if method in BASE and counts:
                 name += f" ({r['settings']})"
             dec = decoder if method in PEN + ["scvi", "scvi_adv"] else "--"
             sd = "n/a" if r["seed_sd"] is None else f"{r['seed_sd']:.3f}"
