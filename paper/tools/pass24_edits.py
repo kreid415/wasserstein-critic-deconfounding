@@ -544,8 +544,8 @@ def first_crossing_biology(s):
 
 
 
-def track_row(old, new):
-    """Track a table row cell by cell, so no tracked-change argument spans a column separator."""
+def track_row(old, new, tag="P24"):
+    """Track a table row cell by cell, so no tracked-change argument spans a column separator (tag: the pass id)."""
     assert old == accept(old), "table row already carries tracked changes"
     end = " " + chr(92) * 2
     assert old.endswith(end) and new.endswith(end)
@@ -558,7 +558,7 @@ def track_row(old, new):
         else:
             lead, core = n[:len(n) - len(n.lstrip())], n.strip()
             tail = n[len(n.rstrip()):]
-            out.append(f"{lead}\\replaced[id=P24]{{{core}}}{{{o.strip()}}}{tail}")
+            out.append(f"{lead}\\replaced[id={tag}]{{{core}}}{{{o.strip()}}}{tail}")
     return "&".join(out) + end
 
 
