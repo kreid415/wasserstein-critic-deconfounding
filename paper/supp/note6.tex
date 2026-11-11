@@ -15,5 +15,5 @@ Mean ranks average ranked real tasks separately by decoder: five batch-condition
 
 Sensitivity analyses use per-seed curves and average per-seed ranks, omit trajectory conservation from immune biology scores, or remove strengths containing failed fits. The last reproduces the primary ranking because no fit failed (Supplementary Figure S2). Scaling analyses recompute scores, $b^*$ and ranks using min--max scaling, z-scores or a composite without silhouette metrics (Supplementary Figure S5). Scaling uses every scored fit of a task across decoders, penalties and baselines. A further variant omits each method family when setting minima and maxima. Min--max scaling and z-scores change the leading mean rank.
 
-These rankings are descriptive. Interpolation depends on strength spacing, and nearby readings can exchange ranks on new seeds. Supplementary Note 10 discusses uncertainty limitations.
+These rankings are descriptive. Interpolation depends on strength spacing, and nearby readings can exchange ranks on new seeds. In 44 of the 55 pairs of adjacent penalties in the order of a ranked real task, the two biology readings differed by less than the larger of their leave-one-seed-out standard errors: 17 of 25 pairs with the batch-conditioned decoder and 27 of 30 with the unconditioned decoder. Supplementary Note 10 discusses uncertainty limitations.
 \par\endgroup
