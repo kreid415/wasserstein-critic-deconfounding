@@ -586,3 +586,24 @@
 - keywords: exploratory, label, declare, comparison is exploratory, biology check
 - files: paper/manuscript/main.tex, paper/supp/note10.tex, paper/supp/note12.tex
 
+## SI-123 · active · content
+- rule: The collapse rate is not part of the paper: no method, result, table, column or mention of it in paper/manuscript/main.tex or in the supplement (paper/supp/*.tex). Main-text Table 1 is not used by the manuscript. The scripts and data files that computed it stay in the repository, unused by the manuscript; the frozen working outline (paper/outline.tex) still prints it and is not a deliverable.
+- source: "remove the collapse rate method and result completely" (user, 2026-11-11)
+- added: 2026-11-11
+- keywords: collapse rate, collapse, Table 1, Table S8, Clopper-Pearson
+- files: paper/manuscript/main.tex, paper/supp/note5.tex, paper/supp/note7.tex, paper/supp/note10.tex, paper/supp/tableS8.tex, paper/tools/make_supp_supp-analysis.py
+
+## SI-124 · active · writing
+- rule: The main text is a narrative paper in the style of the first author's original paper (bioRxiv 10.1101/2025.11.12.688061; manuscript_tm/oup-authoring-template/). Every Methods and Results subsection opens with why the step is done; core ideas are explained where first needed (what adversarial deconfounding is and why it is used; how biology is compared at matched batch removal); Results say what a finding means; numbers in the prose are few. The main text never states counts of model fits (run, scored, planned or failed) and has no subsection on completed fits; this replaces the "one short line in the Results" of SI-115 for fit completion. Minor technical settings (adversary update steps and optimisers, edge strengths, seed numbers, tie rules) and provenance (when a rule was written, what was read first) stand only in the supplement; the Limitations keep one statement that analysis choices were made after sweep scores, with a pointer to Supplementary Note 10. The statement on large language models stays in the Methods because the publisher's editorial policy requires it there.
+- source: "This paper reads like a laundry list"; "there is no narrative, just a barrage of single line statements"; "this never mentions why we do something"; "why do you keep mentioning the number of fits?"; "remove result 3.1. remove result 3.5."; "Read my original paper. Understand the style, then rewrite this." (user, 2026-11-11)
+- added: 2026-11-11
+- keywords: narrative, laundry list, provenance, motivation, fit counts, completed fits, update steps, style, original paper
+- files: paper/manuscript/main.tex
+
+## SI-125 · active · format
+- rule: While the manuscript is being drafted, each main figure is placed inline, directly after the paragraph that first cites it (float package, [H]), so that the first author can write around it. Figures move to the end only when the submission files are prepared.
+- source: "put the figures in line so that I can write around them" (user, 2026-11-11)
+- added: 2026-11-11
+- keywords: figures inline, float, [H], figure placement
+- files: paper/manuscript/main.tex
+

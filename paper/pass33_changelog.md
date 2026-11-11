@@ -193,3 +193,12 @@ deleted.
 | `python paper/manuscript/build.py` | `build: OK (0 problems, 8 notes)` |
 | `python scripts/check_tests.py --base cff44d8` | not run to completion: `check_tests: pytest exited 2; fix failing tests first` (it collects the repository's own tests, which need `torch` and `scanpy`, absent in this environment) |
 
+## Independent fact review and the lead's checks
+
+A second reader that did not write the text (Claude Code, specialist RIGOR_REVIEWER, claude-opus-5-5, high effort, read-only) checked the rewritten main text sentence by sentence against the earlier main text and the supplement: about 210 sentences, every file read in full. It found every number, every pointer and the equations in agreement with the earlier text and the supplement, and reported 17 findings (2 major, 15 minor). The lead checked each against the text and took up all 17:
+- major: the abstract now gives the scope of the result for Harmony, Scanorama and sysVI (settings chosen in the same way as the penalties' strengths); the Discussion no longer says that the results support a causal reading (it now says what the results are consistent with and that they do not test why).
+- minor: in the abstract, "has rarely been tested" (not "is not known"), "where batch removal was not matched" after 0.213, "On these tasks" in the conclusion, and "combined batch and biology score" (not "overall score"); the large differences "keep their direction" on new seeds (not "are stable"); which penalty led in each of the four combinations of decoder and seed set; "Harmony, Scanorama and sysVI" where "the standard tools" would have included scANVI and the scvi-tools adversary; adversary training settings named as not shared; the full definition of the hypervolume; "median hypervolume"; the placement rule and the methods with one fixed setting stated exactly; "commonly handle batch in two ways, which can be combined"; critic-based methods differ "among other things" in the alignment target; "eight integration tasks of scIB".
+The lead's check for step B passed except one item that was a fault of the check itself (it compared the last paragraph of Note 7 together with the closing command of the note); the paragraph is unchanged.
+
+Not done in this pass: the caption of Supplementary Table S10 still has the word "exploratory" (rule SI-122); the file must equal the copy in the frozen working outline. The working outline still prints the collapse rate.
+
