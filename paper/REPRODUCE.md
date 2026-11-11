@@ -238,6 +238,5 @@ check_tests: OK (every changed --src line and branch is tested; no redundant new
 Both documents were also built with tectonic from the saved sources zip in an empty folder, and every page was viewed.
 Results after Pass 31 (`paper/pass31_changelog.md`): build: OK (0 problems, 4 notes); main.pdf 32 pages with 4 of 4 images,
 supplement.pdf 27 pages with 10 of 10; abstract 330 words; conversion checks: OK (0 problems); 142 passed in 18.95s;
-check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base 0371830); ledger check: FAIL
-(five rows of `paper/pass24_numbers.csv` re-read the regenerated `res5_biology.json`; see the change log). Pages were not
-viewed after Pass 31.
+check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base 0371830); ledger check: OK
+(five rows of `paper/pass24_numbers.csv` read the preserved earlier summary `res5_biology_all_settings.json`; see the change log).

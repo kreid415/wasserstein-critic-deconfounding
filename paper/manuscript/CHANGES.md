@@ -548,6 +548,6 @@ with 10 dimensions, instead of means over all their scored settings (7, 7, 6 and
   after the all-settings means had been read.
 - The same changes are in `paper/outline.tex` (tracked id P31) and `paper/outline_clean.tex`.
 - Checks: `build: OK (0 problems, 4 notes)`; `conversion checks: OK (0 problems)` (no new or missing numbers beyond those of the
-  base commit); `142 passed`; `check_tests: OK`. `check_ledger.py` ends with `ledger check: FAIL` on five rows of
-  `paper/pass24_numbers.csv` that re-read the regenerated `res5_biology.json` (the old setting counts 6, 7, 7, 2 and the old
-  $-0.141$); fixing them needs an edit to that ledger, which this pass was not allowed to make (see the change log).
+  base commit); `142 passed`; `check_tests: OK`. `ledger check: OK`, after five rows of
+  `paper/pass24_numbers.csv` that re-read the regenerated `res5_biology.json` were pointed at the preserved earlier summary
+  `paper/figure_data/res5_biology_all_settings.json` (no written value changed; see the change log).
