@@ -8,7 +8,7 @@
 
 ## (a) Word counts and sentence length
 
-Words are white-space words of the printed text (commands, citation keys and labels removed); the subsection "Use of large language models" is not counted in Methods.
+Words are white-space words of the printed text (commands, citation keys and labels removed); the subsection "Use of large language models" is not counted in Methods. The counts in this section are those of the Pass 32 result. Section (g) gives the counts after the label "exploratory" was removed, and Pass 33 (`paper/pass33_changelog.md`) then rewrote the main text.
 
 | Part | Words before -> after | Change |
 |---|---|---|
@@ -123,11 +123,11 @@ metrics" (S2, S5); "Later crossings, marked by grey crosses, are ignored." -> "L
 
 ## (c) Repeats left for the first author
 
-Statements that occur in more than one place; all were kept.
+Statements that occurred in more than one place at the Pass 32 result; all were kept in Pass 32. The first was removed afterwards (section g), and Pass 33 rewrote the main text.
 
 | Statement | Places |
 |---|---|
-| The comparison is exploratory | abstract Results; Background last paragraph; Methods (strength sweep; direct biology check); Limitations first paragraph; Supplementary Note 10 |
+| The comparison is exploratory (removed afterwards, section g) | abstract Results; Background last paragraph; Methods (strength sweep; direct biology check); Limitations first paragraph; Supplementary Note 10 |
 | Penalties kept similar biology at matched batch removal and differed mainly at strong settings | abstract Conclusions; Results (trade-off curves); Discussion third paragraph; Conclusions second paragraph |
 | Adding a penalty to batch-conditioned scVI gave at most a small gain | abstract Conclusions; Results (placement, first sentence); Discussion third paragraph |
 | Comparisons with standard tools hold for the settings tested | Results (placement); Discussion third paragraph; Limitations second paragraph; Conclusions ("at the settings tested") |
