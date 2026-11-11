@@ -22,6 +22,7 @@ import biology_check_table as bio  # noqa: E402
 from accept_changes import accept  # noqa: E402
 
 START = "0371830"
+RESULT = "340c0b4"  # the Pass 31 result; later passes and hand edits change these files, so they are compared with this commit
 INPUTS = ["first_crossing_strength.csv", "transfer_strength.csv", "biology_check_first_crossing/biology_check.json",
           "biology_check_first_crossing/tables/summary.csv", "biology_check_first_crossing/tables/summary_by_method.csv",
           "biology_check_first_crossing/tables/lung_fit_types.csv"]
@@ -149,11 +150,11 @@ def test_pass31_script_reproduces_the_committed_files(tmp_path, monkeypatch, cap
     monkeypatch.setenv("PASS31_ROOT", str(tmp_path))
     runpy.run_path(str(TOOLS / "pass31_edits.py"), run_name="__main__")
     for rel in EDITED:
-        assert (tmp_path / rel).read_text() == (REPO / rel).read_text(), rel
+        assert (tmp_path / rel).read_text() == committed(rel, RESULT), rel
     assert sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()) == sorted(EDITED)
     assert "main text 5493 words (limit 5500)" in capsys.readouterr().out
     # outline: the printed text is the 0371830 text with the author line (directly before the Pass 29 line) and the changes above
-    raw, old = (REPO / "paper/outline.tex").read_text(), start["paper/outline.tex"]
+    raw, old = committed("paper/outline.tex", RESULT), start["paper/outline.tex"]
     lines = raw.split("\n")
     author = lines[[ln.startswith(r"\definechangesauthor[name={Pass 29}") for ln in lines].index(True) - 1]
     assert author.startswith(r"\definechangesauthor[name={Pass 31}") and "]{P31}% " in author
@@ -177,5 +178,5 @@ def test_pass31_script_reproduces_the_committed_files(tmp_path, monkeypatch, cap
         for a, b in pairs:
             assert s.count(a) == 1, (rel, a)
             s = s.replace(a, b)
-        assert (REPO / rel).read_text() == s, rel
+        assert committed(rel, RESULT) == s, rel
         assert not re.search(r"\\(replaced|added|deleted)\b", s), rel
