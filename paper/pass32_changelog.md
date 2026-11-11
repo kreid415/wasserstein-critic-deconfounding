@@ -188,3 +188,8 @@ python paper/manuscript/build.py
   note: main: BibTeX Warning--empty pages in cuturi2013sinkhorn
   build: OK (0 problems, 4 notes)
 ```
+
+## (g) After delivery: the label "exploratory" (first author, 2026-11-11)
+
+The first author asked why the text keeps saying "the comparison is exploratory" and does not want it declared (rule SI-122). Removed, with the facts each use introduced kept: main.tex abstract ("In an exploratory comparison on eight tasks" -> "On eight tasks"), Background ("The comparison is exploratory: every penalty is fitted ..." -> "Every penalty is fitted ..."), Methods sweep ("..., and the comparison is exploratory. It describes ..." -> "... The comparison describes ... and tests no hypothesis fixed in advance."), Methods direct biology check ("The check is exploratory: its rules followed ..." -> "Its rules followed ..."), Results ("exploratory and descriptive" -> "descriptive"), Limitations (two sentences now start with their reasons); Supplementary Note 10 (first sentence "The study is exploratory." removed) and Note 12 ("This exploratory analysis" -> "This analysis"). Left as it is: the parenthesis in the Table S10 caption (that file must equal the working outline's copy) and the working outline. Results on the final tree: abstract words (final text, markup and placeholders removed): 325; hyphen-split count 339; placeholders dropped: 0 (0 words of placeholder text); limit 350; == words (white-space split, commands removed): main text Background to Conclusions 5238, main-figure legends 305; conversion checks: OK (0 problems); ledger check: OK.
+

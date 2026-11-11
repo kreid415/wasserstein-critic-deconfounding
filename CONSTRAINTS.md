@@ -578,3 +578,11 @@
 - added: 2026-11-11
 - keywords: biology check, Table S10, Harmony, placement setting, C-01, averaged over settings
 - files: paper/tools/biology_check_table.py, paper/supp/tableS10.tex, paper/supp/note12.tex, paper/manuscript/main.tex, paper/outline.tex
+
+## SI-122 · active · wording
+- rule: The manuscript does not declare the study, the comparison or its checks "exploratory", as a sentence or as a label (no "The comparison is exploratory", no "In an exploratory comparison"). State what was done instead: the planned fixed-strength benchmark was not run, every analysis reads all sweep strengths, no hypothesis was fixed in advance, the rules of a check followed the scores. Not yet applied to paper/outline.tex and to the Table S10 caption (paper/supp/tableS10.tex must equal the outline's copy).
+- source: "why do we keep saying \"the comparison is exploratory\""; "i don't say why we would ever declare that as a statement." (user, 2026-11-11)
+- added: 2026-11-11
+- keywords: exploratory, label, declare, comparison is exploratory, biology check
+- files: paper/manuscript/main.tex, paper/supp/note10.tex, paper/supp/note12.tex
+
