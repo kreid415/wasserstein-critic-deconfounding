@@ -108,3 +108,8 @@ three BibTeX "empty pages" warnings) are as before.
   or slightly above the upper end of the suggested range (800 to 1,000 and 1,400 to 1,800).
 - Abstract 326 words, under the limit of 350 but above the aim of about 250.
 - The four build notes above.
+
+## Changes by the lead to the adopted draft
+
+The second of two drafts was adopted (both by Claude Code, claude-opus-5-5 at xhigh effort; the first had longer sentences and more numerals). Eight sentences were then changed by the lead: in the Background, the sentence on how the adversary and the encoder are updated in turn, the reason a Wasserstein critic still gives a gradient when batches do not overlap, and "We find that" before the preview of the findings; in the Results, the opening of each of the four subsections and of the replication paragraph now states the question asked in varied forms. No number, citation or pointer was changed.
+
