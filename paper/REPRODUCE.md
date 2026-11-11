@@ -240,3 +240,5 @@ Results after Pass 31 (`paper/pass31_changelog.md`): build: OK (0 problems, 4 no
 supplement.pdf 27 pages with 10 of 10; abstract 330 words; conversion checks: OK (0 problems); 142 passed in 18.95s;
 check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base 0371830); ledger check: OK
 (five rows of `paper/pass24_numbers.csv` read the preserved earlier summary `res5_biology_all_settings.json`; see the change log).
+Both documents and both outline PDFs were built again with tectonic from the saved source zips in empty folders; the changed
+pages were viewed (main.pdf pages 10 and 14; supplement.pdf pages 7, 8 and 19; tracked outline pages 14 and 37).
