@@ -1,0 +1,162 @@
+"""Checks of the outline-to-manuscript conversion (standard library only).
+
+Usage, from the repository root:  python paper/manuscript/check_conversion.py
+1. Numbers: lists the numbers printed in each paragraph of the outline's main text (paper/outline_clean.tex, Abstract up to the
+   supplementary listing, captions and Declarations included) and of paper/manuscript/main.tex (Abstract to the end), then
+   prints every distinct value that is new in main.tex or missing from it, with the paragraphs where it occurs.
+2. Table S10: paper/supp/tableS10.tex equals the Table S10 float of outline_clean.tex.
+3. Forbidden strings in main.tex and supplement.tex, comments included.
+4. Structure of main.tex: first mentions of the main figures and Table 1, no list environments, no page breaks, keywords,
+   Declarations headings, placeholders.
+Exit 1 if a check other than the number listing fails; new or missing numbers are printed for reading by hand.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTLINE = ROOT / "paper/outline_clean.tex"
+MAIN = ROOT / "paper/manuscript/main.tex"
+SUPP = ROOT / "paper/manuscript/supplement.tex"
+S10 = ROOT / "paper/supp/tableS10.tex"
+
+NUM = re.compile(r"(?<![A-Za-z0-9.])([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?")
+DECLARATIONS = ["Ethics approval and consent to participate", "Consent for publication",
+                "Availability of data and materials", "Competing interests", "Funding", "Authors' contributions",
+                "Acknowledgements", "Authors' information"]
+PLACEHOLDERS = ["[Funding statement to be added by the authors]", "[Authors' contributions to be added by the authors]",
+                "[Acknowledgements to be added by the authors]", "[release tag and DOI to be added]"]
+FORBIDDEN = [
+    (r"\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "commit hash"),
+    (r"(?i)commit", "commit"),
+    (r"(?i)branch(?!es that use labels)", "branch"),
+    (r"Pass ", "Pass "),
+    (r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}", "month and year"),
+    (r"(?i)pre-?regist", "pre-regist"),
+    (r"(?i)registered", "registered"),
+    (r"\\tbd\b", "\\tbd"),
+    (r"\\res\b", "\\res"),
+    (r"\\pp\{", "\\pp{"),
+    (r"Res-", "Res-"),
+    (r"Disc-", "Disc-"),
+    (r"Writer's outline", "Writer's outline"),
+    (r"(?<![\w.])[\w.-]+/[\w./-]+\.(py|tex|csv|json|md|png|pdf|txt)\b", "file path"),
+    (r"\bpaper/", "file path"),
+]
+
+
+def strip_comments(tex):
+    return re.sub(r"(?m)(?<!\\)%.*$", "", tex)
+
+
+def printed(tex):
+    """TeX source reduced to the text whose numbers are printed: no comments, citation keys, labels or file names."""
+    t = strip_comments(tex)
+    t = re.sub(r"\\(cite[a-z]*|label|ref|input|bibliography|includegraphics)(\[[^\]]*\])?\{[^}]*\}", " ", t)
+    t = re.sub(r"\\(begin|end)\{[a-z*]+\}(\[[^\]]*\])?", " ", t)
+    t = re.sub(r"\\hd\{[^}]*\}\{[^}]*\}", "\n\n", t)  # outline headings and their word budgets
+    t = re.sub(r"\\pp\{[^{}]*\}", "\n\n", t)  # outline paragraph labels (first argument only)
+    return t.replace("---", " - ").replace("--", " - ")
+
+
+def paragraphs(text):
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        nums = ["".join(m.groups(default="")) for m in NUM.finditer(block)]
+        if nums:
+            words = " ".join(re.sub(r"\\[a-zA-Z]+|[{}$]", " ", block).split())
+            out.append((words[:70], nums))
+    return out
+
+
+def outline_main_text():
+    tex = OUTLINE.read_text()
+    start, end = tex.index(r"\hd{Abstract}"), tex.index(r"\hd{Supplementary material}")
+    return tex[start:end]
+
+
+def manuscript_text():
+    tex = MAIN.read_text()
+    return tex[tex.index(r"\abstract{"):tex.index(r"\end{document}")]
+
+
+def check_numbers():
+    before = paragraphs(printed(outline_main_text()))
+    after = paragraphs(printed(manuscript_text()))
+    for name, paras in (("outline_clean.tex (main text)", before), ("main.tex", after)):
+        print(f"== numbers per paragraph: {name}")
+        for i, (head, nums) in enumerate(paras, 1):
+            print(f"  [{i}] {head}: {' '.join(nums)}")
+    vb = {n for _, nums in before for n in nums}
+    va = {n for _, nums in after for n in nums}
+    print(f"== distinct values: outline {len(vb)}, main.tex {len(va)}")
+    for label, diff, paras in (("new in main.tex", va - vb, after), ("missing from main.tex", vb - va, before)):
+        print(f"== {label}: {sorted(diff) or 'none'}")
+        for v in sorted(diff):
+            where = [head for head, nums in paras if v in nums]
+            print(f"  {v}: {' | '.join(where)}")
+
+
+def check_table_s10(fails):
+    tex = OUTLINE.read_text()
+    i = tex.index(r"\label{tab:s10}")
+    float_src = tex[tex.rindex(r"\begin{table}[t]", 0, i):tex.index(r"\end{table}", i) + len(r"\end{table}")]
+    if S10.read_text().strip() != float_src.strip():
+        fails.append("paper/supp/tableS10.tex differs from the Table S10 float of outline_clean.tex")
+
+
+def check_forbidden(fails):
+    for path in (MAIN, SUPP):
+        # the image and \input arguments are the bundle paths the build needs, not file paths printed for readers
+        tex = re.sub(r"\\(includegraphics|input)(\[[^\]]*\])?\{[^}]*\}", lambda m: " " * len(m.group(0)), path.read_text())
+        for pat, what in FORBIDDEN:
+            for m in re.finditer(pat, tex):
+                line = tex.count("\n", 0, m.start()) + 1
+                fails.append(f"{path.name}:{line}: forbidden {what}: {m.group(0)!r}")
+
+
+def check_structure(fails):
+    tex = MAIN.read_text()
+    src = strip_comments(tex)
+    body = src[src.index(r"\section{Background}"):src.index(r"\bibliography{refs}")]
+    first = []
+    for m in re.finditer(r"(?<!Supplementary )(Figure|Table)~?\s*(\d)", body):
+        item = f"{m.group(1)} {m.group(2)}"
+        if item not in first:
+            first.append(item)
+    if first != ["Figure 1", "Figure 2", "Figure 3", "Table 1", "Figure 4"]:
+        fails.append(f"first mentions of main figures and tables in the body: {first}")
+    for pat in (r"\\begin\{(itemize|enumerate)\}", r"\\(clearpage|newpage|pagebreak)\b"):
+        if re.search(pat, src):
+            fails.append(f"main.tex contains {pat}")
+    abstract = src[src.index(r"\abstract{"):src.index(r"\keywords{")]
+    if re.search(r"\\cite", abstract):
+        fails.append("the abstract contains a citation")
+    kw = re.search(r"\\keywords\{([^}]*)\}", src).group(1).split(",")
+    if not 3 <= len(kw) <= 10:
+        fails.append(f"{len(kw)} keywords")
+    for h in DECLARATIONS:
+        if f"\\subsection*{{{h}}}" not in src:
+            fails.append(f"Declarations heading missing: {h}")
+    for p in PLACEHOLDERS:
+        if p not in src:
+            fails.append(f"placeholder missing: {p}")
+    if "Additional file 1" not in body:
+        fails.append("Additional file 1 is not named in the body text")
+    print(f"== first mentions: {', '.join(first)}; keywords: {len(kw)}; placeholders: {len(PLACEHOLDERS)} present")
+
+
+def main():
+    fails = []
+    check_numbers()
+    check_table_s10(fails)
+    check_forbidden(fails)
+    check_structure(fails)
+    for f in fails:
+        print("FAIL", f)
+    print("conversion checks:", "FAIL" if fails else "OK", f"({len(fails)} problems)")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
