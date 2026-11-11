@@ -96,3 +96,5 @@ def table_lines(summary, counts=False):
 
 if __name__ == "__main__":  # pragma: no cover  # CLI; summarize and table_lines are tested
     (DATA / "res5_biology.json").write_text(json.dumps(summarize(), indent=1) + "\n")
+    # the earlier reading (means over every scored setting), kept for the Pass 24 ledger rows and Supplementary Note 12
+    (DATA / "res5_biology_all_settings.json").write_text(json.dumps(summarize(tool_settings="all"), indent=1) + "\n")

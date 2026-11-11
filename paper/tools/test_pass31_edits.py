@@ -105,7 +105,8 @@ def test_placement_reading_stops_on_inconsistent_input(tmp_path, bad, error, mes
 
 
 def test_placement_reading_uses_only_the_placement_rows(tmp_path):  # test-reason: known answers from the first author's list of settings, with every other row of the four tools (sensitivity sizes, the task's own best setting) and the best_lam column set to wrong values; also the all-settings reading against the committed Pass 24 file
-    assert bio.summarize(tool_settings="all") == json.loads(committed("paper/figure_data/res5_biology.json"))
+    assert bio.summarize(tool_settings="all") == json.loads((bio.DATA / "res5_biology_all_settings.json").read_text())  # the preserved earlier summary
+    assert (bio.DATA / "res5_biology_all_settings.json").read_text() == committed("paper/figure_data/res5_biology.json")
     summ, transfer = copy_inputs(tmp_path)
     placed = summ.apply(lambda r: PLACED.get(r.method, {}).get(r.task) == r.setting, axis=1)
     other = summ.method.isin(list(PLACED)) & ~placed
