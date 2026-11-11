@@ -6,7 +6,7 @@ environment variables TECTONIC, PDFINFO, PDFIMAGES).
 
 Steps (the run ends with exit 1 and prints every problem if any step fails):
 1. Assemble paper/manuscript/build/bundle/ (git-ignored) with byte-identical copies of: main.tex, supplement.tex, sn-jnl.cls and
-   sn-vancouver-num.bst from paper/manuscript/; refs.bib and table1.tex from paper/; paper/supp/*.tex as supp/; and every image
+   sn-vancouver-num.bst from paper/manuscript/; refs.bib from paper/; paper/supp/*.tex as supp/; and every image
    that an uncommented \\includegraphics names, as figures/<name>. A named image that does not exist is a failure.
 2. Source checks: supplement.tex and the supp files contain no \\cite; every \\input target exists in the bundle.
 3. Build both documents in the bundle with tectonic (logs kept). Failures: non-zero exit; undefined or multiply defined
@@ -80,8 +80,7 @@ def assemble(problems):
             problems.append(f"missing source file paper/manuscript/{name}")
             continue
         shutil.copyfile(MAN / name, BUNDLE / name)
-    for name in ("refs.bib", "table1.tex"):
-        shutil.copyfile(PAPER / name, BUNDLE / name)
+    shutil.copyfile(PAPER / "refs.bib", BUNDLE / "refs.bib")
     for f in sorted((PAPER / "supp").glob("*.tex")):
         shutil.copyfile(f, BUNDLE / "supp" / f.name)
     n_images = {}

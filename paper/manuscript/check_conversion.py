@@ -6,8 +6,10 @@ Usage, from the repository root:  python paper/manuscript/check_conversion.py
    prints every distinct value that is new in main.tex or missing from it, with the paragraphs where it occurs.
 2. Table S10: paper/supp/tableS10.tex equals the Table S10 float of outline_clean.tex.
 3. Forbidden strings in main.tex and supplement.tex, comments included.
-4. Structure of main.tex: first mentions of the main figures and Table 1, no list environments, no page breaks, keywords,
-   Declarations headings, placeholders.
+4. Structure of main.tex: first mentions of the main figures (Figure 1 to Figure 4, in order), no list environments, no page
+   breaks, keywords, Declarations headings, placeholders.
+5. Citations: the keys cited in main.tex are a subset of the outline's main-text keys and of paper/refs.bib; the only outline key
+   that may be missing from main.tex is clopper1934use (cited only for the collapse rate, which the main text no longer reports).
 Exit 1 if a check other than the number listing fails; new or missing numbers are printed for reading by hand.
 """
 import re
@@ -24,6 +26,7 @@ NUM = re.compile(r"(?<![A-Za-z0-9.])([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?")
 DECLARATIONS = ["Ethics approval and consent to participate", "Consent for publication",
                 "Availability of data and materials", "Competing interests", "Funding", "Authors' contributions",
                 "Acknowledgements", "Authors' information"]
+MAY_DROP = {"clopper1934use"}  # outline keys that main.tex need not cite
 PLACEHOLDERS = ["[Funding statement to be added by the authors]", "[Authors' contributions to be added by the authors]",
                 "[Acknowledgements to be added by the authors]", "[release tag and DOI to be added]"]
 FORBIDDEN = [
@@ -124,7 +127,7 @@ def check_structure(fails):
         item = f"{m.group(1)} {m.group(2)}"
         if item not in first:
             first.append(item)
-    if first != ["Figure 1", "Figure 2", "Figure 3", "Table 1", "Figure 4"]:
+    if first != ["Figure 1", "Figure 2", "Figure 3", "Figure 4"]:
         fails.append(f"first mentions of main figures and tables in the body: {first}")
     for pat in (r"\\begin\{(itemize|enumerate)\}", r"\\(clearpage|newpage|pagebreak)\b"):
         if re.search(pat, src):
@@ -163,8 +166,9 @@ def cite_keys(tex):
 def check_citations(fails):
     before, after = cite_keys(outline_main_text()), cite_keys(MAIN.read_text())
     bib = set(re.findall(r"@\w+\{([^,\s]+),", (ROOT / "paper/refs.bib").read_text()))
-    if before != after:
-        fails.append(f"cited set changed: dropped {sorted(before - after)}, added {sorted(after - before)}")
+    dropped, added = before - after - MAY_DROP, after - before
+    if dropped or added:
+        fails.append(f"cited set changed: dropped {sorted(dropped)}, added {sorted(added)}")
     if after - bib:
         fails.append(f"keys not in refs.bib: {sorted(after - bib)}")
     print(f"== citations: {len(after)} keys cited in main.tex, {len(before)} in the outline's main text")
