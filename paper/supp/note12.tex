@@ -1,6 +1,6 @@
 \medskip\noindent\textbf{Supplementary Note 12. Direct biology check.}\par\smallskip
 \begingroup\small\setlength{\parskip}{3pt}
-This exploratory analysis reuses 783 fits without additional training. Its rules were written after all sweep scores had been read and before any of its values were computed. Its strength rule changed after its first results (Supplementary Note 10). Penalties use first-crossing strengths and seeds 100--102, alongside plain scVI and every scored baseline setting. Low-signal pairs are retained. Supplementary Note 10 describes the analysis choices made after results were seen.
+This analysis reuses 783 fits without additional training. Its rules were written after all sweep scores had been read and before any of its values were computed. Its strength rule changed after its first results (Supplementary Note 10). Penalties use first-crossing strengths and seeds 100--102, alongside plain scVI and every scored baseline setting. Low-signal pairs are retained. Supplementary Note 10 describes the analysis choices made after results were seen.
 
 Each cell's 15 nearest other cells in Euclidean latent space define its neighbourhood. Purity is the fraction sharing its cell-type label, averaged within types, then equally across types. Rare types contain fewer than 1\% of task cells. Their purity and label-transfer recall assess whether small populations merge into larger ones.
 
