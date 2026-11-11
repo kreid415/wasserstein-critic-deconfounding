@@ -9,7 +9,7 @@ Each curve starts at plain scVI and joins strengths in increasing order, using m
 
 A pair is low-signal when $b_{\mathrm{common}}-b_0<0.02$, placing $b^*$ less than 0.01 above plain scVI. Three pairs meet this rule, all with the batch-conditioned decoder: immune has scores 0.638 and 0.657, gap 0.019; simulation 1 has 0.812 and 0.819, gap 0.007; simulation 2 has 0.656 and 0.665, gap 0.009. No unconditioned pair is low-signal.
 
-Low-signal pairs are excluded from rankings, their uncertainty summaries, hypervolume and main-text label-transfer comparisons. Their readings remain in Supplementary Tables S6, S8 and S11. Non-dominated shares, collapse rates, single-strength placement and the direct biology check retain them. All 96 full-seed curves reached $b^*$, including the low-signal pairs.
+Low-signal pairs are excluded from rankings, their uncertainty summaries, hypervolume and main-text label-transfer comparisons. Their readings remain in Supplementary Tables S6, S8 and S11. Non-dominated shares, single-strength placement and the direct biology check retain them. All 96 full-seed curves reached $b^*$, including the low-signal pairs.
 
 Label transfer and the direct biology check require one fitted embedding. Among failure-free strengths bracketing the first crossing, they use the strength whose mean batch score is nearer $b^*$, breaking ties towards the smaller strength. If the lower point is plain scVI, they use the upper strength. Edge and extension strengths are eligible. Batch scores alone choose this matched strength, and its distance from $b^*$ is reported. Supplementary Note 10 describes the change from the earlier selection rule.
 \par\endgroup
