@@ -32,7 +32,7 @@ LEDGERS = [f"paper/pass{n}_numbers.csv" for n in (7, 9, 10, 11, 12, 13, 14, 15, 
     f"paper/supp-{part}_numbers.csv" for part in ("methods", "analysis", "records")] + ["paper/pass17_numbers.csv", "paper/pass22_numbers.csv",
                                                                                   "paper/pass23_numbers.csv", "paper/pass24_numbers.csv",
                                                                                   "paper/pass29_numbers.csv", "paper/pass30_numbers.csv",
-                                                                                  "paper/manuscript_numbers.csv"]
+                                                                                  "paper/pass31_numbers.csv", "paper/manuscript_numbers.csv"]
 WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen".split())}
 TERM = re.compile(r"^(\|?)([\w.]+)\|?\s*(==|!=|<=|>=|<|>| in )\s*(.*)$")
 
