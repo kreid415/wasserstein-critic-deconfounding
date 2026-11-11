@@ -2,9 +2,8 @@
 """Supplementary Table S8 and the label-transfer table of Supplementary Note 9 as LaTeX, generated from paper/figure_data (no typed numbers).
 
 Inputs (paper/figure_data, checksums in its MANIFEST.sha256; sweep analysis of 2026-11-05, commit 8595a16):
-  secondary.csv                          Table S8: hypervolume, non-dominated share, collapse counts and interval, failure types
+  secondary.csv                          Table S8: hypervolume, non-dominated share, failure types
   pareto_frontier.csv                    Table S8: hypervolume up to the highest common batch score (written by paper/tools/pareto_frontier.py, Pass 23)
-  collapse_common_range.csv              Table S8: collapse rate in the common batch range (written by paper/tools/collapse_common_range.py, Pass 23)
   ranking_pairs.csv, low_signal_pairs.csv  b*, local minus global at b* (the analysis record's value), ranked or low-signal pair
   metric_scores.csv                      local and global batch removal at b*, re-read from the per-fit metrics on the same curves and
                                          checked against the record's local minus global (stops on a difference above 1e-9)
@@ -88,20 +87,17 @@ def local_global(pairs):
 
 
 # ------------------------------------------------------------------ Table S8
-def row_s8(s, hv1, cc):
+def row_s8(s, hv1):
     nd = round(s.nondominated_share * s.nondominated_n)       # secondary.csv: nondominated_n is the number of points
     assert math.isclose(nd, s.nondominated_share * s.nondominated_n, abs_tol=1e-9)
     hv = "n/a" if pd.isna(s.hypervolume) else f3(s.hypervolume)
     assert pd.isna(s.hypervolume) == (hv1 is None), (s.task, s.cond, s.arm)
     hv = ("n/a" if hv1 is None else f3(hv1)) + " & " + hv
-    ci = f"{100 * s.collapse_rate:.0f} ({100 * s.collapse_lo:.0f}--{100 * s.collapse_hi:.0f})"
-    assert s.diverged == s.nonfinite_latent == 0 and cc.n_all == s.collapse_n and cc.k_all == s.collapsed, (s.task, s.cond, s.arm)
-    cic = f"{int(cc.n_common)} & {100 * cc.rate_common:.0f} ({100 * cc.lo_common:.0f}--{100 * cc.hi_common:.0f})"
-    return (f"{PEN_LABEL[s.arm]} & {hv} & {nd}/{int(s.nondominated_n)} & {int(s.collapse_n)} & {ci} & "
-            f"{cic} \\\\")
+    assert s.diverged == s.nonfinite_latent == 0, (s.task, s.cond, s.arm)
+    return f"{PEN_LABEL[s.arm]} & {hv} & {nd}/{int(s.nondominated_n)} \\\\"
 
 
-def blocks_s8(sec, pairs, tasks, hv1, cc):
+def blocks_s8(sec, pairs, tasks, hv1):
     lines = []
     for cond in (1, 0):
         for t in tasks:
@@ -109,10 +105,10 @@ def blocks_s8(sec, pairs, tasks, hv1, cc):
             if p.empty:
                 continue
             assert len(p) == 6 and set(p.arm) == set(PEN), (t, cond)
-            lines += [r"\midrule", rf"\multicolumn{{8}}{{@{{}}l}}{{\textit{{{TASK_LABEL[t]}, {DEC_LABEL[cond]} decoder; "
+            lines += [r"\midrule", rf"\multicolumn{{4}}{{@{{}}l}}{{\textit{{{TASK_LABEL[t]}, {DEC_LABEL[cond]} decoder; "
                                     rf"$b^*={f3(p.bstar.iloc[0])}$}}}} \\"]
             g = sec[(sec.task == t) & (sec.cond == cond)]
-            lines += [row_s8(g[g.arm == a].iloc[0], hv1.get((t, cond, a)), cc.loc[(t, cond, a)]) for a in PEN]
+            lines += [row_s8(g[g.arm == a].iloc[0], hv1.get((t, cond, a))) for a in PEN]
     return "\n".join(lines)
 
 
@@ -124,25 +120,22 @@ def make_s8():
     pf = read("pareto_frontier.csv")  # paper/tools/pareto_frontier.py (Pass 23): hypervolume up to b_common
     hv1 = {(r.task, r.cond, r.arm): r.hypervolume_to_common for r in pf.itertuples()}
     assert len(hv1) == sec.hypervolume.notna().sum()
-    cc = read("collapse_common_range.csv").set_index(["task", "cond", "arm"])  # paper/tools/collapse_common_range.py (Pass 23)
-    assert len(cc) == len(sec)
     n_fail = int((sec.diverged + sec.nonfinite_latent).sum())
-    counts = sorted(sec.collapse_n.unique())
-    cap = (r"Secondary results by penalty, task and decoder (Supplementary Note 7). HV is hypervolume capped at the highest common batch score (Supplementary Figure S8); HV$_{\mathrm{all}}$ is uncapped. Non-dom. gives non-dominated strengths out of all strengths. Collapse means failure or biology loss of at least 0.10 against seed-matched plain scVI. Coll.\ all uses all $n$ fits; Coll.\ common uses $n_{\mathrm{c}}$ fits at strengths within the common batch range. Exact binomial 95\% intervals are nominal because seed references are shared. Part B contains low-signal pairs, which have no hypervolume.")
-    head = (r"\toprule Penalty & HV & HV$_{\mathrm{all}}$ & Non-dom. & $n$ & Coll.\ all \% (95\% CI) & $n_{\mathrm{c}}$ & Coll.\ common \% (95\% CI) \\")
+    cap = (r"Secondary results by penalty, task and decoder (Supplementary Note 7). HV is hypervolume capped at the highest common batch score (Supplementary Figure S8); HV$_{\mathrm{all}}$ is uncapped. Non-dom. gives non-dominated strengths out of all strengths. Part B contains low-signal pairs, which have no hypervolume.")
+    head = (r"\toprule Penalty & HV & HV$_{\mathrm{all}}$ & Non-dom. \\")
     tex = [r"% generated by paper/tools/make_supp_supp-analysis.py; do not edit",
            r"{\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S8}%",
            r"\setlength{\tabcolsep}{3pt}\setlength{\LTcapwidth}{\textwidth}",
-           r"\begin{longtable}{@{}lrrrrrrr@{}}",
+           r"\begin{longtable}{@{}lrrr@{}}",
            rf"\caption{{{cap}}}\label{{tab:s8}}\\", head, r"\midrule", r"\endfirsthead",
-           head.replace(r"\toprule", r"\toprule\multicolumn{8}{@{}l}{\textit{Supplementary Table S8, continued}} \\" + "\n"),
+           head.replace(r"\toprule", r"\toprule\multicolumn{4}{@{}l}{\textit{Supplementary Table S8, continued}} \\" + "\n"),
            r"\endhead",
-           r"\multicolumn{8}{@{}l}{\textbf{Part A: ranked pairs}} \\", blocks_s8(sec, rk, REAL + SIMS, hv1, cc),
-           r"\midrule", r"\multicolumn{8}{@{}l}{\textbf{Part B: low-signal pairs (not ranked)}} \\", blocks_s8(sec, low, REAL + SIMS, hv1, cc),
+           r"\multicolumn{4}{@{}l}{\textbf{Part A: ranked pairs}} \\", blocks_s8(sec, rk, REAL + SIMS, hv1),
+           r"\midrule", r"\multicolumn{4}{@{}l}{\textbf{Part B: low-signal pairs (not ranked)}} \\", blocks_s8(sec, low, REAL + SIMS, hv1),
            r"\\ \bottomrule", r"\end{longtable}}",
            r"\addtocounter{table}{-1}%"]
     (OUT / "tableS8.tex").write_text("\n".join(tex) + "\n")
-    return dict(rows=len(sec), failed=n_fail, collapse_n=[int(c) for c in counts])
+    return dict(rows=len(sec), failed=n_fail)
 
 
 # ------------------------------------------------------------------ Note 9 table
