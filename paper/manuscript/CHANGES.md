@@ -527,3 +527,27 @@ INFO build: build: OK (0 problems, 4 notes)
 INFO tests: 135 passed in 18.38s
 0 failures
 ```
+
+## Changes after the conversion
+
+### Pass 31 (2026-11-11): standard tools read at one setting in the direct biology check
+
+Review finding C-01; the first author chose "Re-read tools at one setting (Recommended)" (rule SI-121). Harmony, Scanorama and
+sysVI are now read on each real task at their placement setting (the setting of `transfer_strength.csv`, 10 dimensions) and PCA
+with 10 dimensions, instead of means over all their scored settings (7, 7, 6 and 2). No new fits. Full log:
+`paper/pass31_changelog.md`; edits by `paper/tools/pass31_edits.py`; numbers in `paper/pass31_numbers.csv`.
+
+- Methods: "baselines use every setting." becomes "Harmony, Scanorama and sysVI are read at their placement settings, and PCA
+  with 10 dimensions."
+- Results (Res-5): Harmony's mean purity difference from batch-conditioned plain scVI changes from $-0.141$ (averaged over its
+  seven settings) to $-0.158$ (at its placement setting).
+- Supplementary Table S10: new caption sentence; baseline rows lose the counts in parentheses; purity differences sysVI $-0.040$
+  to $-0.039$, Harmony $-0.141$ to $-0.158$, Scanorama $-0.049$ to $-0.058$, PCA $-0.021$ to $-0.045$ (the other columns of
+  these four rows also change; values in the change log).
+- Supplementary Note 12 names the settings and gives both readings; Supplementary Note 10 records that the rows were changed
+  after the all-settings means had been read.
+- The same changes are in `paper/outline.tex` (tracked id P31) and `paper/outline_clean.tex`.
+- Checks: `build: OK (0 problems, 4 notes)`; `conversion checks: OK (0 problems)` (no new or missing numbers beyond those of the
+  base commit); `142 passed`; `check_tests: OK`. `check_ledger.py` ends with `ledger check: FAIL` on five rows of
+  `paper/pass24_numbers.csv` that re-read the regenerated `res5_biology.json` (the old setting counts 6, 7, 7, 2 and the old
+  $-0.141$); fixing them needs an edit to that ledger, which this pass was not allowed to make (see the change log).

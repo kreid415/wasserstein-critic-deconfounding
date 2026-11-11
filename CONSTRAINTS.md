@@ -571,3 +571,10 @@
 - added: 2026-11-10
 - keywords: Figure 2, fig2, panel a, row median, colour scale
 - files: paper/figure_scripts/fig2.py, paper/outline.tex
+
+## SI-121 · active · analysis
+- rule: In the direct biology check (Supplementary Table S10, Methods, Results, Supplementary Notes 10 and 12), Harmony, Scanorama and sysVI are read on each task at their placement setting (the transferred setting of transfer_strength.csv, 10 dimensions) and PCA at 10 dimensions, not averaged over all scored settings (review finding C-01). The earlier all-settings means stay disclosed in Supplementary Note 12.
+- source: "Re-read tools at one setting (Recommended)" (user, 2026-11-11)
+- added: 2026-11-11
+- keywords: biology check, Table S10, Harmony, placement setting, C-01, averaged over settings
+- files: paper/tools/biology_check_table.py, paper/supp/tableS10.tex, paper/supp/note12.tex, paper/manuscript/main.tex, paper/outline.tex

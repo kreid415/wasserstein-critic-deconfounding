@@ -215,11 +215,14 @@ of both PDFs viewed.
 ## 14. Journal manuscript for BMC Bioinformatics (branch manuscript-bmc, 2026-11-11)
 
 `paper/manuscript/main.tex` (manuscript, Springer Nature template) and `paper/manuscript/supplement.tex` (Additional file 1) are
-written from `paper/outline_clean.tex` and the files in `paper/supp/`; `paper/outline.tex` and `paper/outline_clean.tex` are
-unchanged. `paper/manuscript/CHANGES.md` lists every change and the check results; `paper/manuscript/BMC_GUIDELINES.md` holds
-the journal rules read from the live pages. Commands, from the repository root, with the Python that has pandas and pytest:
+written from `paper/outline_clean.tex` and the files in `paper/supp/`; the conversion left `paper/outline.tex` and
+`paper/outline_clean.tex` unchanged (Pass 31 later edits both). `paper/manuscript/CHANGES.md` lists every change and the check
+results; `paper/manuscript/BMC_GUIDELINES.md` holds the journal rules read from the live pages. Commands, from the repository
+root, with the Python that has pandas and pytest:
 
 ```
+python paper/tools/biology_check_table.py             # Pass 31: res5_biology.json, tools at their placement setting
+python paper/tools/pass31_edits.py                    # Pass 31 text (from 0371830); then python paper/tools/accept_changes.py
 python paper/manuscript/build.py                      # both PDFs in paper/manuscript/build/bundle/, sources zip, build receipt
 python paper/tools/abstract_words.py --tex paper/manuscript/main.tex
 python paper/manuscript/check_conversion.py           # numbers per paragraph before and after, forbidden strings, structure
@@ -233,3 +236,8 @@ main.pdf 32 pages with 4 of 4 images, supplement.pdf 27 pages with 10 of 10; abs
 135 passed in 18.26s; ledger check: OK;
 check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base manuscript-bmc-base).
 Both documents were also built with tectonic from the saved sources zip in an empty folder, and every page was viewed.
+Results after Pass 31 (`paper/pass31_changelog.md`): build: OK (0 problems, 4 notes); main.pdf 32 pages with 4 of 4 images,
+supplement.pdf 27 pages with 10 of 10; abstract 330 words; conversion checks: OK (0 problems); 142 passed in 18.95s;
+check_tests: OK (every changed --src line and branch is tested; no redundant new tests; base 0371830); ledger check: FAIL
+(five rows of `paper/pass24_numbers.csv` re-read the regenerated `res5_biology.json`; see the change log). Pages were not
+viewed after Pass 31.
