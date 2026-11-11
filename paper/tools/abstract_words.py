@@ -1,4 +1,4 @@
-"""Word count of the active (final-mode) abstract of paper/outline.tex, as printed with \\usepackage[final]{changes}.
+"""Word count of the active (final-mode) abstract of paper/outline.tex (or, with --tex, of paper/manuscript/main.tex), as printed with \\usepackage[final]{changes}.
 
 Usage, from the repository root:  python paper/tools/abstract_words.py [--show] [--limit 350] [--tex paper/outline.tex]
 Method: take the enumerate block after \\hd{Abstract}; keep the new text of \\replaced{new}{old}, the text of \\added{...}, drop \\deleted{...}
@@ -49,10 +49,18 @@ def active_text(s, dropped):
 
 
 def abstract(tex):
-    """Source of the abstract: after the heading's budget argument, up to the keywords line. Until Pass 23 the abstract was a
-    numbered list; since Pass 24 it is three paragraphs after the struck list, so list environments and \\vspace are dropped."""
-    block = tex.split(r"\hd{Abstract}", 1)[1]
-    block = re.split(r"\n[^\n]*Keywords:", block[group(block, 0)[1]:], maxsplit=1)[0]
+    """Source of the abstract. In the outline: after the heading's budget argument, up to the keywords line. Until Pass 23 the
+    abstract was a numbered list; since Pass 24 it is three paragraphs after the struck list, so list environments and \\vspace
+    are dropped. In the journal manuscript (paper/manuscript/main.tex), which has no \\hd heading: the argument of
+    \\abstract{...}; its keywords are a separate \\keywords{...} command. Only the place differs; the words are counted alike."""
+    if r"\hd{Abstract}" in tex:
+        block = tex.split(r"\hd{Abstract}", 1)[1]
+        block = re.split(r"\n[^\n]*Keywords:", block[group(block, 0)[1]:], maxsplit=1)[0]
+    else:
+        m = re.search(r"\\abstract(?=\{)", tex)
+        if not m:
+            raise ValueError("no abstract found: neither \\hd{Abstract} nor \\abstract{...}")
+        block = group(tex, m.end())[0]
     block = re.sub(r"(?m)(?<!\\)%.*$", "", block)
     return re.sub(r"\\(begin|end)\{enumerate\}(\[[^\]]*\])?|\\vspace\{[^}]*\}", " ", block)
 

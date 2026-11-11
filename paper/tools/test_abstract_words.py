@@ -3,6 +3,8 @@ features of check_ledger.py (run: python -m pytest paper/tools/test_abstract_wor
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import abstract_words as aw  # noqa: E402
 import check_ledger as cl  # noqa: E402
@@ -57,3 +59,12 @@ def test_ledger_value_moved_twice_is_checked_only_at_its_last_location(tmp_path)
     args = ["--root", str(tmp_path), "--data-root", ""]
     assert cl.main(["paper/x.csv", "paper/y.csv", "paper/z.csv"] + args) == 0
     assert cl.main(["paper/x.csv", "paper/y.csv"] + args) == 1                     # y's anchor is the last location, and it is gone
+
+
+def test_abstract_is_found_in_the_journal_manuscript_and_counted_alike():
+    man = ("\\begin{document}\n\\abstract{\\textbf{Background:} new text of 27\\% here (a--b)\n\n"
+           "\\textbf{Results:} two {braced} words}\n\\keywords{not, counted}\n")
+    words, dropped = aw.count(man)
+    assert " ".join(words) == "Background: new text of 27% here (a-b) Results: two braced words" and dropped == []
+    with pytest.raises(ValueError, match="no abstract found"):
+        aw.count("a file with no abstract")
