@@ -1,6 +1,6 @@
 \medskip\noindent\textbf{Supplementary Note 1. Model and loss equations.}\par\smallskip
 \begingroup\small\setlength{\parskip}{3pt}
-A cell $i$ has counts $x_{ig}$, batch $s_i\in\{1,\dots,K\}$ and latent $z_i\in\mathbb{R}^d$, with $d=10$. The encoder reads $\log(1+x_i)$ and gives $q(z_i\mid x_i)=\mathcal{N}(\mu_i,\mathrm{diag}\,\sigma_i^2)$. All penalties act on unstandardised posterior means $u_i=\mu_i$. A minibatch $\mathcal{B}$ contains 128 cells: $\mathcal{B}_k$ from batch $k$ and $\mathcal{B}_{-k}$ from other batches, with empirical distributions $\hat P_k$ and $\hat P_{-k}$. $K_{\mathcal{B}}$ contains batches with both subsets non-empty. Empty comparisons contribute zero. Plain scVI has strength $\lambda=0$.
+A cell $i$ has counts $x_{ig}$, batch $s_i\in\{1,\dots,K\}$ and latent $z_i\in\mathbb{R}^d$, with $d=10$. The encoder reads $\log(1+x_i)$ and gives $q(z_i\mid x_i)=\mathcal{N}(\mu_i,\mathrm{diag}\,\sigma_i^2)$. All penalties act on unstandardised posterior means $u_i=\mu_i$. A minibatch $\mathcal{B}$ contains 128 cells: $\mathcal{B}_k$ from batch $k$ and $\mathcal{B}_{-k}$ from other batches, with empirical distributions $\hat P_k$ and $\hat P_{-k}$. The set $K_{\mathcal{B}}$ contains batches with both subsets non-empty. Empty comparisons contribute zero. Plain scVI has strength $\lambda=0$.
 
 The encoder and decoder minimise
 \begin{equation}
