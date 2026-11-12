@@ -589,3 +589,5 @@ Request of the first author (2026-11-11): 15 annotations on the Pass 33 PDF. Bas
 - Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `142 passed`; `build: OK (0 problems, 9 notes)`. Detail in `paper/pass34_changelog.md`.
 
 After an independent fact review (same pass): the text now says the gain over batch-conditioned plain scVI depends on the task and not on the penalty, and that the penalties keep similar biology at equal batch removal (not "interchangeable"); the exception on the small ATAC task, the order of the penalties (partly reproduced), the four task families, the placement rule, the pointer to Table S6 and Figure S7 and the Figure 2 legend were corrected. Ledger rows and `res3_curve_numbers.py` keys added. Detail in `paper/pass34_changelog.md`, section "After the independent fact review".
+
+Lead check of the review fixes (same pass): the largest loss of biology on the small ATAC task with the batch-conditioned decoder is 0.080, not 0.081 (text and ledger row `P34_N01b` corrected). Rules SI-126 to SI-131 added to `CONSTRAINTS.md` for the first author's annotations.

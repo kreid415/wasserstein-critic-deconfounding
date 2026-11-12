@@ -607,3 +607,44 @@
 - keywords: figures inline, float, [H], figure placement
 - files: paper/manuscript/main.tex
 
+## SI-126 · active · writing
+- rule: The abstract's Background part opens with the task of batch correction (what batches are and what correction must achieve) before it names scVI or the penalties. The abstract's Results part states findings in words: one clause on what was compared, then the findings, with few numbers; it does not describe methods or list results in depth.
+- source: "this section reads like a methods section. look at other abstracts to see how they word things. you shouldn't be describing these result so in depth in the abstract."; "this provides no background on the task (batch correction)" (user, annotations on the Pass 33 PDF, 2026-11-11)
+- added: 2026-11-12
+- keywords: abstract, background, results part, methods section, batch correction
+- files: paper/manuscript/main.tex
+
+## SI-127 · active · content
+- rule: The Methods define every loss they name with an explicit display equation and say what each term does: the scVI loss before it is first used (the Figure 1 legend cites the equation), the discriminator penalty, the critic estimate with each critic's target set (reference, pooled, barycenter, each with a plain description of what aligning to that target means and which published design it stands for), MMD and the Sinkhorn divergence. Ranges are written out (the ten sweep strengths are listed, not given as "0.1 to 3,000").
+- source: "we need to define this loss explicitly"; "you can't just refer to an scVI loss"; "these need explicit descriptions and equations."; "show the range explicitly" (user, annotations on the Pass 33 PDF, 2026-11-11)
+- added: 2026-11-12
+- keywords: scVI loss, equation, critic, reference, pooled, barycenter, target set, strengths, range
+- files: paper/manuscript/main.tex
+
+## SI-128 · active · content
+- rule: The main Methods do not describe defaults or side remarks: the selection-score weights (scIB's default), the sentence on averaging metrics without min-max scaling, and the remark that the Sinkhorn divergence at the smoothing used does not estimate W1 stand only in the supplement (Supplementary Notes 1 and 3).
+- source: "this is the default, why are we describing it?"; "move to supplement"; "why do we say this? Seems irrelivant" (user, annotations on the Pass 33 PDF, 2026-11-11)
+- added: 2026-11-12
+- keywords: selection score, weights, min-max scaling, smoothing, W1, default
+- files: paper/manuscript/main.tex, paper/supp/note1.tex, paper/supp/note3.tex
+
+## SI-129 · active · content
+- rule: The main text does not rank the penalties or say which penalty led: differences this small do not support a ranking. It reports the size of the differences at matched batch removal. The ranking figure is Supplementary Figure S7 and mean ranks stay in Supplementary Table S12 and Supplementary Note 6. The Conclusions do not repeat the result on new training seeds.
+- source: "I think this is misleading to rank them and then basically say there is close to no difference later. Ranks don't really matter if they are within a negligible amount."; on "and on new training seeds a different penalty led": "the ranking really doesn't matter when the differences were so small so this is a moot repetition of the same result" (user, annotations on the Pass 33 PDF, 2026-11-11)
+- added: 2026-11-12
+- keywords: ranking, rank, led, leading, mean rank, Figure S7, negligible
+- files: paper/manuscript/main.tex, paper/supp/figures.tex, paper/supp/note6.tex
+
+## SI-130 · active · content
+- rule: The replication on new seeds is a supplementary analysis (Supplementary Notes 4, 10 and 13): no Methods subsection and no Results paragraph, at most one clause in the main text. The comparison against plain scVI and standard tools has no Methods subsection: the tools are named and cited in the last Background paragraph, and the rule that chooses each setting is stated in one sentence where it is used, with a pointer to Supplementary Notes 7 and 8.
+- source: "this is a supplemental analysis" (on Methods "Replication on new seeds" and on the Results paragraph about the replication); "This doesn't deserve its own methods section. They are already present in the figure. These should be mentioned in the introduction and cited." (user, annotations on the Pass 33 PDF, 2026-11-11)
+- added: 2026-11-12
+- keywords: replication, new seeds, placement, standard tools, Methods subsection, Background
+- files: paper/manuscript/main.tex, paper/supp/note4.tex, paper/supp/note8.tex, paper/supp/note13.tex
+
+## SI-131 · active · format
+- rule: Main Figure 2 is the methods figure that shows how the matched level b* is found (plain scVI's batch score b0, the highest batch score all six penalties reach b_common, b* halfway, first crossings), drawn from data by paper/figure_scripts/figS9.py (file names figS9.png and figS9.pdf are kept because the frozen outline uses them). Main figures: 1 model (fig1.png), 2 finding b* (figS9.png), 3 biology at b* and at the strongest setting (figS7.png), 4 Pareto frontiers (fig3.png), 5 placement (fig4.png). Supplementary Figures are S1 to S8, with S7 the ranking figure (fig2.png).
+- source: "we need a methods figure for finding b star" (user, annotation on the Pass 33 PDF, 2026-11-11); figure order decided by the lead
+- added: 2026-11-12
+- keywords: Figure 2, methods figure, b star, matched level, figure numbering, figS9
+- files: paper/manuscript/main.tex, paper/figure_scripts/figS9.py, paper/supp/figures.tex
