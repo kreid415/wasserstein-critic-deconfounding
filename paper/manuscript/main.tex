@@ -41,12 +41,18 @@ In this work, we benchmark six alignment penalties from these four families on o
 
 \subsection{Study design and model}
 
-To isolate what the alignment objective contributes, we add every penalty to the same model and hold everything else fixed. Plain scVI and the six penalties share one scVI backbone \citep{lopez2018deep} in the scvi-tools package \citep{gayoso2022python}, and plain scVI is this model without a penalty (Figure 1). In scVI, an encoder maps each cell's counts to a distribution over a low-dimensional latent code, and a decoder maps the code back to a zero-inflated negative binomial distribution of each gene's counts. Each adversary network is trained with the usual settings of its method.
+To isolate what the alignment objective contributes, we add every penalty to the same model and hold everything else fixed. Plain scVI and the six penalties share one scVI backbone \citep{lopez2018deep} in the scvi-tools package \citep{gayoso2022python}, and plain scVI is this model without a penalty (Figure 1). In scVI, an encoder maps each cell's counts to a distribution over a low-dimensional latent code, and a decoder maps the code back to a zero-inflated negative binomial distribution of each gene's counts. For a minibatch $\mathcal{B}$ of cells, in which cell $i$ has counts $x_{ig}$ for genes $g$, the encoder gives a normal posterior distribution $q(z_i\mid x_i)$ over the latent code $z_i\in\mathbb{R}^d$, with $d=10$, and the encoder and decoder of plain scVI minimise the scVI loss
+\begin{equation}
+\mathcal{L}_{\mathrm{scVI}}=\frac1{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\Big[-\mathbb{E}_{q}\sum_{g}\log p_{\mathrm{ZINB}}(x_{ig}\mid\mu_{ig},\theta_g,\pi_{ig})+\beta_e\,\mathrm{KL}\big(q(z_i\mid x_i)\,\|\,\mathcal{N}(0,I_d)\big)\Big].
+\label{eq:scvi}
+\end{equation}
+The first term is the reconstruction loss, the expected negative log-likelihood of the observed counts under the zero-inflated negative binomial (ZINB) distribution $p_{\mathrm{ZINB}}$ that the decoder gives each gene, with mean $\mu_{ig}$, dispersion $\theta_g$ and dropout probability $\pi_{ig}$. The mean is the cell's total count times a decoder output computed from $z_i$ and, with the batch-conditioned decoder, from the batch label, so this term rewards latent codes that keep what is needed to rebuild the counts. The second term is the Kullback--Leibler (KL) divergence of the posterior from the standard normal prior $\mathcal{N}(0,I_d)$, where $I_d$ is the $d\times d$ identity matrix. It keeps each cell's posterior close to the prior, and its weight $\beta_e$ rises linearly with the training epoch $e$ up to 1 (Supplementary Note 1). Each adversary network is trained with the usual settings of its method.
 
 \begin{figure}[H]
 \centering
+% drawn by fig1.py in the figure scripts folder
 \includegraphics[width=\textwidth]{figures/fig1.png}
-\caption{Model shared by plain scVI and the six penalties. The penalty acts on the 10-dimensional latent code, and the decoder receives the batch label (batch-conditioned) or not (unconditioned). The loss is the scVI loss plus the strength times the penalty; strength 0 is plain scVI.}
+\caption{Model shared by plain scVI and the six penalties. The penalty acts on the 10-dimensional latent code, and the decoder receives the batch label (batch-conditioned) or not (unconditioned). The loss is the scVI loss (Equation~\ref{eq:scvi}) plus the strength times the penalty; strength 0 is plain scVI.}
 \label{fig:1}
 \end{figure}
 
@@ -54,12 +60,12 @@ We run every model in two decoder settings. The batch-conditioned decoder receiv
 
 \subsection{Alignment penalties}
 
-To compare the penalties on equal terms, each is added to the scVI loss in the same way. For a minibatch $\mathcal{B}$ of cells with batches $s_i\in\{1,\dots,K\}$ and posterior-mean latent codes $u_i$, the encoder and decoder minimise
+To compare the penalties on equal terms, each is added to the scVI loss in the same way. For the cells of a minibatch $\mathcal{B}$, with batches $s_i\in\{1,\dots,K\}$ and posterior-mean latent codes $u_i$, the means of $q(z_i\mid x_i)$, the encoder and decoder minimise
 \begin{equation}
 \mathcal{L}_G=\mathcal{L}_{\mathrm{scVI}}+\lambda\,\mathcal{A}(u_{\mathcal{B}}),
 \label{eq:loss}
 \end{equation}
-where $\mathcal{L}_{\mathrm{scVI}}$ is the scVI loss, $\mathcal{A}$ is the alignment penalty and $\lambda$ is its strength. Strength $\lambda=0$ is plain scVI, and the six penalties differ in $\mathcal{A}$ and in how its adversary, where there is one, is trained (Supplementary Table S13).
+where $\mathcal{L}_{\mathrm{scVI}}$ is the scVI loss of Equation~\ref{eq:scvi}, $\mathcal{A}$ is the alignment penalty and $\lambda$ is its strength. Strength $\lambda=0$ is plain scVI, and the six penalties differ in $\mathcal{A}$ and in how its adversary, where there is one, is trained (Supplementary Table S13).
 
 The discriminator $h$ is a classifier trained to predict each cell's batch from its latent code. The encoder minimises scvi-tools' fool loss, the cross-entropy of this prediction against a uniform distribution over the other $K-1$ batches,
 \begin{equation}
@@ -73,35 +79,72 @@ A Wasserstein critic instead gives each cell a score. By the Kantorovich--Rubins
 W_1(P,Q)=\sup_{\lVert f\rVert_{\mathrm{L}}\le 1}\big(\mathbb{E}_{u\sim P}f(u)-\mathbb{E}_{u\sim Q}f(u)\big).
 \label{eq:w1}
 \end{equation}
-Our critic has one output $C_k$ per batch $k$, trained to maximise the mean of $C_k$ over batch $k$ minus its mean over a target set $T_k$ while a gradient penalty keeps it close to 1-Lipschitz \citep{gulrajani2017improved}, and the encoder minimises this estimate. With more than two batches each batch needs a target, and published critics differ in this choice, so we test three. The reference critic targets one reference batch, the batch with the highest cell-type entropy; the pooled critic targets the pooled other batches; and the barycenter critic targets an average distribution of the batches in the minibatch \citep{cuturi2014fast}.
+Our critic has one output $C_k$ per batch $k$. Let $\mathcal{B}_k$ hold the cells of batch $k$ in the minibatch and $\mathcal{B}_{-k}$ the cells of the other batches, and let $\hat P_k$ and $\hat P_{-k}$ be the distributions of their latent codes. For each batch the critic estimates the W1 distance between $\hat P_k$ and a target set $T_k$ of latent codes as the mean critic output over batch $k$ minus its mean over the target set,
+\begin{equation}
+\hat W_k=\frac1{|\mathcal{B}_k|}\sum_{i\in\mathcal{B}_k}C_k(u_i)-\frac1{|T_k|}\sum_{t\in T_k}C_k(t).
+\label{eq:wk}
+\end{equation}
+The critic is trained to maximise these estimates while a gradient penalty keeps it close to 1-Lipschitz \citep{gulrajani2017improved}. An output is active when its batch and its target are both present in the minibatch, and with $\mathcal{H}$ the set of active outputs, or heads, the encoder minimises their average,
+\begin{equation}
+\mathcal{A}_{W}=\frac1{|\mathcal{H}|}\sum_{k\in\mathcal{H}}\hat W_k .
+\label{eq:aw}
+\end{equation}
+With more than two batches each batch needs a target, and published critics differ in this choice, so we test three.
 
-The penalties without an adversary network compare the latent codes of each batch $k$ in the minibatch, $\hat P_k$, directly with those of the other batches, $\hat P_{-k}$. MMD contrasts the mean kernel similarity within each set with that between the sets \citep{gretton2012kernel}:
+The reference critic aligns every batch to one reference batch $r$. Its target set holds the latent codes of the minibatch's cells from that batch, $T_k=\{u_j: s_j=r\}$, and batch $r$ has no head of its own. Aligning to a reference moves the other batches towards the distribution of one real batch. We choose as $r$ the batch with the highest cell-type entropy, $-\sum_c p_{r,c}\log p_{r,c}$, where $p_{r,c}$ is the proportion of cell type $c$ in the batch, because this choice favours a reference in which the cell types are evenly represented; it uses the cell-type labels. This variant stands for the critic-based methods that align batches to one reference batch, such as iMAP \citep{wang2021imap}.
+
+The pooled critic aligns each batch to all the other batches together. Its target set holds the latent codes of the minibatch's cells from every other batch, $T_k=\mathcal{B}_{-k}$, so each batch is moved towards the mixture of the rest and no batch serves as the target for all. This variant stands for methods that align each batch to the mixture of the other batches, such as Beaconet \citep{xu2024beaconet}, and it makes the same comparison of $\hat P_k$ with $\hat P_{-k}$ as the two penalties without an adversary network below.
+
+The barycenter critic aligns every batch to one average distribution of the batches present in the minibatch, their Wasserstein-2 barycenter \citep{cuturi2014fast},
+\begin{equation}
+\hat B=\arg\min_{B}\;\frac1{K_{\mathrm{pres}}}\sum_{k\ \mathrm{present}} W_2^2(\hat P_k,B),
+\label{eq:bary}
+\end{equation}
+where $K_{\mathrm{pres}}$ is the number of batches present and $W_2$ is the Wasserstein-2 distance, the square root of the smallest average squared distance by which one distribution must be moved to match the other. The target set $T_k$ is the same for every batch: the $|\mathcal{B}|$ equally weighted points that make up $\hat B$. The barycenter is the distribution closest on average to all the batches present, so each batch is moved towards an average of all the batches rather than towards one batch or towards the rest. Of our three variants, it is the closest to methods that align batches to a synthetic intermediate batch, such as IMGG \citep{wang2022imgg}.
+
+The penalties without an adversary network compare $\hat P_k$ directly with $\hat P_{-k}$. MMD contrasts the mean kernel similarity within each set with that between the sets \citep{gretton2012kernel}:
 \begin{equation}
 \mathcal{A}_{\mathrm{MMD}}=\frac1{|K_{\mathcal{B}}|}\sum_{k\in K_{\mathcal{B}}}\widehat{\mathrm{MMD}}^2(\hat P_k,\hat P_{-k}),
 \label{eq:mmd}
 \end{equation}
-where $K_{\mathcal{B}}$ holds the batches that share the minibatch with other batches. The Sinkhorn divergence takes the same average of the debiased, entropy-smoothed cost of transporting one set onto the other \citep{cuturi2013sinkhorn,genevay2018learning,feydy2019interpolating}, and at the smoothing used it does not estimate W1. Equations and settings are in Supplementary Notes 1 and 2.
+\begin{equation}
+\begin{split}
+\widehat{\mathrm{MMD}}^2(\hat P_k,\hat P_{-k})={}&\frac1{n_k^2}\sum_{i,j\in\mathcal{B}_k}\kappa(u_i,u_j)+\frac1{n_{-k}^2}\sum_{i,j\in\mathcal{B}_{-k}}\kappa(u_i,u_j)\\
+&-\frac2{n_kn_{-k}}\sum_{i\in\mathcal{B}_k}\sum_{j\in\mathcal{B}_{-k}}\kappa(u_i,u_j),
+\end{split}
+\label{eq:mmdhat}
+\end{equation}
+where $K_{\mathcal{B}}$ holds the batches that share the minibatch with other batches, $n_k=|\mathcal{B}_k|$, $n_{-k}=|\mathcal{B}_{-k}|$ and $\kappa$ is a fixed average of Gaussian kernels of five widths. The Sinkhorn divergence takes the same average over $K_{\mathcal{B}}$ of
+\begin{equation}
+S_\epsilon(\hat P_k,\hat P_{-k})=\mathrm{OT}_\epsilon(\hat P_k,\hat P_{-k})-\tfrac12\mathrm{OT}_\epsilon(\hat P_k,\hat P_k)-\tfrac12\mathrm{OT}_\epsilon(\hat P_{-k},\hat P_{-k}),
+\label{eq:sd}
+\end{equation}
+where $\mathrm{OT}_\epsilon$ is the cost of transporting one set of latent codes onto the other at Euclidean distance, smoothed by an entropy term of strength $\epsilon$ \citep{cuturi2013sinkhorn}. Subtracting the two terms that transport each set onto itself removes the bias that the smoothing adds, so that $S_\epsilon$ is zero when the two sets are the same \citep{genevay2018learning,feydy2019interpolating}. Equations and settings are in Supplementary Notes 1 and 2.
 
 \subsection{Tasks and scores}
 
-To compare the penalties on standard data with known labels, we use eight integration tasks of scIB \citep{luecken2022benchmarking} as distributed, with their batch and cell-type labels (Supplementary Table S1). Four are single-cell RNA-seq tasks (human pancreas, lung, immune cells, and joint human--mouse immune cells), and two are simulations. The other two are chromatin accessibility tasks (assay for transposase-accessible chromatin, ATAC; a small and a large mouse brain dataset, as gene-activity matrices). The batch score, the mean of five scIB batch metrics including the k-nearest-neighbour batch-effect test (kBET) \citep{buttner2019test}, measures whether a cell's neighbours come from all batches and whether batches can be told apart within cell types. The biology score, the mean of the task's scIB biology metrics, measures whether clusters match the cell-type labels, whether types stay compact and separate and, where defined, whether cell-cycle variation and trajectories are kept (Supplementary Note 3). The selection score, $0.4\,\mathrm{batch} + 0.6\,\mathrm{biology}$, has the weights of scIB's overall score. We average the metrics without scIB's min--max scaling across methods, so that a fit's scores do not depend on which other fits are scored.
+To compare the penalties on standard data with known labels, we use eight integration tasks of scIB \citep{luecken2022benchmarking} as distributed, with their batch and cell-type labels (Supplementary Table S1). Four are single-cell RNA-seq tasks (human pancreas, lung, immune cells, and joint human--mouse immune cells), and two are simulations. The other two are chromatin accessibility tasks (assay for transposase-accessible chromatin, ATAC; a small and a large mouse brain dataset, as gene-activity matrices). The batch score, the mean of five scIB batch metrics including the k-nearest-neighbour batch-effect test (kBET) \citep{buttner2019test}, measures whether a cell's neighbours come from all batches and whether batches can be told apart within cell types. The biology score, the mean of the task's scIB biology metrics, measures whether clusters match the cell-type labels, whether types stay compact and separate and, where defined, whether cell-cycle variation and trajectories are kept (Supplementary Note 3). Where a single number is needed, the batch and biology scores are combined with scIB's weights into the selection score (Supplementary Note 3).
 
 \subsection{Strength sweep and matched batch removal}
 
-To compare penalties whose strengths have no common scale, we fit each across a wide range of strengths. The strength multiplies penalties measured in different units, so one value removes much batch signal with one penalty and little with another. We fit plain scVI and each penalty on every task at ten strengths in half-decade steps from 0.1 to 3,000, with both decoders and three training seeds per strength. Edge strengths and fit counts are in Supplementary Notes 4 and 11 and Supplementary Table S5.
+To compare penalties whose strengths have no common scale, we fit each across a wide range of strengths. The strength multiplies penalties measured in different units, so one value removes much batch signal with one penalty and little with another. We fit plain scVI and each penalty on every task at ten strengths in half-decade steps, 0.1, 0.3, 1, 3, 10, 30, 100, 300, 1,000 and 3,000, with both decoders and three training seeds per strength. Edge strengths and fit counts are in Supplementary Notes 4 and 11 and Supplementary Table S5.
 
-Comparing each penalty at its best strength would still be unfair, because a stronger penalty removes more batch signal and also loses more biology, as Li and colleagues showed for scVI \citep{li2022trade}. Biology compared at unequal batch removal therefore reflects the strengths chosen rather than the penalties. We instead compare the penalties at one common level of batch removal, in four steps for each task and decoder (Supplementary Note 5; worked example in Supplementary Figure S9). First, we trace each penalty's curve of biology score against batch score, from plain scVI through its strengths in increasing order, using seed means. Second, we set the matched level $b^*$ halfway between plain scVI's batch score, $b_0$, and the highest batch score that all six penalties reach, $b_{\mathrm{common}}$, so that every curve reaches it:
+Comparing each penalty at its best strength would still be unfair, because a stronger penalty removes more batch signal and also loses more biology, as Li and colleagues showed for scVI \citep{li2022trade}. Biology compared at unequal batch removal therefore reflects the strengths chosen rather than the penalties. We instead compare the penalties at one common level of batch removal, in four steps for each task and decoder (Figure 2; Supplementary Note 5). First, we trace each penalty's curve of biology score against batch score, from plain scVI through its strengths in increasing order, using seed means. Second, we set the matched level $b^*$ halfway between plain scVI's batch score, $b_0$, and the highest batch score that all six penalties reach, $b_{\mathrm{common}}$, so that every curve reaches it:
 \begin{equation}
 b^*=b_0+\tfrac12\,(b_{\mathrm{common}}-b_0).
 \label{eq:bstar}
 \end{equation}
-Third, we read each penalty's biology where its curve first reaches $b^*$, by linear interpolation between the strengths on either side. Fourth, we rank the six penalties by this biology within each task and decoder (rank 1 is the most biology). As in scIB \citep{luecken2022benchmarking}, we average the ranks over the real tasks for each decoder and rank the simulations separately. The penalties are thereby compared at the same batch removal, so a penalty ranks high only if it keeps more biology for the same correction.
+Third, we read each penalty's biology where its curve first reaches $b^*$, by linear interpolation between the strengths on either side. Fourth, we compare the penalties by their biology at $b^*$; ranks within each task and decoder are given in the supplement (Supplementary Note 6; Supplementary Table S12). The penalties are thereby compared at the same batch removal, so a penalty scores higher only if it keeps more biology for the same correction.
 
-When the penalties barely remove more batch signal than plain scVI, $b^*$ cannot be placed reliably. A task and decoder with $b_{\mathrm{common}}-b_0$ under 0.02, which places $b^*$ less than 0.01 above plain scVI, is therefore called low-signal and is not ranked. To describe how a reading varies with the training seeds, we repeat it with each seed left out in turn, keeping $b^*$ fixed, and report the standard error and range of ranks (Supplementary Note 6).
+\begin{figure}[H]
+\centering
+% drawn by figS9.py in the figure scripts folder
+\includegraphics[width=0.7\textwidth]{figures/figS9.png}
+\caption{Finding the matched level of batch removal $b^*$, shown for three of the six penalties on the small ATAC task with the unconditioned decoder. Top, batch score; bottom, biology score; both against penalty strength on a log scale, with plain scVI (star) at strength 0, left of the axis break. Step 1: each penalty's curve joins its scores, averaged over three training seeds, from plain scVI through its strengths in increasing order. Step 2: $b^*$ (dashed line) is set halfway, as the two equal arrows show, between plain scVI's batch score $b_0$ (0.402) and the highest batch score that all six penalties reach, $b_{\mathrm{common}}$ (0.642), which on this task is set by the barycenter critic, not shown; here $b^*$ is 0.522. Step 3: biology is read where each curve first reaches $b^*$ (open circles), by linear interpolation in batch score between the strengths on either side (dotted lines); later crossings (grey crosses) are not used. Step 4: the penalties are compared by these readings, given in the legend.}
+\label{fig:2}
+\end{figure}
 
-\subsection{Replication on new seeds}
-
-To test whether the readings at $b^*$ depend on the training seeds, we repeated them with five new seeds. For every ranked task, decoder and penalty, we refitted the two sweep strengths on either side of the first crossing of $b^*$, and plain scVI. Biology is read at the sweep's $b^*$ from the new-seed means (Supplementary Note 4). The agreement rule, fixed before any replication fit was scored, required the four differences in biology of 0.04 or more between two penalties in the same task and decoder to keep their sign. It also required the mean Kendall's rank correlation ($\tau_b$) between sweep and replication ranks to be above zero by a one-sided sign-flip permutation test ($p<0.05$). The rule thus tests the large differences and the overall agreement, not the order of small differences (Supplementary Note 13).
+When the penalties barely remove more batch signal than plain scVI, $b^*$ cannot be placed reliably. A task and decoder with $b_{\mathrm{common}}-b_0$ under 0.02, which places $b^*$ less than 0.01 above plain scVI, is therefore called low-signal and is left out of the comparison at $b^*$. To describe how a reading varies with the training seeds, we repeat it with each seed left out in turn, keeping $b^*$ fixed, and report its standard error (Supplementary Note 6).
 
 \subsection{Trade-off curves and Pareto frontiers}
 
@@ -109,11 +152,7 @@ To test whether the penalties differ beyond the matched level, where a user who 
 
 \subsection{Downstream biology checks}
 
-To test whether the penalties lose cell-type structure that a mean of metrics can hide but a user would notice, we examined their embeddings directly. Label transfer predicts the cell types of each held-out batch from the other batches with a nearest-neighbour classifier, scored by macro F1, the F1 score averaged over cell types (Supplementary Note 9). Neighbourhood purity is the share of a cell's nearest neighbours with its cell-type label. Purity and recall of rare cell types, under 1\% of a task's cells, show whether small populations merge into larger ones. Marker preservation compares each type's top marker genes before and after neighbour averaging (Supplementary Note 12). Each penalty is read at a fitted strength next to its first crossing of $b^*$, chosen by batch score alone so that the outcome does not pick it (Supplementary Note 5). Harmony, Scanorama and sysVI are read at their placement setting and uncorrected principal-component analysis (PCA) with 10 dimensions.
-
-\subsection{Placement against plain scVI and standard tools}
-
-To test whether a penalty helps someone who would otherwise run plain scVI or a standard tool, we place the penalties, with the batch-conditioned decoder, against these methods, allowing for the outcome that no penalty improves on plain scVI. The tools are scvi-tools' own adversarial classifier, Harmony \citep{korsunsky2019fast}, Scanorama \citep{hie2019efficient}, sysVI \citep{hrovatin2025integrating}, scANVI, which is trained with the cell-type labels \citep{xu2021probabilistic}, and PCA as the uncorrected reference (Supplementary Table S4; Supplementary Note 8). Each penalty, Harmony, Scanorama and sysVI is read at one setting chosen on other task families, so that none is tuned on the task it is scored on; scANVI, the scvi-tools adversary and PCA have one fixed setting. For a penalty the chosen setting is the strength with the best mean selection score on the real tasks outside the scored task's family (the four families are pancreas, lung, the two immune tasks and the two ATAC tasks). Harmony, Scanorama and sysVI are read throughout at the setting chosen by the same rule (Supplementary Note 7). Results with the unconditioned decoder are in Supplementary Table S7.
+To test whether the penalties lose cell-type structure that a mean of metrics can hide but a user would notice, we examined their embeddings directly. Label transfer predicts the cell types of each held-out batch from the other batches with a nearest-neighbour classifier, scored by macro F1, the F1 score averaged over cell types (Supplementary Note 9). Neighbourhood purity is the share of a cell's nearest neighbours with its cell-type label. Purity and recall of rare cell types, under 1\% of a task's cells, show whether small populations merge into larger ones. Marker preservation compares each type's top marker genes before and after neighbour averaging (Supplementary Note 12). Each penalty is read at a fitted strength next to its first crossing of $b^*$, chosen by batch score alone so that the outcome does not pick it (Supplementary Note 5). Harmony, Scanorama and sysVI are read at their placement setting and uncorrected principal-component analysis (PCA) with 10 dimensions. A tool's placement setting is the one chosen on other task families, by the same rule as a penalty's strength in the comparison with plain scVI and standard tools (Results; Supplementary Notes 7 and 8).
 
 \subsection{Use of large language models}
 
