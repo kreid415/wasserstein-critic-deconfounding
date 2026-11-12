@@ -301,6 +301,7 @@ python paper/tools/label_transfer_first_crossing.py                 # byte-ident
 python paper/figure_scripts/prep_supp_figure_data.py                # sensitivity_ranks.csv identical; metric_scores.csv 3,481 rows
 python paper/tools/biology_check_table.py                           # res5_biology.json, res5_biology_all_settings.json
 python paper/tools/pareto_frontier.py; python paper/tools/res3_curve_numbers.py; python paper/tools/res2_seed_noise.py
+python paper/tools/placement_components.py                          # Pass 36: placement_components.json (batch and biology scores against plain scVI, 33 and 14 of 36)
 python paper/tools/res5_label_transfer.py; python paper/tools/collapse_common_range.py   # all byte-identical
 python paper/tools/make_supp_supp-methods.py --collect && python paper/tools/make_supp_supp-methods.py   # Tables S1 (same), S2, S4, S5
 python paper/tools/make_supp_supp-records.py collect                # supp-records_facts.json

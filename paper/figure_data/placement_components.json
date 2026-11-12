@@ -1,0 +1,50 @@
+{
+ "n_combinations": 36,
+ "n_batch_higher": 33,
+ "n_batch_not_higher": 3,
+ "tasks_batch_not_higher": [
+  "pancreas"
+ ],
+ "n_tasks_batch_not_higher": 1,
+ "n_batch_not_higher_on_pancreas": 3,
+ "n_bio_higher": 14,
+ "n_both_higher": 12,
+ "per_task": {
+  "atac_large": {
+   "batch_diff_min": 0.028,
+   "batch_diff_max": 0.125,
+   "bio_diff_min": -0.018,
+   "bio_diff_max": 0.016
+  },
+  "atac_small": {
+   "batch_diff_min": 0.001,
+   "batch_diff_max": 0.087,
+   "bio_diff_min": -0.056,
+   "bio_diff_max": -0.021
+  },
+  "immune": {
+   "batch_diff_min": 0.011,
+   "batch_diff_max": 0.046,
+   "bio_diff_min": -0.001,
+   "bio_diff_max": 0.049
+  },
+  "immune_hum_mou": {
+   "batch_diff_min": 0.014,
+   "batch_diff_max": 0.047,
+   "bio_diff_min": -0.066,
+   "bio_diff_max": -0.013
+  },
+  "lung": {
+   "batch_diff_min": 0.007,
+   "batch_diff_max": 0.032,
+   "bio_diff_min": -0.012,
+   "bio_diff_max": 0.002
+  },
+  "pancreas": {
+   "batch_diff_min": -0.006,
+   "batch_diff_max": 0.025,
+   "bio_diff_min": 0.0,
+   "bio_diff_max": 0.013
+  }
+ }
+}

@@ -605,3 +605,10 @@ The one missing baseline fit, Scanorama with 80 neighbours on ATAC large, was ma
 - Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `145 passed`; `check_tests: OK`; `build: OK (0 problems, 9 notes)`.
 
 Lead's checks of Pass 35: acceptance script passed (58 items); `label_transfer_types.csv` recomputed unchanged; the `figS9` lines of `paper/figures/MANIFEST.sha256` rewritten. Detail in `paper/pass35_changelog.md`, section 7.
+
+### Pass 36 (2026-11-12): where the gain over batch-conditioned plain scVI comes from
+
+Text changed in commit `0b00ea4` (base `d55b524`): one abstract sentence replaced (the penalties almost always removed more batch signal than batch-conditioned plain scVI; whether the combined score rose depended on how much biology each task lost) and two sentences added to the last Results subsection (batch score above plain scVI's in 33 of the 36 combinations of task and penalty, all three exceptions on pancreas; biology score above it in only 14; the selection score rose where the extra batch removal cost little biology and fell where it cost more). This pass added no change to the text.
+
+- New: `paper/tools/placement_components.py` and its test, `paper/figure_data/placement_components.json` (33 and 14 of 36 computed from `transfer_strength.csv` and `curves.csv`; the script checks 0.4 x batch difference + 0.6 x biology difference against `S_minus_plain_scvi`), ledger `paper/pass36_numbers.csv` (8 rows; `LEDGERS` in `check_ledger.py` updated), `paper/pass36_changelog.md`. All values agree with the text.
+- Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; abstract 304 words; `146 passed`; `check_tests: OK`; `build: OK (0 problems, 9 notes)`. Detail: `paper/pass36_changelog.md`.
