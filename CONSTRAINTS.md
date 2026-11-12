@@ -648,3 +648,4 @@
 - added: 2026-11-12
 - keywords: Figure 2, methods figure, b star, matched level, figure numbering, figS9
 - files: paper/manuscript/main.tex, paper/figure_scripts/figS9.py, paper/supp/figures.tex
+- updated: 2026-11-12 · Pass 37 (lead's decision, first author's note "this needs a figure" on the Results subsection on downstream biology): main figures are now 1 model (fig1.png), 2 finding b* (figS9.png), 3 biology at b* and at the strongest setting (figS7.png), 4 Pareto frontiers (fig3.png), 5 downstream biology (fig_downstream.png, fig_downstream.py), 6 placement (fig4.png). Supplementary Figure S3 keeps only its per-cell-type panel; its former macro-F1 panels are Figure 5a.
