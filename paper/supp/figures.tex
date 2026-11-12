@@ -37,23 +37,17 @@
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S6}%
 \includegraphics[width=\textwidth]{figures/figS6.png}
-\caption{Trade-off curves for six real tasks with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Lines join seed-mean scores from plain scVI (star) through increasing penalty strengths. Open circles, strongest settings; dashed lines, $b^*$. Grey, the low-signal immune pair. Panels within columns share axes. Supplementary Figure S7 compares biology at $b^*$ and the strongest setting.}\label{fig:s6}
+\caption{Trade-off curves for six real tasks with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Lines join seed-mean scores from plain scVI (star) through increasing penalty strengths. Open circles, strongest settings; dashed lines, $b^*$. Grey, the low-signal immune pair. Panels within columns share axes. Figure 3 compares biology at $b^*$ and the strongest setting.}\label{fig:s6}
 \end{figure}
 
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S7}%
-\includegraphics[width=\textwidth]{figures/figS7.png}
-\caption{Biology differences from same-decoder plain scVI at $b^*$ (filled dots) and the strongest fitted setting (open dots). Panels: batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Each dot is a real task; grey, no change. Filled dots exclude the low-signal immune pair; open dots include all tasks. Supplementary Figure S6 gives full curves.}\label{fig:s7}
+\includegraphics[width=\textwidth]{figures/fig2.png}
+\caption{Ranking of the six penalties by biology at matched batch removal $b^*$. \textbf{(a)} Rank (number) in each real task's row, and biology at $b^*$ minus the median of the six penalties in that row (colour). Batch-conditioned decoder above, unconditioned below. Hatched row: the low-signal immune pair, not ranked. \textbf{(b)} Mean rank over ranked real tasks, five batch-conditioned and six unconditioned, sorted from best to worst. Dot, mean rank; bar, lowest to highest rank over those tasks, not a confidence interval. Rank 1 is at the right. The differences behind these ranks are small (Figure 3), and the order changes with the decoder and on new seeds (Supplementary Note 13). Supplementary Table S6 gives leave-one-seed-out errors and rank ranges; Supplementary Figure S1 gives simulations.}\label{fig:s7}
 \end{figure}
 
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S8}%
 \includegraphics[width=\textwidth]{figures/figS8.png}
 \caption{Hypervolume capped at the highest common batch score, with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Dots, ranked real tasks; black ticks, their median. Area under each Pareto frontier above biology difference $-0.10$, divided by the common batch gap. The dashed value 0.10 marks plain-scVI biology retained throughout. Supplementary Note 7 defines the measure; Supplementary Table S8 gives uncapped values.}\label{fig:s8}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S9}%
-\includegraphics[width=0.6\textwidth]{figures/figS9.png}
-\caption{Reading biology at $b^*$ on unconditioned ATAC small for the discriminator, reference critic and MMD. Curves, mean scores over seeds 100--102 against log strength; plain scVI at 0 beyond the axis break. Open circles bracket the first crossing of dashed $b^*$; dotted segments, interpolation in batch score. Later crossings (grey crosses) are ignored. The legend gives biology at $b^*$ (Supplementary Note 5).}\label{fig:s9}
 \end{figure}
