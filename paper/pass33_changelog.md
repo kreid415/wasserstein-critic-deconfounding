@@ -106,7 +106,7 @@ three BibTeX "empty pages" warnings) are as before.
 
 - Background 1,001 words and Methods 1,887 words (the Methods figure includes the 99-word paragraph on language models), each at
   or slightly above the upper end of the suggested range (800 to 1,000 and 1,400 to 1,800).
-- Abstract 326 words, under the limit of 350 but above the aim of about 250.
+- Abstract 326 words, under the limit of 350 but above the aim of about 250. This count, like the 326 in the table and check lines above, is that of the draft before the independent fact review; the review fixes added scope text, and the abstract at the end of Pass 33 (commit `3e076f9`) had 348 words. Pass 34 rewrote the abstract (289 words).
 - The four build notes above.
 
 ## Changes by the lead to the adopted draft

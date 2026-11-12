@@ -146,6 +146,6 @@ Ledger and code for the new numbers:
   rounding; the other five losses are 0.034, 0.034, 0.035, 0.047 and 0.063). The worker reported the disagreement; the lead
   corrected the text to 0.080 and added ledger row `P34_N01b` (54 rows in all).
 - `manuscript_numbers.csv` was regenerated.
-- The abstract is now 289 words (it was 260 before this review); the limit is 350.
+- The abstract is now 289 words (it was 260 before this review) and its Results part 129 words (it was 109); the limit is 350. The counts of 260 and 109 in section 1 and in the table of checks above are those of the text before this review.
 - Checks after these changes: `ledger check: OK`; `conversion checks: OK (0 problems)`; `142 passed`; `check_tests: OK`;
   `build: OK (0 problems, 9 notes)`.
