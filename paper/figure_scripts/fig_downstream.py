@@ -64,8 +64,8 @@ pts.to_csv(DATA / "fig_downstream_points.csv", index=False)
 XP = {(a, dec): i + (-0.19 if dec == "conditioned" else 0.19) for i, a in enumerate(ARMS) for dec in DEC.values()}
 XT = {m: 6.55 + 0.82 * k for k, m in enumerate(TOOLS)}
 OFF = dict(zip(REAL_TASKS, np.linspace(-0.11, 0.11, len(REAL_TASKS))))
-fig, axes = plt.subplots(4, 1, figsize=(WIDTH_IN, 7.0), sharex=True,
-                         gridspec_kw=dict(hspace=0.42, left=0.1, right=0.99, top=0.965, bottom=0.075))
+fig, axes = plt.subplots(4, 1, figsize=(WIDTH_IN, 6.2), sharex=True,
+                         gridspec_kw=dict(hspace=0.45, left=0.1, right=0.99, top=0.96, bottom=0.08))
 for ax, (L, col, title) in zip(axes, PANELS):
     ax.axhline(0, color="#bbbbbb", lw=0.6, zorder=1)
     p = pts[pts.panel == L]

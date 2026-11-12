@@ -141,13 +141,14 @@ $PY experiments/biology_check/make_summary.py $D/biology_check_20261112_scanoram
 python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of fig3.png, manuscript Figure 4 since Pass 34, Figure S8 and Table S8)
 python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
-bash paper/figure_scripts/make_figures.sh          # fig1.png-fig4.png from paper/figure_data (checks its MANIFEST.sha256 first; file names keep the Pass 27 numbering)
+bash paper/figure_scripts/make_figures.sh          # fig1.png-fig4.png and (Pass 37) fig_downstream.png from paper/figure_data (checks its MANIFEST.sha256 first; file names keep the Pass 27 numbering)
 python paper/figure_scripts/copy_sweep_tables.py  # Pass 35: copies of the sweep analysis and biology check tables from $D, checked against their runs' MANIFEST.sha256 (step 1 of the next line)
 bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, figS1.png-figS9.png, Tables S6-S7 and S15 (figS7-figS9 read paper/figure_data only)
 # Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
 # Figure 2, finding b* = figS9.png (figS9.py, which since Pass 34 also draws b0, b_common and b* halfway; test paper/tools/test_figS9.py);
-# Figure 3 = figS7.png (figS7.py); Figure 4 = fig3.png (fig3.py); Figure 5 = fig4.png (fig4.py);
-# Supplementary Figures S1-S6 and S8 = figS1.png-figS6.png and figS8.png; Supplementary Figure S7 = fig2.png (fig2.py, the ranking figure); no S9.
+# Figure 3 = figS7.png (figS7.py); Figure 4 = fig3.png (fig3.py); since Pass 37 Figure 5, downstream biology = fig_downstream.png
+# (fig_downstream.py, after figS3.py, whose figS3_values.csv it checks; test paper/tools/test_fig_downstream.py) and Figure 6 = fig4.png (fig4.py);
+# Supplementary Figures S1-S6 and S8 = figS1.png-figS6.png and figS8.png (S3 only the per-cell-type panel since Pass 37); Supplementary Figure S7 = fig2.png (fig2.py, the ranking figure); no S9.
 python paper/tools/pass24_edits.py                # Pass 24 text edits, run on the 24f2665 text; then accept_changes.py and check_ledger.py
 python paper/tools/make_replication.py --check     # Table S9 and replication_numbers.json from sweep-replication a475ea3
 python paper/tools/replication_mean_ranks.py      # Pass 23: new-seed mean ranks from Table S9 (Supplementary Note 13)
@@ -306,7 +307,7 @@ python paper/tools/res5_label_transfer.py; python paper/tools/collapse_common_ra
 python paper/tools/make_supp_supp-methods.py --collect && python paper/tools/make_supp_supp-methods.py   # Tables S1 (same), S2, S4, S5
 python paper/tools/make_supp_supp-records.py collect                # supp-records_facts.json
 python paper/tools/make_supp_tables.py --check-table4               # Tables S6, S7, S15 after Table S14 was edited by hand; prints reproduced
-python paper/figure_scripts/fig4.py                                 # main Figure 5; figS1, figS4 and figS5 were redrawn too, with identical PNGs
+python paper/figure_scripts/fig4.py                                 # the placement figure (main Figure 5 then, Figure 6 since Pass 37); figS1, figS4 and figS5 were redrawn too, with identical PNGs
 python paper/tools/make_manuscript_ledger.py; python paper/tools/check_ledger.py
 python -m pytest -q -p no:cacheprovider paper/tools
 python scripts/check_tests.py --base 6c18b74 --src paper/tools -- paper/tools
@@ -315,3 +316,17 @@ python paper/manuscript/check_conversion.py; python paper/manuscript/build.py
 Not rerun in Pass 35 (scvi-api environment, penalty-only data the new fit cannot change; the lead reruns them and compares
 hashes): `$SCVI_PY paper/figure_scripts/prep_label_transfer_types.py --jobs 8` (expected `label_transfer_types.csv` sha256
 c6384156009d...). Results are in the change log.
+
+## 16. Pass 37 (2026-11-12): main Figure 5, downstream biology
+
+New main Figure 5 (label transfer and the direct biology checks as differences from plain scVI); the placement figure becomes
+Figure 6; Supplementary Figure S3 keeps only its per-cell-type panel. No data or analysis changed. Change log:
+`paper/pass37_changelog.md`. Commands of this pass, from the repository root with the paper-tools Python (in this order):
+```
+python paper/figure_scripts/figS3.py                                # figS3.png/.pdf (one panel); figS3_values.csv byte-identical
+python paper/figure_scripts/fig_downstream.py                       # fig_downstream.png/.pdf and figure_data/fig_downstream_points.csv
+python paper/tools/check_ledger.py; python paper/manuscript/check_conversion.py
+python -m pytest -q -p no:cacheprovider paper/tools
+python scripts/check_tests.py --base 9240c1f --src paper/tools paper/figure_scripts -- paper/tools
+python paper/manuscript/build.py
+```
