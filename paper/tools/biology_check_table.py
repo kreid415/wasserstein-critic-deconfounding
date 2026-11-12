@@ -71,6 +71,20 @@ def summarize(data=DATA, tool_settings="placement"):
                                recall=float(ion.lt_recall.mean()), plain_recall=float(ion.ref_lt_recall.mean())))
 
 
+def task_rows(data=DATA):
+    """The per-task rows of summary.csv behind the placement reading of Table S10: every method and decoder on the six real
+    tasks, Harmony, Scanorama and sysVI at their placement setting and PCA at lam=0,dim=10 (Figure 5b-d, fig_downstream.py)."""
+    summ = pd.read_csv(data / "biology_check_first_crossing/tables/summary.csv")
+    transfer = pd.read_csv(data / "transfer_strength.csv")
+    out = []
+    for (method, decoder), s in summ[summ.task.isin(REAL)].groupby(["method", "decoder"]):
+        if method in TOOLS:
+            s = s[s.setting == s.task.map(lambda t: placement_setting(transfer, method, t))]
+        assert sorted(s.task) == sorted(REAL), (method, decoder, sorted(s.task))
+        out.append(s)
+    return pd.concat(out, ignore_index=True)
+
+
 def signed(x):
     return "$0.000$" if abs(x) < 0.0005 else f"${x:+.3f}$"
 
