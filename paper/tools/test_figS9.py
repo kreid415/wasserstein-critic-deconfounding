@@ -1,4 +1,4 @@
-"""Test of the Supplementary Figure S9 script, the former panel b of Figure 1 (run from the repository root: python -m pytest paper/tools/test_figS9.py)."""
+"""Test of the figS9.py script, main Figure 2 (Supplementary Figure S9 before Pass 34; run from the repository root: python -m pytest paper/tools/test_figS9.py)."""
 import runpy
 import shutil
 import sys
@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "figure_scripts"))
 import figcommon  # noqa: E402
 
 
-def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch):  # test-reason: runs figS9.py, which no other test runs; catches a reading, a crossing strength or a bracket that departs from the first-crossing rule applied to curves.csv, a points file that is not the rows drawn, a circle off its line, a figure outside the supplement size, or a committed csv that is stale
+def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch):  # test-reason: runs figS9.py, which no other test runs; catches a reading, a crossing strength or a bracket that departs from the first-crossing rule applied to curves.csv, a points file that is not the rows drawn, a circle off its line, a b0, b* or b_common line, arrow or label off its level, a figure outside the supplement size, or a committed csv that is stale
     data = tmp_path / "figure_data"                     # the script writes its two csv files next to its inputs: keep the repository copies untouched
     data.mkdir()
     for name in ("curves.csv", "paper_numbers.json"):
@@ -49,6 +49,17 @@ def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch
     np.testing.assert_allclose(ring(axb), sorted(zip(rd.strength, rd.biology)), rtol=1e-9)
     star = [l for ax in (axt, axb) for l in ax.lines if l.get_marker() == "*"]
     assert len(star) == 2 and all(l.get_xdata()[0] < cv.lam[cv.lam > 0].min() for l in star)   # plain scVI left of the smallest strength
+    six = pd.read_csv(figcommon.DATA / "curves.csv")
+    six = six[(six.task == "atac_small") & (six.cond == 0)]
+    b0, bc = six[six.lam == 0].B.iloc[0], six.groupby("arm").B.max().min()                    # plain scVI's batch score; the highest all six penalties reach
+    assert six.arm.nunique() == 6 and abs(bstar - (b0 + (bc - b0) / 2)) < 1e-12
+    flat = sorted(l.get_ydata()[0] for l in axt.lines if list(l.get_xdata()) == [0, 1])          # lines across the top axis at b0, b* and b_common
+    np.testing.assert_allclose(flat, sorted([b0, bstar, bc]), rtol=1e-12)
+    arrows = sorted((a.xyann[1], a.xy[1]) for a in axt.texts if isinstance(a, mpl.text.Annotation))
+    np.testing.assert_allclose(arrows, [(b0, bstar), (bstar, bc)], rtol=1e-12)                   # two equal arrows: b* halfway
+    labels = {t.get_text().split(":")[0]: t.get_position()[1] for t in axt.texts if not isinstance(t, mpl.text.Annotation)}
+    assert sorted(labels) == ["$b^{*}$", "$b_0$", "$b_{\\mathrm{common}}$"]
+    np.testing.assert_allclose([labels["$b_0$"], labels["$b^{*}$"], labels["$b_{\\mathrm{common}}$"]], [b0, bstar, bc], rtol=1e-12)
     assert sum(len(l.get_xdata()) for l in axt.lines if l.get_marker() == "x") == 2             # the later crossings: discriminator and reference critic
     fig = g["fig"]
     assert 3.6 <= fig.get_figwidth() <= 4.5                                                     # supplement size

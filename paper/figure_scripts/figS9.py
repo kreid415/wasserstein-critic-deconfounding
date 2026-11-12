@@ -1,7 +1,10 @@
-"""Supplementary Figure S9 (Pass 26: the former panel b of Figure 1, which now shows the model only, fig1.py): how biology is read at the
-matched batch level b*. One real task x decoder pair of the sweep (ATAC small, unconditioned decoder), three penalties, read from
-figure_data/curves.csv (seed means, strength 0 = plain scVI). The reading is the first crossing of b*, linear interpolation between
-neighbouring strengths; the script recomputes it and asserts it equals paper_numbers.json.
+"""Main Figure 2 since Pass 34 (Supplementary Figure S9 in Passes 26 to 33, the former panel b of Figure 1; the file names stay
+figS9.png and figS9.pdf because the frozen outline uses them): how the matched batch level b* is set and how biology is read there.
+One real task x decoder pair of the sweep (ATAC small, unconditioned decoder), three penalties, read from figure_data/curves.csv
+(seed means, strength 0 = plain scVI). The top axis also marks plain scVI's batch score b0, the highest batch score all six penalties
+reach (b_common, recomputed here from the six curves) and b* halfway between them (two equal arrows). The reading is the first
+crossing of b*, linear interpolation between neighbouring strengths; the script recomputes b_common, b* and the readings and asserts
+they equal paper_numbers.json.
 Batch score (top) and biology score (bottom) are drawn against penalty strength on one log axis (plain scVI left of the break); it
 writes the drawn rows to figure_data/figS9_points.csv and the readings to figure_data/figS9_reading.csv (the same values on every run)."""
 import sys
@@ -23,7 +26,10 @@ cv = pd.read_csv(DATA / "curves.csv")
 d = cv[(cv.task == TASK) & (cv.cond == COND)]
 bstar = pnv(pn, f"pair.{TASK}.cond{COND}.bstar")
 b0 = pnv(pn, f"pair.{TASK}.cond{COND}.b0")
+bcommon = pnv(pn, f"pair.{TASK}.cond{COND}.b_common")
 assert not pnv(pn, f"pair.{TASK}.cond{COND}.low_signal") and d.n_fail.sum() == 0
+assert d.arm.nunique() == 6 and abs(d.groupby("arm").B.max().min() - bcommon) < 1e-12   # b_common: the lowest of the six penalties' highest batch scores
+assert abs(b0 + (bcommon - b0) / 2 - bstar) < 1e-12                                     # b* halfway between b0 and b_common
 curve, reading, cross_pt, cross_lam, bracket, later = {}, {}, {}, {}, {}, {}
 for a in SHOWN:
     e = d[d.arm == a].sort_values("lam").reset_index(drop=True)
@@ -48,19 +54,19 @@ assert len({round(v, 12) for v in plain_c.values()}) == 1              # one pla
 assert len({r for r in reading.values()}) == 3 and len({f"{r:.3f}" for r in reading.values()}) == 3  # printed readings differ
 
 # ---- layout: sizes in inches ----
-W, H = 4.2, 4.05
+W, H = 4.2, 4.30
 rect = lambda x, y, w, h: [x / W, y / H, w / W, h / H]
-AX, AW = 0.80, 3.30                                       # left edge and width of both axes
+AX, AW = 0.80, 2.65                                       # left edge and width of both axes; the labels of b_common, b* and b0 stand to the right
 fig = plt.figure(figsize=(W, H))
 axb = fig.add_axes(rect(AX, 1.27, AW, 1.25))
-axt = fig.add_axes(rect(AX, 2.64, AW, 1.00), sharex=axb)  # both axes share the log strength axis
+axt = fig.add_axes(rect(AX, 2.64, AW, 1.25), sharex=axb)  # both axes share the log strength axis
 
 swept = np.concatenate([curve[a].lam.values[1:] for a in SHOWN])  # row 0 of each curve is plain scVI
 lo, hi = int(np.floor(np.log10(swept.min()))), int(np.floor(np.log10(swept.max())))  # decades with a tick
 X0 = 10.0 ** (lo - 1)                                      # plain scVI (strength 0) cannot sit on a log axis: drawn one decade left of the first tick
 xpos = lambda lam: np.where(np.asarray(lam) > 0, lam, X0)
 axb.set_xscale("log")                                      # axt shares it
-axb.set_xlim(10 ** (lo - 1.35), 10 ** (hi + 0.7))
+axb.set_xlim(10 ** (lo - 1.35), 10 ** (hi + 0.9))
 axb.set_xticks([X0] + [10.0 ** k for k in range(lo, hi + 1)], ["0"] + [f"{10.0 ** k:g}" for k in range(lo, hi + 1)])
 axb.xaxis.set_minor_locator(mpl.ticker.NullLocator())
 axt.tick_params(labelbottom=False)
@@ -75,7 +81,15 @@ for ax, col, y0, ylim in ((axt, "B", b0, (0.36, 0.94)), (axb, "C", plain_c[SHOWN
     for x in (xm / 1.5, xm * 1.5):
         ax.plot([x / 1.3, x * 1.3], [-0.04, 0.04], transform=ax.get_xaxis_transform(), color="black", lw=0.6, clip_on=False, zorder=4)
 axt.axhline(bstar, color="#444444", ls="--", lw=0.7, zorder=1)
-axt.text(10 ** (lo - 1.25), bstar + 0.02, "$b^{*}$: matched\nbatch\nremoval", fontsize=7, color="#444444", va="bottom", ha="left", linespacing=1.1)
+for y in (b0, bcommon):
+    axt.axhline(y, color=GREY, ls="-", lw=0.5, zorder=1)
+xr = 10 ** (hi + 0.7)                                      # the two arrows stand right of the strongest strength, clear of the curves
+assert xr > swept.max() * 10 ** 0.15
+for y1, y2 in ((b0, bstar), (bstar, bcommon)):             # two equal arrows: b* lies halfway between b0 and b_common
+    axt.annotate("", xy=(xr, y2), xytext=(xr, y1), arrowprops=dict(arrowstyle="<->", color="#444444", lw=0.6, shrinkA=0, shrinkB=0, mutation_scale=5))
+level = mpl.transforms.blended_transform_factory(axt.transAxes, axt.transData)
+for y, s in ((bcommon, "$b_{\\mathrm{common}}$:\nall reach"), (bstar, "$b^{*}$:\nhalfway"), (b0, "$b_0$:\nplain scVI")):
+    axt.text(1.03, y, s, transform=level, fontsize=7, color="#444444", va="center", ha="left", linespacing=1.1)
 for a in SHOWN:
     s = cross_lam[a]
     for ax, y in ((axt, bstar), (axb, reading[a])):
@@ -85,7 +99,7 @@ for a in SHOWN:
     axt.plot(later[a], [bstar] * len(later[a]), "x", color=GREY, ms=3.5, mew=0.8, zorder=4)
 axt.set_ylabel("batch score\n(higher = more removal)", fontsize=7); axb.set_ylabel("biology score\n(higher = better)", fontsize=7)
 axb.set_xlabel("penalty strength (log scale)")
-axt.set_title("Biology is read where batch removal\nfirst reaches $b^{*}$", pad=4, fontsize=8, linespacing=1.2)
+axt.set_title("$b^{*}$ is set halfway; biology is read where\nbatch removal first reaches $b^{*}$", pad=4, fontsize=8, linespacing=1.2)
 h = [Line2D([], [], color=ARM_COLOR[a], marker="o", ms=3, lw=1.2, label=f"{SHOWN_LABEL[a]}: {reading[a]:.3f}") for a in SHOWN]
 h += [Line2D([], [], color="black", marker="*", ms=8, lw=0, label="plain scVI"),
       Line2D([], [], color=GREY, marker="o", mfc="white", mec=GREY, ms=4.6, lw=0, label="first reaches $b^{*}$"),
@@ -99,8 +113,11 @@ pd.concat([curve[a][["arm", "lam", "B", "C"]] for a in SHOWN]).rename(columns={"
 pd.DataFrame([dict(arm=a, strength=cross_lam[a], batch=bstar, biology=cross_pt[a], lam_below=bracket[a][0], lam_above=bracket[a][1])
               for a in sorted(SHOWN)]).to_csv(DATA / "figS9_reading.csv", index=False)
 
+fig.canvas.draw()
+inside = lambda t: fig.bbox.x0 <= t.get_window_extent().x0 and t.get_window_extent().x1 <= fig.bbox.x1 and t.get_window_extent().y1 <= fig.bbox.y1
+assert all(inside(t) for t in axt.texts + [axt.title]), "a level label or the title runs off the figure"
 bad = check_and_save(fig, "figS9")
 assert not bad, bad
-print(f"example pair: {TASK}, cond{COND}; b*={bstar!r}; b0={b0!r}")
+print(f"example pair: {TASK}, cond{COND}; b*={bstar!r}; b0={b0!r}; b_common={bcommon!r}")
 for a in SHOWN: print(a, "reading", repr(reading[a]), "n_strengths", pnv(pn, f"n_strengths.{a}.{TASK}.cond{COND}"),
                       "crossings", pnv(pn, f"crossings.{a}.{TASK}.cond{COND}"), "rank", pnv(pn, f"rank.{a}.{TASK}.cond{COND}"))
