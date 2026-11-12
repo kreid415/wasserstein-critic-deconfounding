@@ -30,8 +30,6 @@ Numerals: `check_conversion.NUM` on its `printed()` text, pointer numbers ("Supp
 | Part | Words before | Words after | Numerals before | Numerals after |
 |---|---|---|---|---|
 | Abstract | 325 | 326 | 20 | 11 |
-
-The abstract row is the draft before the independent fact review; after the review fixes the abstract had 348 words (commit `3e076f9`).
 | Background | 922 | 1,001 | 3 | 1 |
 | Methods (with the 99-word paragraph on language models) | 1,823 | 1,887 | 67 | 42 |
 | Results | 1,418 | 1,220 | 139 | 51 |
@@ -39,6 +37,8 @@ The abstract row is the draft before the independent fact review; after the revi
 | Conclusions | 227 | 187 | 11 | 6 |
 | Background to Conclusions | 5,233 | 5,132 | 234 | 106 |
 | Main-figure legends | 305 | 316 | 7 | 7 |
+
+The abstract row is the draft before the independent fact review; after the review fixes the abstract had 348 words (commit `3e076f9`).
 
 Abstract by `abstract_words.py --tex`: 326 before the independent fact review, 348 after its fixes (limit 350). Display equations in the Methods: 5 (training loss, discriminator fool
 loss, Kantorovich--Rubinstein form of W1, MMD penalty, matched level $b^*$). Sentences (scratch splitter at . ? ! before a
