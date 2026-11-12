@@ -178,3 +178,13 @@ figS2, figS3, figS6-figS8.
 - `paper/outline.tex` and `outline_clean.tex` are unchanged; `outline_clean.tex` inputs the supplement files, so a rebuilt outline PDF
   would show the new supplement text. The outline PDFs in `paper/build/` were not rebuilt.
 - No lab-notebook entry was written (no notebook in this repository).
+
+## 7. Lead's checks after this pass (2026-11-12)
+
+- The lead's acceptance script (58 items: copies equal to the new runs, the kept old copies present, supplement text and table
+  rows against values computed from the new tables, no figure other than Figure 5 changed, frozen files untouched, no test
+  deleted, the project's checks and the build) passed on this tree.
+- `prep_label_transfer_types.py --jobs 8` was rerun with the scvi-api interpreter: `label_transfer_types.csv` is unchanged
+  (sha256 c6384156009d8efef75d16e6cd745e730d7af126770470b01d1de743c6c649e3).
+- The data folders of the old and new runs were fingerprinted before and after the pass: unchanged.
+- `paper/figures/MANIFEST.sha256`: the two `figS9` lines, stale since Pass 34, were rewritten.

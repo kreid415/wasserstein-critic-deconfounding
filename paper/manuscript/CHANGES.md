@@ -603,3 +603,5 @@ The one missing baseline fit, Scanorama with 80 neighbours on ATAC large, was ma
 - `check_conversion.py` check 2 now requires only the lines that still hold (Table S10 equal to the outline's float except its caption and Scanorama row).
 - Data copies made by `paper/figure_scripts/copy_sweep_tables.py`; earlier copies that tests or ledger rows pin are kept in `paper/figure_data/before_scanorama_l80/`. Ledger `paper/pass35_numbers.csv` (42 rows). Full log, the table of every changed number and the tests changed: `paper/pass35_changelog.md`.
 - Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `145 passed`; `check_tests: OK`; `build: OK (0 problems, 9 notes)`.
+
+Lead's checks of Pass 35: acceptance script passed (58 items); `label_transfer_types.csv` recomputed unchanged; the `figS9` lines of `paper/figures/MANIFEST.sha256` rewritten. Detail in `paper/pass35_changelog.md`, section 7.
