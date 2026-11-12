@@ -4,6 +4,7 @@ sensitivity row or the task's own best setting) and keeps the earlier reading fo
 on the text it started from (commit 0371830) reproduces every file it writes, changes the printed text only where the first author
 asked, and stops before writing when a value or an old string does not match (run from the repository root:
 python -m pytest paper/tools/test_pass31_edits.py)."""
+import functools
 import json
 import re
 import runpy
@@ -30,6 +31,10 @@ PLACED = {"harmony": dict.fromkeys(bio.REAL, "lam=2,dim=10"), "pca": dict.fromke
           "scanorama": {**dict.fromkeys(bio.REAL, "lam=40,dim=10"), "atac_small": "lam=80,dim=10"},          # list (Note 12)
           "sysvi": {"atac_small": "lam=1,dim=10", "atac_large": "lam=1,dim=10", "immune": "lam=5,dim=10",
                     "immune_hum_mou": "lam=5,dim=10", "lung": "lam=2,dim=10", "pancreas": "lam=2,dim=10"}}
+# Pass 35 (2026-11-12): with the Scanorama fit with 80 neighbours on ATAC large added, Scanorama is placed at 80 on lung and both
+# ATAC tasks (Note 12); PLACED stays the list of the data before that fit (figure_data/before_scanorama_l80/)
+PLACED_L80 = {**PLACED, "scanorama": {**PLACED["scanorama"], "lung": "lam=80,dim=10", "atac_large": "lam=80,dim=10"}}
+SUMMARIZE = bio.summarize
 ROWS = [  # Table S10 baseline rows: (all settings, with counts; placement setting)
     (r"scvi-tools adversary (1) & conditioned & $-0.007$ & 0.009 & $-0.001$ & $+0.013$ & 0.398 & $-0.001$ \\",
      r"scvi-tools adversary & conditioned & $-0.007$ & 0.009 & $-0.001$ & $+0.013$ & 0.398 & $-0.001$ \\"),
@@ -74,10 +79,10 @@ def committed(rel, commit=START):
     return subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{rel}"], capture_output=True, text=True, check=True).stdout
 
 
-def copy_inputs(tmp_path):
+def copy_inputs(tmp_path, data=bio.DATA):
     for rel in INPUTS:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(bio.DATA / rel, tmp_path / rel)
+        shutil.copyfile(data / rel, tmp_path / rel)
     return pd.read_csv(tmp_path / INPUTS[3]), pd.read_csv(tmp_path / INPUTS[1])
 
 
@@ -105,14 +110,17 @@ def test_placement_reading_stops_on_inconsistent_input(tmp_path, bad, error, mes
         bio.summarize(tmp_path, tool_settings="best" if bad == "argument" else "placement")
 
 
-def test_placement_reading_uses_only_the_placement_rows(tmp_path):  # test-reason: known answers from the first author's list of settings, with every other row of the four tools (sensitivity sizes, the task's own best setting) and the best_lam column set to wrong values; also the all-settings reading against the committed Pass 24 file
-    assert bio.summarize(tool_settings="all") == json.loads((bio.DATA / "res5_biology_all_settings.json").read_text())  # the preserved earlier summary
-    assert (bio.DATA / "res5_biology_all_settings.json").read_text() == committed("paper/figure_data/res5_biology.json")
-    summ, transfer = copy_inputs(tmp_path)
-    placed = summ.apply(lambda r: PLACED.get(r.method, {}).get(r.task) == r.setting, axis=1)
-    other = summ.method.isin(list(PLACED)) & ~placed
+@pytest.mark.parametrize("before", [True, False])  # Pass 35: the data before and after the Scanorama fit with 80 neighbours on ATAC large
+def test_placement_reading_uses_only_the_placement_rows(tmp_path, figure_data_before_l80, before):  # test-reason: known answers from the first author's list of settings, with every other row of the four tools (sensitivity sizes, the task's own best setting) and the best_lam column set to wrong values; also the all-settings reading against the committed Pass 24 file
+    data, settings = (figure_data_before_l80, PLACED) if before else (bio.DATA, PLACED_L80)
+    assert bio.summarize(data, tool_settings="all") == json.loads((data / "res5_biology_all_settings.json").read_text())
+    if before:  # the preserved earlier summary
+        assert (data / "res5_biology_all_settings.json").read_text() == committed("paper/figure_data/res5_biology.json")
+    summ, transfer = copy_inputs(tmp_path, data)
+    placed = summ.apply(lambda r: settings.get(r.method, {}).get(r.task) == r.setting, axis=1)
+    other = summ.method.isin(list(settings)) & ~placed
     assert placed.sum() == 24 and (other & ~summ.setting.str.endswith(",dim=10")).sum() > 0
-    want = {m: summ[placed & (summ.method == m)] for m in PLACED}
+    want = {m: summ[placed & (summ.method == m)] for m in settings}
     assert all(len(w) == 6 and sorted(w.task) == sorted(bio.REAL) for w in want.values())
     cols = [c for c in summ.columns if c.endswith("_mean") or c == "purity_diff_sd"]
     summ.loc[other, cols] = 99.0
@@ -128,17 +136,25 @@ def test_placement_reading_uses_only_the_placement_rows(tmp_path):  # test-reaso
             assert rows[m][c] == pytest.approx(w[c + "_mean"].mean(), abs=1e-12), (m, c)
 
 
-def test_pass31_script_reproduces_the_committed_files(tmp_path, monkeypatch, capsys):  # test-reason: runs pass31_edits.py, which no other test runs; catches a hand edit of a file it writes, a file written besides them, a printed change outside the author line and the first author's wording, a value or setting that differs from the generator, struck text that is not the old wording, a line changed without P31, an author line out of place or in an earlier pass's colour, tracked markup in a plain file, and a run that writes after a failed check
+def test_pass31_script_reproduces_the_committed_files(tmp_path, monkeypatch, capsys, figure_data_before_l80):  # test-reason: runs pass31_edits.py, which no other test runs; catches a hand edit of a file it writes, a file written besides them, a printed change outside the author line and the first author's wording, a value or setting that differs from the generator, struck text that is not the old wording, a line changed without P31, an author line out of place or in an earlier pass's colour, tracked markup in a plain file, and a run that writes after a failed check
     start = {rel: committed(rel) for rel in EDITED}
     for rel, s in start.items():
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(s)
     import pass31_edits as p31
+
+    def before_l80():  # Pass 35 (2026-11-12): the script reads paper/figure_data; it is run on the data it was made from
+        old = functools.partial(SUMMARIZE, figure_data_before_l80)
+        for module in (p31, bio):                                  # p31 for p31.main(), bio for the run as a script
+            monkeypatch.setattr(module, "DATA", figure_data_before_l80)
+            monkeypatch.setattr(module, "summarize", old)
+    before_l80()
     monkeypatch.setattr(p31, "ROOT", tmp_path)
     monkeypatch.setitem(p31.NEW, "harmony", "-0.157")             # a written value that is not the generator's
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match="harmony"):
         p31.main()
     monkeypatch.undo()
+    before_l80()
     monkeypatch.setattr(p31, "ROOT", tmp_path)
     (tmp_path / "paper/supp/note10.tex").write_text(start["paper/supp/note10.tex"].replace("compares both readings.", "compares."))
     before = {rel: (tmp_path / rel).read_text() for rel in EDITED}

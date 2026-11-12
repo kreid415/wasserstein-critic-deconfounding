@@ -19,7 +19,7 @@ import check_ledger as cl
 from accept_changes import accept
 
 
-def test_biology_summary_and_printed_s10(tmp_path, monkeypatch):  # test-reason: checks the new summary arithmetic, every Table S10 row and Note 12 reproduction against the archived inputs
+def test_biology_summary_and_printed_s10(tmp_path, monkeypatch, figure_data_before_l80):  # test-reason: checks the new summary arithmetic, every Table S10 row and Note 12 reproduction against the archived inputs
     result = bio.summarize()
     assert result == json.loads((bio.DATA / "res5_biology.json").read_text())
     disc = [r for r in result["rows"] if r["method"] == "discriminator"]
@@ -29,7 +29,11 @@ def test_biology_summary_and_printed_s10(tmp_path, monkeypatch):  # test-reason:
     assert result["ionocytes"]["recall"] > result["ionocytes"]["plain_recall"]
     tex = accept((bio.DATA.parent / "outline.tex").read_text())
     assert len(bio.table_lines(result)) == 20
-    assert all(' '.join(row.split()) in ' '.join(tex.split()) for row in bio.table_lines(result))
+    # Pass 35 (2026-11-12): the frozen outline holds the rows of the data before the Scanorama fit with 80 neighbours on ATAC large
+    # was added, so its rows are compared with that reading; the current rows must be those of paper/supp/tableS10.tex
+    before = bio.table_lines(bio.summarize(figure_data_before_l80))
+    assert all(' '.join(row.split()) in ' '.join(tex.split()) for row in before)
+    assert all(row in (bio.DATA.parent / "supp/tableS10.tex").read_text() for row in bio.table_lines(result))
     assert bio.signed(-0.0004) == bio.signed(0.0004) == "$0.000$"
     import pass24_edits as p24
     monkeypatch.setattr(p24, "ROOT", tmp_path)

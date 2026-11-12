@@ -1,6 +1,7 @@
 """Pass 24 tests (run from the repository root: python -m pytest paper/tools/test_pass24_edits.py): the edit script re-run in a
 temporary copy on the text it started from (24f2665) reproduces every file it writes; the generated Supplementary Tables S15 and
 S11; the abstract counter on the three-paragraph abstract."""
+import functools
 import importlib.util
 import runpy
 import subprocess
@@ -13,6 +14,7 @@ TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parents[1]
 sys.path.insert(0, str(TOOLS))
 import abstract_words as aw  # noqa: E402
+import biology_check_table as bio  # noqa: E402
 import make_supp_tables as mt  # noqa: E402
 
 START = "24f2665"
@@ -25,7 +27,7 @@ sa = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sa)
 
 
-def test_pass24_script_reproduces_the_committed_files(tmp_path, monkeypatch, capsys):  # test-reason: runs pass24_edits.py, which no other test runs; catches a hand edit of outline.tex or of a supplement file the script writes, and a text over the word limits
+def test_pass24_script_reproduces_the_committed_files(tmp_path, monkeypatch, capsys, figure_data_before_l80):  # test-reason: runs pass24_edits.py, which no other test runs; catches a hand edit of outline.tex or of a supplement file the script writes, and a text over the word limits
     for rel in EDITED:
         r = subprocess.run(["git", "-C", str(REPO), "show", f"{START}:{rel}"], capture_output=True, text=True)
         if r.returncode:
@@ -33,6 +35,9 @@ def test_pass24_script_reproduces_the_committed_files(tmp_path, monkeypatch, cap
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(r.stdout)
     monkeypatch.setenv("PASS24_ROOT", str(tmp_path))
+    # Pass 35 (2026-11-12): the script reads the biology summary of paper/figure_data, which now holds the Scanorama fit with 80
+    # neighbours on ATAC large; it is run on the data it was made from (the kept copies of figure_data/before_scanorama_l80/)
+    monkeypatch.setattr(bio, "summarize", functools.partial(bio.summarize, figure_data_before_l80))
     runpy.run_path(str(TOOLS / "pass24_edits.py"), run_name="__main__")
     for rel in EDITED:
         committed = subprocess.run(["git", "-C", str(REPO), "show", f"{RESULT}:{rel}"], capture_output=True, text=True).stdout

@@ -68,7 +68,9 @@ def test_placement_figure_files_are_figure_4():  # test-reason: runs no code; ca
     sha = lambda b: hashlib.sha256(b).hexdigest()
     assert not (REPO / "paper/figure_scripts/fig5.py").exists() and not list(figures.glob("fig5.*"))
     # the PNG is byte-identical to the former fig5.png; PDFs are now written without a creation time, so the PDF is checked via the manifest
-    assert sha((figures / "fig4.png").read_bytes()) == sha(start_file("paper/figures/fig5.png"))
+    # Pass 35 (2026-11-12): fig4 was redrawn with the Scanorama fit with 80 neighbours on ATAC large, so the renamed file is the one
+    # of commit 6c18b74 (the last before Pass 35); the current file is checked against the manifest below
+    assert sha(start_file("paper/figures/fig4.png", "6c18b74")) == sha(start_file("paper/figures/fig5.png"))
     manifest = dict(ln.split()[::-1] for ln in (figures / "MANIFEST.sha256").read_text().splitlines())
     assert not {"fig5.png", "fig5.pdf"} & manifest.keys()
     assert all(manifest[f"fig4.{ext}"] == sha((figures / f"fig4.{ext}").read_bytes()) for ext in ("png", "pdf"))
