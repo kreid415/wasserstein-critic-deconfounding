@@ -2,9 +2,11 @@
 """Derived inputs of Supplementary Figures S2-S5, written to paper/figure_data (run on the workstation; reads the sweep analysis).
 
   sensitivity_ranks.csv   Figure S2: per task, decoder, penalty and analysis variant (primary, per_run, no_trajectory, drop_failed),
-                          the rank used by that variant, from analysis_sweep.json (sensitivity block; analysis commit 8595a16)
-  metric_scores.csv       Figures S4 and S5: every scored fit's individual scIB metrics, read from the 3,480 score files listed in
-                          the sweep analysis' inputs/scores_list.txt (the files the sweep analysis itself scored)
+                          the rank used by that variant, from analysis_sweep.json (sensitivity block; analysis commit 3280bd4,
+                          whose analysis code equals 8595a16's)
+  metric_scores.csv       Figures S4 and S5: every scored fit's individual scIB metrics, read from the 3,481 score files listed in
+                          the sweep analysis' inputs/scores_list.txt (the files the sweep analysis itself scored; 3,480 before
+                          Pass 35 added the Scanorama fit with 80 neighbours on ATAC large)
 Usage: python paper/figure_scripts/prep_supp_figure_data.py [--sweep DIR] [--only sensitivity|metrics]
 """
 import argparse
@@ -16,7 +18,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "figure_data"
-SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105"
+SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105
+N_SCORED = 3481   # 3,033 sweep fits and 448 baseline fits
 PEN = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
 VARIANTS = {"primary": None, "per_run": "per_run", "no_trajectory": "no_trajectory", "drop_failed": "drop_failed"}
 
@@ -51,13 +54,13 @@ def metrics(sweep):
     """All scored fits of the sweep analysis with their individual metrics (same files, same tags as the analysis)."""
     sw = Path(sweep) / "inputs"
     files = [ln.strip() for ln in open(sw / "scores_list.txt") if ln.strip()]
-    assert len(files) == 3480 and len(set(files)) == 3480, len(files)
+    assert len(files) == N_SCORED and len(set(files)) == N_SCORED, len(files)
     sc = pd.concat([pd.read_csv(f, usecols=lambda c: c in ["tag", "latent_sha256"] + BATCH + BIO) for f in files], ignore_index=True)
-    assert sc.tag.is_unique and len(sc) == 3480
+    assert sc.tag.is_unique and len(sc) == N_SCORED
     man = pd.read_csv(sw / "manifest.tsv", sep="\t", comment="#")
     keep = man[["tag", "experiment", "task", "arm", "lam", "n_latent", "cond", "seed"]]
     out = keep.merge(sc, on="tag", how="inner", validate="one_to_one")
-    assert len(out) == 3480, len(out)
+    assert len(out) == N_SCORED, len(out)
     out["setting"] = out.arm + "|" + out.lam.map(lambda v: f"{v:g}") + "|" + out.n_latent.astype(str)
     return out, sha(sw / "scores_list.txt")
 

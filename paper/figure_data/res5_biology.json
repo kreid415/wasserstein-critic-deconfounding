@@ -203,11 +203,11 @@
    "decoder": "none",
    "settings": 1,
    "seed_sd": null,
-   "purity_diff": -0.05816158240103797,
-   "rare_purity_diff": -0.08928033618463686,
+   "purity_diff": -0.058668010224121964,
+   "rare_purity_diff": -0.0885556985034775,
    "rare_lt_recall_diff": -0.09177079825751952,
-   "marker_jaccard": 0.3865263919588142,
-   "marker_jaccard_diff": -0.012012158477080502
+   "marker_jaccard": 0.3887271253120509,
+   "marker_jaccard_diff": -0.009811425123843826
   },
   {
    "method": "pca",

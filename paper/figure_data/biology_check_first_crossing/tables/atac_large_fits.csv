@@ -56,6 +56,7 @@ atac_large,X13_atac_large_scanorama_l20_c0_s0_edc17e09,scanorama,"lam=20,dim=10"
 atac_large,X13_atac_large_scanorama_l2_c0_s0_2d10656b,scanorama,"lam=2,dim=10",none,0,7,0,0.645684447583057,-0.09468662316270542,,,,,0.6719008709611984,,,2.0
 atac_large,X13_atac_large_scanorama_l40_c0_s0_8437fc4e,scanorama,"lam=40,dim=10",none,0,7,0,0.645524564951202,-0.09484650579456035,,,,,0.6710669998071196,,,40.0
 atac_large,X13_atac_large_scanorama_l5_c0_s0_8bcbca2d,scanorama,"lam=5,dim=10",none,0,7,0,0.6475477190251128,-0.09282335172064972,,,,,0.6720033154870667,,,5.0
+atac_large,X13_atac_large_scanorama_l80_c0_s0_f7f8daa2,scanorama,"lam=80,dim=10",none,0,7,0,0.6463867918767602,-0.09398427886900233,,,,,0.6681746294858399,,,80.0
 atac_large,X13_atac_large_scanvi_l0_c1_s0_3b937fc3,scanvi,"lam=0,dim=10",conditioned,0,7,0,0.9259265041294166,0.18555543338365416,,,,,0.9383057456619089,,,0.0
 atac_large,X13_atac_large_scanvi_l0_c1_s1_709bd007,scanvi,"lam=0,dim=10",conditioned,1,7,0,0.921145951411639,0.1807748806658766,,,,,0.9323484946663292,,,0.0
 atac_large,X13_atac_large_scanvi_l0_c1_s2_01a6faca,scanvi,"lam=0,dim=10",conditioned,2,7,0,0.9270276241689592,0.1866565534231968,,,,,0.934584738044401,,,0.0

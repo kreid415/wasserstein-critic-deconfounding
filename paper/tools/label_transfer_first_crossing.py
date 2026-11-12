@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paper/figure_data"
-SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105"
+SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112"   # Pass 35 (label-transfer block as in the 20261105 run)
 KEY = ["cond", "task", "arm"]
 
 

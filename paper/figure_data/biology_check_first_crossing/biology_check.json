@@ -1,15 +1,15 @@
 {
  "argv": [
   "--inputs",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs",
   "--prepped-dir",
   "/home/kendall/experiment_data/wasserstein-critic-deconfounding/prepped_scib",
   "--out-dir",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261109_first_crossing/run",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261112_scanorama_l80/run",
   "--jobs",
   "6",
   "--strengths",
-  "/home/kendall/offload_work/wcd_res5/paper/paper/figure_data/first_crossing_strength.csv"
+  "/home/kendall/offload_work/wcd_manuscript_bmc/src/paper/figure_data/first_crossing_strength.csv"
  ],
  "constants": {
   "K": 15,
@@ -32,7 +32,7 @@
    "pca": 2,
    "pooled": 6,
    "reference": 6,
-   "scanorama": 6,
+   "scanorama": 7,
    "scanvi": 5,
    "scvi": 6,
    "scvi_adv": 5,
@@ -148,12 +148,12 @@
  "git_commit": "8073db6df0ecbff220c621176ef89a5a78b8cb47",
  "git_dirty": false,
  "inputs": {
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/baseline_coverage.csv": "cb9dcacb2a4d986a6fda6fa6691a49515dec9ff809770c26c349296425121790",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/failures.csv": "42e583aa4cf8f8c5e2abe638f1e47f3a82cae0fe02d1542533474e1652d9159e",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/inputs.json": "749904f95a03c2e78d9f8494e8d62988df9f182b7c415130c418eae8ae71f68f",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/latents.tsv": "ca3e6982a18e9aa1e410cebe26d22e0ed9c993456b825aea7900617b3a7f7de9",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/manifest.tsv": "9cc9ae3884aca176e0db8c5ba6d097c8adf73a8c719ca6a365b3367f6b3e710e",
-  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261105/inputs/scores_list.txt": "f0ad343ab7df8c32acf22dcc4e4baef3fa010e4cb64f41756d478a8636c0a74f"
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/baseline_coverage.csv": "18210a3642633a5c815e9d650c707c561e5caaaa0e45f3140dff69a222346747",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/failures.csv": "42e583aa4cf8f8c5e2abe638f1e47f3a82cae0fe02d1542533474e1652d9159e",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/inputs.json": "f1b8d7c61291757a3ed351fe43f15bd391a1c9b236a5fe371bbddcae5223e73c",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/latents.tsv": "9a2a98346967448b4ddba807b535f7cb8b4c3fbd30ea946b2f4edf63d14e3d84",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/manifest.tsv": "38db01e0524564c81ef13fa769fee72e979e0e44dd53dbce5b731cbbab84921b",
+  "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112/inputs/scores_list.txt": "81364d72f35f190659f531b00062588d7aa2f56f7072fcaf84ed35c12456e82e"
  },
  "matched": [
   {
@@ -1128,7 +1128,7 @@
   "/home/kendall/experiment_data/wasserstein-critic-deconfounding/prepped_scib/sim2__scib.h5ad": "6e5533ccd18558eb645339e6488e08d20f5cd0d2bb7eb48ade98d0fbf78576ea"
  },
  "strengths": {
-  "path": "/home/kendall/offload_work/wcd_res5/paper/paper/figure_data/first_crossing_strength.csv",
+  "path": "/home/kendall/offload_work/wcd_manuscript_bmc/src/paper/figure_data/first_crossing_strength.csv",
   "sha256": "eff8231f99cee9bf9adbcc32c3f3f671ac4a6e24f9d8a37512b23b96589aa2f8"
  },
  "tasks": [

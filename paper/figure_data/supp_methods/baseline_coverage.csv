@@ -1,7 +1,7 @@
 arm,expected,failed,missing,scored,task
 harmony,7,0,0,7,atac_large
 pca,2,0,0,2,atac_large
-scanorama,7,0,1,6,atac_large
+scanorama,7,0,0,7,atac_large
 scanvi,5,0,0,5,atac_large
 scvi_adv,5,0,0,5,atac_large
 sysvi,30,0,0,30,atac_large

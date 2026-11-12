@@ -203,7 +203,7 @@
    "decoder": "none",
    "settings": 7,
    "seed_sd": null,
-   "purity_diff": -0.049339408573580955,
+   "purity_diff": -0.05032692742045088,
    "rare_purity_diff": -0.07601066245890055,
    "rare_lt_recall_diff": -0.08652122694828768,
    "marker_jaccard": 0.3816927990071967,

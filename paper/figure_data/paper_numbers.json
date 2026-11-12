@@ -1,7 +1,7 @@
 {
  "_meta.baselines_complete": {
   "description": "every baseline row of the run list was scored or failed",
-  "value": false
+  "value": true
  },
  "_meta.git_dirty": {
   "description": "analysis code had uncommitted changes",
@@ -9,7 +9,7 @@
  },
  "_meta.git_sha": {
   "description": "git commit of the analysis code",
-  "value": "8595a169ed853db61eaf54501fb42f6735dea911"
+  "value": "3280bd41be1628f67679b97d0011739f480c7378"
  },
  "_meta.label_transfer_debug_subset": {
   "description": "label transfer limited to this many embeddings per task (DEBUG run, not a result) or null",
@@ -21,7 +21,7 @@
  },
  "_meta.record_sha256": {
   "description": "SHA-256 of the analysis record these numbers were read from",
-  "value": "197104bb7ebbcbe06ae7ff8df152bc0a3bed4e5d4c62b0614b4d133e809501a7"
+  "value": "94beec5938bb39f17b6d721127c8f7e50d9ddef76856179219f204f099c23ec4"
  },
  "_meta.seeds": {
   "description": "sweep seeds",
@@ -86,11 +86,11 @@
  },
  "baseline_coverage.atac_large.scanorama.missing": {
   "description": "scanorama rows on atac_large: missing",
-  "value": 1
+  "value": 0
  },
  "baseline_coverage.atac_large.scanorama.scored": {
   "description": "scanorama rows on atac_large: scored",
-  "value": 6
+  "value": 7
  },
  "baseline_coverage.atac_large.scanvi.expected": {
   "description": "scanvi rows on atac_large: expected",
@@ -1050,27 +1050,27 @@
  },
  "best_of_k_real_mean.cond0.scanorama.k1": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 1 tries",
-  "value": 0.565998781199161
+  "value": 0.5658632855866091
  },
  "best_of_k_real_mean.cond0.scanorama.k2": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 2 tries",
-  "value": 0.5735816733931834
+  "value": 0.5734315147981875
  },
  "best_of_k_real_mean.cond0.scanorama.k3": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 3 tries",
-  "value": 0.5771733949481382
+  "value": 0.5770488053206702
  },
  "best_of_k_real_mean.cond0.scanorama.k4": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 4 tries",
-  "value": 0.5791984089721495
+  "value": 0.5790905349756889
  },
  "best_of_k_real_mean.cond0.scanorama.k5": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 5 tries",
-  "value": 0.5805255160255055
+  "value": 0.5804528741304369
  },
  "best_of_k_real_mean.cond0.scanorama.k6": {
-  "description": "mean over 5 real tasks of scanorama's expected best S of 6 tries",
-  "value": 0.5933842904559132
+  "description": "mean over 6 real tasks of scanorama's expected best S of 6 tries",
+  "value": 0.5815426451193144
  },
  "best_of_k_real_mean.cond0.scanvi.k1": {
   "description": "mean over 6 real tasks of scanvi's expected best S of 1 tries",
@@ -1386,27 +1386,27 @@
  },
  "best_of_k_real_mean.cond1.scanorama.k1": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 1 tries",
-  "value": 0.565998781199161
+  "value": 0.5658632855866091
  },
  "best_of_k_real_mean.cond1.scanorama.k2": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 2 tries",
-  "value": 0.5735816733931834
+  "value": 0.5734315147981875
  },
  "best_of_k_real_mean.cond1.scanorama.k3": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 3 tries",
-  "value": 0.5771733949481382
+  "value": 0.5770488053206702
  },
  "best_of_k_real_mean.cond1.scanorama.k4": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 4 tries",
-  "value": 0.5791984089721495
+  "value": 0.5790905349756889
  },
  "best_of_k_real_mean.cond1.scanorama.k5": {
   "description": "mean over 6 real tasks of scanorama's expected best S of 5 tries",
-  "value": 0.5805255160255055
+  "value": 0.5804528741304369
  },
  "best_of_k_real_mean.cond1.scanorama.k6": {
-  "description": "mean over 5 real tasks of scanorama's expected best S of 6 tries",
-  "value": 0.5933842904559132
+  "description": "mean over 6 real tasks of scanorama's expected best S of 6 tries",
+  "value": 0.5815426451193144
  },
  "best_of_k_real_mean.cond1.scanvi.k1": {
   "description": "mean over 6 real tasks of scanvi's expected best S of 1 tries",
@@ -7950,11 +7950,11 @@
  },
  "n_baseline_rows.in_analysis": {
   "description": "baseline rows (scored or failed) in the analysis",
-  "value": 447
+  "value": 448
  },
  "n_baseline_rows.missing": {
   "description": "baseline rows of the run list neither scored nor failed",
-  "value": 1
+  "value": 0
  },
  "n_failed.atac_large": {
   "description": "sweep fits on atac_large that failed (diverged or non-finite latent)",
@@ -11480,7 +11480,7 @@
  },
  "transfer_S_minus_plain.cond0.scanorama.atac_large": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.07782955034613315
+  "value": -0.07621172115499497
  },
  "transfer_S_minus_plain.cond0.scanorama.atac_small": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -11496,7 +11496,7 @@
  },
  "transfer_S_minus_plain.cond0.scanorama.lung": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.011645737978687842
+  "value": -0.009654987019389605
  },
  "transfer_S_minus_plain.cond0.scanorama.pancreas": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -11504,11 +11504,11 @@
  },
  "transfer_S_minus_plain.cond0.scanorama.sim1": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": 0.2841334293344538
+  "value": 0.29413929470964256
  },
  "transfer_S_minus_plain.cond0.scanorama.sim2": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": 0.014136053061301723
+  "value": 0.03735115693689972
  },
  "transfer_S_minus_plain.cond0.sinkhorn.atac_large": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -11768,7 +11768,7 @@
  },
  "transfer_S_minus_plain.cond1.scanorama.atac_large": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.04624273502898957
+  "value": -0.04462490583785139
  },
  "transfer_S_minus_plain.cond1.scanorama.atac_small": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -11784,7 +11784,7 @@
  },
  "transfer_S_minus_plain.cond1.scanorama.lung": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.08811368022415655
+  "value": -0.08612292926485832
  },
  "transfer_S_minus_plain.cond1.scanorama.pancreas": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -11792,11 +11792,11 @@
  },
  "transfer_S_minus_plain.cond1.scanorama.sim1": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.08130139282460169
+  "value": -0.07129552744941292
  },
  "transfer_S_minus_plain.cond1.scanorama.sim2": {
   "description": "S at the transfer strength minus plain scVI's S",
-  "value": -0.11201786819143683
+  "value": -0.08880276431583883
  },
  "transfer_S_minus_plain.cond1.sinkhorn.atac_large": {
   "description": "S at the transfer strength minus plain scVI's S",
@@ -12056,7 +12056,7 @@
  },
  "transfer_strength.cond0.scanorama.atac_large": {
   "description": "strength of scanorama chosen on the other families' real tasks for atac_large (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond0.scanorama.atac_small": {
   "description": "strength of scanorama chosen on the other families' real tasks for atac_small (null = none eligible)",
@@ -12072,7 +12072,7 @@
  },
  "transfer_strength.cond0.scanorama.lung": {
   "description": "strength of scanorama chosen on the other families' real tasks for lung (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond0.scanorama.pancreas": {
   "description": "strength of scanorama chosen on the other families' real tasks for pancreas (null = none eligible)",
@@ -12080,11 +12080,11 @@
  },
  "transfer_strength.cond0.scanorama.sim1": {
   "description": "strength of scanorama chosen on the other families' real tasks for sim1 (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond0.scanorama.sim2": {
   "description": "strength of scanorama chosen on the other families' real tasks for sim2 (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond0.sinkhorn.atac_large": {
   "description": "strength of sinkhorn chosen on the other families' real tasks for atac_large (null = none eligible)",
@@ -12344,7 +12344,7 @@
  },
  "transfer_strength.cond1.scanorama.atac_large": {
   "description": "strength of scanorama chosen on the other families' real tasks for atac_large (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond1.scanorama.atac_small": {
   "description": "strength of scanorama chosen on the other families' real tasks for atac_small (null = none eligible)",
@@ -12360,7 +12360,7 @@
  },
  "transfer_strength.cond1.scanorama.lung": {
   "description": "strength of scanorama chosen on the other families' real tasks for lung (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond1.scanorama.pancreas": {
   "description": "strength of scanorama chosen on the other families' real tasks for pancreas (null = none eligible)",
@@ -12368,11 +12368,11 @@
  },
  "transfer_strength.cond1.scanorama.sim1": {
   "description": "strength of scanorama chosen on the other families' real tasks for sim1 (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond1.scanorama.sim2": {
   "description": "strength of scanorama chosen on the other families' real tasks for sim2 (null = none eligible)",
-  "value": 40.0
+  "value": 80.0
  },
  "transfer_strength.cond1.sinkhorn.atac_large": {
   "description": "strength of sinkhorn chosen on the other families' real tasks for atac_large (null = none eligible)",

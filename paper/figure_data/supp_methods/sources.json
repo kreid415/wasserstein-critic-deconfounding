@@ -1,10 +1,10 @@
 {
  "data_root": "/home/kendall/experiment_data/wasserstein-critic-deconfounding",
  "sha256": {
-  "sweep_analysis_final_20261105/inputs/manifest.tsv": "9cc9ae3884aca176e0db8c5ba6d097c8adf73a8c719ca6a365b3367f6b3e710e",
-  "sweep_analysis_final_20261105/inputs/latents.tsv": "ca3e6982a18e9aa1e410cebe26d22e0ed9c993456b825aea7900617b3a7f7de9",
-  "sweep_analysis_final_20261105/inputs/scores_list.txt": "f0ad343ab7df8c32acf22dcc4e4baef3fa010e4cb64f41756d478a8636c0a74f",
-  "sweep_analysis_final_20261105/tables/baseline_coverage.csv": "6095e5bd984eab95e21e6ac9301a81269e35e854b70cb5c88acca1b7ee394702",
+  "sweep_analysis_final_20261112/inputs/manifest.tsv": "38db01e0524564c81ef13fa769fee72e979e0e44dd53dbce5b731cbbab84921b",
+  "sweep_analysis_final_20261112/inputs/latents.tsv": "9a2a98346967448b4ddba807b535f7cb8b4c3fbd30ea946b2f4edf63d14e3d84",
+  "sweep_analysis_final_20261112/inputs/scores_list.txt": "81364d72f35f190659f531b00062588d7aa2f56f7072fcaf84ed35c12456e82e",
+  "sweep_analysis_final_20261112/tables/baseline_coverage.csv": "f0d399b4ec1746df41e88885b2f7e0e55ac545a8f5242a7756d45c4fbbce7c92",
   "git:10a1ca5:docs/prepped_fingerprints_scib.json": "dded7e1a8191f1a76d375aac5a262a8bc10f60d742fe6fc14b9b413110b532fb",
   "git:3202725:archive/claude-science/2026-10-02/scib_raw_sources.tsv": "f702844918401a021697fe978e685d583fdd91b68c74d0f00ddd488e6daa1ac4",
   "git:10a1ca5:scripts/score_scib_native.py": "d216507f5286a34f5453b1e03bad920bb63ff1422118193cfae4d016becddad7",

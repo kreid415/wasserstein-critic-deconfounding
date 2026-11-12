@@ -1,6 +1,6 @@
 # Direct biology check on the saved sweep embeddings (reviewer comment R2.6)
 
-Exploratory and descriptive; rules in `docs/BIOLOGY_CHECK.md` (written after sweep scores were read, before any value of this check was computed). Code commit `8073db6` (tree clean: True). 783 saved fits on 8 tasks; no new fits. Penalties at the strengths of `first_crossing_strength.csv` (SHA-256 eff8231f99ce; docs/BIOLOGY_CHECK.md section 1), seeds 100-102; plain scVI both decoders; every scored baseline setting. 15 nearest neighbours in the latent.
+Exploratory and descriptive; rules in `docs/BIOLOGY_CHECK.md` (written after sweep scores were read, before any value of this check was computed). Code commit `8073db6` (tree clean: True). 784 saved fits on 8 tasks; no new fits. Penalties at the strengths of `first_crossing_strength.csv` (SHA-256 eff8231f99ce; docs/BIOLOGY_CHECK.md section 1), seeds 100-102; plain scVI both decoders; every scored baseline setting. 15 nearest neighbours in the latent.
 
 Differences are from plain scVI (penalties: same decoder and seed; baselines: conditioned plain scVI, mean of 3 seeds). Values: mean over tasks of the per-task seed means; 'seed SD' = mean over the 6 real tasks of the SD over the 3 seeds (corrected 2026-11-05; the first version of this page averaged all 8 tasks). Real = 6 real tasks for purity; the rare-type columns average the 4 real tasks that have rare types; markers = the 4 RNA tasks; sim = 2 simulations. Baselines with several settings: mean over settings (purity range in brackets); their seed SD is over seeds 0-4 (n/a for one-run tools: Harmony, Scanorama, PCA).
 
@@ -24,7 +24,7 @@ Differences are from plain scVI (penalties: same decoder and seed; baselines: co
 | scanvi, 1 setting (mean) | +0.115 | 0.003 | +0.163 | +0.069 | +0.061 | 0.390 | -0.008 | 6 / 4 |
 | sysvi, 6 settings (mean, range) [-0.066, -0.031] | -0.040 | 0.023 | +0.050 | -0.045 | -0.078 | 0.392 | -0.007 | 6 / 4 |
 | harmony, 7 settings (mean, range) [-0.186, -0.079] | -0.141 | n/a | +0.049 | -0.234 | -0.330 | 0.367 | -0.031 | 6 / 4 |
-| scanorama, 7 settings (mean, range) [-0.058, -0.009] | -0.049 | n/a | +0.158 | -0.076 | -0.087 | 0.382 | -0.017 | 6 / 4 |
+| scanorama, 7 settings (mean, range) [-0.059, -0.009] | -0.050 | n/a | +0.158 | -0.076 | -0.087 | 0.382 | -0.017 | 6 / 4 |
 | pca, 2 settings (mean, range) [-0.045, +0.003] | -0.021 | n/a | +0.163 | -0.062 | -0.088 | 0.371 | -0.028 | 6 / 4 |
 
 **Rare types** (< 1% of cells): per task atac_large 0, atac_small 0, immune 3, immune_hum_mou 4, lung 1, pancreas 5, sim1 0, sim2 0. Over the 48 task x penalty x decoder cells with rare types (immune, immune_hum_mou, lung, pancreas), rare-type purity is below plain scVI's in 21; the largest drop is -0.023 (discriminator, conditioned, immune_hum_mou).

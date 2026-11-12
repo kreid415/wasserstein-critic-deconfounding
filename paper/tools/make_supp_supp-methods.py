@@ -3,9 +3,10 @@
 
 Step 1, --collect (on the workstation; Python with h5py, numpy and pandas, e.g. the paper-tools environment) reads
   D/prepped_scib/<task>__scib.h5ad                      the eight prepared task files (cells, batches, cell types, nesting)
-  D/sweep_analysis_final_20261105/inputs/              run list (manifest.tsv), latents.tsv and scores_list.txt of the sweep
-                                                        analysis (sweep-paper 8595a16): what was fitted and scored
-  D/sweep_analysis_final_20261105/tables/baseline_coverage.csv   baseline fits planned and scored
+  D/sweep_analysis_final_20261112/inputs/              run list (manifest.tsv), latents.tsv and scores_list.txt of the sweep
+                                                        analysis (sweep-paper 3280bd4, run of 2026-11-11 with all 448 baseline
+                                                        fits; its analysis code equals 8595a16's): what was fitted and scored
+  D/sweep_analysis_final_20261112/tables/baseline_coverage.csv   baseline fits planned and scored
   committed files at fixed commits (git show): fingerprints of the prepared files, the scorer and the penalty code at
   10a1ca5, the figshare download record at 3202725, the rule constants of the sweep analysis at 8595a16, the
   replication run list at a475ea3 and the input-pilot plan at 10a1ca5
@@ -37,7 +38,7 @@ REPO = ROOT.parent
 DATA = ROOT / "figure_data" / "supp_methods"
 OUT = ROOT / "supp"
 DATA_ROOT = "/home/kendall/experiment_data/wasserstein-critic-deconfounding"
-SWEEP = "sweep_analysis_final_20261105"
+SWEEP = "sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105 (447 of 448 baseline fits)
 CODE, ANALYSIS = "10a1ca5", "8595a16"                          # fitting and scoring code; sweep analysis code
 GIT = dict(fingerprints=(CODE, "docs/prepped_fingerprints_scib.json"),
            raw_sources=("3202725", "archive/claude-science/2026-10-02/scib_raw_sources.tsv"),
@@ -519,7 +520,7 @@ def table_s5(manifest, coverage):
     return "\n".join([
         HEAD, OPEN % "S5", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.12) + P(0.1) + num * len(TASKS) + "r@{}}",
-        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Scanorama with 80 neighbours on ATAC large could not be fitted. Supplementary Notes 4, 8 and 11 describe designs and coverage; Supplementary Table S9 gives replication results.}\label{tab:s5}\\",
+        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 8 and 11 describe designs and coverage; Supplementary Table S9 gives replication results.}\label{tab:s5}\\",
         r"\toprule Method & Decoder & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & All \\", r"\midrule",
         *body, r"\bottomrule", r"\end{longtable}", "}", ""])
 

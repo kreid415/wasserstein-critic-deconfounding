@@ -1,0 +1,69 @@
+# Inputs of Figures 2-4, Table 1 and Supplementary Figures S7-S9 (Pass 27 numbering: the collapse rate is Table 1 and the placement figure is Figure 4; copied unchanged; the figure scripts read nothing else; Figure 1 is the model schematic and reads no data; Supplementary Figure S9, the former Figure 1b, reads only paper_numbers.json and curves.csv)
+
+| File | Source |
+|---|---|
+| paper_numbers.json | Claude Science artifact 52c258c0-4e2f-4eae-b277-36d219820e7d, version v1b0c059e (paper_numbers.json of the sweep analysis, 2,999 keys); analysis commit 8595a169ed853db61eaf54501fb42f6735dea911 on sweep-paper, `_meta.git_dirty` false |
+| curves.csv, baseline_points.csv, best_of_k_real_mean.csv, transfer_strength.csv, single_methods.csv | `tables/` of the workstation directory /home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105 (same run, 2026-11-05); SHA-256 of the originals checked against these copies on 2026-11-05 |
+
+Baselines are 447 of 448 rows: Scanorama on atac_large at strength 80 could not be fitted, so Scanorama has 6 of 7 settings there (in `best_of_k_real_mean.csv` Scanorama at k = 6 is the mean of 5 of 6 tasks).
+Since Pass 23 no figure or table reads `best_of_k.csv`, `best_of_k_real_mean.csv` or `placement_summary.csv`: the best-of-k analysis (the expected best selection score among k settings, k = 1 to 6) was removed from the paper (`paper/pass23_changelog.md`, Removed claims), and with it the former Figure 6a, Supplementary Figure S6 (best of k per task) and panel b of Supplementary Table S7. The files stay here as the analysis record, with their checksums in MANIFEST.sha256.
+SHA-256 of every file: MANIFEST.sha256 (`sha256sum -c MANIFEST.sha256`).
+
+
+## Added for Supplementary Tables S6-S7 and Figures S1-S6 (branch supp-items; `figure_scripts/make_supp_figures.sh` rebuilds everything)
+
+Copied unchanged from `tables/` of the sweep analysis directory D/sweep_analysis_final_20261105 (same run as above; `figure_scripts/copy_supp_inputs.sh`; SHA-256 in MANIFEST.sha256):
+`ranking_pairs.csv`, `low_signal_pairs.csv` (Table S6, Figures S1, S2, S5), `best_of_k.csv` (read by no figure or table since Pass 23), `label_transfer_nearest_any_crossing.csv` (the sweep analysis's `label_transfer.csv`, kept for the record; since 2026-11-09 `label_transfer.csv` is rebuilt from it, see below), `label_transfer_curve.csv` (Figure S3), `secondary.csv` (Supplementary Table S8; added on branch supp-analysis), and
+`placement_summary.csv`, the output of `experiments/sweep_checks/check_sweep_placement.py` (branch sweep-paper, commit 3280bd4; the output file itself is not tracked in that repository), copied from `experiments/sweep_checks/out/` of the worktree wt_sweep_paper; its SHA-256 equals that of Claude Science artifact version 13ab3936 (read by no table since Pass 23: it fed panel b of Supplementary Table S7, removed with the best-of-k analysis).
+
+Derived (scripts record the inputs; SHA-256 in MANIFEST.sha256):
+| File | Made by | From |
+|---|---|---|
+| `sensitivity_ranks.csv` | `figure_scripts/prep_supp_figure_data.py --only sensitivity` | `analysis_sweep.json` (sha256 197104bb7ebb...) of the sweep analysis, `sensitivity` block |
+| `metric_scores.csv` | `prep_supp_figure_data.py --only metrics` | the 3,480 score files listed in `inputs/scores_list.txt` (sha256 f0ad343ab7df...), joined to `inputs/manifest.tsv`; columns are the individual scIB metrics and the sha256 of the latent each row was scored from |
+| `label_transfer_types.csv` | `figure_scripts/prep_label_transfer_types.py` (scvi-api environment) | the saved latents of the 120 first-crossing label-transfer rows (checked against the latent sha256 of each score row); the macro F1 recomputed from the per-type values equals the rebuilt `label_transfer.csv` for all 120 rows (1e-9). Figure S3 was redrawn from this copy in Pass 24 Part b |
+| `figS3_values.csv` | `figure_scripts/figS3.py` (Pass 25; written on every run, byte for byte the same) | `label_transfer_types.csv`, `label_transfer.csv`, `low_signal_pairs.csv`; the values Figure S3 draws, for the six real tasks only: one row per decoder (`cond`), task, method (`arm`, plain scVI excluded) and cell type, plus one row per decoder, task and method with `celltype` "macro F1"; columns `f1`, `f1_plain` (plain scVI's F1, same decoder, task and cell type) and `diff` = `f1` - `f1_plain` |
+| `figS9_points.csv` | `figure_scripts/figS9.py` (Pass 26; written on every run, the same values each time; it was `fig1b_points.csv`, written by `fig1.py`, before Figure 1b moved to Supplementary Figure S9) | `curves.csv`, `paper_numbers.json`; the rows Supplementary Figure S9 draws: ATAC small, unconditioned decoder, the discriminator, reference critic and MMD, with plain scVI as `lam` 0 for each arm; columns `arm`, `lam` (penalty strength), `batch` (batch score), `biology` (biology score); sorted by arm, then `lam` |
+| `figS9_reading.csv` | `figure_scripts/figS9.py` (Pass 26; same run; it was `fig1b_reading.csv`) | one row per arm: `strength` where the batch-score curve first reaches b*, interpolated on the log scale between the two bracketing strengths `lam_below` and `lam_above` with the same fraction t as the biology reading; `batch` (= b*); `biology` (the reading at b*, equal to `bio_at_bstar` in `paper_numbers.json` to 1e-9, which figS9.py asserts) |
+| `scaling_check_ranks.csv` | `figure_scripts/figS5.py` via `scaling_checks.py` | `metric_scores.csv`; the unscaled reading reproduces the 78 readings and ranks of `ranking_pairs.csv` before any variant is run |
+
+## Label transfer at the first crossing of b* (2026-11-09; changed after the first results had been read)
+
+The paper reads each penalty where its batch-score curve first reaches the matched batch removal b*. Label transfer had used the failure-free strength whose seed-mean batch score is nearest b* at any crossing, which for some penalties is a collapsed strength far past the first crossing. Rule, in `paper/tools/first_crossing_strength.py`: from plain scVI (strength 0) up the penalty's strengths, take the first point with batch score at least b*; of that point and the one before it choose the one nearer b* (a tie goes to the smaller strength), or the upper one when the one before is plain scVI. 31 of the 96 penalty rows changed strength.
+
+| File | Script | From |
+|---|---|---|
+| first_crossing_strength.csv (in MANIFEST.sha256) | `paper/tools/first_crossing_strength.py` | curves.csv, ranking_pairs.csv, low_signal_pairs.csv |
+| label_transfer.csv (in MANIFEST.sha256; same columns and row order as before) | `paper/tools/label_transfer_first_crossing.py` | penalty rows: label_transfer_curve.csv at the strengths of first_crossing_strength.csv, with n_runs and not_evaluable read from analysis_sweep.json of the sweep analysis; plain scVI and scvi_adv rows: label_transfer_nearest_any_crossing.csv |
+
+## Direct biology check at the first crossing (Pass 24 Part b)
+
+The paper now reads the check from these paper-branch copies only. The earlier reading is retained for the comparison in
+Supplementary Note 12. No new fits or readouts were added. All copied files and the generated summary are in this directory's
+`MANIFEST.sha256`; the new run's own manifest is copied unchanged and checked relative to its directory.
+
+| File or directory | Source or generator | Use |
+|---|---|---|
+| `biology_check_first_crossing/tables/`, `summary.md`, `biology_check.json`, `MANIFEST.sha256` | Unchanged copies from `/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261109_first_crossing/run/`, code commit `8073db6`; the record identifies the strengths file by SHA-256 | Table S10, Res-5, Supplementary Note 12 |
+| `biology_check_nearest_any_crossing/tables/summary_by_method.csv`, `summary.csv` | Unchanged copies from `/home/kendall/experiment_data/wasserstein-critic-deconfounding/code/wt_biology_check/docs/biology_check/tables/` | Earlier reading, retained for Note 12 and retired ledger rows |
+| `res5_biology.json` | `python paper/tools/biology_check_table.py`, from the new run's summary tables and lung per-type table; checks the strengths-file hash and each selected strength. Harmony, Scanorama and sysVI are read on each real task at their placement setting (the `lam` of `transfer_strength.csv`, the same for both decoders, with 10 dimensions), and PCA at `lam=0,dim=10`; the earlier means over every scored setting come from `summarize(tool_settings="all")` | Table S10 summary arithmetic, rare-type counts and ionocyte detail |
+| `res5_biology_all_settings.json` | The `res5_biology.json` of Pass 24, unchanged: what `summarize(tool_settings="all")` returns (Harmony, Scanorama, sysVI and PCA as means over every scored setting); `python paper/tools/biology_check_table.py` writes it too | Earlier reading, kept for five Pass 24 ledger rows and for the earlier means named in Supplementary Note 12 |
+| `res5_label_transfer.json`, `res5_label_transfer_nearest_any_crossing.json` | `paper/tools/res5_label_transfer.py`, on the rebuilt and earlier label-transfer tables respectively | Current and earlier label-transfer summaries, compared in Note 12 |
+
+To reproduce Table S10, run `python paper/tools/biology_check_table.py`, then run `paper/tools/pass24_edits.py` on its fixed
+24f2665 starting text. The edit script uses `biology_check_table.table_lines` and writes tracked P24 changes in `outline.tex`.
+Then run `paper/tools/pass31_edits.py` on its fixed 0371830 starting text: it replaces the six baseline rows by the placement
+reading (tracked P31 changes in `outline.tex`, plain text in `paper/supp/tableS10.tex`).
+Table S11 is generated by `python paper/tools/make_supp_supp-analysis.py`; Figure S3 by `python paper/figure_scripts/figS3.py`.
+
+## Derived in Pass 23 (written by scripts in `paper/tools/`, not copies; not in MANIFEST.sha256)
+
+| File | Script | Used by |
+|---|---|---|
+| pareto_frontier.csv, pareto_frontier_median.csv, pareto_frontier.json | pareto_frontier.py (from curves.csv, paper_numbers.json, secondary.csv; checks that the uncapped hypervolume reproduces secondary.csv) | Figure 3, Supplementary Figure S8, Supplementary Table S8 (HV, HV_all), Res-3b, Supplementary Note 7 |
+| collapse_common_range.csv, collapse_common_range.json | collapse_common_range.py (from metric_scores.csv, curves.csv, paper_numbers.json, secondary.csv, ranking_pairs.csv; checks that the per-fit rebuild reproduces the collapse counts of secondary.csv) | Table 1 (Figure 4 before Pass 27), Supplementary Table S8 (Coll. common), Res-4, abstract, Supplementary Note 7 |
+| table1_collapse.csv | make_table1.py (Pass 27; from collapse_common_range.csv; also writes `paper/table1.tex`); columns `cond` (1 batch-conditioned, 0 unconditioned decoder), `arm`, `task`, `k` and `n` (collapsed fits and fits counted, empty in the `median` rows), `rate_pct` (100 times `rate_common`; the median over the six real tasks in the `median` rows) | Table 1 |
+| res2_seed_noise.json | res2_seed_noise.py | Res-2 |
+| res5_label_transfer.json | res5_label_transfer.py (from label_transfer.csv, ranking_pairs.csv) | Res-5 |
+| replication_mean_ranks.json | replication_mean_ranks.py | Supplementary Note 13, Res-2b |
+| res3_curve_numbers.json | res3_curve_numbers.py | Res-3 |

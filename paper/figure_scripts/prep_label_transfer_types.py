@@ -21,7 +21,7 @@ from sklearn.neighbors import KNeighborsClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "figure_data"
-SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105"
+SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105
 K = 15
 
 

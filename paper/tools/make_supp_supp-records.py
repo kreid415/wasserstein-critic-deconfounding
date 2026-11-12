@@ -18,7 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = "/home/kendall/experiment_data/wasserstein-critic-deconfounding"
 FACTS = "paper/supp/supp-records_facts.json"
-SWEEP_DIR = "sweep_analysis_final_20261105"
+SWEEP_DIR = "sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105 (447 of 448 baseline fits)
+SWEEP_ENV = "sweep_analysis_final_20261105/ENVIRONMENT_scvi-api.yml"   # the 2026-11-11 run used the same environment (its RUN_RECORD.md)
 REPL_REV, REPL_MANIFEST = "a475ea3", "manifests/sweep_replication_x1_ext1.tsv"
 REPL_SCORES = ["tier12_v3/sweep_replication/scores", "sweep_replication/jhpce_scores/scores"]
 REPL_LATENTS = "tier12_v3/sweep_replication/latents"
@@ -135,7 +136,7 @@ def collect_versions(d, prov):
     assert len(scorer) == 1 and len(cpu) == 1, (scorer, cpu)  # one scoring and one CPU-tool environment, as the rule scripts require
     score.update(json.loads(scorer.pop()))
     SCORE_PKGS = set(json.loads(next(iter(one("scorer_versions", set(GROUPS)))))) | {"python", "r-base", "pandas", "scipy"}
-    sweep = dict(re.findall(r"^\s*- (\S+?)[=]+(\S+)$", (d / SWEEP_DIR / "ENVIRONMENT_scvi-api.yml").read_text(), re.M))
+    sweep = dict(re.findall(r"^\s*- (\S+?)[=]+(\S+)$", (d / SWEEP_ENV).read_text(), re.M))
     torch = lambda gpu: {json.loads(v)["torch"] for r in prov if r["group"] == "sweep" and gpu in r["fit_device"] for v in r["fit_versions"]}
     (t_ws,), (t_cl,) = torch("NVIDIA GeForce RTX 3080"), torch("NVIDIA L40S")  # one torch build per fitting machine
     bio = json.loads(show("docs/biology_check/biology_check.json", BIO_REV))["versions"]

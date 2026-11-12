@@ -51,7 +51,8 @@ def test_collect_and_render_synthetic(tmp_path):
     (inp / "scores_list.txt").write_text("\n".join(map(str, scores)) + "\n")
     (inp / "latents.tsv").write_text("".join(f"{g}\t{d / 'sweep' / 'latents' / (g + '.npz')}\n" for _, _, _, g, _, _ in rows))
     (inp / "inputs.json").write_text(json.dumps({"baseline_rows_missing": ["X13_missing"]}))
-    (d / m.SWEEP_DIR / "ENVIRONMENT_scvi-api.yml").write_text("  - python=3.11.15\n    - pandas==2.3.3\n")
+    (d / m.SWEEP_ENV).parent.mkdir(parents=True, exist_ok=True)   # Pass 35 (2026-11-12): the export is read from its own folder
+    (d / m.SWEEP_ENV).write_text("  - python=3.11.15\n    - pandas==2.3.3\n")
     pilots = [_fit(d, "pilot", tag, gpu("NVIDIA GeForce RTX 3080", "2.13.0+cu130"))
               for tag in ("A1_immune_reference_l1_c0_s100_a", "A2_immune_reference_l1_c0_s100_b", "A3_atac_small_mmd_l1_c1_s101_c")]
     (d / m.PILOT_SCORES).parent.mkdir(parents=True)

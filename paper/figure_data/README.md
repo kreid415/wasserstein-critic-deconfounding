@@ -2,25 +2,25 @@
 
 | File | Source |
 |---|---|
-| paper_numbers.json | Claude Science artifact 52c258c0-4e2f-4eae-b277-36d219820e7d, version v1b0c059e (paper_numbers.json of the sweep analysis, 2,999 keys); analysis commit 8595a169ed853db61eaf54501fb42f6735dea911 on sweep-paper, `_meta.git_dirty` false |
-| curves.csv, baseline_points.csv, best_of_k_real_mean.csv, transfer_strength.csv, single_methods.csv | `tables/` of the workstation directory /home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105 (same run, 2026-11-05); SHA-256 of the originals checked against these copies on 2026-11-05 |
+| paper_numbers.json | `paper_numbers.json` of the sweep analysis in the workstation directory /home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112 (run of 2026-11-11); analysis commit 3280bd41be1628f67679b97d0011739f480c7378 on sweep-paper, whose analysis code equals that of 8595a16, `_meta.git_dirty` false |
+| curves.csv, baseline_points.csv, transfer_strength.csv, single_methods.csv | `tables/` of the same directory |
 
-Baselines are 447 of 448 rows: Scanorama on atac_large at strength 80 could not be fitted, so Scanorama has 6 of 7 settings there (in `best_of_k_real_mean.csv` Scanorama at k = 6 is the mean of 5 of 6 tasks).
-Since Pass 23 no figure or table reads `best_of_k.csv`, `best_of_k_real_mean.csv` or `placement_summary.csv`: the best-of-k analysis (the expected best selection score among k settings, k = 1 to 6) was removed from the paper (`paper/pass23_changelog.md`, Removed claims), and with it the former Figure 6a, Supplementary Figure S6 (best of k per task) and panel b of Supplementary Table S7. The files stay here as the analysis record, with their checksums in MANIFEST.sha256.
+Since Pass 35 (2026-11-12) these copies are made by `figure_scripts/copy_sweep_tables.py` (the sweep folder is its constant `SWEEP`), which checks each source file against the SHA-256 in the source folder's own MANIFEST.sha256 before copying and then writes the copy's line in this folder's MANIFEST.sha256. Before Pass 35 they were copied by hand from the run of 2026-11-05 (sweep_analysis_final_20261105; `paper_numbers.json` through Claude Science artifact 52c258c0-4e2f-4eae-b277-36d219820e7d, version v1b0c059e). The two runs use the same analysis code and differ by one baseline fit: Scanorama with 80 neighbours on atac_large, fitted on 2026-11-11 with Scanorama's embedding-only call (`scanorama.integrate_scanpy`; fit code commit 65c9beb on branch scanorama-l80-rerun, scorer commit 10a1ca5; record /home/kendall/experiment_data/wasserstein-critic-deconfounding/scanorama_l80_rerun_20261112/RUN_RECORD.md). Baselines are all 448 planned rows. Of the tables copied here, `baseline_points.csv`, `transfer_strength.csv` and `paper_numbers.json` changed; the others are byte-identical in both runs.
+Since Pass 23 no figure or table reads `best_of_k.csv`, `best_of_k_real_mean.csv` or `placement_summary.csv`: the best-of-k analysis (the expected best selection score among k settings, k = 1 to 6) was removed from the paper (`paper/pass23_changelog.md`, Removed claims), and with it the former Figure 6a, Supplementary Figure S6 (best of k per task) and panel b of Supplementary Table S7. The files stay here as the record of that removed analysis, with their checksums in MANIFEST.sha256. They are from the run of 2026-11-05 (`tables/` of sweep_analysis_final_20261105, and `placement_summary.csv` as described below) and were not updated in Pass 35; `copy_sweep_tables.py` copies them from there.
 SHA-256 of every file: MANIFEST.sha256 (`sha256sum -c MANIFEST.sha256`).
 
 
 ## Added for Supplementary Tables S6-S7 and Figures S1-S6 (branch supp-items; `figure_scripts/make_supp_figures.sh` rebuilds everything)
 
-Copied unchanged from `tables/` of the sweep analysis directory D/sweep_analysis_final_20261105 (same run as above; `figure_scripts/copy_supp_inputs.sh`; SHA-256 in MANIFEST.sha256):
+Copied unchanged from `tables/` of the sweep analysis directory D/sweep_analysis_final_20261112 (same run as above; byte-identical to the copies of the run of 2026-11-05; `figure_scripts/copy_sweep_tables.py`, which `figure_scripts/copy_supp_inputs.sh` runs; SHA-256 in MANIFEST.sha256):
 `ranking_pairs.csv`, `low_signal_pairs.csv` (Table S6, Figures S1, S2, S5), `best_of_k.csv` (read by no figure or table since Pass 23), `label_transfer_nearest_any_crossing.csv` (the sweep analysis's `label_transfer.csv`, kept for the record; since 2026-11-09 `label_transfer.csv` is rebuilt from it, see below), `label_transfer_curve.csv` (Figure S3), `secondary.csv` (Supplementary Table S8; added on branch supp-analysis), and
 `placement_summary.csv`, the output of `experiments/sweep_checks/check_sweep_placement.py` (branch sweep-paper, commit 3280bd4; the output file itself is not tracked in that repository), copied from `experiments/sweep_checks/out/` of the worktree wt_sweep_paper; its SHA-256 equals that of Claude Science artifact version 13ab3936 (read by no table since Pass 23: it fed panel b of Supplementary Table S7, removed with the best-of-k analysis).
 
 Derived (scripts record the inputs; SHA-256 in MANIFEST.sha256):
 | File | Made by | From |
 |---|---|---|
-| `sensitivity_ranks.csv` | `figure_scripts/prep_supp_figure_data.py --only sensitivity` | `analysis_sweep.json` (sha256 197104bb7ebb...) of the sweep analysis, `sensitivity` block |
-| `metric_scores.csv` | `prep_supp_figure_data.py --only metrics` | the 3,480 score files listed in `inputs/scores_list.txt` (sha256 f0ad343ab7df...), joined to `inputs/manifest.tsv`; columns are the individual scIB metrics and the sha256 of the latent each row was scored from |
+| `sensitivity_ranks.csv` | `figure_scripts/prep_supp_figure_data.py --only sensitivity` | `analysis_sweep.json` (sha256 94beec5938bb...; 197104bb7ebb... in the run of 2026-11-05, which gave the same file) of the sweep analysis, `sensitivity` block |
+| `metric_scores.csv` | `prep_supp_figure_data.py --only metrics` | the 3,481 score files listed in `inputs/scores_list.txt` (sha256 81364d72f35f...; 3,480 files before Pass 35 added the Scanorama fit), joined to `inputs/manifest.tsv`; columns are the individual scIB metrics and the sha256 of the latent each row was scored from |
 | `label_transfer_types.csv` | `figure_scripts/prep_label_transfer_types.py` (scvi-api environment) | the saved latents of the 120 first-crossing label-transfer rows (checked against the latent sha256 of each score row); the macro F1 recomputed from the per-type values equals the rebuilt `label_transfer.csv` for all 120 rows (1e-9). Figure S3 was redrawn from this copy in Pass 24 Part b |
 | `figS3_values.csv` | `figure_scripts/figS3.py` (Pass 25; written on every run, byte for byte the same) | `label_transfer_types.csv`, `label_transfer.csv`, `low_signal_pairs.csv`; the values Figure S3 draws, for the six real tasks only: one row per decoder (`cond`), task, method (`arm`, plain scVI excluded) and cell type, plus one row per decoder, task and method with `celltype` "macro F1"; columns `f1`, `f1_plain` (plain scVI's F1, same decoder, task and cell type) and `diff` = `f1` - `f1_plain` |
 | `figS9_points.csv` | `figure_scripts/figS9.py` (Pass 26; written on every run, the same values each time; it was `fig1b_points.csv`, written by `fig1.py`, before Figure 1b moved to Supplementary Figure S9) | `curves.csv`, `paper_numbers.json`; the rows Supplementary Figure S9 draws: ATAC small, unconditioned decoder, the discriminator, reference critic and MMD, with plain scVI as `lam` 0 for each arm; columns `arm`, `lam` (penalty strength), `batch` (batch score), `biology` (biology score); sorted by arm, then `lam` |
@@ -44,10 +44,10 @@ Supplementary Note 12. No new fits or readouts were added. All copied files and 
 
 | File or directory | Source or generator | Use |
 |---|---|---|
-| `biology_check_first_crossing/tables/`, `summary.md`, `biology_check.json`, `MANIFEST.sha256` | Unchanged copies from `/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261109_first_crossing/run/`, code commit `8073db6`; the record identifies the strengths file by SHA-256 | Table S10, Res-5, Supplementary Note 12 |
+| `biology_check_first_crossing/tables/`, `summary.md`, `biology_check.json`, `MANIFEST.sha256` | Unchanged copies (since Pass 35 made by `figure_scripts/copy_sweep_tables.py`) from `/home/kendall/experiment_data/wasserstein-critic-deconfounding/biology_check_20261112_scanorama_l80/run/` (784 fits; the run of 2026-11-09 in `biology_check_20261109_first_crossing/run/`, 783 fits, lacked the Scanorama fit with 80 neighbours on atac_large; every other table is byte-identical), code commit `8073db6`; the record identifies the strengths file by SHA-256 | Table S10, Res-5, Supplementary Note 12 |
 | `biology_check_nearest_any_crossing/tables/summary_by_method.csv`, `summary.csv` | Unchanged copies from `/home/kendall/experiment_data/wasserstein-critic-deconfounding/code/wt_biology_check/docs/biology_check/tables/` | Earlier reading, retained for Note 12 and retired ledger rows |
 | `res5_biology.json` | `python paper/tools/biology_check_table.py`, from the new run's summary tables and lung per-type table; checks the strengths-file hash and each selected strength. Harmony, Scanorama and sysVI are read on each real task at their placement setting (the `lam` of `transfer_strength.csv`, the same for both decoders, with 10 dimensions), and PCA at `lam=0,dim=10`; the earlier means over every scored setting come from `summarize(tool_settings="all")` | Table S10 summary arithmetic, rare-type counts and ionocyte detail |
-| `res5_biology_all_settings.json` | The `res5_biology.json` of Pass 24, unchanged: what `summarize(tool_settings="all")` returns (Harmony, Scanorama, sysVI and PCA as means over every scored setting); `python paper/tools/biology_check_table.py` writes it too | Earlier reading, kept for five Pass 24 ledger rows and for the earlier means named in Supplementary Note 12 |
+| `res5_biology_all_settings.json` | What `summarize(tool_settings="all")` returns (Harmony, Scanorama, sysVI and PCA as means over every scored setting); `python paper/tools/biology_check_table.py` writes it too. Until Pass 35 it was the `res5_biology.json` of Pass 24 unchanged; that file is kept in `before_scanorama_l80/` | The earlier means named in Supplementary Note 12 |
 | `res5_label_transfer.json`, `res5_label_transfer_nearest_any_crossing.json` | `paper/tools/res5_label_transfer.py`, on the rebuilt and earlier label-transfer tables respectively | Current and earlier label-transfer summaries, compared in Note 12 |
 
 To reproduce Table S10, run `python paper/tools/biology_check_table.py`, then run `paper/tools/pass24_edits.py` on its fixed
@@ -67,3 +67,21 @@ Table S11 is generated by `python paper/tools/make_supp_supp-analysis.py`; Figur
 | res5_label_transfer.json | res5_label_transfer.py (from label_transfer.csv, ranking_pairs.csv) | Res-5 |
 | replication_mean_ranks.json | replication_mean_ranks.py | Supplementary Note 13, Res-2b |
 | res3_curve_numbers.json | res3_curve_numbers.py | Res-3 |
+
+## `before_scanorama_l80/`: the copies as they were before the Scanorama fit was added (Pass 35, 2026-11-12)
+
+Pass 35 updated the copies in this folder in place from the runs of 2026-11-11 (sweep analysis and biology check with the
+Scanorama fit with 80 neighbours on atac_large; `paper/pass35_changelog.md`). Where an existing test or ledger row pins a value
+that changed, the earlier file is kept in `before_scanorama_l80/` under the same relative path, byte-identical to the file at
+commit 6c18b74 (the last commit before Pass 35), and the test or row reads it there. Nothing in the paper reads this folder.
+
+| File | Read by |
+|---|---|
+| `transfer_strength.csv` | ledger row P31_26; the tests of Passes 24 and 31 that re-run their scripts on the earlier data |
+| `biology_check_first_crossing/tables/summary.csv`, `summary_by_method.csv` | ledger rows P24B0286 and P31_34; the same tests |
+| `res5_biology.json`, `res5_biology_all_settings.json` | ledger rows P31_12, P31_15, P31_16 and P31_38; `test_pass31_edits.py` (the Pass 24 summary) |
+| `supp_methods/baseline_coverage.csv`, `supp_methods/manifest.tsv` | ledger rows SM8_43, SM8_44, P30-0158 and P30-0159 (447 baseline fits) |
+| `README.md` (this file before Pass 35) | ledger rows P23B16, SA7_38 and P30-0297 (the sentence on the fit that could not be made then) |
+
+The tests read the earlier data through the fixture `figure_data_before_l80` of `paper/tools/conftest.py`: a temporary copy of this
+folder with the files of `before_scanorama_l80/` put in place of the current ones. SHA-256 of every kept file: MANIFEST.sha256.
