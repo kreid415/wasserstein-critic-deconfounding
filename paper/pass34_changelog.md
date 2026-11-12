@@ -116,3 +116,35 @@ printed in Note 4). `paper/manuscript_numbers.csv` regenerated: 285 superseding 
   source holds the count; Note 1 lists the five widths.
 - Commits follow the requested steps, except that the figure script and test were committed first, and the change to
   `res3_curve_numbers.py` went into the Results commit.
+
+## After the independent fact review
+
+An independent reader (read-only) checked the main text against the data and recomputed the listed numbers by hand; the lead
+recomputed them with code. Seven findings were taken up in `main.tex` and in one legend of the supplement.
+
+| Finding | What changed |
+|---|---|
+| 1. "No consistent gain over plain scVI" overstated the result: the pooled and barycenter critics scored above plain scVI on five of six real tasks, and each penalty on three to five | The text now says the gain depends on the task and not on the penalty, gives the range (three to five of six real tasks) and the median difference, and says where the gains of 0.02 or more are (immune and the large ATAC task). Changed in the abstract, Background, Results, Discussion and Conclusions; the Results subsection is now "Gain over batch-conditioned scVI depends on the task". |
+| 2. "Interchangeable" overstated the result: four differences of 0.04 or more, all on the small ATAC task, kept their sign on new seeds | The text now says the penalties keep "similar biology at equal batch removal". |
+| 3. "The order of the penalties is therefore not informative" contradicted Supplementary Note 13: ranks agreed between the sweep and the new seeds more than expected by chance | The text now says the order changed with the decoder and was only partly reproduced on new seeds, and that the penalties are not ranked in the main text because the differences are small. |
+| 4. The exception was missing: on the small ATAC task with the batch-conditioned decoder every penalty kept less biology than plain scVI at b* | The Results now state it (0.034 to 0.081 less biology); "in most tasks" was added where the text compares the penalties with plain scVI. |
+| 5. The rule that chooses placement settings and the term "task family" were used but not stated | The Methods name the four task families (pancreas, lung, the two immune tasks, the two ATAC tasks); the Results and Methods state the rule (the setting with the highest mean selection score on the real tasks of the other task families). |
+| 6. Pointer: ranks within each task and decoder are in Supplementary Table S6 and Supplementary Figure S7, not Table S12 | The Methods point to Table S6 and Figure S7. |
+| 7. Figure 2 legend: the dotted lines do not show the interpolation | The legend says the dotted lines join each crossing to its biology reading. |
+
+Ledger and code for the new numbers:
+
+- `paper/tools/res3_curve_numbers.py` has five new keys: the smallest and largest loss of biology at b* against plain scVI (small
+  ATAC task, batch-conditioned decoder), the number of penalties below plain scVI there, the number of differences of 0.04 or
+  more between two penalties, and how many of them are on the small ATAC task. `test_res3_curve_numbers.py` has two more
+  assertions; no new test file.
+- `paper/pass34_numbers.csv` has 23 new rows (53 in all): the loss, the counts of differences of 0.04 or more, tasks above plain
+  scVI per penalty (3, 4, 5, 5, 4, 4; smallest three, largest five), differences under 0.02 in size (26 of 36), gains of 0.02 or
+  more by task, the abstract's three and one, and the four task families (distinct sets of training tasks in the
+  transferred-strength table). The anchor of `P34_R03` was updated to the new sentence.
+- Not covered: the largest loss. The data give 0.080 (0.0805 before rounding; the other five losses are 0.034, 0.034, 0.035,
+  0.047 and 0.063), while the text says 0.081. The text was not changed; the row for this value is not in the ledger.
+- `manuscript_numbers.csv` was regenerated.
+- The abstract is now 289 words (it was 260 before this review); the limit is 350.
+- Checks after these changes: `ledger check: OK`; `conversion checks: OK (0 problems)`; `142 passed`; `check_tests: OK`;
+  `build: OK (0 problems, 9 notes)`.
