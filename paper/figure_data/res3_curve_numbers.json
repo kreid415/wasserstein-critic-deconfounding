@@ -15,5 +15,8 @@
  "atac_large_others_max_batch_min": 0.683,
  "atac_large_others_max_batch_max": 0.834,
  "pancreas_uncond_penalties_both_up": 6,
- "n_penalties": 6
+ "n_penalties": 6,
+ "n_bstar_readings": 66,
+ "n_bstar_within_002_of_plain": 54,
+ "median_bstar_minus_plain": -0.003
 }
