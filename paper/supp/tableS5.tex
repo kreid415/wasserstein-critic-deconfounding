@@ -2,7 +2,7 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S5}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}>{\raggedleft\arraybackslash}p{0.074\textwidth}r@{}}
-\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Scanorama with 80 neighbours on ATAC large could not be fitted. Supplementary Notes 4, 8 and 11 describe designs and coverage; Supplementary Table S9 gives replication results.}\label{tab:s5}\\
+\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 8 and 11 describe designs and coverage; Supplementary Table S9 gives replication results.}\label{tab:s5}\\
 \toprule Method & Decoder & Pancreas & Lung & Immune & ATAC small & ATAC large & Human--mouse immune & Simulation 1 & Simulation 2 & All \\
 \midrule
 Plain scVI & batch-conditioned & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 24 \\
@@ -26,10 +26,10 @@ scvi-tools adversary & batch-conditioned & 5 & 5 & 5 & 5 & 5 & 5 & 5 & 5 & 40 \\
 scANVI (uses cell-type labels) & batch-conditioned & 5 & 5 & 5 & 5 & 5 & 5 & 5 & 5 & 40 \\
 sysVI & batch-conditioned & 30 & 30 & 30 & 30 & 30 & 30 & 30 & 30 & 240 \\
 Harmony & -- & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 56 \\
-Scanorama & -- & 7 & 7 & 7 & 7 & 6 of 7 & 7 & 7 & 7 & 55 of 56 \\
+Scanorama & -- & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 56 \\
 PCA (uncorrected) & -- & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 16 \\
 \midrule
-Baselines, all & & 56 & 56 & 56 & 56 & 55 of 56 & 56 & 56 & 56 & 447 of 448 \\
+Baselines, all & & 56 & 56 & 56 & 56 & 56 & 56 & 56 & 56 & 448 \\
 \bottomrule
 \end{longtable}
 }

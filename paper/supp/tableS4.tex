@@ -2,17 +2,17 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S4}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}r>{\raggedright\arraybackslash}p{0.09\textwidth}lrr>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
-\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Sensitivity settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: 1 of Scanorama on ATAC large. Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 8).}\label{tab:s4}\\
+\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Sensitivity settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: none. Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 8).}\label{tab:s4}\\
 \toprule Tool & Knob & Grid & Dims & Sensitivity & Seeds & Planned & Scored & Input & Version \\
 \midrule
 scvi-tools adversary & none (weight $1-\beta$) & -- & 10 & -- & 0--4 & 40 & 40 & counts; batch-conditioned decoder & scvi-tools 1.4.2 \\
 scANVI (uses cell-type labels) & none & -- & 10 & -- & 0--4 & 40 & 40 & counts and cell-type labels; scVI pre-training & scvi-tools 1.4.2 \\
 sysVI & cycle-consistency weight & 1, 2, 5, 10, 20, 50 & 10 & -- & 0--4 & 240 & 240 & scIB's normalised values; Gaussian likelihood & scvi-tools 1.4.2 \\
 Harmony & diversity penalty $\theta$ & 0, 0.5, 1, 2, 4, 8 & 10 & 2 at 50 dimensions & 0 & 56 & 56 & PCA of scIB's normalised values & harmony-pytorch 0.1.7 \\
-Scanorama & neighbours (knn) & 2, 5, 10, 20, 40, 80 & 10 & 20 at 100 dimensions & 0 & 56 & 55 & scIB's normalised values & scanorama 1.7.4 \\
+Scanorama & neighbours (knn) & 2, 5, 10, 20, 40, 80 & 10 & 20 at 100 dimensions & 0 & 56 & 56 & scIB's normalised values & scanorama 1.7.4 \\
 PCA (uncorrected) & none & -- & 10 & 50 dimensions & 0 & 16 & 16 & scIB's normalised values & scanpy 1.11.5 \\
 \midrule
-All & & & & & & 448 & 447 & & \\
+All & & & & & & 448 & 448 & & \\
 \bottomrule
 \end{longtable}
 }

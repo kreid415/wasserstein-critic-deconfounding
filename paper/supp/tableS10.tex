@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering\small
 \renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S10}% numbered apart from the main tables, inside this float only
-\caption{Direct biology check (exploratory; rules written after the sweep scores had been read; Supplementary Note 12). Penalties use the first-crossing strengths of Supplementary Note 9. Means over the six real tasks of per-task seed means. Purity and rare-type columns are differences from plain scVI (penalties and plain scVI: same decoder and seed; baselines: conditioned plain scVI, mean of seeds 100--102). Seed SD, mean over the six real tasks of the SD of the purity difference over seeds (n/a for one-run tools). Rare types on the four real tasks that have them; marker-gene Jaccard on the four RNA tasks. Harmony, Scanorama and sysVI are read on each task at their placement setting (Supplementary Note 8) and PCA with 10 dimensions, so each baseline row is one setting per task. scANVI uses cell-type labels.}
+\caption{Direct biology check (rules written after the sweep scores had been read; Supplementary Note 12). Penalties use the first-crossing strengths of Supplementary Note 9. Means over the six real tasks of per-task seed means. Purity and rare-type columns are differences from plain scVI (penalties and plain scVI: same decoder and seed; baselines: conditioned plain scVI, mean of seeds 100--102). Seed SD, mean over the six real tasks of the SD of the purity difference over seeds (n/a for one-run tools). Rare types on the four real tasks that have them; marker-gene Jaccard on the four RNA tasks. Harmony, Scanorama and sysVI are read on each task at their placement setting (Supplementary Note 8) and PCA with 10 dimensions, so each baseline row is one setting per task. scANVI uses cell-type labels.}
 \label{tab:s10}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llrrrrrr@{}}
@@ -27,7 +27,7 @@ scvi-tools adversary & conditioned & $-0.007$ & 0.009 & $-0.001$ & $+0.013$ & 0.
 scANVI (labels) & -- & $+0.115$ & 0.003 & $+0.069$ & $+0.061$ & 0.390 & $-0.008$ \\
 sysVI & -- & $-0.039$ & 0.016 & $-0.062$ & $-0.099$ & 0.393 & $-0.006$ \\
 Harmony & -- & $-0.158$ & n/a & $-0.197$ & $-0.264$ & 0.370 & $-0.028$ \\
-Scanorama & -- & $-0.058$ & n/a & $-0.089$ & $-0.092$ & 0.387 & $-0.012$ \\
+Scanorama & -- & $-0.059$ & n/a & $-0.089$ & $-0.092$ & 0.389 & $-0.010$ \\
 PCA & -- & $-0.045$ & n/a & $-0.118$ & $-0.153$ & 0.374 & $-0.025$ \\
 \bottomrule
 \end{tabular}\end{adjustbox}

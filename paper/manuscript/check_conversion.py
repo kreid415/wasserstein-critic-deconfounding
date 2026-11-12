@@ -4,7 +4,8 @@ Usage, from the repository root:  python paper/manuscript/check_conversion.py
 1. Numbers: lists the numbers printed in each paragraph of the outline's main text (paper/outline_clean.tex, Abstract up to the
    supplementary listing, captions and Declarations included) and of paper/manuscript/main.tex (Abstract to the end), then
    prints every distinct value that is new in main.tex or missing from it, with the paragraphs where it occurs.
-2. Table S10: paper/supp/tableS10.tex equals the Table S10 float of outline_clean.tex.
+2. Table S10: paper/supp/tableS10.tex has the lines of the Table S10 float of outline_clean.tex; only its caption and Scanorama
+   row may differ in content (since Pass 35, see check_table_s10).
 3. Forbidden strings in main.tex and supplement.tex, comments included.
 4. Structure of main.tex: first mentions of the main figures (Figure 1 to Figure 5, in order), no list environments, no page
    breaks, keywords, Declarations headings, placeholders.
@@ -100,12 +101,22 @@ def check_numbers():
             print(f"  {v}: {' | '.join(where)}")
 
 
+S10_MAY_DIFFER = (r"\caption{Direct biology check (", "Scanorama & -- & ")  # starts of the two lines Pass 35 changed
+
+
 def check_table_s10(fails):
+    """Until Pass 35 the table file had to equal the outline's float. The outline is frozen, and Pass 35 (2026-11-12) changed two
+    lines of the table: the caption lost the word that rule SI-122 forbids, and the Scanorama row was re-read after the Scanorama
+    fit with 80 neighbours on ATAC large was added. So this checks what still holds: the same number of lines, every line equal to
+    the outline's except those two, and those two still the caption and the Scanorama row (same start)."""
     tex = OUTLINE.read_text()
     i = tex.index(r"\label{tab:s10}")
     float_src = tex[tex.rindex(r"\begin{table}[t]", 0, i):tex.index(r"\end{table}", i) + len(r"\end{table}")]
-    if S10.read_text().strip() != float_src.strip():
-        fails.append("paper/supp/tableS10.tex differs from the Table S10 float of outline_clean.tex")
+    old, new = float_src.strip().split("\n"), S10.read_text().strip().split("\n")
+    if len(old) != len(new) or any(a != b and not any(a.startswith(p) and b.startswith(p) for p in S10_MAY_DIFFER)
+                                   for a, b in zip(old, new)):
+        fails.append("paper/supp/tableS10.tex differs from the Table S10 float of outline_clean.tex outside its caption and "
+                     "Scanorama row")
 
 
 def check_forbidden(fails):
