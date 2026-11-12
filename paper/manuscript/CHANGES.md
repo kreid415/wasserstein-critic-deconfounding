@@ -612,3 +612,13 @@ Text changed in commit `0b00ea4` (base `d55b524`): one abstract sentence replace
 
 - New: `paper/tools/placement_components.py` and its test, `paper/figure_data/placement_components.json` (33 and 14 of 36 computed from `transfer_strength.csv` and `curves.csv`; the script checks 0.4 x batch difference + 0.6 x biology difference against `S_minus_plain_scvi`), ledger `paper/pass36_numbers.csv` (8 rows; `LEDGERS` in `check_ledger.py` updated), `paper/pass36_changelog.md`. All values agree with the text.
 - Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; abstract 304 words; `146 passed`; `check_tests: OK`; `build: OK (0 problems, 9 notes)`. Detail: `paper/pass36_changelog.md`.
+
+### Pass 37 (2026-11-12): a main figure for downstream biology
+
+The first author's note on the Results subsection "Downstream biology changes little near matched removal" was "this needs a figure". Base `9240c1f`.
+
+- New Figure 5 (`fig_downstream.png`, `paper/figure_scripts/fig_downstream.py`): (a) label-transfer macro F1, (b) neighbourhood purity, (c) rare-cell-type purity, (d) marker-gene overlap, each as the difference from plain scVI; penalties by decoder (filled, open), one dot per real task, black tick = the median (a) or mean (b--d) the text uses; standard tools in grey in (b--d). The script checks its means against `res5_biology.json` (Table S10) and its medians against `figS3_values.csv`; plotted values in `paper/figure_data/fig_downstream_points.csv`.
+- Main text: the float after the first paragraph of that subsection; "Figure 5a" and "Figure 5b--d" cited there (Supplementary Figure S3 kept for the per-cell-type view). The placement figure (`fig4.png`) is now Figure 6 (two citations and its label). No number or other wording changed.
+- Supplementary Figure S3 keeps only its per-cell-type panel (its macro-F1 panels are Figure 5a, rule SI-115); legend rewritten.
+- `check_conversion.py` expects Figures 1 to 6; rule SI-131 has a dated note with the new figure list.
+- Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `148 passed`; `check_tests: OK`; `build: OK (0 problems, 10 notes)`, main.pdf 6 of 6 images. Detail, with the renumbering list: `paper/pass37_changelog.md`.
