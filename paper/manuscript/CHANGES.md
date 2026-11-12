@@ -591,3 +591,15 @@ Request of the first author (2026-11-11): 15 annotations on the Pass 33 PDF. Bas
 After an independent fact review (same pass): the text now says the gain over batch-conditioned plain scVI depends on the task and not on the penalty, and that the penalties keep similar biology at equal batch removal (not "interchangeable"); the exception on the small ATAC task, the order of the penalties (partly reproduced), the four task families, the placement rule, the pointer to Table S6 and Figure S7 and the Figure 2 legend were corrected. Ledger rows and `res3_curve_numbers.py` keys added. Detail in `paper/pass34_changelog.md`, section "After the independent fact review".
 
 Lead check of the review fixes (same pass): the largest loss of biology on the small ATAC task with the batch-conditioned decoder is 0.080, not 0.081 (text and ledger row `P34_N01b` corrected). Rules SI-126 to SI-131 added to `CONSTRAINTS.md` for the first author's annotations.
+
+
+### Pass 35 (2026-11-12): the missing Scanorama fit added
+
+The one missing baseline fit, Scanorama with 80 neighbours on ATAC large, was made on 2026-11-11 with Scanorama's embedding-only call (fit code 65c9beb; the gene-expression correction step, which does not feed the embedding, had exceeded a 32-bit index limit; the same call reproduced two saved Scanorama embeddings bit for bit) and scored with the scorer of the other baselines. The sweep analysis and the direct biology check were repeated with this row added (`$D/sweep_analysis_final_20261112`, `$D/biology_check_20261112_scanorama_l80`). Base commit `6c18b74`.
+
+- Main text: unchanged. Its Scanorama statements still hold (Scanorama scores below batch-conditioned plain scVI on all six real tasks at its transferred setting, now 80 neighbours on lung and ATAC large).
+- Supplement: Note 8 says all 448 planned baseline fits were scored and how the 80-neighbour fit was made (the missing-fit sentences are gone, also from Note 10); Note 11 gives all 448 baseline fits and 784 fits in the biology check; Note 12 gives 784 fits, Scanorama's settings by task and its purity differences $-0.050$ (every setting) and $-0.059$ (one setting); Tables S2, S4, S5 and S7 regenerated, Table S14 (Scanorama on lung 0.600, ATAC large 0.511) and the Scanorama row of Table S10 ($-0.059$, 0.389, $-0.010$) edited, their missing-fit caption sentences removed, and "exploratory" removed from the Table S10 caption (rule SI-122).
+- Figure 5 (`fig4.png`) redrawn; no other figure changed.
+- `check_conversion.py` check 2 now requires only the lines that still hold (Table S10 equal to the outline's float except its caption and Scanorama row).
+- Data copies made by `paper/figure_scripts/copy_sweep_tables.py`; earlier copies that tests or ledger rows pin are kept in `paper/figure_data/before_scanorama_l80/`. Ledger `paper/pass35_numbers.csv` (42 rows). Full log, the table of every changed number and the tests changed: `paper/pass35_changelog.md`.
+- Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `145 passed`; `check_tests: OK`; `build: OK (0 problems, 9 notes)`.

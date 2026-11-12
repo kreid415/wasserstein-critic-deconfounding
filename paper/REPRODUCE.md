@@ -2,8 +2,9 @@
 
 Repository: github.com/kreid415/wasserstein-critic-deconfounding. Every number in the paper is listed with its source in the
 ledgers `paper/pass7_numbers.csv`, `paper/pass9_numbers.csv` to `paper/pass16_numbers.csv`, the supplement ledgers
-`paper/supp-methods_numbers.csv`, `supp-analysis_numbers.csv`, `supp-records_numbers.csv` and `paper/pass17_numbers.csv`, which
-`paper/tools/check_ledger.py` re-reads from those sources. `D` below is the data root
+`paper/supp-methods_numbers.csv`, `supp-analysis_numbers.csv`, `supp-records_numbers.csv`, `paper/pass17_numbers.csv` and the
+later ledgers listed in `LEDGERS` of `paper/tools/check_ledger.py` (up to `paper/pass35_numbers.csv`, then
+`paper/manuscript_numbers.csv`), which `paper/tools/check_ledger.py` re-reads from those sources. `D` below is the data root
 `/home/kendall/experiment_data/wasserstein-critic-deconfounding` on the workstation; it holds the inputs, fits and scores, which are
 not committed (they are large). Paths of the form `$D/code/wt_*` are git worktrees of this repository at the commits named.
 
@@ -12,8 +13,11 @@ not committed (they are large). Paths of the form `$D/code/wt_*` are git worktre
 | result | branch | commit | worktree used |
 |---|---|---|---|
 | fit and scoring code of the sweep and the replication | (tag at 10a1ca5) | 10a1ca5 | `$D/code/wcd_prereg-tier12-v3` |
-| sweep analysis (tables, `paper_numbers.json`) | sweep-paper | 8595a16 | `$D/code/wt_sweep_paper` |
+| sweep analysis (tables, `paper_numbers.json`), run of 2026-11-05 with 447 of 448 baseline fits | sweep-paper | 8595a16 | `$D/code/wt_sweep_paper` |
 | independent check of the sweep placement numbers | sweep-paper | 3280bd4 | same |
+| Scanorama fit with 80 neighbours on atac_large (embedding-only call, 2026-11-11; scored with 10a1ca5) | scanorama-l80-rerun | 65c9beb | `/home/kendall/offload_work/wcd_scanorama_rerun/src` |
+| sweep analysis read by the paper since Pass 35: the run of 2026-11-11 with all 448 baseline fits (analysis code equal to 8595a16's) | sweep-paper | 3280bd4 | `$D/code/wt_sweep_paper` |
+| direct biology check at the first-crossing strengths read by the paper since Pass 35 (run of 2026-11-11, 784 fits) | (checkout) | 8073db6 | `/home/kendall/offload_work/wcd_res5/bio` |
 | replication across training seeds, with the rule's extension step | sweep-replication | a475ea3 (prediction and rule: tag `replication-prediction-v1`, 3a90d0f) | `$D/code/wt_sweep_replication` |
 | direct biology check (run at c4a793f; summary page fixed at 697cc6c) | biology-check | 697cc6c | `$D/code/wt_biology_check` |
 | figures, supplement tables, paper text, PDFs | paper | this commit (Pass 15 commits from 0596835 on; supplement merged and placed in Pass 17) | `$D/code/wcd_paper` |
@@ -36,7 +40,8 @@ not committed (they are large). Paths of the form `$D/code/wt_*` are git worktre
 | fits (workstation) | `scvi-api` conda env (Python 3.11.15, scvi-tools 1.4.2, torch 2.13.0+cu130) | `cluster/envspec/scvi-api.explicit.txt`, `cluster/envspec/local_scvi-api_pip_freeze.txt` |
 | scoring (scIB, kBET in R) | `wcd-kbet` conda env, R libraries in `$D/Rlib_kbet` | `cluster/envspec/wcd-kbet.explicit.txt`, `cluster/envspec/local_wcd-kbet_pip_freeze.txt` |
 | fits and scoring on JHPCE | `/users/kreid/envs/wcd-fit`, scorer checkout `scorer_10a1ca5` | `cluster/envspec/fit-pip.txt`, `cluster/envspec/score-pip.txt` |
-| sweep analysis and its check | `scvi-api` | `experiments/sweep_checks/environment_scvi-api.yml` (sweep-paper); `$D/sweep_analysis_final_20261105/ENVIRONMENT_scvi-api.yml` |
+| sweep analysis and its check | `scvi-api` | `experiments/sweep_checks/environment_scvi-api.yml` (sweep-paper); `$D/sweep_analysis_final_20261105/ENVIRONMENT_scvi-api.yml` (the run of 2026-11-11 used the same environment, its RUN_RECORD.md) |
+| Scanorama fit of 2026-11-11 and its scoring | `wcd-kbet` (scanorama 1.7.4, scanpy 1.11.5, scib 1.1.7) | versions in `$D/scanorama_l80_rerun_20261112/RUN_RECORD.md` |
 | replication agreement test | `~/wcd_agreement_env` (conda -p, Python 3.11) | `experiments/sweep_replication/agreement_result/environment_agreement.txt` (sweep-replication) |
 | biology check | `scvi-api` | `experiments/biology_check/environment_scvi-api.txt` (biology-check) |
 | figures, supplement tables, paper tools, tests | `/home/kendall/.claude-science/conda/envs/python` (Python 3.11.15, pandas 2.3.3, numpy 2.4.6, matplotlib 3.11.0, scipy 1.17.1, pytest 9.1.1) | `paper/ENVIRONMENT_paper_tools.explicit.txt`; versions also in `paper/figure_scripts/ENVIRONMENT.txt`, `ENVIRONMENT_supp.txt` |
@@ -67,7 +72,25 @@ PYTHON=/home/kendall/.claude-science/conda/envs/scvi-api/bin/python NUMBA_CACHE_
   bash scripts/run_sweep_analysis.sh $D/sweep_analysis_final_20261105 --baseline-dirs $D/jhpce_tier12/fillers_x1_x13 $D/sweep_baselines
 ```
 (`--require-baselines` was not passed: one baseline row, Scanorama at 80 neighbours on atac_large, could not be fitted; RUN_RECORD.md
-explains.) Output and checksums: `$D/sweep_analysis_final_20261105/MANIFEST.sha256`.
+explains.) Output and checksums: `$D/sweep_analysis_final_20261105/MANIFEST.sha256`. Older ledger rows and `pass9_fill.py` read this
+folder, so it stays as it is.
+
+The paper reads, since Pass 35, the same analysis repeated with that fit added (sweep-paper 3280bd4, whose `scripts` and `src` equal
+8595a16's), as recorded in `$D/sweep_analysis_final_20261112/RUN_RECORD.md`:
+```
+PYTHON=/home/kendall/.claude-science/conda/envs/scvi-api/bin/python NUMBA_CACHE_DIR=/tmp/wcd-numba-cache \
+  bash scripts/run_sweep_analysis.sh $D/sweep_analysis_final_20261112 --baseline-dirs $D/jhpce_tier12/fillers_x1_x13 $D/sweep_baselines \
+  $D/scanorama_l80_rerun_20261112/new_fit --jobs 6 --require-baselines
+```
+Output and checksums: `$D/sweep_analysis_final_20261112/MANIFEST.sha256`.
+
+### 5.2b Scanorama with 80 neighbours on atac_large (scanorama-l80-rerun 65c9beb; scorer 10a1ca5)
+The first attempt stopped in Scanorama 1.7.4's gene-expression correction step (`correct_scanpy`), which overflowed 32-bit indices
+and does not feed the embedding. The option `--scanorama-embedding-only` of `scripts/run_cpu_baselines.py` at 65c9beb calls
+`scanorama.integrate_scanpy` instead (off by default). `experiments/scanorama_l80_rerun/run_rerun.sh` (same commit) first refits two
+saved Scanorama embeddings with that call (atac_small with 80 neighbours, atac_large with 2; both equal bit for bit), then fits and
+scores the missing row; every command line, environment, input checksum and check is in
+`$D/scanorama_l80_rerun_20261112/RUN_RECORD.md` (new latent sha256 5d27840485d5...).
 
 ### 5.3 Independent check of the sweep placement numbers (sweep-paper 3280bd4)
 ```
@@ -104,12 +127,22 @@ $PY experiments/biology_check/make_summary.py $OUT/run $OUT/run/summary.md
 ```
 Committed copy of the outputs with checksums: `docs/biology_check/` (`MANIFEST.sha256`).
 
+The paper reads the check at the first-crossing strengths (code 8073db6; run of 2026-11-09 in `$D/biology_check_20261109_first_crossing/run`,
+783 fits), repeated on 2026-11-11 with the Scanorama fit added (784 fits; `$D/biology_check_20261112_scanorama_l80/RUN_RECORD.md`):
+```
+NUMBA_CACHE_DIR=/tmp/wcd-numba-cache $PY scripts/biology_check.py --inputs $D/sweep_analysis_final_20261112/inputs \
+    --prepped-dir $D/prepped_scib --out-dir $D/biology_check_20261112_scanorama_l80/run --jobs 6 \
+    --strengths <paper repository>/paper/figure_data/first_crossing_strength.csv
+$PY experiments/biology_check/make_summary.py $D/biology_check_20261112_scanorama_l80/run $D/biology_check_20261112_scanorama_l80/run/summary.md
+```
+
 ### 5.6 Figures, supplement tables and paper text (branch paper; Python of the paper-tools environment)
 ```
 python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of fig3.png, manuscript Figure 4 since Pass 34, Figure S8 and Table S8)
 python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
 bash paper/figure_scripts/make_figures.sh          # fig1.png-fig4.png from paper/figure_data (checks its MANIFEST.sha256 first; file names keep the Pass 27 numbering)
+python paper/figure_scripts/copy_sweep_tables.py  # Pass 35: copies of the sweep analysis and biology check tables from $D, checked against their runs' MANIFEST.sha256 (step 1 of the next line)
 bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, figS1.png-figS9.png, Tables S6-S7 and S15 (figS7-figS9 read paper/figure_data only)
 # Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
 # Figure 2, finding b* = figS9.png (figS9.py, which since Pass 34 also draws b0, b_common and b* halfway; test paper/tools/test_figS9.py);
@@ -174,6 +207,14 @@ by the checksum files named above.
   change log, section Repository); the history was deliberately not rewritten, so the commit IDs cited here stay valid.
 - Until Pass 18, `paper/pass16_numbers.csv` was not committed (`*.csv` is git-ignored), so `check_ledger.py` failed on a fresh
   clone; it is committed now.
+- The fit code of the Scanorama fit of 2026-11-11 (65c9beb, branch scanorama-l80-rerun) is not in this branch's history; its clone
+  is `/home/kendall/offload_work/wcd_scanorama_rerun/src` (5.2b).
+- `python paper/tools/make_supp_supp-records.py --check` exits 1 ("no generated block 'timeline'") since the supplement rewrite of
+  79e769d removed the generated tables from Supplementary Notes 10 and 11 at the first author's request; its `collect` step still
+  writes `paper/supp/supp-records_facts.json`, which ledger rows read (Pass 35 change log).
+- `sha256sum -c paper/MANIFEST.sha256` fails on 35 lines last regenerated in Pass 22 (2026-11-06) or for Res-5 (2026-11-09), for
+  files changed since (the outlines, most notes and some tables and figures); Pass 35 rewrote only the lines of the files it
+  changed and added lines for the changed files that had none (Pass 35 change log, section 6).
 
 ## 8. Checks of Pass 17 (2026-11-06)
 
@@ -247,3 +288,29 @@ check_tests: OK (every changed --src line and branch is tested; no redundant new
 Both documents and both outline PDFs were built again with tectonic from the saved source zips in empty folders; the changed
 pages were viewed (main.pdf pages 10 and 14; supplement.pdf pages 7, 8 and 19; tracked outline pages 14 and 37).
 Results after Pass 32 (`paper/pass32_changelog.md`; shorter text, same content): main text 5,358 -> 5,155 words, abstract 330 -> 329, supplement prose 6,252 -> 6,173; the commands above were re-run and their last lines are in the change log.
+
+## 15. Pass 35 (2026-11-12): the Scanorama fit with 80 neighbours on ATAC large
+
+The paper now reads the sweep analysis `$D/sweep_analysis_final_20261112` and the biology check
+`$D/biology_check_20261112_scanorama_l80/run` (5.2, 5.2b, 5.5). Change log: `paper/pass35_changelog.md`. Commands of this pass, from
+the repository root with the paper-tools Python (in this order):
+```
+python paper/figure_scripts/copy_sweep_tables.py                    # copies in paper/figure_data, lines of figure_data/MANIFEST.sha256
+python paper/tools/first_crossing_strength.py                       # byte-identical
+python paper/tools/label_transfer_first_crossing.py                 # byte-identical
+python paper/figure_scripts/prep_supp_figure_data.py                # sensitivity_ranks.csv identical; metric_scores.csv 3,481 rows
+python paper/tools/biology_check_table.py                           # res5_biology.json, res5_biology_all_settings.json
+python paper/tools/pareto_frontier.py; python paper/tools/res3_curve_numbers.py; python paper/tools/res2_seed_noise.py
+python paper/tools/res5_label_transfer.py; python paper/tools/collapse_common_range.py   # all byte-identical
+python paper/tools/make_supp_supp-methods.py --collect && python paper/tools/make_supp_supp-methods.py   # Tables S1 (same), S2, S4, S5
+python paper/tools/make_supp_supp-records.py collect                # supp-records_facts.json
+python paper/tools/make_supp_tables.py --check-table4               # Tables S6, S7, S15 after Table S14 was edited by hand; prints reproduced
+python paper/figure_scripts/fig4.py                                 # main Figure 5; figS1, figS4 and figS5 were redrawn too, with identical PNGs
+python paper/tools/make_manuscript_ledger.py; python paper/tools/check_ledger.py
+python -m pytest -q -p no:cacheprovider paper/tools
+python scripts/check_tests.py --base 6c18b74 --src paper/tools -- paper/tools
+python paper/manuscript/check_conversion.py; python paper/manuscript/build.py
+```
+Not rerun in Pass 35 (scvi-api environment, penalty-only data the new fit cannot change; the lead reruns them and compares
+hashes): `$SCVI_PY paper/figure_scripts/prep_label_transfer_types.py --jobs 8` (expected `label_transfer_types.csv` sha256
+c6384156009d...). Results are in the change log.
