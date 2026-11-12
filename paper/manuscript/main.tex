@@ -114,7 +114,7 @@ The penalties without an adversary network compare $\hat P_k$ directly with $\ha
 \end{split}
 \label{eq:mmdhat}
 \end{equation}
-where $K_{\mathcal{B}}$ holds the batches that share the minibatch with other batches, $n_k=|\mathcal{B}_k|$, $n_{-k}=|\mathcal{B}_{-k}|$ and $\kappa$ is a fixed average of Gaussian kernels of five widths. The Sinkhorn divergence takes the same average over $K_{\mathcal{B}}$ of
+where $K_{\mathcal{B}}$ holds the batches that share the minibatch with other batches, $n_k=|\mathcal{B}_k|$, $n_{-k}=|\mathcal{B}_{-k}|$ and $\kappa$ is a fixed average of Gaussian kernels of several widths. The Sinkhorn divergence takes the same average over $K_{\mathcal{B}}$ of
 \begin{equation}
 S_\epsilon(\hat P_k,\hat P_{-k})=\mathrm{OT}_\epsilon(\hat P_k,\hat P_{-k})-\tfrac12\mathrm{OT}_\epsilon(\hat P_k,\hat P_k)-\tfrac12\mathrm{OT}_\epsilon(\hat P_{-k},\hat P_{-k}),
 \label{eq:sd}

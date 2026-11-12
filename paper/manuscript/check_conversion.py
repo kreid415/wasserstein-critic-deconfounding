@@ -6,7 +6,7 @@ Usage, from the repository root:  python paper/manuscript/check_conversion.py
    prints every distinct value that is new in main.tex or missing from it, with the paragraphs where it occurs.
 2. Table S10: paper/supp/tableS10.tex equals the Table S10 float of outline_clean.tex.
 3. Forbidden strings in main.tex and supplement.tex, comments included.
-4. Structure of main.tex: first mentions of the main figures (Figure 1 to Figure 4, in order), no list environments, no page
+4. Structure of main.tex: first mentions of the main figures (Figure 1 to Figure 5, in order), no list environments, no page
    breaks, keywords, Declarations headings, placeholders.
 5. Citations: the keys cited in main.tex are a subset of the outline's main-text keys and of paper/refs.bib; the only outline key
    that may be missing from main.tex is clopper1934use (cited only for the collapse rate, which the main text no longer reports).
@@ -127,7 +127,7 @@ def check_structure(fails):
         item = f"{m.group(1)} {m.group(2)}"
         if item not in first:
             first.append(item)
-    if first != ["Figure 1", "Figure 2", "Figure 3", "Figure 4"]:
+    if first != ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5"]:
         fails.append(f"first mentions of main figures and tables in the body: {first}")
     for pat in (r"\\begin\{(itemize|enumerate)\}", r"\\(clearpage|newpage|pagebreak)\b"):
         if re.search(pat, src):
