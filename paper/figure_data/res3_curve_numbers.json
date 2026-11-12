@@ -18,5 +18,10 @@
  "n_penalties": 6,
  "n_bstar_readings": 66,
  "n_bstar_within_002_of_plain": 54,
- "median_bstar_minus_plain": -0.003
+ "median_bstar_minus_plain": -0.003,
+ "atac_small_cond1_loss_min": 0.034,
+ "atac_small_cond1_loss_max": 0.08,
+ "atac_small_cond1_n_below_plain": 6,
+ "n_differences_004_or_more": 4,
+ "n_differences_004_or_more_atac_small": 4
 }
