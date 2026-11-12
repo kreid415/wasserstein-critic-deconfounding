@@ -30,6 +30,8 @@ Numerals: `check_conversion.NUM` on its `printed()` text, pointer numbers ("Supp
 | Part | Words before | Words after | Numerals before | Numerals after |
 |---|---|---|---|---|
 | Abstract | 325 | 326 | 20 | 11 |
+
+The abstract row is the draft before the independent fact review; after the review fixes the abstract had 348 words (commit `3e076f9`).
 | Background | 922 | 1,001 | 3 | 1 |
 | Methods (with the 99-word paragraph on language models) | 1,823 | 1,887 | 67 | 42 |
 | Results | 1,418 | 1,220 | 139 | 51 |
@@ -38,7 +40,7 @@ Numerals: `check_conversion.NUM` on its `printed()` text, pointer numbers ("Supp
 | Background to Conclusions | 5,233 | 5,132 | 234 | 106 |
 | Main-figure legends | 305 | 316 | 7 | 7 |
 
-Abstract by `abstract_words.py --tex`: 326 (limit 350). Display equations in the Methods: 5 (training loss, discriminator fool
+Abstract by `abstract_words.py --tex`: 326 before the independent fact review, 348 after its fixes (limit 350). Display equations in the Methods: 5 (training loss, discriminator fool
 loss, Kantorovich--Rubinstein form of W1, MMD penalty, matched level $b^*$). Sentences (scratch splitter at . ? ! before a
 letter, figures and equations removed): 210, mean 23.9 words, 3 under 9 words. The base text, measured with a second scratch
 splitter that does not split before a lower-case word, had a mean of 21.4, so the narrative sentences are somewhat longer on
@@ -92,7 +94,7 @@ displaced file) and 91 (a collapse count).
 | `python paper/tools/make_manuscript_ledger.py` | `paper/manuscript_numbers.csv: 285 superseding rows (47 re-anchored, 218 not printed as a whole token or not distinctive, 20 printed more than once, no clear match, 0 spot kept by another meaning); 23 dependency copies` |
 | `python paper/tools/check_ledger.py` | `ledger check: OK` |
 | `python paper/manuscript/check_conversion.py` | `conversion checks: OK (0 problems)` (new numbers: none) |
-| `python paper/tools/abstract_words.py --tex paper/manuscript/main.tex` | `abstract words (final text, markup and placeholders removed): 326; hyphen-split count 334; ...; limit 350` |
+| `python paper/tools/abstract_words.py --tex paper/manuscript/main.tex` | `abstract words (final text, markup and placeholders removed): 326; hyphen-split count 334; ...; limit 350` (before the independent fact review; 348 after the review fixes) |
 | `python -m pytest -q paper/tools` | `142 passed` |
 | `python paper/manuscript/build.py` | `build: OK (0 problems, 8 notes)`; main.pdf 30 pages, 4 of 4 images |
 
@@ -106,7 +108,7 @@ three BibTeX "empty pages" warnings) are as before.
 
 - Background 1,001 words and Methods 1,887 words (the Methods figure includes the 99-word paragraph on language models), each at
   or slightly above the upper end of the suggested range (800 to 1,000 and 1,400 to 1,800).
-- Abstract 326 words, under the limit of 350 but above the aim of about 250. This count, like the 326 in the table and check lines above, is that of the draft before the independent fact review; the review fixes added scope text, and the abstract at the end of Pass 33 (commit `3e076f9`) had 348 words. Pass 34 rewrote the abstract (289 words).
+- Abstract 348 words at the end of Pass 33 (326 in the draft before the independent fact review), 2 under the limit of 350 and above the aim of about 250. This count, like the 326 in the table and check lines above, is that of the draft before the independent fact review; the review fixes added scope text, and the abstract at the end of Pass 33 (commit `3e076f9`) had 348 words. Pass 34 rewrote the abstract (289 words).
 - The four build notes above.
 
 ## Changes by the lead to the adopted draft
