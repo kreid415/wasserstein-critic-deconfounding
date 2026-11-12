@@ -155,7 +155,7 @@ SA7_34,paper/supp/note7.tex::Each penalty has its 10 to 12 fitted strengths,10,p
 SA7_35,paper/supp/note7.tex::Each penalty has its 10 to 12 fitted strengths,12,paper/figure_data/best_of_k.csv,where=family in discriminator|reference|pooled|barycenter|mmd|sinkhorn ; agg=max ; col=n_configs,d,,
 SA7_36,"paper/supp/note7.tex::Harmony, Scanorama and sysVI six settings each",six,paper/figure_data/best_of_k.csv,where=family in harmony|sysvi ; agg=min ; col=n_configs,d,,
 SA7_37,paper/supp/note7.tex::(Scanorama five on the large,five,paper/figure_data/best_of_k.csv,where=family==scanorama&task==atac_large ; agg=max ; col=n_configs,d,,
-SA7_38,paper/supp/note7.tex::its 80-neighbour setting could not be fitted,80,paper/figure_data/README.md,re=Scanorama on atac_large at strength (80) could not be fitted,,,
+SA7_38,paper/supp/note7.tex::its 80-neighbour setting could not be fitted,80,paper/figure_data/before_scanorama_l80/README.md,re=Scanorama on atac_large at strength (80) could not be fitted,,,
 SA7_39,paper/supp/note7.tex::but comparisons stop at $k=6$,6,paper/figure_data/best_of_k.csv,where=family==harmony ; agg=max ; col=k,d,,
 SA7_40,paper/supp/note7.tex::The mean over the six real tasks,six,git:8595a16:docs/ANALYSIS_SPEC.md,"re=Real tasks: pancreas, lung, immune, immune_hum_mou, atac_small, atac_large",present,,
 SA9_01,paper/supp/note9.tex::with its three sweep seeds (100--102),three,paper/figure_data/label_transfer.csv,where=arm==mmd ; agg=max ; col=n_runs,d,,
