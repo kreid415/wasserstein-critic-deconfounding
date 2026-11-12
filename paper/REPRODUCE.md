@@ -106,16 +106,20 @@ Committed copy of the outputs with checksums: `docs/biology_check/` (`MANIFEST.s
 
 ### 5.6 Figures, supplement tables and paper text (branch paper; Python of the paper-tools environment)
 ```
-python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of Figure 3, Figure S8 and Table S8)
+python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of fig3.png, manuscript Figure 4 since Pass 34, Figure S8 and Table S8)
 python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
-bash paper/figure_scripts/make_figures.sh          # Figures 1-4 from paper/figure_data (checks its MANIFEST.sha256 first; Pass 27 numbering)
-bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, Figures S1-S9, Tables S6-S7 and S15 (S7-S9 read paper/figure_data only)
+bash paper/figure_scripts/make_figures.sh          # fig1.png-fig4.png from paper/figure_data (checks its MANIFEST.sha256 first; file names keep the Pass 27 numbering)
+bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, figS1.png-figS9.png, Tables S6-S7 and S15 (figS7-figS9 read paper/figure_data only)
+# Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
+# Figure 2, finding b* = figS9.png (figS9.py, which since Pass 34 also draws b0, b_common and b* halfway; test paper/tools/test_figS9.py);
+# Figure 3 = figS7.png (figS7.py); Figure 4 = fig3.png (fig3.py); Figure 5 = fig4.png (fig4.py);
+# Supplementary Figures S1-S6 and S8 = figS1.png-figS6.png and figS8.png; Supplementary Figure S7 = fig2.png (fig2.py, the ranking figure); no S9.
 python paper/tools/pass24_edits.py                # Pass 24 text edits, run on the 24f2665 text; then accept_changes.py and check_ledger.py
 python paper/tools/make_replication.py --check     # Table S9 and replication_numbers.json from sweep-replication a475ea3
 python paper/tools/replication_mean_ranks.py      # Pass 23: new-seed mean ranks from Table S9 (Supplementary Note 13)
 python paper/tools/res2_seed_noise.py             # Pass 23: Res-2 seed-noise counts
-python paper/tools/res3_curve_numbers.py          # Pass 23: Res-3 curve numbers
+python paper/tools/res3_curve_numbers.py          # Pass 23: Res-3 curve numbers; Pass 34 adds biology at b* against plain scVI's (n_bstar_readings, n_bstar_within_002_of_plain, median_bstar_minus_plain)
 python paper/tools/res5_label_transfer.py         # Pass 23: Res-5 label transfer per task against plain scVI
 python paper/tools/make_supp_tables.py --check-table4
 python paper/tools/make_supp_supp-analysis.py                         # Table S8 (hypervolume, uncapped hypervolume, non-dominated share; no collapse columns since Pass 33) and the label-transfer table of Supplementary Note 9
