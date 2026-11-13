@@ -622,3 +622,7 @@ The first author's note on the Results subsection "Downstream biology changes li
 - Supplementary Figure S3 keeps only its per-cell-type panel (its macro-F1 panels are Figure 5a, rule SI-115); legend rewritten.
 - `check_conversion.py` expects Figures 1 to 6; rule SI-131 has a dated note with the new figure list.
 - Checks: `ledger check: OK`; `conversion checks: OK (0 problems)`; `148 passed`; `check_tests: OK`; `build: OK (0 problems, 10 notes)`, main.pdf 6 of 6 images. Detail, with the renumbering list: `paper/pass37_changelog.md`.
+
+## Pass 38 (2026-11-13): figures at the top of their subsections; title in title case
+
+Each main figure now sits directly under the heading of its subsection (blocks and prose unchanged); title and running title in title case (main text, supplement title page, reviewer response). Rules: SI-125 dated note, new SI-132. Detail in `paper/pass38_changelog.md`.

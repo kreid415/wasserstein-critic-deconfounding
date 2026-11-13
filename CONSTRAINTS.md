@@ -606,6 +606,7 @@
 - added: 2026-11-11
 - keywords: figures inline, float, [H], figure placement
 - files: paper/manuscript/main.tex
+- note (2026-11-13): placement changed by the first author: each main figure now sits at the top of the subsection that first cites it, directly under the subsection heading ([H]); "move the figures to the top of each section" (user, 2026-11-13).
 
 ## SI-126 · active · writing
 - rule: The abstract's Background part opens with the task of batch correction (what batches are and what correction must achieve) before it names scVI or the penalties. The abstract's Results part states findings in words: one clause on what was compared, then the findings, with few numbers; it does not describe methods or list results in depth.
@@ -649,3 +650,10 @@
 - keywords: Figure 2, methods figure, b star, matched level, figure numbering, figS9
 - files: paper/manuscript/main.tex, paper/figure_scripts/figS9.py, paper/supp/figures.tex
 - updated: 2026-11-12 · Pass 37 (lead's decision, first author's note "this needs a figure" on the Results subsection on downstream biology): main figures are now 1 model (fig1.png), 2 finding b* (figS9.png), 3 biology at b* and at the strongest setting (figS7.png), 4 Pareto frontiers (fig3.png), 5 downstream biology (fig_downstream.png, fig_downstream.py), 6 placement (fig4.png). Supplementary Figure S3 keeps only its per-cell-type panel; its former macro-F1 panels are Figure 5a.
+
+## SI-132 · active · format
+- rule: The title and the running title are in title case: every word starts with a capital letter except short articles, conjunctions and prepositions inside the title ("for"); both parts of a hyphenated word are capitalised ("Single-Cell"). Title: "Benchmarking Alignment Penalties for Single-Cell Batch Correction"; running title: "Alignment Penalties for Single-Cell Batch Correction". The same title is used on the supplement title page and in revision/reviewer_response.md.
+- source: "This should have capitals for every start of a new work" (user, annotation on the title of the PDF, 2026-11-13)
+- added: 2026-11-13
+- keywords: title, title case, capitals, running title
+- files: paper/manuscript/main.tex, paper/manuscript/supplement.tex, revision/reviewer_response.md

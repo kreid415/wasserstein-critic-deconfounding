@@ -3,7 +3,7 @@
 **Earlier submission:** *Topology Matters: The Trade-off Between Wasserstein Critics and Discriminators for Single-Cell Data
 Integration*, *Bioinformatics*, manuscript BIOINF-2026-1434, decision of 19 July 2026 (rejected; the editor would not consider a
 revised version).
-**This submission:** *Benchmarking alignment penalties for single-cell batch correction*, *BMC Bioinformatics*, Research article.
+**This submission:** *Benchmarking Alignment Penalties for Single-Cell Batch Correction*, *BMC Bioinformatics*, Research article.
 
 Rewritten on 2026-11-05 (Pass 9) against `paper/outline.tex` on branch `paper`; it replaces the response of 2026-07-22, which
 described experiments of an earlier design that are not in this paper. Section names below are those of the outline (Methods
