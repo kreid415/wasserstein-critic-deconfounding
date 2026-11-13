@@ -193,7 +193,7 @@ The Pareto frontiers, which give the most biology each penalty kept at each leve
 \begin{figure}[H]
 \centering
 % drawn by fig_downstream.py in the figure scripts folder
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/fig_downstream.png}
+\includegraphics[width=0.9\textwidth]{figures/fig_downstream.png}
 \caption{Downstream biology near matched batch removal, as the difference from plain scVI. \textbf{(a)} Label-transfer macro F1, the F1 score averaged over cell types. \textbf{(b)} Neighbourhood purity. \textbf{(c)} Purity of rare cell types, on the four real tasks that have them. \textbf{(d)} Marker-gene overlap (Jaccard), on the four real RNA tasks. Each penalty is read at the fitted strength next to its first crossing of $b^*$ and compared with plain scVI with the same decoder: batch-conditioned decoder, filled dots; unconditioned decoder, open dots; each dot is a real task. Black ticks, the median over the real tasks compared at $b^*$ in (a), where the low-signal immune pair (black edge) is drawn but left out, and the mean over the real tasks in (b--d), as in Supplementary Table S10. Grey, in (b--d), the standard tools compared with batch-conditioned plain scVI: Harmony, Scanorama and sysVI at their placement setting, uncorrected PCA, and scANVI, which is trained with the cell-type labels. Grey line, no change. F1 per cell type is in Supplementary Figure S3.}
 \label{fig:downstream}
 \end{figure}
