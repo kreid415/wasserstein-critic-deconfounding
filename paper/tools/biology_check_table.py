@@ -71,18 +71,58 @@ def summarize(data=DATA, tool_settings="placement"):
                                recall=float(ion.lt_recall.mean()), plain_recall=float(ion.ref_lt_recall.mean())))
 
 
-def task_rows(data=DATA):
-    """The per-task rows of summary.csv behind the placement reading of Table S10: every method and decoder on the six real
-    tasks, Harmony, Scanorama and sysVI at their placement setting and PCA at lam=0,dim=10 (Figure 5b-d, fig_downstream.py)."""
+def tuned_setting(transfer, method, task):
+    """The setting label of summary.csv at which a tool scores best on a task (best_lam of transfer_strength.csv, 10 dimensions;
+    Pass 40 tuned frame). The tools do not depend on the decoder, so both decoders must give the same best_lam."""
+    if method == "pca":
+        return "lam=0,dim=10"
+    t = transfer[(transfer.family == method) & (transfer.task == task)]
+    assert sorted(t.cond) == [0, 1] and (t.best_lam == t.best_lam.iloc[0]).all(), (method, task, t[["cond", "best_lam"]].values.tolist())
+    return f"lam={t.best_lam.iloc[0]:g},dim=10"
+
+
+# default-size settings shown next to the tuned 10-dimension tools (Pass 40): row name -> (method in summary.csv, setting)
+DEFAULTS = {"harmony_default": ("harmony", "lam=2,dim=50"), "scanorama_default": ("scanorama", "lam=20,dim=100"),
+            "pca50": ("pca", "lam=0,dim=50")}
+LABEL.update({"harmony_default": "Harmony, 50 PCs (default)", "scanorama_default": "Scanorama, 100 dims (default)",
+              "pca50": "PCA, 50 dims"})
+
+
+def task_rows(data=DATA, tool_settings="placement"):
+    """The per-task rows of summary.csv on the six real tasks, every method and decoder. tool_settings="placement": Harmony,
+    Scanorama and sysVI at their placement setting and PCA at lam=0,dim=10 (the reading of Table S10). tool_settings="tuned"
+    (Pass 40, Figure fig_downstream.py): Harmony, Scanorama and sysVI at their best 10-dimension setting on the task, PCA at
+    lam=0,dim=10, scANVI left out, plus the default-size rows of DEFAULTS."""
+    if tool_settings not in ("placement", "tuned"):
+        raise ValueError(f"tool_settings must be 'placement' or 'tuned', not {tool_settings!r}")
+    pick = placement_setting if tool_settings == "placement" else tuned_setting
     summ = pd.read_csv(data / "biology_check_first_crossing/tables/summary.csv")
     transfer = pd.read_csv(data / "transfer_strength.csv")
+    real = summ[summ.task.isin(REAL)]
     out = []
-    for (method, decoder), s in summ[summ.task.isin(REAL)].groupby(["method", "decoder"]):
+    for (method, decoder), s in real.groupby(["method", "decoder"]):
+        if tool_settings == "tuned" and method == "scanvi":
+            continue
         if method in TOOLS:
-            s = s[s.setting == s.task.map(lambda t: placement_setting(transfer, method, t))]
+            s = s[s.setting == s.task.map(lambda t: pick(transfer, method, t))]
         assert sorted(s.task) == sorted(REAL), (method, decoder, sorted(s.task))
         out.append(s)
+    if tool_settings == "tuned":
+        for name, (method, setting) in DEFAULTS.items():
+            s = real[(real.method == method) & (real.setting == setting)].assign(method=name)
+            assert sorted(s.task) == sorted(REAL), (name, sorted(s.task))
+            out.append(s)
     return pd.concat(out, ignore_index=True)
+
+
+def tuned_means(data=DATA):
+    """Mean over the real tasks with a value of each downstream difference, per method and decoder, in the tuned reading
+    (written to figure_data/res5_biology_tuned.json; fig_downstream.py checks its means against it)."""
+    rows = []
+    for (method, decoder), s in task_rows(data, "tuned").groupby(["method", "decoder"], sort=False):
+        rows.append(dict(method=method, decoder=decoder, **{c: float(s[c + "_mean"].dropna().mean()) for c in COLS},
+                         n_tasks={c: int(s[c + "_mean"].notna().sum()) for c in COLS}))
+    return dict(tool_settings="tuned", rows=rows)
 
 
 def signed(x):
@@ -112,3 +152,5 @@ if __name__ == "__main__":  # pragma: no cover  # CLI; summarize and table_lines
     (DATA / "res5_biology.json").write_text(json.dumps(summarize(), indent=1) + "\n")
     # the earlier reading (means over every scored setting), kept for the Pass 24 ledger rows and Supplementary Note 12
     (DATA / "res5_biology_all_settings.json").write_text(json.dumps(summarize(tool_settings="all"), indent=1) + "\n")
+    # Pass 40: tools at their best 10-dimension setting plus the default-size rows (figure fig_downstream.py)
+    (DATA / "res5_biology_tuned.json").write_text(json.dumps(tuned_means(), indent=1) + "\n")

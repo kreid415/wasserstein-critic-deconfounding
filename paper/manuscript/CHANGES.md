@@ -635,3 +635,10 @@ Base `917ea33`. First commit: the first author's draft of main.tex (Background r
 - Main text: the float sits at the top of the last Results subsection, above the placement figure, which is now Figure 7 (label `fig:placement`; its legend now points to Figure 6 for the selection scores); the Figure 6 legend does not cite Figure 7, so that the main figures are first cited in order. Citations added or changed in that subsection: Figure 6a (twice), Figure 6b, Figure 7. No number or other wording changed.
 - Placement: Figure 6 sits under the subsection heading; Figure 7 sits after the subsection's first paragraph, which first cites it, because both figures with their legends do not fit on one page (tested down to 0.75 of the text width) and stacking them left a near half-page gap under the heading.
 - `check_conversion.py` expects Figures 1 to 7; rule SI-131 has a dated note with the new figure list.
+
+
+## Pass 40 (2026-11-16): main figures in the tuned frame
+All seven main figures were redrawn or re-read at the strength tuned on each task, scANVI was dropped, default-size Harmony,
+Scanorama and PCA 50 were added, the b* figure was split (Figure 3 b* dots with seed bars; Figure 4a,b strongest settings),
+Figure 7 gained a median summary panel and Figure 1 is the new schematic. Captions updated; text, abstract and Supplementary
+Tables S7, S10, S14, S15 follow in the next pass. Details and check results: paper/pass40_changelog.md.

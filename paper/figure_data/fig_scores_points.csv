@@ -1,121 +1,139 @@
-decoder,method,task,S,S_minus_plain_scvi
-batch-conditioned decoder,plain scVI,pancreas,0.6850422760997459,0.0
-batch-conditioned decoder,plain scVI,lung,0.6864160081053035,0.0
-batch-conditioned decoder,plain scVI,immune,0.6863210808571076,0.0
-batch-conditioned decoder,plain scVI,atac_small,0.6770557813047201,0.0
-batch-conditioned decoder,plain scVI,atac_large,0.5560660985318953,0.0
-batch-conditioned decoder,plain scVI,immune_hum_mou,0.5952567271874364,0.0
-batch-conditioned decoder,discriminator,pancreas,0.6830837543481971,-0.0019585217515487585
-batch-conditioned decoder,discriminator,lung,0.6903008445072908,0.003884836401987335
-batch-conditioned decoder,discriminator,immune,0.7228583248212671,0.03653724396415947
-batch-conditioned decoder,discriminator,atac_small,0.6644677434997063,-0.01258803780501383
-batch-conditioned decoder,discriminator,atac_large,0.5769413357441321,0.02087523721223683
-batch-conditioned decoder,discriminator,immune_hum_mou,0.5726003101050106,-0.022656417082425828
-batch-conditioned decoder,reference critic,pancreas,0.6917054517224178,0.006663175622671935
-batch-conditioned decoder,reference critic,lung,0.6890911298143285,0.0026751217090250634
-batch-conditioned decoder,reference critic,immune,0.7040031736211164,0.017682092764008783
-batch-conditioned decoder,reference critic,atac_small,0.6659784573909348,-0.011077323913785353
-batch-conditioned decoder,reference critic,atac_large,0.5948451533894827,0.03877905485758748
-batch-conditioned decoder,reference critic,immune_hum_mou,0.574775296419634,-0.0204814307678024
-batch-conditioned decoder,pooled critic,pancreas,0.6965689401937443,0.011526664093998384
-batch-conditioned decoder,pooled critic,lung,0.6942261232241304,0.007810115118826899
-batch-conditioned decoder,pooled critic,immune,0.7254812526469275,0.0391601717898199
-batch-conditioned decoder,pooled critic,atac_small,0.6785798952038814,0.0015241138991612946
-batch-conditioned decoder,pooled critic,atac_large,0.6006574167677494,0.04459131823585416
-batch-conditioned decoder,pooled critic,immune_hum_mou,0.5893223095498776,-0.005934417637558753
-batch-conditioned decoder,barycenter critic,pancreas,0.6865216485580224,0.0014793724582765622
-batch-conditioned decoder,barycenter critic,lung,0.6888257844003745,0.0024097762950709978
-batch-conditioned decoder,barycenter critic,immune,0.6997294806261302,0.013408399769022528
-batch-conditioned decoder,barycenter critic,atac_small,0.6828722127441123,0.005816431439392145
-batch-conditioned decoder,barycenter critic,atac_large,0.5685180734406297,0.012451974908734398
-batch-conditioned decoder,barycenter critic,immune_hum_mou,0.5931474332692526,-0.002109293918183819
-batch-conditioned decoder,MMD,pancreas,0.6997707706121843,0.014728494512438406
-batch-conditioned decoder,MMD,lung,0.6943172130423646,0.007901204937061146
-batch-conditioned decoder,MMD,immune,0.7190196857407138,0.03269860488360621
-batch-conditioned decoder,MMD,atac_small,0.6684652172670971,-0.008590564037623039
-batch-conditioned decoder,MMD,atac_large,0.5977736849881848,0.04170758645628958
-batch-conditioned decoder,MMD,immune_hum_mou,0.591153382527967,-0.004103344659469377
-batch-conditioned decoder,Sinkhorn,pancreas,0.6846233854131037,-0.00041889068664213713
-batch-conditioned decoder,Sinkhorn,lung,0.6939133213809513,0.007497313275647843
-batch-conditioned decoder,Sinkhorn,immune,0.7220736162603621,0.035752535403254515
-batch-conditioned decoder,Sinkhorn,atac_small,0.6792664517934307,0.0022106704887105977
-batch-conditioned decoder,Sinkhorn,atac_large,0.5752846018037016,0.019218503271806298
-batch-conditioned decoder,Sinkhorn,immune_hum_mou,0.5912159566629281,-0.0040407705245082415
-batch-conditioned decoder,scvi-tools adversary,pancreas,0.6882019092391201,0.003159633139374174
-batch-conditioned decoder,scvi-tools adversary,lung,0.6830108509076304,-0.003405157197673092
-batch-conditioned decoder,scvi-tools adversary,immune,0.7075823864825534,0.021261305625445814
-batch-conditioned decoder,scvi-tools adversary,atac_small,0.6727061539102305,-0.00434962739448963
-batch-conditioned decoder,scvi-tools adversary,atac_large,0.5638912210459955,0.00782512251410028
-batch-conditioned decoder,scvi-tools adversary,immune_hum_mou,0.58835126512134,-0.006905462066096435
-batch-conditioned decoder,Harmony,pancreas,0.7056971717001584,0.02065489560041256
-batch-conditioned decoder,Harmony,lung,0.6205211524665784,-0.0658948556387251
-batch-conditioned decoder,Harmony,immune,0.6643563210207368,-0.021964759836370806
-batch-conditioned decoder,Harmony,atac_small,0.5763619545832231,-0.10069382672149696
-batch-conditioned decoder,Harmony,atac_large,0.5518972115600964,-0.004168886971798846
-batch-conditioned decoder,Harmony,immune_hum_mou,0.5198181657132344,-0.07543856147420203
-batch-conditioned decoder,Scanorama,pancreas,0.6000243795356802,-0.08501789656406566
-batch-conditioned decoder,Scanorama,lung,0.6002930788404451,-0.08612292926485832
-batch-conditioned decoder,Scanorama,immune,0.6853318690969843,-0.000989211760123343
-batch-conditioned decoder,Scanorama,atac_small,0.5167036369896304,-0.1603521443150897
-batch-conditioned decoder,Scanorama,atac_large,0.5114411926940439,-0.04462490583785139
-batch-conditioned decoder,Scanorama,immune_hum_mou,0.5239985226129922,-0.0712582045744442
-batch-conditioned decoder,sysVI,pancreas,0.7227394862697689,0.03769721017002303
-batch-conditioned decoder,sysVI,lung,0.6490745391356582,-0.0373414689696453
-batch-conditioned decoder,sysVI,immune,0.6853708748921846,-0.0009502059649230121
-batch-conditioned decoder,sysVI,atac_small,0.5329627046501717,-0.1440930766545484
-batch-conditioned decoder,sysVI,atac_large,0.5112175935829504,-0.04484850494894488
-batch-conditioned decoder,sysVI,immune_hum_mou,0.501064502215187,-0.09419222497224944
-batch-conditioned decoder,scANVI (labels),pancreas,0.6958340490665431,0.01079177296679723
-batch-conditioned decoder,scANVI (labels),lung,0.7400395705530177,0.05362356244771427
-batch-conditioned decoder,scANVI (labels),immune,0.7428905029097981,0.05656942205269044
-batch-conditioned decoder,scANVI (labels),atac_small,0.7481770865363386,0.07112130523161853
-batch-conditioned decoder,scANVI (labels),atac_large,0.655900979433,0.0998348809011047
-batch-conditioned decoder,scANVI (labels),immune_hum_mou,0.6189576980066712,0.023700970819234835
-batch-conditioned decoder,PCA,pancreas,0.5774284702418407,-0.10761380585790514
-batch-conditioned decoder,PCA,lung,0.5853589320752209,-0.10105707603008252
-batch-conditioned decoder,PCA,immune,0.5649095337457586,-0.12141154711134905
-batch-conditioned decoder,PCA,atac_small,0.4903168532322798,-0.1867389280724403
-batch-conditioned decoder,PCA,atac_large,0.5273004315953354,-0.028765666936559908
-batch-conditioned decoder,PCA,immune_hum_mou,0.4779266279693137,-0.11733009921812271
-unconditioned decoder,plain scVI,pancreas,0.5225541028925594,0.0
-unconditioned decoder,plain scVI,lung,0.6099480658598347,0.0
-unconditioned decoder,plain scVI,immune,0.6259236414821556,0.0
-unconditioned decoder,plain scVI,atac_small,0.5747728909468522,0.0
-unconditioned decoder,plain scVI,atac_large,0.5876529138490388,0.0
-unconditioned decoder,plain scVI,immune_hum_mou,0.5468191895257014,0.0
-unconditioned decoder,discriminator,pancreas,0.601417125506261,0.0788630226137016
-unconditioned decoder,discriminator,lung,0.6436452251195217,0.03369715925968697
-unconditioned decoder,discriminator,immune,0.690529614870477,0.06460597338832141
-unconditioned decoder,discriminator,atac_small,0.6389983640229462,0.06422547307609394
-unconditioned decoder,discriminator,atac_large,0.5649946114168299,-0.0226583024322089
-unconditioned decoder,discriminator,immune_hum_mou,0.5666519219138608,0.019832732388159413
-unconditioned decoder,reference critic,pancreas,0.5924841777154751,0.06993007482291569
-unconditioned decoder,reference critic,lung,0.6127531980807664,0.0028051322209317053
-unconditioned decoder,reference critic,immune,0.6525935358831927,0.026669894401037064
-unconditioned decoder,reference critic,atac_small,0.540446667142588,-0.0343262238042642
-unconditioned decoder,reference critic,atac_large,0.5753174995578332,-0.01233541429120566
-unconditioned decoder,reference critic,immune_hum_mou,0.5564375695077995,0.009618379982098135
-unconditioned decoder,pooled critic,pancreas,0.5788770421447706,0.05632293925221121
-unconditioned decoder,pooled critic,lung,0.6435579293541983,0.03360986349436357
-unconditioned decoder,pooled critic,immune,0.6480236722674103,0.022100030785254687
-unconditioned decoder,pooled critic,atac_small,0.5911934858052238,0.01642059485837155
-unconditioned decoder,pooled critic,atac_large,0.5885758089399832,0.0009228950909443423
-unconditioned decoder,pooled critic,immune_hum_mou,0.564380795816192,0.01756160629049064
-unconditioned decoder,barycenter critic,pancreas,0.559601810525273,0.03704770763271359
-unconditioned decoder,barycenter critic,lung,0.6065506006996773,-0.003397465160157487
-unconditioned decoder,barycenter critic,immune,0.6359476031749768,0.01002396169282116
-unconditioned decoder,barycenter critic,atac_small,0.5724141344665403,-0.0023587564803119188
-unconditioned decoder,barycenter critic,atac_large,0.446869378443383,-0.14078353540565586
-unconditioned decoder,barycenter critic,immune_hum_mou,0.5333519487203398,-0.013467240805361658
-unconditioned decoder,MMD,pancreas,0.6003936010747698,0.07783949818221036
-unconditioned decoder,MMD,lung,0.6364425023145686,0.026494436454733816
-unconditioned decoder,MMD,immune,0.6627368382268033,0.03681319674464767
-unconditioned decoder,MMD,atac_small,0.6343076406135505,0.05953474966669825
-unconditioned decoder,MMD,atac_large,0.6085338432999932,0.020880929450954322
-unconditioned decoder,MMD,immune_hum_mou,0.5576045060749765,0.010785316549275059
-unconditioned decoder,Sinkhorn,pancreas,0.5746531936194219,0.052099090726862474
-unconditioned decoder,Sinkhorn,lung,0.620922858360111,0.01097479250027622
-unconditioned decoder,Sinkhorn,immune,0.6545446326445663,0.02862099116241068
-unconditioned decoder,Sinkhorn,atac_small,0.5325206163660561,-0.04225227458079617
-unconditioned decoder,Sinkhorn,atac_large,0.5153314438205666,-0.07232147002847222
-unconditioned decoder,Sinkhorn,immune_hum_mou,0.5312116703890272,-0.015607519136674242
+panel,decoder,method,setting,task,S,S_minus_cond_plain_scvi
+a,batch-conditioned decoder,plain scVI,fixed,pancreas,0.6850422760997459,0.0
+a,batch-conditioned decoder,plain scVI,fixed,lung,0.6864160081053035,0.0
+a,batch-conditioned decoder,plain scVI,fixed,immune,0.6863210808571076,0.0
+a,batch-conditioned decoder,plain scVI,fixed,atac_small,0.6770557813047201,0.0
+a,batch-conditioned decoder,plain scVI,fixed,atac_large,0.5560660985318953,0.0
+a,batch-conditioned decoder,plain scVI,fixed,immune_hum_mou,0.5952567271874364,0.0
+a,batch-conditioned decoder,discriminator,tuned,pancreas,0.7075368593974073,0.022494583297661408
+a,batch-conditioned decoder,discriminator,tuned,lung,0.6903008445072908,0.003884836401987335
+a,batch-conditioned decoder,discriminator,tuned,immune,0.7236624309030155,0.037341350045907884
+a,batch-conditioned decoder,discriminator,tuned,atac_small,0.7034838744676887,0.02642809316296857
+a,batch-conditioned decoder,discriminator,tuned,atac_large,0.5823016646188209,0.026235566086925677
+a,batch-conditioned decoder,discriminator,tuned,immune_hum_mou,0.5948094173948231,-0.00044730979261331516
+a,batch-conditioned decoder,reference critic,tuned,pancreas,0.7002989719319798,0.01525669583223388
+a,batch-conditioned decoder,reference critic,tuned,lung,0.6899665414384438,0.003550533333140371
+a,batch-conditioned decoder,reference critic,tuned,immune,0.7251908453872721,0.03886976453016444
+a,batch-conditioned decoder,reference critic,tuned,atac_small,0.6822529652879291,0.005197183983209008
+a,batch-conditioned decoder,reference critic,tuned,atac_large,0.6063350057274065,0.05026890719551125
+a,batch-conditioned decoder,reference critic,tuned,immune_hum_mou,0.5983484996886904,0.003091772501254031
+a,batch-conditioned decoder,pooled critic,tuned,pancreas,0.709488939545157,0.024446663445411132
+a,batch-conditioned decoder,pooled critic,tuned,lung,0.6942261232241304,0.007810115118826899
+a,batch-conditioned decoder,pooled critic,tuned,immune,0.7254812526469275,0.0391601717898199
+a,batch-conditioned decoder,pooled critic,tuned,atac_small,0.6886206555155483,0.011564874210828191
+a,batch-conditioned decoder,pooled critic,tuned,atac_large,0.6006574167677494,0.04459131823585416
+a,batch-conditioned decoder,pooled critic,tuned,immune_hum_mou,0.597135116644766,0.0018783894573296545
+a,batch-conditioned decoder,barycenter critic,tuned,pancreas,0.6998324584569448,0.014790182357198867
+a,batch-conditioned decoder,barycenter critic,tuned,lung,0.6933714614357337,0.006955453330430239
+a,batch-conditioned decoder,barycenter critic,tuned,immune,0.7214592470381608,0.03513816618105314
+a,batch-conditioned decoder,barycenter critic,tuned,atac_small,0.6828722127441123,0.005816431439392145
+a,batch-conditioned decoder,barycenter critic,tuned,atac_large,0.5908178384371278,0.034751739905232504
+a,batch-conditioned decoder,barycenter critic,tuned,immune_hum_mou,0.5938576020216337,-0.0013991251658026505
+a,batch-conditioned decoder,MMD,tuned,pancreas,0.7023256794520543,0.01728340335230838
+a,batch-conditioned decoder,MMD,tuned,lung,0.6943172130423646,0.007901204937061146
+a,batch-conditioned decoder,MMD,tuned,immune,0.7210888439281103,0.03476776307100271
+a,batch-conditioned decoder,MMD,tuned,atac_small,0.6723820856680841,-0.004673695636635999
+a,batch-conditioned decoder,MMD,tuned,atac_large,0.6078589580217738,0.05179285948987855
+a,batch-conditioned decoder,MMD,tuned,immune_hum_mou,0.6012157442637769,0.0059590170763405
+a,batch-conditioned decoder,Sinkhorn,tuned,pancreas,0.7005657040886741,0.015523427988928251
+a,batch-conditioned decoder,Sinkhorn,tuned,lung,0.6969670274245469,0.010551019319243404
+a,batch-conditioned decoder,Sinkhorn,tuned,immune,0.72354987616409,0.03722879530698231
+a,batch-conditioned decoder,Sinkhorn,tuned,atac_small,0.6828745640670227,0.005818782762302632
+a,batch-conditioned decoder,Sinkhorn,tuned,atac_large,0.5905688669174304,0.03450276838553512
+a,batch-conditioned decoder,Sinkhorn,tuned,immune_hum_mou,0.6015177855210553,0.006261058333618896
+a,batch-conditioned decoder,scvi-tools adversary,fixed,pancreas,0.6882019092391201,0.003159633139374174
+a,batch-conditioned decoder,scvi-tools adversary,fixed,lung,0.6830108509076304,-0.003405157197673092
+a,batch-conditioned decoder,scvi-tools adversary,fixed,immune,0.7075823864825534,0.021261305625445814
+a,batch-conditioned decoder,scvi-tools adversary,fixed,atac_small,0.6727061539102305,-0.00434962739448963
+a,batch-conditioned decoder,scvi-tools adversary,fixed,atac_large,0.5638912210459955,0.00782512251410028
+a,batch-conditioned decoder,scvi-tools adversary,fixed,immune_hum_mou,0.58835126512134,-0.006905462066096435
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,pancreas,0.7098803402117004,0.02483806411195455
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,lung,0.6205211524665784,-0.0658948556387251
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,immune,0.6643563210207368,-0.021964759836370806
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,atac_small,0.5872533813333629,-0.0898023999713572
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,atac_large,0.5583758315601159,0.002309733028220684
+a,batch-conditioned decoder,"Harmony, 10 dims (tuned)",tuned,immune_hum_mou,0.5307375782936814,-0.06451914889375499
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,pancreas,0.7014171304567098,0.016374854356963953
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,lung,0.6670256952817677,-0.01939031282353576
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,immune,0.7018226273373382,0.01550154648023061
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,atac_small,0.6293802692909334,-0.047675512013786725
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,atac_large,0.5791732264998186,0.023107127967923358
+a,batch-conditioned decoder,"Harmony, 50 PCs (default)",fixed,immune_hum_mou,0.5649562448785284,-0.030300482308908028
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,pancreas,0.612634255119617,-0.07240802098012888
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,lung,0.6002930788404451,-0.08612292926485832
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,immune,0.6917340130605044,0.005412932203396781
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,atac_small,0.5376624638731637,-0.13939331743155636
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,atac_large,0.5223344184363207,-0.03373168009557459
+a,batch-conditioned decoder,"Scanorama, 10 dims (tuned)",tuned,immune_hum_mou,0.524597641385836,-0.07065908580160041
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,pancreas,0.6600551156595673,-0.02498716044017857
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,lung,0.631840194662616,-0.05457581344268747
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,immune,0.712569291613919,0.026248210756811385
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,atac_small,0.6207768864207632,-0.056278894883956876
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,atac_large,0.5452123192238637,-0.010853779308031553
+a,batch-conditioned decoder,"Scanorama, 100 dims (default)",fixed,immune_hum_mou,0.564430895220708,-0.03082583196672839
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,pancreas,0.7264423964711384,0.04140012037139251
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,lung,0.6530022115088008,-0.033413796596502676
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,immune,0.7004798936827392,0.014158812825631584
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,atac_small,0.5709847752070426,-0.1060710060976775
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,atac_large,0.5374175986436094,-0.018648499888285874
+a,batch-conditioned decoder,"sysVI, 10 dims (tuned)",tuned,immune_hum_mou,0.5419213931783742,-0.05333533400906221
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,pancreas,0.5774284702418407,-0.10761380585790514
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,lung,0.5853589320752209,-0.10105707603008252
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,immune,0.5649095337457586,-0.12141154711134905
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,atac_small,0.4903168532322798,-0.1867389280724403
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,atac_large,0.5273004315953354,-0.028765666936559908
+a,batch-conditioned decoder,"PCA, 10 dims",fixed,immune_hum_mou,0.4779266279693137,-0.11733009921812271
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,pancreas,0.5764793785251767,-0.10856289757456916
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,lung,0.6047020431675754,-0.08171396493772809
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,immune,0.585745329353907,-0.10057575150320064
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,atac_small,0.5469148120183223,-0.13014096928639785
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,atac_large,0.5733951664828807,0.017329067950985433
+a,batch-conditioned decoder,"PCA, 50 dims",fixed,immune_hum_mou,0.5078674930414446,-0.08738923414599176
+b,batch-conditioned decoder,"plain scVI, with label",fixed,pancreas,0.6850422760997459,0.0
+b,batch-conditioned decoder,"plain scVI, with label",fixed,lung,0.6864160081053035,0.0
+b,batch-conditioned decoder,"plain scVI, with label",fixed,immune,0.6863210808571076,0.0
+b,batch-conditioned decoder,"plain scVI, with label",fixed,atac_small,0.6770557813047201,0.0
+b,batch-conditioned decoder,"plain scVI, with label",fixed,atac_large,0.5560660985318953,0.0
+b,batch-conditioned decoder,"plain scVI, with label",fixed,immune_hum_mou,0.5952567271874364,0.0
+b,unconditioned decoder,"plain scVI, no label",fixed,pancreas,0.5225541028925594,-0.16248817320718645
+b,unconditioned decoder,"plain scVI, no label",fixed,lung,0.6099480658598347,-0.07646794224546871
+b,unconditioned decoder,"plain scVI, no label",fixed,immune,0.6259236414821556,-0.06039743937495201
+b,unconditioned decoder,"plain scVI, no label",fixed,atac_small,0.5747728909468522,-0.10228289035786786
+b,unconditioned decoder,"plain scVI, no label",fixed,atac_large,0.5876529138490388,0.03158681531714358
+b,unconditioned decoder,"plain scVI, no label",fixed,immune_hum_mou,0.5468191895257014,-0.048437537661734975
+b,unconditioned decoder,discriminator,tuned,pancreas,0.654232666214125,-0.03080960988562087
+b,unconditioned decoder,discriminator,tuned,lung,0.6436452251195217,-0.04277078298578174
+b,unconditioned decoder,discriminator,tuned,immune,0.690529614870477,0.004208534013369403
+b,unconditioned decoder,discriminator,tuned,atac_small,0.6389983640229462,-0.03805741728177392
+b,unconditioned decoder,discriminator,tuned,atac_large,0.5935556127989176,0.037489514267022295
+b,unconditioned decoder,discriminator,tuned,immune_hum_mou,0.5751812278874824,-0.020075499299954003
+b,unconditioned decoder,reference critic,tuned,pancreas,0.6499680299582192,-0.035074246141526655
+b,unconditioned decoder,reference critic,tuned,lung,0.6509338730609051,-0.035482135044398344
+b,unconditioned decoder,reference critic,tuned,immune,0.6714692011471892,-0.014851879709918414
+b,unconditioned decoder,reference critic,tuned,atac_small,0.6454772835446644,-0.031578497760055724
+b,unconditioned decoder,reference critic,tuned,atac_large,0.6072882505831099,0.05122215205121461
+b,unconditioned decoder,reference critic,tuned,immune_hum_mou,0.580007301154884,-0.015249426032552416
+b,unconditioned decoder,pooled critic,tuned,pancreas,0.6604261083559159,-0.02461616774383002
+b,unconditioned decoder,pooled critic,tuned,lung,0.6615787682372967,-0.02483723986800679
+b,unconditioned decoder,pooled critic,tuned,immune,0.6738635013832557,-0.012457579473851954
+b,unconditioned decoder,pooled critic,tuned,atac_small,0.6591457665054281,-0.017910014799291996
+b,unconditioned decoder,pooled critic,tuned,atac_large,0.6167641209634561,0.06069802243156086
+b,unconditioned decoder,pooled critic,tuned,immune_hum_mou,0.5694575345349214,-0.025799192652514957
+b,unconditioned decoder,barycenter critic,tuned,pancreas,0.5747952395360175,-0.11024703656372836
+b,unconditioned decoder,barycenter critic,tuned,lung,0.6401200174590885,-0.046295990646214924
+b,unconditioned decoder,barycenter critic,tuned,immune,0.6561191738789107,-0.030201906978196913
+b,unconditioned decoder,barycenter critic,tuned,atac_small,0.650234659642175,-0.026821121662545133
+b,unconditioned decoder,barycenter critic,tuned,atac_large,0.5953113104420501,0.03924521191015484
+b,unconditioned decoder,barycenter critic,tuned,immune_hum_mou,0.551596127482587,-0.04366059970484937
+b,unconditioned decoder,MMD,tuned,pancreas,0.6003936010747698,-0.08464867502497608
+b,unconditioned decoder,MMD,tuned,lung,0.6460381079504446,-0.04037790015485887
+b,unconditioned decoder,MMD,tuned,immune,0.6738094686441519,-0.012511612212955714
+b,unconditioned decoder,MMD,tuned,atac_small,0.6499626849095291,-0.027093096395190974
+b,unconditioned decoder,MMD,tuned,atac_large,0.6115784806843186,0.05551238215242338
+b,unconditioned decoder,MMD,tuned,immune_hum_mou,0.5610818090270353,-0.03417491816040108
+b,unconditioned decoder,Sinkhorn,tuned,pancreas,0.5841442641818063,-0.10089801191793957
+b,unconditioned decoder,Sinkhorn,tuned,lung,0.6448307161806319,-0.04158529192467153
+b,unconditioned decoder,Sinkhorn,tuned,immune,0.6639409877078023,-0.022380093149305336
+b,unconditioned decoder,Sinkhorn,tuned,atac_small,0.6517374255162144,-0.02531835578850572
+b,unconditioned decoder,Sinkhorn,tuned,atac_large,0.5981113663546986,0.04204526782280338
+b,unconditioned decoder,Sinkhorn,tuned,immune_hum_mou,0.5517755622059358,-0.043481164981500564

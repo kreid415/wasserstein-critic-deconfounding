@@ -1,5 +1,5 @@
-"""Test of the Figure 6 script, selection score per method and real task (Pass 39; run from the repository root:
-python -m pytest paper/tools/test_fig_scores.py)."""
+"""Test of the score figure script, selection score per method and real task (Pass 39; tuned frame Pass 40; run from the
+repository root: python -m pytest paper/tools/test_fig_scores.py)."""
 import runpy
 import shutil
 import sys
@@ -12,6 +12,8 @@ import pytest
 PAPER = Path(__file__).resolve().parents[1]
 INPUTS = ["transfer_strength.csv", "single_methods.csv"]
 PEN = ["discriminator", "reference critic", "pooled critic", "barycenter critic", "MMD", "Sinkhorn"]
+KEY = {"discriminator": "discriminator", "reference critic": "reference", "pooled critic": "pooled",
+       "barycenter critic": "barycenter", "MMD": "mmd", "Sinkhorn": "sinkhorn"}
 
 
 def run(tmp_path, monkeypatch, alter=None):
@@ -30,33 +32,40 @@ def run(tmp_path, monkeypatch, alter=None):
     return data
 
 
-def test_fig_scores_points_match_inputs_and_text(tmp_path, monkeypatch):  # test-reason: the points file must be rebuilt byte for byte, equal the input tables cell by cell, and give the counts the Results text states
+def test_fig_scores_points_match_inputs_and_text(tmp_path, monkeypatch):  # test-reason: the points file must be rebuilt byte for byte, equal the tuned scores and the tuned penalties' best strengths read from curves.csv, and give the counts the Results text states
     data = run(tmp_path, monkeypatch)
     assert (data / "fig_scores_points.csv").read_bytes() == (PAPER / "figure_data/fig_scores_points.csv").read_bytes()
     assert all((tmp_path / f"fig_scores.{e}").stat().st_size > 0 for e in ("png", "pdf"))
     p = pd.read_csv(data / "fig_scores_points.csv", float_precision="round_trip")
-    assert p.groupby("decoder").size().to_dict() == {"batch-conditioned decoder": 78, "unconditioned decoder": 42}
+    assert p.groupby("panel").size().to_dict() == {"a": 90, "b": 48}
+    assert not p.method.str.contains("scANVI").any()
     ts = pd.read_csv(PAPER / "figure_data/transfer_strength.csv", float_precision="round_trip")
-    key = {"discriminator": "discriminator", "reference critic": "reference", "pooled critic": "pooled",
-           "barycenter critic": "barycenter", "MMD": "mmd", "Sinkhorn": "sinkhorn"}
+    cv = pd.read_csv(PAPER / "figure_data/curves.csv")
+    cv = cv.assign(S=0.4 * cv.B + 0.6 * cv.C)
     for _, r in p[p.method.isin(PEN)].iterrows():
         c = 1 if r.decoder.startswith("batch") else 0
-        row = ts[(ts.family == key[r.method]) & (ts.task == r.task) & (ts.cond == c)].iloc[0]
-        assert r.S == row.S and r.S_minus_plain_scvi == pytest.approx(row.S_minus_plain_scvi, abs=1e-12)
-    b = p[(p.decoder == "batch-conditioned decoder") & p.method.isin(PEN)]
-    d = b.S_minus_plain_scvi
-    assert (round(d.min(), 3), round(d.max(), 3), round(d.median(), 3), int((d.abs() < 0.02).sum())) == (-0.023, 0.045, 0.006, 26)
-    above = b.groupby("task").S_minus_plain_scvi.apply(lambda x: (x > 0).all())
-    below = b.groupby("task").S_minus_plain_scvi.apply(lambda x: (x < 0).all())
-    assert set(above[above].index) == {"lung", "immune", "atac_large"} and set(below[below].index) == {"immune_hum_mou"}
-    bc = p[p.decoder == "batch-conditioned decoder"]
-    assert [int((bc[bc.method == m].S_minus_plain_scvi > 0).sum()) for m in ("Harmony", "Scanorama", "sysVI")] == [1, 0, 1]
+        row = ts[(ts.family == KEY[r.method]) & (ts.task == r.task) & (ts.cond == c)].iloc[0]
+        g = cv[(cv.task == r.task) & (cv.cond == c) & (cv.arm == KEY[r.method]) & (cv.lam > 0)]
+        assert r.S == row.best_S and r.S == pytest.approx(g.S.max(), abs=1e-12)
+        if c == 1:
+            assert r.S_minus_cond_plain_scvi == pytest.approx(row.best_S_minus_plain_scvi, abs=1e-12)
+    a = p[(p.panel == "a") & p.method.isin(PEN)].S_minus_cond_plain_scvi
+    assert (int((a > 0).sum()), int((a < 0).sum()), round(a.median(), 3)) == (33, 3, 0.015)
+    pa = p[p.panel == "a"]
+    wins = {m: int((pa[pa.method == m].S_minus_cond_plain_scvi > 0).sum()) for m in pa.method.unique() if m not in PEN + ["plain scVI"]}
+    assert wins == {"scvi-tools adversary": 3, "Harmony, 10 dims (tuned)": 2, "Harmony, 50 PCs (default)": 3,
+                    "Scanorama, 10 dims (tuned)": 1, "Scanorama, 100 dims (default)": 1, "sysVI, 10 dims (tuned)": 2,
+                    "PCA, 10 dims": 0, "PCA, 50 dims": 1}
+    b = p[(p.panel == "b") & p.method.isin(PEN)]
+    assert int((b.S_minus_cond_plain_scvi > 0).sum()) == 7
+    ref = p[p.method == "plain scVI, with label"].S_minus_cond_plain_scvi
+    assert (ref == 0).all()
 
 
-def test_fig_scores_stops_on_inconsistent_score(tmp_path, monkeypatch):  # test-reason: a selection score that is not 0.4 x batch + 0.6 x biology must stop the script
+def test_fig_scores_stops_on_inconsistent_score(tmp_path, monkeypatch):  # test-reason: a tuned selection score that is not 0.4 x batch + 0.6 x biology must stop the script
     def alter(data):
         ts = pd.read_csv(data / "transfer_strength.csv")
-        ts.loc[0, "S"] += 1e-6
+        ts.loc[0, "best_S"] += 1e-6
         ts.to_csv(data / "transfer_strength.csv", index=False)
     with pytest.raises(AssertionError):
         run(tmp_path, monkeypatch, alter)

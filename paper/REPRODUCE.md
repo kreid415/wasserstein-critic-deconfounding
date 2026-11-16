@@ -331,3 +331,18 @@ python -m pytest -q -p no:cacheprovider paper/tools
 python scripts/check_tests.py --base 9240c1f --src paper/tools paper/figure_scripts -- paper/tools
 python paper/manuscript/build.py
 ```
+
+
+## 16. Pass 40 (2026-11-16): main figures at the tuned strength
+
+Change log: `paper/pass40_changelog.md`. From the repository root, with the paper-tools Python:
+```
+python paper/tools/biology_check_table.py        # res5_biology.json (unchanged), res5_biology_all_settings.json, res5_biology_tuned.json (new)
+bash paper/figure_scripts/make_figures.sh        # fig1-fig4, figS9 (Figure 2), figS7 (Figure 3), fig_scores, fig_downstream; figures MANIFEST
+python -m pytest -q paper/tools
+python paper/manuscript/check_conversion.py
+python paper/tools/check_ledger.py               # now also reads paper/pass40_numbers.csv
+python paper/manuscript/build.py
+```
+The new points files (fig3_strongest_points.csv, fig4_points.csv, figS7_points.csv) and res5_biology_tuned.json are listed in
+`paper/figure_data/MANIFEST.sha256`.

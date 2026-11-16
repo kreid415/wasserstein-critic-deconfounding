@@ -1,0 +1,357 @@
+{
+ "tool_settings": "tuned",
+ "rows": [
+  {
+   "method": "barycenter",
+   "decoder": "conditioned",
+   "purity_diff": -0.004416691015787417,
+   "rare_purity_diff": -0.0023884225033386245,
+   "rare_lt_recall_diff": 0.0020520639607237,
+   "marker_jaccard": 0.3937721689917278,
+   "marker_jaccard_diff": -0.004766381444166875,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "barycenter",
+   "decoder": "unconditioned",
+   "purity_diff": -0.0016885546032262666,
+   "rare_purity_diff": 0.013742550935109397,
+   "rare_lt_recall_diff": 0.013934000066857875,
+   "marker_jaccard": 0.39232975037908435,
+   "marker_jaccard_diff": 0.001530346830201425,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "discriminator",
+   "decoder": "conditioned",
+   "purity_diff": -0.013391369902451733,
+   "rare_purity_diff": -0.0004344730296411748,
+   "rare_lt_recall_diff": 0.0007520650786014996,
+   "marker_jaccard": 0.39527418167429296,
+   "marker_jaccard_diff": -0.0032643687616017,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "discriminator",
+   "decoder": "unconditioned",
+   "purity_diff": -0.0012097626810744168,
+   "rare_purity_diff": 0.001402322113276375,
+   "rare_lt_recall_diff": 0.006356165090539675,
+   "marker_jaccard": 0.3943209738125135,
+   "marker_jaccard_diff": 0.0035215702636305726,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "harmony",
+   "decoder": "none",
+   "purity_diff": -0.1427295927163136,
+   "rare_purity_diff": -0.16642136097491145,
+   "rare_lt_recall_diff": -0.2209096821985258,
+   "marker_jaccard": 0.3712726294255194,
+   "marker_jaccard_diff": -0.0272659210103754,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "mmd",
+   "decoder": "conditioned",
+   "purity_diff": -0.0038274768159038495,
+   "rare_purity_diff": -0.0005241453366949499,
+   "rare_lt_recall_diff": 0.006984324112045149,
+   "marker_jaccard": 0.3918477402784916,
+   "marker_jaccard_diff": -0.0066908101574029745,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "mmd",
+   "decoder": "unconditioned",
+   "purity_diff": -0.0035840924180081495,
+   "rare_purity_diff": 0.0007479183650802501,
+   "rare_lt_recall_diff": 0.003072230804467924,
+   "marker_jaccard": 0.3936639470724174,
+   "marker_jaccard_diff": 0.0028645435235345003,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "pca",
+   "decoder": "none",
+   "purity_diff": -0.044746462566811106,
+   "rare_purity_diff": -0.11765921035814378,
+   "rare_lt_recall_diff": -0.15310834540727228,
+   "marker_jaccard": 0.3736279586411929,
+   "marker_jaccard_diff": -0.0249105917947018,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "pooled",
+   "decoder": "conditioned",
+   "purity_diff": -0.00473907718033795,
+   "rare_purity_diff": -0.0018496334571985503,
+   "rare_lt_recall_diff": 0.01260573312242165,
+   "marker_jaccard": 0.395548240150304,
+   "marker_jaccard_diff": -0.0029903102855907498,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "pooled",
+   "decoder": "unconditioned",
+   "purity_diff": 0.0006470550297380164,
+   "rare_purity_diff": 0.0099298926690673,
+   "rare_lt_recall_diff": 0.010702592352590651,
+   "marker_jaccard": 0.3898954324442009,
+   "marker_jaccard_diff": -0.0009039711046820748,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "reference",
+   "decoder": "conditioned",
+   "purity_diff": -0.004369923645067316,
+   "rare_purity_diff": -0.0024259213970776253,
+   "rare_lt_recall_diff": 0.004857341672370225,
+   "marker_jaccard": 0.3986612582778611,
+   "marker_jaccard_diff": 0.000122707841966375,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "reference",
+   "decoder": "unconditioned",
+   "purity_diff": -0.0042640227918567,
+   "rare_purity_diff": 0.0023484800199800497,
+   "rare_lt_recall_diff": 0.007743110427831401,
+   "marker_jaccard": 0.3942462899735604,
+   "marker_jaccard_diff": 0.0034468864246774743,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "scanorama",
+   "decoder": "none",
+   "purity_diff": -0.05897172102559947,
+   "rare_purity_diff": -0.08696719511722932,
+   "rare_lt_recall_diff": -0.08986060466281678,
+   "marker_jaccard": 0.3909605672282801,
+   "marker_jaccard_diff": -0.007577983207614525,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "scvi",
+   "decoder": "conditioned",
+   "purity_diff": 0.0,
+   "rare_purity_diff": 0.0,
+   "rare_lt_recall_diff": 0.0,
+   "marker_jaccard": 0.3985385504358947,
+   "marker_jaccard_diff": 0.0,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "scvi",
+   "decoder": "unconditioned",
+   "purity_diff": 0.0,
+   "rare_purity_diff": 0.0,
+   "rare_lt_recall_diff": 0.0,
+   "marker_jaccard": 0.390799403548883,
+   "marker_jaccard_diff": 0.0,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "scvi_adv",
+   "decoder": "conditioned",
+   "purity_diff": -0.007025782847448651,
+   "rare_purity_diff": -0.0007661911540961502,
+   "rare_lt_recall_diff": 0.013394585866478298,
+   "marker_jaccard": 0.3979625495504582,
+   "marker_jaccard_diff": -0.0005760008854364751,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "sinkhorn",
+   "decoder": "conditioned",
+   "purity_diff": -0.003768194352811517,
+   "rare_purity_diff": 0.004483858500197353,
+   "rare_lt_recall_diff": 0.0104598212368326,
+   "marker_jaccard": 0.39295380258427887,
+   "marker_jaccard_diff": -0.0055847478516157,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "sinkhorn",
+   "decoder": "unconditioned",
+   "purity_diff": 3.8334511376599455e-05,
+   "rare_purity_diff": 0.010473533046820775,
+   "rare_lt_recall_diff": 0.0140276094488427,
+   "marker_jaccard": 0.3950085056774969,
+   "marker_jaccard_diff": 0.004209102128614025,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "sysvi",
+   "decoder": "conditioned",
+   "purity_diff": -0.0439025528662725,
+   "rare_purity_diff": -0.02065304867035372,
+   "rare_lt_recall_diff": -0.04817621436628455,
+   "marker_jaccard": 0.3947510751540414,
+   "marker_jaccard_diff": -0.0037874752818533248,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "harmony_default",
+   "decoder": "none",
+   "purity_diff": -0.07865341482649083,
+   "rare_purity_diff": -0.0701210903306306,
+   "rare_lt_recall_diff": -0.12353851459098177,
+   "marker_jaccard": 0.36491272581294115,
+   "marker_jaccard_diff": -0.03362582462295352,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "scanorama_default",
+   "decoder": "none",
+   "purity_diff": -0.009316326590136936,
+   "rare_purity_diff": 0.018346417910377777,
+   "rare_lt_recall_diff": 0.017297046331522375,
+   "marker_jaccard": 0.3466364957832969,
+   "marker_jaccard_diff": -0.05190205465259773,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  },
+  {
+   "method": "pca50",
+   "decoder": "none",
+   "purity_diff": 0.0033109497999192993,
+   "rare_purity_diff": -0.006951933985472301,
+   "rare_lt_recall_diff": -0.022492387607229027,
+   "marker_jaccard": 0.36818476901269864,
+   "marker_jaccard_diff": -0.030353781423196103,
+   "n_tasks": {
+    "purity_diff": 6,
+    "rare_purity_diff": 4,
+    "rare_lt_recall_diff": 4,
+    "marker_jaccard": 4,
+    "marker_jaccard_diff": 4
+   }
+  }
+ ]
+}

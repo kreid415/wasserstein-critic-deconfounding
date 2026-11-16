@@ -25,7 +25,7 @@ def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch
     for ext in ("png", "pdf"):
         assert (tmp_path / f"figS9.{ext}").stat().st_size > 0
     cv = pd.read_csv(figcommon.DATA / "curves.csv")
-    cv = cv[(cv.task == "atac_small") & (cv.cond == 0) & cv.arm.isin(["discriminator", "reference", "mmd"])].sort_values(["arm", "lam"])
+    cv = cv[(cv.task == "atac_small") & (cv.cond == 1) & cv.arm.isin(["discriminator", "reference", "mmd"])].sort_values(["arm", "lam"])
     bstar = g["bstar"]
     pts = pd.read_csv(data / "figS9_points.csv")
     assert list(pts.columns) == ["arm", "lam", "batch", "biology"]
@@ -50,7 +50,7 @@ def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch
     star = [l for ax in (axt, axb) for l in ax.lines if l.get_marker() == "*"]
     assert len(star) == 2 and all(l.get_xdata()[0] < cv.lam[cv.lam > 0].min() for l in star)   # plain scVI left of the smallest strength
     six = pd.read_csv(figcommon.DATA / "curves.csv")
-    six = six[(six.task == "atac_small") & (six.cond == 0)]
+    six = six[(six.task == "atac_small") & (six.cond == 1)]
     b0, bc = six[six.lam == 0].B.iloc[0], six.groupby("arm").B.max().min()                    # plain scVI's batch score; the highest all six penalties reach
     assert six.arm.nunique() == 6 and abs(bstar - (b0 + (bc - b0) / 2)) < 1e-12
     flat = sorted(l.get_ydata()[0] for l in axt.lines if list(l.get_xdata()) == [0, 1])          # lines across the top axis at b0, b* and b_common
@@ -59,14 +59,15 @@ def test_figS9_draws_and_writes_the_first_crossing_reading(tmp_path, monkeypatch
     np.testing.assert_allclose(arrows, [(b0, bstar), (bstar, bc)], rtol=1e-12)                   # two equal arrows: b* halfway
     labels = {t.get_text().split(":")[0]: t.get_position()[1] for t in axt.texts if not isinstance(t, mpl.text.Annotation)}
     assert sorted(labels) == ["$b^{*}$", "$b_0$", "$b_{\\mathrm{common}}$"]
+    assert sum(1 for l in axt.lines if l.get_alpha() == 0.35) == 1                             # the faint barycenter curve (Pass 40)
     np.testing.assert_allclose([labels["$b_0$"], labels["$b^{*}$"], labels["$b_{\\mathrm{common}}$"]], [b0, bstar, bc], rtol=1e-12)
     assert sum(len(l.get_xdata()) for l in axt.lines if l.get_marker() == "x") == 2             # the later crossings: discriminator and reference critic
     fig = g["fig"]
-    assert 3.6 <= fig.get_figwidth() <= 4.5                                                     # supplement size
+    assert 4.0 <= fig.get_figwidth() <= 5.0                                                     # half-page methods figure (Pass 40: larger text)
     fig.canvas.draw()
     ticks = [t for t in axb.get_xticklabels() if t.get_text()]
     boxes = [t.get_window_extent() for t in ticks]
-    assert [t.get_text() for t in ticks] == ["0", "0.01", "0.1", "1", "10", "100", "1000"] and not any(a.overlaps(b) for a, b in zip(boxes, boxes[1:]))
+    assert [t.get_text() for t in ticks] == ["0", "0.1", "1", "10", "100", "1000"] and not any(a.overlaps(b) for a, b in zip(boxes, boxes[1:]))
     assert min(t.get_fontsize() for t in fig.findobj(mpl.text.Text) if t.get_text().strip() and t.get_visible()) >= 6    # every label at least 6 pt
     for name in ("figS9_points.csv", "figS9_reading.csv"):
         pd.testing.assert_frame_equal(pd.read_csv(data / name), pd.read_csv(figcommon.DATA / name))   # committed copies are what the script writes

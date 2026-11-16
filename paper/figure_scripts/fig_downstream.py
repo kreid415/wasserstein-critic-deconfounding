@@ -1,12 +1,13 @@
-"""Figure 5 (Pass 37): downstream biology near matched batch removal, as differences from plain scVI, one panel per measure.
+"""Downstream figure (Pass 37; tools tuned, Pass 40): downstream biology near matched batch removal, as differences from plain scVI, one panel per measure.
 (a) Label-transfer macro F1 minus plain scVI's with the same decoder (figure_data/label_transfer.csv, first-crossing fits), with the
 rule of figS3.py: one dot per real task, black tick = median over the tasks compared at b* (the low-signal immune pair with the
 batch-conditioned decoder is drawn but not in the median). (b-d) Neighbourhood purity, rare-cell-type purity and marker-gene
 Jaccard minus plain scVI's (direct biology check, rows of paper/tools/biology_check_table.task_rows): penalties at their
-first-crossing fits against plain scVI with the same decoder; Harmony, Scanorama and sysVI at their placement setting, PCA with 10
-dimensions and scANVI (grey, right) against batch-conditioned plain scVI; black tick = mean over the real tasks with a value, as in
-Supplementary Table S10 (figure_data/res5_biology.json). Writes every plotted value to figure_data/fig_downstream_points.csv and
-stops if a mean differs from res5_biology.json or a median from the macro-F1 rows of figS3_values.csv (written by figS3.py)."""
+first-crossing fits against plain scVI with the same decoder; in grey on the right, against batch-conditioned plain scVI, the
+scvi-tools adversary, Harmony, Scanorama and sysVI at their best 10-dimension setting on each task, Harmony at 50 PCs and
+Scanorama at 100 dimensions (their defaults) and PCA with 10 and 50 dimensions (Pass 40; scANVI not shown); black tick = mean over
+the real tasks with a value (figure_data/res5_biology_tuned.json, biology_check_table.tuned_means). Writes every plotted value to figure_data/fig_downstream_points.csv and
+stops if a mean differs from res5_biology_tuned.json or a median from the macro-F1 rows of figS3_values.csv (written by figS3.py)."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,8 +19,10 @@ from matplotlib.transforms import blended_transform_factory
 
 apply_style()
 DEC = {1: "conditioned", 0: "unconditioned"}
-TOOLS = ["harmony", "scanorama", "sysvi", "pca", "scanvi"]
-TOOL_LABEL = {"harmony": "Harmony", "scanorama": "Scanorama", "sysvi": "sysVI", "pca": "PCA", "scanvi": "scANVI\n(labels)"}
+TOOLS = ["scvi_adv", "harmony", "harmony_default", "scanorama", "scanorama_default", "sysvi", "pca", "pca50"]
+TOOL_LABEL = {"scvi_adv": "scvi-tools adversary", "harmony": "Harmony, 10, tuned", "harmony_default": "Harmony, 50 PCs",
+              "scanorama": "Scanorama, 10, tuned", "scanorama_default": "Scanorama, 100 dims", "sysvi": "sysVI, tuned",
+              "pca": "PCA, 10 dims", "pca50": "PCA, 50 dims"}
 PANELS = [("a", "label-transfer macro F1", "Label transfer: macro F1 over cell types"),
           ("b", "purity_diff", "Neighbourhood purity"),
           ("c", "rare_purity_diff", "Rare-cell-type purity"),
@@ -48,8 +51,8 @@ for r in rows:
         assert r["value"] == s3.set_index(["arm", "decoder", "task"])["diff"][(r["method"], r["decoder"], r["task"])], r
 
 # ---- panels b-d: per-task values of the direct biology check; means over tasks must be those of Table S10
-bt = bio.task_rows(DATA)
-res5 = {(r["method"], r["decoder"]): r for r in json.loads((DATA / "res5_biology.json").read_text())["rows"]}
+bt = bio.task_rows(DATA, tool_settings="tuned")
+res5 = {(r["method"], r["decoder"]): r for r in json.loads((DATA / "res5_biology_tuned.json").read_text())["rows"]}
 groups = [(a, DEC[c]) for a in ARMS for c in COND_ORDER] + [(m, bt[bt.method == m].decoder.iloc[0]) for m in TOOLS]
 for L, col, _ in PANELS[1:]:
     for m, dec in groups:
@@ -62,10 +65,10 @@ pts.to_csv(DATA / "fig_downstream_points.csv", index=False)
 
 # ---- drawing: x = penalty (batch-conditioned filled, unconditioned open) then, after a gap, the tools in grey
 XP = {(a, dec): i + (-0.19 if dec == "conditioned" else 0.19) for i, a in enumerate(ARMS) for dec in DEC.values()}
-XT = {m: 6.55 + 0.82 * k for k, m in enumerate(TOOLS)}
+XT = {m: 6.6 + 0.8 * k for k, m in enumerate(TOOLS)}
 OFF = dict(zip(REAL_TASKS, np.linspace(-0.11, 0.11, len(REAL_TASKS))))
-fig, axes = plt.subplots(4, 1, figsize=(WIDTH_IN, 6.2), sharex=True,
-                         gridspec_kw=dict(hspace=0.45, left=0.1, right=0.99, top=0.96, bottom=0.08))
+fig, axes = plt.subplots(4, 1, figsize=(WIDTH_IN, 7.0), sharex=True,
+                         gridspec_kw=dict(hspace=0.45, left=0.1, right=0.99, top=0.965, bottom=0.13))
 for ax, (L, col, title) in zip(axes, PANELS):
     ax.axhline(0, color="#bbbbbb", lw=0.6, zorder=1)
     p = pts[pts.panel == L]
@@ -86,7 +89,8 @@ for ax, (L, col, title) in zip(axes, PANELS):
     ax.text(-0.075, 1.04, L, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom", ha="right")
     ax.margins(y=0.08)
 axes[-1].set_xticks(list(range(6)) + list(XT.values()))
-axes[-1].set_xticklabels([ARM_LABEL[a].replace(" critic", "\ncritic") for a in ARMS] + [TOOL_LABEL[m] for m in TOOLS])
+axes[-1].set_xticklabels([ARM_LABEL[a] for a in ARMS] + [TOOL_LABEL[m] for m in TOOLS], fontsize=7, rotation=30, ha="right",
+                         rotation_mode="anchor")
 axes[-1].set_xlim(-0.5, XT[TOOLS[-1]] + 0.45)
 for ax in axes:
     ax.tick_params(axis="x", length=0)

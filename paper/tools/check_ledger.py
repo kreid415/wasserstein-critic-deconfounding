@@ -2,7 +2,7 @@
 
 Usage, from the repository root:  python paper/tools/check_ledger.py [--data-root D] [ledger.csv ...]
 (default ledgers: paper/pass7_numbers.csv, pass9 to pass16, the supplement ledgers supp-methods, supp-analysis and
-supp-records, then pass17 and later passes, then manuscript_numbers.csv for paper/manuscript/main.tex; a later ledger may
+supp-records, then pass17 and later passes, then manuscript_numbers.csv for paper/manuscript/main.tex, then pass40_numbers.csv; a later ledger may
 retire an earlier row with `supersedes`).
 
 Source pointers: a relative path resolves from the repository root; an absolute path must lie under the data root
@@ -34,7 +34,8 @@ LEDGERS = [f"paper/pass{n}_numbers.csv" for n in (7, 9, 10, 11, 12, 13, 14, 15, 
                                                                                   "paper/pass29_numbers.csv", "paper/pass30_numbers.csv",
                                                                                   "paper/pass31_numbers.csv", "paper/pass33_numbers.csv",
                                                                                   "paper/pass34_numbers.csv", "paper/pass35_numbers.csv",
-                                                                                  "paper/pass36_numbers.csv", "paper/manuscript_numbers.csv"]
+                                                                                  "paper/pass36_numbers.csv", "paper/manuscript_numbers.csv",
+                                                                                  "paper/pass40_numbers.csv"]
 WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen".split())}
 TERM = re.compile(r"^(\|?)([\w.]+)\|?\s*(==|!=|<=|>=|<|>| in )\s*(.*)$")
 
