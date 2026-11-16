@@ -7,5 +7,6 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 (cd paper/figure_data && sha256sum -c MANIFEST.sha256)
 for n in 1 2 3 4; do python paper/figure_scripts/fig$n.py; done
+python paper/figure_scripts/fig_scores.py       # Pass 39: Figure 6, selection score per method and real task (reads transfer_strength.csv, single_methods.csv)
 python paper/figure_scripts/fig_downstream.py   # Pass 37: Figure 5, downstream biology (reads figS3_values.csv, written by figS3.py, and checks it)
 (cd paper/figures && sha256sum fig*.png fig*.pdf fig1.svg > MANIFEST.sha256)

@@ -147,7 +147,8 @@ bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and s
 # Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
 # Figure 2, finding b* = figS9.png (figS9.py, which since Pass 34 also draws b0, b_common and b* halfway; test paper/tools/test_figS9.py);
 # Figure 3 = figS7.png (figS7.py); Figure 4 = fig3.png (fig3.py); since Pass 37 Figure 5, downstream biology = fig_downstream.png
-# (fig_downstream.py, after figS3.py, whose figS3_values.csv it checks; test paper/tools/test_fig_downstream.py) and Figure 6 = fig4.png (fig4.py);
+# (fig_downstream.py, after figS3.py, whose figS3_values.csv it checks; test paper/tools/test_fig_downstream.py); since Pass 39 Figure 6, selection scores = fig_scores.png
+# (fig_scores.py; test paper/tools/test_fig_scores.py) and Figure 7 = fig4.png (fig4.py);
 # Supplementary Figures S1-S6 and S8 = figS1.png-figS6.png and figS8.png (S3 only the per-cell-type panel since Pass 37); Supplementary Figure S7 = fig2.png (fig2.py, the ranking figure); no S9.
 python paper/tools/pass24_edits.py                # Pass 24 text edits, run on the 24f2665 text; then accept_changes.py and check_ledger.py
 python paper/tools/make_replication.py --check     # Table S9 and replication_numbers.json from sweep-replication a475ea3

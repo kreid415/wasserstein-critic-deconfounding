@@ -626,3 +626,12 @@ The first author's note on the Results subsection "Downstream biology changes li
 ## Pass 38 (2026-11-13): figures at the top of their subsections; title in title case
 
 Each main figure now sits directly under the heading of its subsection (blocks and prose unchanged); title and running title in title case (main text, supplement title page, reviewer response). Rules: SI-125 dated note, new SI-132. Detail in `paper/pass38_changelog.md`.
+
+## Pass 39 (2026-11-16): first author's rewritten Background; a main figure of the selection scores
+
+Base `917ea33`. First commit: the first author's draft of main.tex (Background rewritten except its last sentence; `\usepackage{todonotes}` added), committed as received. Second commit:
+
+- New Figure 6 (`fig_scores.png`, `paper/figure_scripts/fig_scores.py`): selection score of plain scVI, the six penalties and the standard tools on each real task at the transferred strength or setting (the values of Supplementary Tables S14 and S7), coloured by the difference from plain scVI; (a) batch-conditioned decoder with the tools, (b) unconditioned decoder. Points in `paper/figure_data/fig_scores_points.csv`; test `paper/tools/test_fig_scores.py` (also checks the counts the Results text states).
+- Main text: the float sits at the top of the last Results subsection, above the placement figure, which is now Figure 7 (label `fig:placement`; its legend now points to Figure 6 for the selection scores); the Figure 6 legend does not cite Figure 7, so that the main figures are first cited in order. Citations added or changed in that subsection: Figure 6a (twice), Figure 6b, Figure 7. No number or other wording changed.
+- Placement: Figure 6 sits under the subsection heading; Figure 7 sits after the subsection's first paragraph, which first cites it, because both figures with their legends do not fit on one page (tested down to 0.75 of the text width) and stacking them left a near half-page gap under the heading.
+- `check_conversion.py` expects Figures 1 to 7; rule SI-131 has a dated note with the new figure list.
