@@ -19,7 +19,7 @@ OUT = ROOT / "figures"
 WIDTH_IN = 17.4 / 2.54                              # double-column width used by the mock figures
 
 ARMS = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
-ARM_LABEL = {"discriminator": "discriminator", "reference": "reference critic", "pooled": "pooled critic",
+ARM_LABEL = {"discriminator": "JS discriminator", "reference": "reference critic", "pooled": "pooled critic",
              "barycenter": "barycenter critic", "mmd": "MMD", "sinkhorn": "Sinkhorn"}
 ARM_COLOR = {"discriminator": "#D55E00", "reference": "#0072B2", "pooled": "#56B4E9",
              "barycenter": "#009E73", "mmd": "#CC79A7", "sinkhorn": "#E69F00"}

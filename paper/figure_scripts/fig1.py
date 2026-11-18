@@ -206,6 +206,72 @@ def sketch2(ax, kind, cx, cy):
     ta(ax, (cx + 0.31 + rp[:, 0].min() - gap, cy), (cx + 0.06, cy))
     ax.text(cx, cy + hh + 0.07, "classifier", color=col, **TXT)
 
+
+SX, SY = 1.05, 1.65             # draft: spread each sketch to fill the 1.15 in card body (was about 0.6 in tall)
+MS, MS1, SD = 4.6, 4.8, 0.055   # larger dots and clouds (were 3.6 / 3.8 / 0.045)
+
+def sketch3(ax, kind, cx, cy):
+    col = ARM_COLOR[kind]
+    P = lambda dx, dy: (cx + SX * dx, cy + SY * dy)
+    cloud = lambda dx, dy, c_, seed, **k: pc(ax, *P(dx, dy), c_, seed=seed, ms=k.pop("ms", MS), sd=k.pop("sd", SD), **k)
+    dot = lambda dx, dy, c_: ax.plot(*[[v] for v in P(dx, dy)], "o", ms=MS1, color=c_, mec="white", mew=0.4, zorder=6)
+    if kind == "discriminator":
+        hw, hh = 0.46, 0.40
+        t = np.linspace(-hh, hh, 30); bx = cx + 0.05 * np.sin(np.pi * t / hh)
+        left = np.column_stack([np.r_[cx - hw, bx, cx - hw], np.r_[cy - hh, cy + t, cy + hh]])
+        right = np.column_stack([np.r_[cx + hw, bx, cx + hw], np.r_[cy - hh, cy + t, cy + hh]])
+        ax.add_patch(Polygon(left, closed=True, fc=tint(PURPLE, 0.14), ec="none", zorder=3))
+        ax.add_patch(Polygon(right, closed=True, fc=tint(B_, 0.14), ec="none", zorder=3))
+        ax.plot(bx, cy + t, color=col, lw=1.4, ls=(0, (3, 2)), zorder=5)
+        lp = pc(ax, cx - 0.29, cy, PURPLE, seed=1, sd=0.05, ms=MS); rp = pc(ax, cx + 0.29, cy, B_, seed=2, sd=0.05, ms=MS)
+        gap = 0.045
+        ta(ax, (cx - 0.29 + lp[:, 0].max() + gap, cy), (cx - 0.06, cy))
+        ta(ax, (cx + 0.29 + rp[:, 0].min() - gap, cy), (cx + 0.06, cy))
+        ax.text(cx, cy + hh + 0.08, "classifier", color=col, **TXT)
+    elif kind == "reference":
+        cloud(-0.28, 0.15, PURPLE, 4); cloud(-0.28, -0.15, B_, 5)
+        rx, ry = P(0.27, 0)[0], cy; R = 0.19
+        rng = np.random.default_rng(RNG_SEED + 6)
+        pts = rng.normal(0, SD, size=(7, 2))
+        r = np.hypot(pts[:, 0], pts[:, 1]); lim = R - 0.055
+        pts = pts * np.minimum(1, lim / np.maximum(r, 1e-9))[:, None]
+        ax.plot(rx + pts[:, 0], ry + pts[:, 1], "o", ms=MS, color=O_, mec="white", mew=0.4, ls="none", zorder=6)
+        ax.add_patch(Circle((rx, ry), R, fc="none", ec=col, lw=1.6, zorder=5))
+        ax.text(rx, ry + R + 0.09, "ref", color=col, fontweight="bold", **TXT)
+        ta(ax, P(-0.15, 0.13), (rx - R - 0.02, ry + 0.05)); ta(ax, P(-0.15, -0.13), (rx - R - 0.02, ry - 0.05))
+    elif kind == "pooled":
+        cloud(-0.28, 0, PURPLE, 7)
+        cloud(0.25, 0.11, B_, 8); cloud(0.25, -0.11, O_, 9)
+        ex = P(0.25, 0)[0]
+        ax.add_patch(Ellipse((ex, cy), 0.44, 0.66, fc="none", ec=col, lw=1.5, ls=(0, (2, 1.5)), zorder=5))
+        ax.text(ex, cy + 0.33 + 0.09, "rest", color=col, fontweight="bold", **TXT)
+        ta(ax, P(-0.15, 0), (ex - 0.24, cy))
+    elif kind == "barycenter":
+        cloud(-0.30, 0.15, PURPLE, 10); cloud(-0.30, -0.15, B_, 11); cloud(0.31, 0.06, O_, 12)
+        mx, my = P(0.01, -0.02)
+        for s_, c_ in ((13, PURPLE), (14, B_), (15, O_)):
+            pc(ax, mx, my, c_, n=4, sd=SD, ms=3.6, seed=s_, alpha=0.40, z=4)
+        ax.plot([mx], [my], marker="D", ms=6.5, mfc="white", mec=col, mew=1.7, zorder=8)
+        ax.text(mx, my - 0.26, "average", color=col, fontweight="bold", **TXT)
+        for (dx, dy) in ((-0.19, 0.12), (-0.19, -0.12), (0.20, 0.05)):
+            q = P(dx, dy)
+            ta(ax, q, (mx + (0.09 if dx > 0 else -0.09), my + (q[1] - my) * 0.3))
+    elif kind == "mmd":
+        dpts = [(-0.30, 0.02), (-0.20, -0.12), (-0.12, 0.08), (-0.26, 0.16)]
+        rpts = [(0.08, -0.06), (0.16, 0.10), (0.26, -0.12), (0.32, 0.04)]
+        for i_, (dx, dy) in enumerate(rpts): dot(dx, dy, B_ if i_ % 2 else O_)
+        for (dx, dy) in dpts: dot(dx, dy, PURPLE)
+        for (dx, dy) in (dpts[2], rpts[0]):
+            for r_ in (0.085, 0.16): ax.add_patch(Circle(P(dx, dy), r_, fc=col, ec="none", alpha=0.20, zorder=3))
+    else:
+        dpts = [(-0.30, 0.14), (-0.26, -0.02), (-0.30, -0.16)]
+        rpts = [(0.26, 0.16, B_), (0.30, 0.00, O_), (0.24, -0.15, B_)]
+        for (dx, dy) in dpts: dot(dx, dy, PURPLE)
+        for (dx, dy, c_) in rpts: dot(dx, dy, c_)
+        for (a_, b_) in ((0, 0), (1, 1), (2, 2), (1, 2)):
+            (x1, y1), (x2, y2, _) = dpts[a_], rpts[b_]
+            ta(ax, P(x1 + 0.045, y1), P(x2 - 0.045, y2), color=col, lw=1.2, ms=6.5)
+
 def card_new(ax, kind, x, y, w, h):                     # captions removed (⑧)
     col = ARM_COLOR[kind]; hb = 0.40
     ax.add_patch(FancyBboxPatch((x + 0.02, y - 0.025), w, h, boxstyle="round,pad=0,rounding_size=0.07", fc="black", ec="none", alpha=0.07, zorder=1))
@@ -213,7 +279,7 @@ def card_new(ax, kind, x, y, w, h):                     # captions removed (⑧)
     ax.add_patch(FancyBboxPatch((x, y + h - hb), w, hb, boxstyle="round,pad=0,rounding_size=0.07", fc=tint(col, 0.35), ec="none", zorder=3))
     ax.add_patch(Rectangle((x, y + h - hb), w, hb / 2, fc=tint(col, 0.35), ec="none", zorder=3))
     ax.text(x + w / 2, y + h - hb / 2, HEAD[kind], ha="center", va="center", fontsize=FS["head"], fontweight="bold", color=INK, linespacing=1.0, zorder=4)
-    sketch2(ax, kind, x + w / 2, y + (h - hb) / 2 - 0.02)
+    sketch3(ax, kind, x + w / 2, y + (h - hb) / 2)
 
 def row_cards(ax, y, h, fn, x0=0.05, gap=0.08, gsep=0.22, brackets=True):
     w = (W - 2 * x0 - 5 * gap - gsep) / 6
