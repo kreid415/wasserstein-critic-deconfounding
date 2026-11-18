@@ -125,6 +125,11 @@ MANIFEST="$REPO/$MANIFEST_REL"; TAGS="$REPO/$TAGS_REL"
   --experiments $EXPERIMENTS --tasks $TASKS > "$LOGS/inputs.json" || { cat "$LOGS/inputs.json"; echo "FATAL: inputs refused" >&2; exit 8; }
 "$FIT_PY" "$REPO/scripts/fingerprint_prepped.py" --dir "$PREPPED_DIR" --compare "$REPO/docs/prepped_fingerprints_scib.json" \
   > "$LOGS/prepped_fingerprints.txt" 2>&1 || { tail -20 "$LOGS/prepped_fingerprints.txt"; echo "FATAL: prepped files differ from the reference fingerprints" >&2; exit 8; }
+if [ -f "$REPO/docs/prepped_fingerprints_valid.json" ]; then   # count-only task files (prep_scib_task.py --counts valid)
+  "$FIT_PY" "$REPO/scripts/fingerprint_prepped.py" --dir "$PREPPED_DIR" --glob '*__valid.h5ad' \
+    --compare "$REPO/docs/prepped_fingerprints_valid.json" >> "$LOGS/prepped_fingerprints.txt" 2>&1 \
+    || { tail -20 "$LOGS/prepped_fingerprints.txt"; echo "FATAL: count-only files differ from the reference fingerprints" >&2; exit 8; }
+fi
 log "inputs OK: $(grep -o '"n_tags": [0-9]*' "$LOGS/inputs.json"); prepped fingerprints OK"
 
 # ---- 6. claims of earlier jobs ----------------------------------------------------------------------------------

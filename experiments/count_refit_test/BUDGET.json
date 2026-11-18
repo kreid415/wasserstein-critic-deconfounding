@@ -1,0 +1,18 @@
+{
+ "plan": "count-refit-timing-test",
+ "approved": "2026-11-18 user: 'use jhpce for the fits'; card answer 'Approve the test budget (Recommended)' (2 jobs x 1 L40S, 10 CPU, 12 h, 160/64 GB; 30 GPU-h, 300 CPU-h, expires 2026-11-25)",
+ "expires": "2026-11-25",
+ "limits": {
+  "max_cpus_held": 22,
+  "max_gpus_held": 2,
+  "cpu_hours": 300,
+  "gpu_hours": 30,
+  "max_job_mem_gb": 192,
+  "max_job_time_h": 12,
+  "max_jobs": 8
+ },
+ "warn_fraction": 0.8,
+ "max_fail_fraction": 0.2,
+ "timeout_expected": false,
+ "time_floor_h": 4
+}

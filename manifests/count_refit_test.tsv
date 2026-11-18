@@ -1,0 +1,62 @@
+# count-only refit timing test (2026-11-18): one fit per method on each count-only RNA task and each ATAC peak task; conditioned decoder, seed 100, penalties at strength 10, sysVI cycle weight 5
+tag	experiment	task	counts	arm	lam	n_critic	adv_input	zstd	cond	decoder	n_latent	n_layers	n_hidden	likelihood	batch_size	max_epochs	train_size	seed	reference	extra
+CT_pancreas_none_l0_c1_s100_6f9fc3e8	CT	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_discriminator_l10_c1_s100_f499afb1	CT	pancreas	valid	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_reference_l10_c1_s100_ea5304e2	CT	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_pooled_l10_c1_s100_4c5e285d	CT	pancreas	valid	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_barycenter_l10_c1_s100_2a882d87	CT	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	"{""bary_iter"": 10}"
+CT_pancreas_mmd_l10_c1_s100_f0f95472	CT	pancreas	valid	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_sinkhorn_l10_c1_s100_63276419	CT	pancreas	valid	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_scvi_adv_l0_c1_s100_ee3599aa	CT	pancreas	valid	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_scanvi_l0_c1_s100_e26d75e7	CT	pancreas	valid	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_pancreas_sysvi_l5_c1_s100_28953002	CT	pancreas	valid	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_none_l0_c1_s100_18de0bb4	CT	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_discriminator_l10_c1_s100_95560528	CT	lung	valid	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_reference_l10_c1_s100_725bd8d3	CT	lung	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_pooled_l10_c1_s100_d7e655cb	CT	lung	valid	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_barycenter_l10_c1_s100_5183d335	CT	lung	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	"{""bary_iter"": 10}"
+CT_lung_mmd_l10_c1_s100_58699167	CT	lung	valid	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_sinkhorn_l10_c1_s100_415c797e	CT	lung	valid	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_scvi_adv_l0_c1_s100_3a64aaa2	CT	lung	valid	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_scanvi_l0_c1_s100_5e10fc52	CT	lung	valid	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_lung_sysvi_l5_c1_s100_b4b71250	CT	lung	valid	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_immune_none_l0_c1_s100_e34cd650	CT	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_discriminator_l10_c1_s100_c91f59d4	CT	immune	valid	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_reference_l10_c1_s100_9c2857d7	CT	immune	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_pooled_l10_c1_s100_1e801c76	CT	immune	valid	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_barycenter_l10_c1_s100_a389f47d	CT	immune	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	"{""bary_iter"": 10}"
+CT_immune_mmd_l10_c1_s100_6e32843a	CT	immune	valid	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_sinkhorn_l10_c1_s100_85f40c9f	CT	immune	valid	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_scvi_adv_l0_c1_s100_f56e5b10	CT	immune	valid	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_scanvi_l0_c1_s100_3718d143	CT	immune	valid	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_sysvi_l5_c1_s100_3a80443f	CT	immune	valid	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	100	auto	{}
+CT_immune_hum_mou_none_l0_c1_s100_2f6d664e	CT	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_discriminator_l10_c1_s100_6934c8f9	CT	immune_hum_mou	valid	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_reference_l10_c1_s100_149a85cc	CT	immune_hum_mou	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_pooled_l10_c1_s100_bba528c0	CT	immune_hum_mou	valid	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_barycenter_l10_c1_s100_9b2e9e11	CT	immune_hum_mou	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	"{""bary_iter"": 10}"
+CT_immune_hum_mou_mmd_l10_c1_s100_0e30be9b	CT	immune_hum_mou	valid	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_sinkhorn_l10_c1_s100_9f72a162	CT	immune_hum_mou	valid	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_scvi_adv_l0_c1_s100_35b6dd7d	CT	immune_hum_mou	valid	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_scanvi_l0_c1_s100_4da9ec3d	CT	immune_hum_mou	valid	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_immune_hum_mou_sysvi_l5_c1_s100_6c162462	CT	immune_hum_mou	valid	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	100	auto	{}
+CT_atac_small_peaks_none_l0_c1_s100_09b8df2f	CT	atac_small_peaks	scib	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_discriminator_l10_c1_s100_7e3f242b	CT	atac_small_peaks	scib	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_reference_l10_c1_s100_f52a3b9a	CT	atac_small_peaks	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_pooled_l10_c1_s100_89fe0ea6	CT	atac_small_peaks	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_barycenter_l10_c1_s100_3355b954	CT	atac_small_peaks	scib	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	"{""bary_iter"": 10}"
+CT_atac_small_peaks_mmd_l10_c1_s100_bce3aac0	CT	atac_small_peaks	scib	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_sinkhorn_l10_c1_s100_42ad007f	CT	atac_small_peaks	scib	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_scvi_adv_l0_c1_s100_b8fea2a0	CT	atac_small_peaks	scib	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_scanvi_l0_c1_s100_1b0d643f	CT	atac_small_peaks	scib	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_small_peaks_sysvi_l5_c1_s100_5c06a324	CT	atac_small_peaks	scib	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	100	auto	{}
+CT_atac_large_peaks_none_l0_c1_s100_228b5911	CT	atac_large_peaks	scib	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_discriminator_l10_c1_s100_b4531bed	CT	atac_large_peaks	scib	discriminator	10	1	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_reference_l10_c1_s100_2ec538b5	CT	atac_large_peaks	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_pooled_l10_c1_s100_06ca4b77	CT	atac_large_peaks	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_barycenter_l10_c1_s100_19401ac8	CT	atac_large_peaks	scib	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	"{""bary_iter"": 10}"
+CT_atac_large_peaks_mmd_l10_c1_s100_1c51154c	CT	atac_large_peaks	scib	mmd	10	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_sinkhorn_l10_c1_s100_4595621c	CT	atac_large_peaks	scib	sinkhorn	10	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_scvi_adv_l0_c1_s100_87111434	CT	atac_large_peaks	scib	scvi_adv	0	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_scanvi_l0_c1_s100_7721a7fb	CT	atac_large_peaks	scib	scanvi	0	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}
+CT_atac_large_peaks_sysvi_l5_c1_s100_3bbf6f05	CT	atac_large_peaks	scib	sysvi	5	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	100	auto	{}

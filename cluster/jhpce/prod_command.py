@@ -26,6 +26,11 @@ JOBS = {
                  tasks="atac_large immune_hum_mou"),
     "jobB": dict(stage="fillers_x1_x13", tags="cluster/jhpce/tags/fillers_x1_x13_jobB.tags", experiments="X1 X13",
                  tasks="lung pancreas sim2"),
+    # count-only refit timing test (user approval 2026-11-18): one fit per method on each new task, own manifest
+    "ctA": dict(stage="count_refit_test", tags="cluster/jhpce/tags/count_refit_test_ctA.tags", experiments="CT",
+                tasks="atac_large_peaks immune_hum_mou lung", manifest="manifests/count_refit_test.tsv"),
+    "ctB": dict(stage="count_refit_test", tags="cluster/jhpce/tags/count_refit_test_ctB.tags", experiments="CT",
+                tasks="atac_small_peaks immune pancreas", manifest="manifests/count_refit_test.tsv"),
 }
 WALL_RE = re.compile(r"^(\d+-)?\d{1,2}:\d{2}:\d{2}$")
 
@@ -65,14 +70,15 @@ def main():
     if a.cpus < a.fit_lanes + 2:
         raise SystemExit(f"--cpus {a.cpus} < fit lanes {a.fit_lanes} + 2")
     j = JOBS[a.job]
+    manifest = j.get("manifest", MANIFEST)
     if subprocess.run(["git", "-C", REPO, "cat-file", "-e", f"{a.expected_sha}^{{commit}}"]).returncode != 0:
         raise SystemExit(f"{a.expected_sha} is not a commit of {REPO}")
     show = lambda p: subprocess.run(["git", "-C", REPO, "show", f"{a.expected_sha}:{p}"], check=True, capture_output=True).stdout
     tags_sha = hashlib.sha256(show(j["tags"])).hexdigest()          # the files as committed at the expected SHA
-    man_sha = hashlib.sha256(show(MANIFEST)).hexdigest()
+    man_sha = hashlib.sha256(show(manifest)).hexdigest()
     n_tags = sum(1 for l in show(j["tags"]).decode().splitlines() if l.split("#", 1)[0].strip())
     args = ["--expected-sha", a.expected_sha, "--stage", j["stage"], "--tags-file", j["tags"], "--tags-sha256", tags_sha,
-            "--manifest", MANIFEST, "--manifest-sha256", man_sha, "--experiments", j["experiments"], "--tasks", j["tasks"],
+            "--manifest", manifest, "--manifest-sha256", man_sha, "--experiments", j["experiments"], "--tasks", j["tasks"],
             "--fit-lanes", str(a.fit_lanes), "--fit-timeout-s", str(a.fit_timeout_s), "--max-attempts", "2",
             "--guard-margin-s", str(a.guard_margin_s)]
     command = "\n".join([
@@ -102,7 +108,7 @@ def main():
                 submit=dict(command=command, inputs=[{"src": a.bundle, "dst": "wcd.bundle"}],
                             outputs=["job_summary.json", "harvest.json", "slurm-*.out"], run_timeout_s=rt,
                             intent=(f"JHPCE gpu/jhpce 1x L40S (gpu:l40s:1), {a.cpus} CPU {a.mem}, wall {a.walltime}: "
-                                    f"production fits {a.job} ({n_tags} rows: X1 none/scvi_adv + X13 scanvi/sysvi; "
+                                    f"production fits {a.job} ({n_tags} rows of {manifest}: experiments {j['experiments']}; "
                                     f"{j['tasks']}) at {a.expected_sha[:10]}, fit only, harvest on fastscratch")))
     print(json.dumps(plan, indent=1))
 
