@@ -1,12 +1,6 @@
-\medskip\noindent\textbf{Supplementary Note 8. Baseline methods.}\par\smallskip
+\medskip\noindent\textbf{Supplementary Note 8. Analysis choices and literature search.}\par\smallskip
 \begingroup\small\setlength{\parskip}{3pt}
-Six baselines use the same tasks and training features as the penalties (Supplementary Table S4). The scvi-tools adversary uses only the batch-conditioned decoder, with weight $1-\beta_e$ (Supplementary Note 1). scANVI starts from trained scVI and uses all cell-type labels for $\min\{10,\max(2,\mathrm{round}(E/3))\}$ further epochs, giving 10 on every task. It is the only baseline trained with these labels. The reference critic also uses labels to choose its reference batch.
+The input pilots' criteria, set before the pilots, retained posterior means without standardisation, and the pilots were not extended beyond their two tasks (Supplementary Note 2). Scanorama's neighbour grid was reduced for computational feasibility before its comparison with the penalties. Scaling sensitivities were specified broadly beforehand, but their computations were defined after scores were seen (Supplementary Note 5).
 
-sysVI uses scvi-tools 1.4.2, its default prior and Gaussian likelihood on normalised expression, without KL warm-up. Its cycle-consistency weights are 1, 2, 5, 10, 20 and 50. These neural baselines share the task's backbone settings and use seeds 0--4.
-
-Harmony uses harmony-pytorch 0.1.7 on 10 principal components of normalised training features, varying diversity penalty $\theta$ over 0, 0.5, 1, 2, 4 and 8. Scanorama 1.7.4 gives 10 output dimensions, varying mutual-matching neighbours over 2, 5, 10, 20, 40 and 80. Uncorrected PCA uses 10 components. These methods run once per setting with seed 0. Harmony uses a fresh single-threaded process for reproducibility.
-
-Default-size settings use each tool's default size: Harmony at $\theta=2$ on 50 components, Scanorama with 20 neighbours at 100 dimensions and PCA with 50 components. They do not enter setting selection. Supplementary Table S15 shows their selection scores against batch-conditioned plain scVI.
-
-All 448 planned baseline fits were scored and none failed. Scanorama with 80 neighbours on ATAC large was fitted with Scanorama's embedding-only call, because its gene-expression correction step, which does not feed the embedding, exceeded a 32-bit index limit; the same call reproduced two other saved Scanorama embeddings bit for bit. Transfer settings otherwise follow Supplementary Note 7, excluding related tasks and default-size settings. scANVI and PCA each have one primary setting. The scvi-tools adversary also has one fixed setting. Low-signal tasks remain in this descriptive placement.
+Literature search. Searches of OpenAlex, arXiv and Europe PMC found no study comparing Jensen--Shannon, Wasserstein-1, maximum mean discrepancy or optimal transport objectives on one stock scVI backbone. This absence rests on those searches and is not exhaustive.
 \par\endgroup

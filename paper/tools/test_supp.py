@@ -1,4 +1,5 @@
 """Tests of the supplement helpers (run from the repository root: python -m pytest paper/tools/test_supp.py)."""
+import re
 import sys
 from pathlib import Path
 
@@ -27,21 +28,13 @@ def test_kendall_variant_b():
     assert sc.kendall([1, 2, 3], [3, 2, 1]) == pytest.approx(-1.0)
 
 
-def test_s6_row_formats_na_and_not_ranked():
-    import pandas as pd
-    base = dict(arm="mmd", bio_at_bstar=0.5, loso_se=0.01, n_loso=3, rank=2.5, rank_lo=2.0, rank_hi=3.0, crossings=1, status="bracketed")
-    assert mt.row_s6(pd.Series(base)) == r"MMD & 0.500 & 0.010 & 3 & 2.5 & 2--3 & 1 \\"
-    assert "n/a & 1 & 2.5 & n/a" in mt.row_s6(pd.Series(dict(base, n_loso=1)))        # fewer than two readings: SE and range not given
-    low = pd.Series(dict(base, n_loso=float("nan"), loso_se=float("nan"), rank=float("nan"), rank_lo=float("nan"), rank_hi=float("nan"), status="unreached_low"))
-    assert "not ranked" in mt.row_s6(low) and r"$^\dagger$" in mt.row_s6(low)
-
-
-def test_supp_tables_cite_main_tables_by_label_and_placement_table_reproduces(tmp_path, monkeypatch, capsys):  # test-reason: runs the two generator functions no other test runs; catches a hard-coded main-text table number coming back
+def test_tuned_tables_match_the_scores_of_figure_3_and_cite_each_other_by_label(tmp_path, monkeypatch):  # test-reason: runs the table generator no other test runs; catches a table cell that differs from the Figure 3 score or a hard-coded table number
     monkeypatch.setattr(mt, "OUT", tmp_path)
-    mt.make_s6()
-    mt.make_s7()
-    mt.check_table4()
-    s6, s7 = (tmp_path / "tableS6.tex").read_text(), (tmp_path / "tableS7.tex").read_text()
-    assert r"Supplementary Table~\ref{tab:3} gives the mean ranks" in s6
-    assert s7.count(r"Table~\ref{tab:4}") == 2 and "Table~4" not in s7
-    assert "reproduced" in capsys.readouterr().out
+    assert mt.check_fig_scores() >= 60
+    cond, uncond = mt.make_table(1), mt.make_table(0)
+    s5, s7 = (tmp_path / "tableS5.tex").read_text(), (tmp_path / "tableS7.tex").read_text()
+    assert r"\label{tab:4}" in s7 and r"\label{tab:s7}" in s5 and s5.count(r"Table~\ref{tab:4}") == 2
+    assert "Plain scVI" not in s5 + s7 and "Conditioned scVI" in cond and "Unconditioned scVI" in uncond
+    assert not re.search(r"\d\.\d{3} \(", cond)            # one tuned score per cell, no transferred score with a bracketed best
+    above = mt.make_s8()
+    assert above["none|0|10"] == 0 and (tmp_path / "tableS8.tex").is_file()

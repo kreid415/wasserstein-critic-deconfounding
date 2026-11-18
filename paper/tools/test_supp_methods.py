@@ -191,7 +191,7 @@ def test_tables_reproduce_the_committed_tables(tmp_path):
     assert "0.2025" in texts["tableS2.tex"] and "(E-1)/400" in texts["tableS2.tex"]             # last-epoch KL weight
     # Pass 35 (2026-11-12): all 448 baseline fits are scored since the Scanorama fit with 80 neighbours on ATAC large was added; the
     # earlier text, with that fit missing, is checked on tables built from the kept copies of figure_data/before_scanorama_l80/
-    assert "448 & 448" in texts["tableS4.tex"] and "Missing: none." in texts["tableS4.tex"]
+    assert "448 & 448" in texts["tableS3.tex"] and "Missing: none." in texts["tableS3.tex"]
     old = sm.DATA.parent / "before_scanorama_l80/supp_methods"
     man0, cov0 = pd.read_csv(old / "manifest.tsv", sep="\t"), pd.read_csv(old / "baseline_coverage.csv")
     s4 = sm.table_s4(man0, pd.read_csv(sm.DATA / "settings.csv", keep_default_na=False), cov0)
@@ -200,11 +200,11 @@ def test_tables_reproduce_the_committed_tables(tmp_path):
     assert "Scanorama & -- & 7 & 7 & 7 & 7 & 6 of 7 & 7 & 7 & 7 & 55 of 56" in s5 and "447 of 448" in s5     # missing setting
     assert "holds all cells and batches of Immune" in texts["tableS1.tex"]                       # containment, not name overlap
     assert "holds all cells and batches of ATAC small" in texts["tableS1.tex"]                   # barcodes with other suffixes
-    assert "Sweep, all & & 378 & 378 & 387 & 378 & 378 & 378 & 378 & 378 & 3,033" in texts["tableS5.tex"]
-    assert "Scanorama & -- & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 56 \\\\" in texts["tableS5.tex"]               # no missing setting
-    assert "& 56 & 448 \\\\" in texts["tableS5.tex"] and "scvi-tools adversary & batch-conditioned" in texts["tableS5.tex"]
+    assert "Sweep, all & & 378 & 378 & 387 & 378 & 378 & 378 & 378 & 378 & 3,033" in texts["tableS4.tex"]
+    assert "Scanorama & -- & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 56 \\\\" in texts["tableS4.tex"]               # no missing setting
+    assert "& 56 & 448 \\\\" in texts["tableS4.tex"] and "scvi-tools adversary & batch-conditioned" in texts["tableS4.tex"]
     assert sm.main(["--check"]) == 0
-    assert sm.main(["--out", str(tmp_path)]) == 0 and (tmp_path / "tableS4.tex").read_text() == texts["tableS4.tex"]
+    assert sm.main(["--out", str(tmp_path)]) == 0 and (tmp_path / "tableS3.tex").read_text() == texts["tableS3.tex"]
     (tmp_path / "tableS1.tex").write_text("changed")
     assert sm.main(["--check", "--out", str(tmp_path)]) == 1
 

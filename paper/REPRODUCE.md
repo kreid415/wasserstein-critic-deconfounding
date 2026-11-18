@@ -55,7 +55,7 @@ not committed (they are large). Paths of the form `$D/code/wt_*` are git worktre
 - Scoring: kBET seed 0 (column `kbet_seed` of every score file); on JHPCE the local inverse Simpson's index uses a fixed seed
   (`lisi_fix/fixed_random_device.so`).
 - No random numbers in the sweep analysis, the agreement test (exact enumeration of all 2^13 sign patterns), the biology check, the
-  supplement tables, `make_replication.py` (2^8 patterns) or the figures, except a jitter of dots in Supplementary Figure S5a
+  supplement tables, or the figures, except a jitter of dots in Supplementary Figure S5a
   (`figS5.py`, `np.random.default_rng(0)`).
 
 ## 5. Re-run commands, in order (from the repository root of the worktree named)
@@ -141,11 +141,12 @@ $PY experiments/biology_check/make_summary.py $D/biology_check_20261112_scanoram
 python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of fig3.png, manuscript Figure 4 since Pass 34, Figure S8 and Table S8)
 python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
-bash paper/figure_scripts/make_figures.sh          # Pass 42: main Figures 1-5 = fig1.png, fig2_methods.png, fig_scores.png, fig4.png, fig5_strong.png (and table1_tuned.csv) from paper/figure_data (checks its MANIFEST.sha256 first); fig2.png (ranks at b*) is kept for the supplement
+bash paper/figure_scripts/make_figures.sh          # Pass 42: main Figures 1-5 = fig1.png, fig2_methods.png, fig_scores.png, fig4.png, fig5_strong.png (and table1_tuned.csv) from paper/figure_data (checks its MANIFEST.sha256 first); fig2.png (ranks at b*) is no longer used in the manuscript or the supplement
 python paper/figure_scripts/copy_sweep_tables.py  # Pass 35: copies of the sweep analysis and biology check tables from $D, checked against their runs' MANIFEST.sha256 (step 1 of the next line)
-bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, figS1.png-figS9.png, Tables S6-S7 and S15 (figS7-figS9 read paper/figure_data only)
+bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper; figS4a.png, figS4b.png and figS5.png (Supplementary Figures S1a, S1b and S2) and Tables S5, S7 and S8 (the tuned selection scores, checked against the Figure 3 data)
 # Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
 # Figure 2, finding b* = figS9.png (figS9.py, which since Pass 34 also draws b0, b_common and b* halfway; test paper/tools/test_figS9.py);
+# Pass 43: figS1, figS2, figS3, figS6, figS7, figS8 and figS9 (png, pdf) are removed from paper/figures because they showed b*, the downstream check or the transferred strengths; their scripts stay but make_supp_figures.sh no longer runs them.
 # Figure 3 = figS7.png (figS7.py); Figure 4 = fig3.png (fig3.py); since Pass 37 Figure 5, downstream biology = fig_downstream.png
 # (fig_downstream.py, after figS3.py, whose figS3_values.csv it checks; test paper/tools/test_fig_downstream.py); since Pass 39 Figure 6, selection scores = fig_scores.png
 # (fig_scores.py; test paper/tools/test_fig_scores.py) and Figure 7 = fig4.png (fig4.py);

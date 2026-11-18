@@ -22,9 +22,6 @@ RESULT = "1cea7ef"  # the Pass 24 result; Pass 25 edits three of these files, so
 EDITED = ["paper/outline.tex", "paper/supp_items.tex", "paper/supp/figures.tex", "paper/supp/note1.tex", "paper/supp/note5.tex",
           "paper/supp/note6.tex", "paper/supp/note7.tex", "paper/supp/note8.tex", "paper/supp/note9.tex", "paper/supp/note10.tex",
           "paper/supp/note13.tex", "paper/supp/tableS13.tex"]
-spec = importlib.util.spec_from_file_location("make_supp_sa", TOOLS / "make_supp_supp-analysis.py")
-sa = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(sa)
 
 
 def test_pass24_script_reproduces_the_committed_files(tmp_path, monkeypatch, capsys, figure_data_before_l80):  # test-reason: runs pass24_edits.py, which no other test runs; catches a hand edit of outline.tex or of a supplement file the script writes, and a text over the word limits
@@ -57,12 +54,6 @@ def test_abstract_counts_the_paragraphs_after_a_struck_list():
 
 def test_sensitivity_table_and_label_transfer_table_without_cross_task_means(tmp_path, monkeypatch):  # test-reason: runs make_s15, which no other test runs; catches the removed cross-task mean block of Table S11 coming back
     monkeypatch.setattr(mt, "OUT", tmp_path)
-    assert mt.make_s15() == {"none|0|10": 0, "harmony|2|50": 3, "scanorama|20|100": 1, "pca|0|50": 1}   # Res-6 and Note 8
-    s15 = (tmp_path / "tableS15.tex").read_text()
-    assert r"\label{tab:s15}" in s15 and r"Supplementary Table~\ref{tab:4}" in s15 and s15.count(r" \\") == 5
-    monkeypatch.setattr(sa, "OUT", tmp_path)
-    sa.make_s8()
-    sa.make_note9()
-    n9, s8 = (tmp_path / "note9_table.tex").read_text(), (tmp_path / "tableS8.tex").read_text()
-    assert n9.count("Plain scVI &") == 16 and "Mean macro F1" not in n9 and "Last block" not in n9
-    assert "Supplementary Figure S8" in s8 and "range of Figure 4" not in s8
+    assert mt.make_s8() == {"none|0|10": 0, "harmony|2|50": 3, "scanorama|20|100": 1, "pca|0|50": 1}   # Res-6 and Note 8
+    s8 = (tmp_path / "tableS8.tex").read_text()
+    assert r"\label{tab:s15}" in s8 and r"Supplementary Table~\ref{tab:4}" in s8 and s8.count(r" \\") == 5

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Supplementary Tables S1, S2, S4 and S5 (tasks, training settings, baseline grids, run counts) as LaTeX; no typed numbers.
+"""Supplementary Tables S1, S2, S3 and S4 (tasks, training settings, baseline grids, run counts) as LaTeX; no typed numbers.
 
 Step 1, --collect (on the workstation; Python with h5py, numpy and pandas, e.g. the paper-tools environment) reads
   D/prepped_scib/<task>__scib.h5ad                      the eight prepared task files (cells, batches, cell types, nesting)
@@ -13,7 +13,7 @@ Step 1, --collect (on the workstation; Python with h5py, numpy and pandas, e.g. 
 and writes paper/figure_data/supp_methods/ (tasks.csv, settings.csv, manifest.tsv, baseline_coverage.csv,
 sources.json, MANIFEST.sha256, and scib_<version>/: the scib metric files the scorer ran, with their MIT licence). Every training setting in settings.csv is the value recorded in the fits' own latent
 files (the resolved training plan of each fit), counted over all fits.
-Step 2 (default) reads paper/figure_data/supp_methods and writes paper/supp/tableS1.tex, tableS2.tex, tableS4.tex, tableS5.tex;
+Step 2 (default) reads paper/figure_data/supp_methods and writes paper/supp/tableS1.tex, tableS2.tex, tableS3.tex, tableS4.tex;
 --check exits 1 when a committed table differs from the regenerated one (and writes nothing).
 Usage, from the repository root:
   python paper/tools/make_supp_supp-methods.py --collect [--data-root D]
@@ -52,9 +52,9 @@ SCIB_FILES = ["metrics.py", "pcr.py", "silhouette.py", "lisi.py", "graph_connect
               "clustering.py", "isolated_labels.py", "cell_cycle.py", "trajectory.py"]
 SHARED_COLS = ["n_latent", "n_layers", "n_hidden", "likelihood", "batch_size", "max_epochs", "train_size", "adv_input",
                "zstd", "n_critic"]
-TABLES = ("tableS1.tex", "tableS2.tex", "tableS4.tex", "tableS5.tex")
+TABLES = ("tableS1.tex", "tableS2.tex", "tableS3.tex", "tableS4.tex")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_supp_tables import DEC_LABEL, PEN, PEN_LABEL, REAL, SIMS, TASK_LABEL  # noqa: E402  (labels shared with Tables S6-S7)
+from make_supp_tables import DEC_LABEL, PEN, PEN_LABEL, REAL, SIMS, TASK_LABEL  # noqa: E402  (labels shared with make_supp_tables.py)
 
 TASKS = REAL + SIMS
 
@@ -392,7 +392,7 @@ def table_s2(tasks, manifest, settings):
          + (", no per-dimension standardisation" if one["zstd"] == 0 else ", standardised per dimension")
          + " (the six penalties; the scvi-tools adversary reads a posterior sample, as in scvi-tools; Supplementary Note 1)"),
         ("Scored embedding", "posterior mean of every cell (training and validation cells)")]
-    d, rows = int(one["n_latent"]), [("Plain scVI", "--", "--", "--", r"strength $\lambda=0$")]
+    d, rows = int(one["n_latent"]), [("Conditioned and unconditioned scVI", "--", "--", "--", r"strength $\lambda=0$")]
     for a in PEN:
         steps, gp = setting(settings, a, "fit.adv_steps", "A1"), setting(settings, a, "fit.lambda_gp", "A1")
         opt = [json.loads(v) for v in settings[(settings.arm == a) & (settings.field == "fit.optimizer1")].value]
@@ -417,8 +417,7 @@ def table_s2(tasks, manifest, settings):
     per_task = [f"{TASK_LABEL[r.task]} & {n(r.cells)} & {r.epochs} & {kl_final(r.epochs, warm):.4f} \\\\"
                 for r in tasks.itertuples()]
     rep = settings[(settings.experiment == "replication") & (settings.field == "manifest.seed")]
-    sd = [("Penalty-strength sweep (plain scVI and the six penalties)", seeds(sw.seed.unique()), n(len(sw))),
-          ("Replication across training seeds", seeds(json.loads(rep.value.iloc[0])), n(rep.n_fits.iloc[0])),
+    sd = [("Penalty-strength sweep (scVI without a penalty and the six penalties)", seeds(sw.seed.unique()), n(len(sw))),
           ("Input pilots (two tasks, both decoders)", seeds(setting(settings, "all", "manifest.seed", "input pilots")),
            "--")]
     for tools, lab in ((["scvi_adv", "scanvi", "sysvi"], "Baselines: scvi-tools adversary, scANVI, sysVI"),
@@ -428,7 +427,7 @@ def table_s2(tasks, manifest, settings):
     return "\n".join([
         HEAD, OPEN % "S2", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.2) + P(0.76) + "@{}}",
-        r"\caption{Training settings shared across methods (Part A), that differ by method (Part B), determined by task (Part C) and used for seeds (Part D). Plain scVI, the penalties and the scvi-tools adversary share the backbone settings. Supplementary Notes 1 and 2 give losses and training procedures; Supplementary Table S4 gives baseline settings.}\label{tab:s2}\\",
+        r"\caption{Training settings shared across methods (Part A), that differ by method (Part B), determined by task (Part C) and used for seeds (Part D). Conditioned and unconditioned scVI, the penalties and the scvi-tools adversary share the backbone settings. Supplementary Notes 1 and 2 give losses and training procedures; Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\",
         r"\toprule", r"\multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\", r"\midrule",
         *[f"{k} & {v} \\\\" for k, v in shared], r"\bottomrule", r"\end{longtable}",
         r"\begin{longtable}{@{}" + P(0.13) + P(0.09) + P(0.35) + P(0.09) + P(0.28) + "@{}}",
@@ -475,9 +474,9 @@ def table_s4(manifest, settings, coverage):
     lab = {a: x for a, x, _ in TOOLS}
     missing = "; ".join(f"{r.missing} of {lab[r.arm]} on {TASK_LABEL[r.task]}" for r in coverage.itertuples() if r.missing)
     return "\n".join([
-        HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
+        HEAD, OPEN % "S3", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.11) + P(0.1) + P(0.1) + "r" + P(0.09) + "lrr" + P(0.15) + P(0.08) + "@{}}",
-        r"\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Default-size settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 8).}\label{tab:s4}\\",
+        r"\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Default-size settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 7).}\label{tab:s4}\\",
         r"\toprule Tool & Knob & Grid & Dims & Default size & Seeds & Planned & Scored & Input & Version \\", r"\midrule",
         *body, r"\midrule", f"All & & & & & & {planned} & {scored} & & \\\\", r"\bottomrule", r"\end{longtable}", "}",
         ""])
@@ -487,12 +486,12 @@ def table_s5(manifest, coverage):
     """Run counts per method, decoder and task: sweep fits of the analysed run list (collect checks one score row per
     run-list row) and baseline fits scored of planned (baseline coverage table)."""
     if int(coverage.failed.sum()):
-        raise ValueError("a baseline fit failed; Table S5 has no column for failed fits")
+        raise ValueError("a baseline fit failed; Table S4 has no column for failed fits")
     sweep, base = manifest[manifest.experiment == "A1"], manifest[manifest.experiment != "A1"]
     if set(sweep.arm) != {"none", *PEN}:
         raise ValueError(f"sweep arms {sorted(set(sweep.arm))}")
     cnt = sweep.groupby(["arm", "cond", "task"]).size()
-    lab = dict(PEN_LABEL, none="Plain scVI")
+    lab = dict(PEN_LABEL, none="scVI without a penalty")
     body = []
     for arm in ["none", *PEN]:
         for cond in (1, 0):
@@ -518,9 +517,9 @@ def table_s5(manifest, coverage):
                         for r in coverage.itertuples() if r.missing)
     num = r">{\raggedleft\arraybackslash}p{0.074\textwidth}"
     return "\n".join([
-        HEAD, OPEN % "S5", r"\setlength{\tabcolsep}{3pt}",
+        HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.12) + P(0.1) + num * len(TASKS) + "r@{}}",
-        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 8 and 11 describe designs and coverage; Supplementary Table S9 gives replication results.}\label{tab:s5}\\",
+        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage;}\label{tab:s5}\\",
         r"\toprule Method & Decoder & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & All \\", r"\midrule",
         *body, r"\bottomrule", r"\end{longtable}", "}", ""])
 
@@ -533,7 +532,7 @@ def build(data=DATA):
     settings = pd.read_csv(data / "settings.csv", keep_default_na=False)
     coverage = pd.read_csv(data / "baseline_coverage.csv")
     return {"tableS1.tex": table_s1(tasks), "tableS2.tex": table_s2(tasks, manifest, settings),
-            "tableS4.tex": table_s4(manifest, settings, coverage), "tableS5.tex": table_s5(manifest, coverage)}
+            "tableS3.tex": table_s4(manifest, settings, coverage), "tableS4.tex": table_s5(manifest, coverage)}
 
 
 def main(argv=None):

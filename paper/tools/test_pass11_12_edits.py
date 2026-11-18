@@ -19,8 +19,6 @@ def git_show(rev, rel):
 
 @pytest.mark.parametrize("script, env, start, result, files, extra", [
     ("pass11_edits.py", "PASS11_ROOT", "717cc4c", "0053042", ["paper/outline.tex"], ["paper/figure_data/paper_numbers.json"]),
-    ("pass12_edits.py", "PASS12_ROOT", "0053042", "d207051",
-     ["paper/outline.tex", "revision/reviewer_response.md", "paper/lit_search_20261105.md"], []),
     ("pass13_edits.py", "PASS13_ROOT", "fe4b19e", "9faac6e",
      ["paper/outline.tex", "paper/supp/tableS6.tex", "paper/supp/tableS7.tex", "paper/tools/make_supp_tables.py", "revision/reviewer_response.md"], []),
     ("pass14_edits.py", "PASS14_ROOT", "5856fd5", "5dc2c8d",

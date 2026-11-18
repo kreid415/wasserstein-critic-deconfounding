@@ -1,47 +1,17 @@
 \begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S1}%
-\includegraphics[width=\textwidth]{figures/figS1.png}
-\caption{Simulation tasks with both decoders. \textbf{(a)} Seed-mean batch and biology scores across strengths; star, plain scVI; dashed, $b^*$; grey, each standard tool's best selection-score setting. \textbf{(b)} Biology at $b^*$ with leave-one-seed-out errors and ranks. Open markers: low-signal batch-conditioned simulations, without errors or ranks. Simulations are ranked separately from real tasks (Supplementary Notes 5 and 6).}\label{fig:s1}
+\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S1a}%
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4a.png}
+\caption{Individual metric curves with the batch-conditioned decoder. Rows, unscaled batch metrics (1--5) and biology metrics (6--13); columns, tasks. Lines join three-seed means against log penalty strength. Dotted lines: conditioned scVI. Each row shares a vertical scale. Cell-cycle conservation applies to the four real RNA tasks and trajectory conservation to both immune tasks; other panels are empty (Supplementary Note 3).}\label{fig:s4a}
+\end{figure}
+
+\begin{figure}[p]
+\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S1b}%
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4b.png}
+\caption{Individual metric curves with the unconditioned decoder. Dotted lines: unconditioned scVI. Layout and definitions follow Supplementary Figure S1a.}\label{fig:s4b}
 \end{figure}
 
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S2}%
-\includegraphics[width=\textwidth]{figures/figS2.png}
-\caption{Sensitivity of rankings to per-seed readings, omitting trajectory conservation and removing strengths with failed fits. The last reproduces primary ranks because no fit failed. \textbf{(a, b)} Mean ranks across ranked real tasks by decoder. \textbf{(c)} Kendall's $\tau_b$ against primary ranks in each of 13 ranked pairs, including simulations. Points at 1 overlap (Supplementary Note 6).}\label{fig:s2}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S3}%
-\includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figures/figS3.png}
-\caption{Label transfer per cell type at first-crossing strengths on real tasks (Supplementary Note 9). Plain scVI and the scvi-tools adversary are unmatched. Per-type F1 averaged over held-out batches and seeds. Grey, plain scVI; colours, differences, blue above and red below, limited to $\pm0.15$. Types are ordered by plain-scVI F1. Abbreviations: discriminator, reference critic, barycenter critic, Sinkhorn divergence and scvi-tools adversary. The per-task differences in macro F1 are in Figure 5a.}\label{fig:s3}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S4a}%
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4a.png}
-\caption{Individual metric curves with the batch-conditioned decoder. Rows, unscaled batch metrics (1--5) and biology metrics (6--13); columns, tasks. Lines join three-seed means against log penalty strength. Dotted lines: plain scVI. Each row shares a vertical scale. Cell-cycle conservation applies to the four real RNA tasks and trajectory conservation to both immune tasks; other panels are empty (Supplementary Note 3).}\label{fig:s4a}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S4b}%
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4b.png}
-\caption{Individual metric curves with the unconditioned decoder. Layout and definitions follow Supplementary Figure S4a.}\label{fig:s4b}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S5}%
 \includegraphics[width=\textwidth]{figures/figS5.png}
-\caption{Sensitivity to metric scaling and composition (Supplementary Note 6). Variants: min--max scaling, omitting each method family from its scaling reference, z-scores, or excluding the three silhouette metrics. Scores, $b^*$ and ranks are recomputed. \textbf{(a)} Kendall's $\tau_b$ against primary rankings, per ranked pair and, where applicable, omitted family. \textbf{(b, c)} Mean ranks across ranked real tasks by decoder. Grey bars span the 13 family-omission runs. Scaling can change the leading penalty.}\label{fig:s5}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S6}%
-\includegraphics[width=\textwidth]{figures/figS6.png}
-\caption{Trade-off curves for six real tasks with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Lines join seed-mean scores from plain scVI (star) through increasing penalty strengths. Open circles, strongest settings; dashed lines, $b^*$. Grey, the low-signal immune pair. Panels within columns share axes. Figure 3 compares biology at $b^*$ and the strongest setting.}\label{fig:s6}
-\end{figure}
-
-\begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S8}%
-\includegraphics[width=\textwidth]{figures/figS8.png}
-\caption{Hypervolume capped at the highest common batch score, with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Dots, ranked real tasks; black ticks, their median. Area under each Pareto frontier above biology difference $-0.10$, divided by the common batch gap. The dashed value 0.10 marks plain-scVI biology retained throughout. Supplementary Note 7 defines the measure; Supplementary Table S8 gives uncapped values.}\label{fig:s8}
+\caption{Sensitivity of the penalty order to metric scaling and composition (Supplementary Note 5). Variants: min--max scaling, omitting each method family from its scaling reference, z-scores, or excluding the three silhouette metrics. Scores and penalty ranks are recomputed, with the penalties compared at a common batch score. \textbf{(a)} Kendall's $\tau_b$ against primary rankings, per ranked pair and, where applicable, omitted family. \textbf{(b, c)} Mean ranks across ranked real tasks by decoder. Grey bars span the 13 family-omission runs. Scaling can change the leading penalty.}\label{fig:s5}
 \end{figure}

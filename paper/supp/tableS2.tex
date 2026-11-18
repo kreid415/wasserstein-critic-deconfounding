@@ -2,7 +2,7 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S2}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
-\caption{Training settings shared across methods (Part A), that differ by method (Part B), determined by task (Part C) and used for seeds (Part D). Plain scVI, the penalties and the scvi-tools adversary share the backbone settings. Supplementary Notes 1 and 2 give losses and training procedures; Supplementary Table S4 gives baseline settings.}\label{tab:s2}\\
+\caption{Training settings shared across methods (Part A), that differ by method (Part B), determined by task (Part C) and used for seeds (Part D). Conditioned and unconditioned scVI, the penalties and the scvi-tools adversary share the backbone settings. Supplementary Notes 1 and 2 give losses and training procedures; Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\
 \toprule
 \multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\
 \midrule
@@ -22,7 +22,7 @@ Scored embedding & posterior mean of every cell (training and validation cells) 
 \toprule
 Method & Adversary steps per encoder step & Adversary optimiser & Gradient penalty weight & Other \\
 \midrule
-Plain scVI & -- & -- & -- & strength $\lambda=0$ \\
+Conditioned and unconditioned scVI & -- & -- & -- & strength $\lambda=0$ \\
 JS discriminator & 1 & Adam, learning rate $10^{-3}$, betas (0.9, 0.999), epsilon 0.01, weight decay $10^{-6}$ & -- & head: 2 hidden layers of 128 units \\
 Reference critic & 5 & Adam, learning rate $10^{-4}$, betas (0, 0.9), epsilon $10^{-8}$, no weight decay & 10 & head: 2 hidden layers of 128 units; target: the reference batch \\
 Pooled critic & 5 & Adam, learning rate $10^{-4}$, betas (0, 0.9), epsilon $10^{-8}$, no weight decay & 10 & head: 2 hidden layers of 128 units; target: the other batches \\
@@ -53,8 +53,7 @@ Simulation 2 & 19,318 & 400 & 0.9975 \\
 \toprule
 Experiment & Seeds & Fits \\
 \midrule
-Penalty-strength sweep (plain scVI and the six penalties) & 100--102 & 3,033 \\
-Replication across training seeds & 0--4 & 895 \\
+Penalty-strength sweep (scVI without a penalty and the six penalties) & 100--102 & 3,033 \\
 Input pilots (two tasks, both decoders) & 100--102 & -- \\
 Baselines: scvi-tools adversary, scANVI, sysVI & 0--4 & 320 \\
 Baselines: Harmony, Scanorama, PCA (one run each) & 0 & 128 \\

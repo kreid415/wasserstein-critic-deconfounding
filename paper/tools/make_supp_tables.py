@@ -1,19 +1,15 @@
 #!/usr/bin/env python
-"""Supplementary Tables S6, S7 and S15 as LaTeX, generated from paper/figure_data (no typed numbers).
+"""Supplementary Tables S5, S7 and S8 as LaTeX, generated from paper/figure_data (no typed numbers).
 
-Inputs (paper/figure_data, checksums in MANIFEST.sha256; sweep analysis of 2026-11-05, commit 8595a16):
-  ranking_pairs.csv, low_signal_pairs.csv   Table S6 (biology at b*, leave-one-seed-out SE and count, ranks, rank range)
-  transfer_strength.csv, single_methods.csv Table S7 (selection score at the transferred strength, own best in parentheses)
-  single_methods.csv                        Table S15 (Pass 24: selection score of the three default-size sensitivity settings)
-  paper_numbers.json                        cross-check of loso_se, loso_m, rank and bio_at_bstar against the S6 rows
-Outputs: paper/supp/tableS6.tex, paper/supp/tableS7.tex, paper/supp/tableS15.tex.
-Positive control: the same code, run for the batch-conditioned decoder, must reproduce the cells of the placement table (label tab:4) in paper/outline.tex
-(python paper/tools/make_supp_tables.py --check-table4).
+Inputs (paper/figure_data, checksums in MANIFEST.sha256):
+  transfer_strength.csv, single_methods.csv   Tables S5 and S7: selection score at each task's tuned strength (columns best_*; the
+                                              tuned strength is the fitted strength with the highest selection score on that task,
+                                              over the 10-dimension grid for Harmony, Scanorama and sysVI), one row per method
+  single_methods.csv                          Table S8: selection score of the three default-size settings
+  fig_scores_points.csv                       cross-check: the tuned scores equal the scores plotted in Figure 3 (check_fig_scores)
+Outputs: paper/supp/tableS5.tex (unconditioned decoder), tableS7.tex (batch-conditioned decoder), tableS8.tex.
 """
 import argparse
-import json
-import math
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -23,19 +19,21 @@ DATA, OUT = ROOT / "figure_data", ROOT / "supp"
 PEN = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
 PEN_LABEL = {"discriminator": "JS discriminator", "reference": "Reference critic", "pooled": "Pooled critic",
              "barycenter": "Barycenter critic", "mmd": "MMD", "sinkhorn": "Sinkhorn"}
-REAL = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
 SIMS = ["sim1", "sim2"]
+DEC_LABEL = {1: "batch-conditioned", 0: "unconditioned"}
+REAL = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
 TASK_LABEL = {"pancreas": "Pancreas", "lung": "Lung", "immune": "Immune", "atac_small": "ATAC small",
               "atac_large": "ATAC large", "immune_hum_mou": "Human--mouse immune", "sim1": "Simulation 1",
               "sim2": "Simulation 2"}
-DEC_LABEL = {1: "batch-conditioned", 0: "unconditioned"}
+TOOLS = [("harmony", "Harmony"), ("scanorama", "Scanorama"), ("sysvi", "sysVI")]
+REF = {1: "Conditioned scVI", 0: "Unconditioned scVI"}
 
 
 def f3(x):
     return f"{x:.3f}"
 
 
-def fr(x):  # ranks are integers or averages of tied integers
+def fr(x):  # ranks are integers or averages of tied integers (used by make_replication.py)
     return f"{x:.0f}" if float(x).is_integer() else f"{x:.1f}"
 
 
@@ -45,201 +43,121 @@ def read(name):
     return df
 
 
-# ------------------------------------------------------------------ Table S6
-def check_against_paper_numbers(rk, low):
-    pn = json.load(open(DATA / "paper_numbers.json"))
-    n = 0
-    for _, r in rk.iterrows():
-        key = f"{r.arm}.{r.task}.cond{int(r.cond)}"
-        for field, col in (("bio_at_bstar", "bio_at_bstar"), ("loso_se", "loso_se"), ("rank", "rank")):
-            v = pn[f"{field}.{key}"]["value"]
-            assert math.isclose(v, r[col], rel_tol=1e-9, abs_tol=1e-12), (field, key, v, r[col])
-            n += 1
-        assert pn[f"loso_m.{key}"]["value"] == r.n_loso, key
-        lo, hi = pn[f"rank_range.{key}"]["value"]
-        assert (lo, hi) == (r.rank_lo, r.rank_hi), key
-    for _, r in low.iterrows():
-        key = f"{r.arm}.{r.task}.cond{int(r.cond)}"
-        assert math.isclose(pn[f"bio_at_bstar.{key}"]["value"], r.bio_at_bstar, rel_tol=1e-9), key
-    return n
-
-
-def row_s6(r, min_readings=2):
-    ok = r.n_loso >= min_readings if pd.notna(r.n_loso) else False   # rule of Methods: at least two of three readings
-    se = f3(r.loso_se) if ok else "n/a"
-    m = str(int(r.n_loso)) if pd.notna(r.n_loso) else "--"
-    if pd.isna(r["rank"]):
-        rank, rng = "not ranked", "--"
-    else:
-        rank = fr(r["rank"])
-        rng = (fr(r.rank_lo) if r.rank_lo == r.rank_hi else f"{fr(r.rank_lo)}--{fr(r.rank_hi)}") if ok else "n/a"
-    mark = "" if r.status == "bracketed" else r"$^\dagger$"
-    return f"{PEN_LABEL[r.arm]}{mark} & {f3(r.bio_at_bstar)} & {se} & {m} & {rank} & {rng} & {int(r.crossings)} \\\\"
-
-
-def block_s6(df, tasks):
-    lines = []
-    for cond in (1, 0):
-        for t in tasks:
-            g = df[(df.task == t) & (df.cond == cond)]
-            if g.empty:
-                continue
-            assert len(g) == 6 and set(g.arm) == set(PEN), (t, cond)
-            b = g.bstar.iloc[0]
-            lines.append(r"\midrule")
-            lines.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\textit{{{TASK_LABEL[t]}, {DEC_LABEL[cond]} decoder; $b^*={f3(b)}$}}}} \\")
-            for arm in PEN:
-                lines.append(row_s6(g[g.arm == arm].iloc[0]))
-    return "\n".join(lines)
-
-
-def make_s6():
-    rk, low = read("ranking_pairs.csv"), read("low_signal_pairs.csv")
-    n_checked = check_against_paper_numbers(rk, low)
-    assert not rk.low_signal.any() and low.low_signal.all()
-    pairs = rk.groupby(["task", "cond"]).ngroups
-    low_pairs = low.groupby(["task", "cond"]).ngroups
-    n_nb = int((rk.status != "bracketed").sum() + (low.status != "bracketed").sum())
-    n_se_na = int((rk.n_loso < 2).sum())
-    unreached = ("In every pair every penalty's curve reaches $b^*$, so no reading is marked as not reached." if n_nb == 0
-                 else r"A dagger marks a penalty whose curve does not reach $b^*$ (bottom rank in that pair).")
-    cap_a = r"Biology at matched batch removal in ranked pairs (Part A) and low-signal pairs (Part B). SE is the leave-one-seed-out standard error with $b^*$ fixed and the same seed omitted from plain scVI. $m$ counts available repeats; SE and rank range require $m\geq2$. Rank 1 is best, and ties share average ranks. Cross. counts crossings; only the first is read. Low-signal pairs have no ranks or uncertainty estimates. Supplementary Notes 5 and 6 define the rules; Supplementary Table~\ref{tab:3} gives the mean ranks."
-    cap_b = ""
-    rows_a = block_s6(rk, REAL + SIMS)
-    rows_b = block_s6(low, ["immune", "sim1", "sim2"])
-    cap = (rf"{cap_a}{cap_b}")
-    part_b = (r"\midrule" + "\n" + r"\multicolumn{7}{@{}l}{\textbf{Part B: low-signal pairs (not ranked)}} \\" + "\n" + rows_b)
-    tex = [r"% generated by paper/tools/make_supp_tables.py; do not edit",
-           r"{\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S6}%",
-           r"\setlength{\tabcolsep}{4pt}",
-           r"\begin{longtable}{@{}lrrrrrr@{}}",
-           rf"\caption{{{cap}}}\label{{tab:s6}}\\", r"\toprule Penalty & Biology at $b^*$ & SE & $m$ & Rank & Rank range & Cross. \\" + "\n" +
-           r"\multicolumn{7}{@{}l}{\textbf{Part A: ranked pairs}} \\" + "\n" + rows_a + "\n" + part_b + r"\\ \bottomrule",
-           r"\end{longtable}}"]
-    (OUT / "tableS6.tex").write_text("\n".join(tex) + "\n")
-    return dict(rows_a=len(rk), rows_b=len(low), crosschecked_values=n_checked, n_not_bracketed=n_nb, n_se_na=n_se_na)
-
-
-# ------------------------------------------------------------------ Table S7
-TOOLS = [("harmony", "Harmony"), ("scanorama", "Scanorama"), ("sysvi", "sysVI")]
-
-
-def transfer_cells(cond):
-    """{method label: {task: 'S (best S)' or 'S'}} and the counts above plain scVI (transferred, own best)."""
+def tuned_cells(cond):
+    """{method label: {task: tuned selection score}} and {label: number of real tasks above the same-decoder scVI}."""
     tr, sm = read("transfer_strength.csv"), read("single_methods.csv")
-    sm = sm.assign(tool=sm.name.str.split("|").str[0])
     cells, cnt = {}, {}
 
-    def single(label, tool, name):
+    def single(label, name):
         g = sm[(sm.cond == cond) & (sm.name == name)].set_index("task")
         assert set(REAL) <= set(g.index), (label, name)
         cells[label] = {t: f3(g.loc[t, "S"]) for t in REAL}
-        cnt[label] = (int((g.loc[REAL, "S_minus_plain_scvi"] > 0).sum()), None)
+        cnt[label] = int((g.loc[REAL, "S_minus_plain_scvi"] > 0).sum())
 
-    single("Plain scVI", "none", "none|0|10")
+    single(REF[cond], "none|0|10")
     if cond == 1:                       # the scvi-tools adversary is run with the batch-conditioned decoder only
-        single("scvi-tools adversary", "scvi_adv", "scvi_adv|0|10")
-    fams = [(p, PEN_LABEL[p]) for p in PEN] + [(k, v) for k, v in TOOLS]
-    for fam, label in fams:
+        single("scvi-tools adversary", "scvi_adv|0|10")
+    for fam, label in [(p, PEN_LABEL[p]) for p in PEN] + TOOLS:
         g = tr[(tr.cond == cond) & (tr.family == fam)].set_index("task")
         assert set(REAL) <= set(g.index), (fam, cond)
-        cells[label] = {t: f"{f3(g.loc[t, 'S'])} ({f3(g.loc[t, 'best_S'])})" for t in REAL}
-        cnt[label] = (int((g.loc[REAL, "S_minus_plain_scvi"] > 0).sum()), int((g.loc[REAL, "best_S_minus_plain_scvi"] > 0).sum()))
-    single("scANVI (labels)", "scanvi", "scanvi|0|10")
-    single("PCA (uncorrected)", "pca", "pca|0|10")
+        cells[label] = {t: f3(g.loc[t, "best_S"]) for t in REAL}
+        cnt[label] = int((g.loc[REAL, "best_S_minus_plain_scvi"] > 0).sum())
+    single("scANVI (labels)", "scanvi|0|10")
+    single("PCA (uncorrected)", "pca|0|10")
     return cells, cnt
 
 
-S7_ORDER = (["Plain scVI", "scvi-tools adversary"] + [PEN_LABEL[p] for p in PEN] + ["Harmony", "Scanorama", "sysVI"]
-            + ["scANVI (labels)", "PCA (uncorrected)"])
+ORDER = ([REF[1], REF[0], "scvi-tools adversary"] + [PEN_LABEL[p] for p in PEN] + ["Harmony", "Scanorama", "sysVI", "scANVI (labels)", "PCA (uncorrected)"])
 
 
-def tabular_s7a(cond, with_counts=True):
-    cells, cnt = transfer_cells(cond)
-    out = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}l" + "c" * len(REAL) + ("c" if with_counts else "") + r"@{}}", r"\toprule",
-           "Method & " + " & ".join(TASK_LABEL[t] for t in REAL) + (r" & Above plain scVI" if with_counts else "") + r" \\", r"\midrule"]
-    for i, m in enumerate(x for x in S7_ORDER if x in cells):
-        if m == "Harmony" or m == "scANVI (labels)" or m == PEN_LABEL["discriminator"]:
+def tabular(cond):
+    cells, cnt = tuned_cells(cond)
+    out = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}l" + "c" * len(REAL) + r"c@{}}", r"\toprule",
+           "Method & " + " & ".join(TASK_LABEL[t] for t in REAL) + f" & Above {REF[cond][0].lower()}{REF[cond][1:]}" + r" \\", r"\midrule"]
+    for m in (x for x in ORDER if x in cells):
+        if m in ("Harmony", "scANVI (labels)", PEN_LABEL["discriminator"]):
             out.append(r"\midrule")
-        c = cnt[m]
-        extra = ""
-        if with_counts:
-            extra = ("" if m == "Plain scVI" else (f" & {c[0]} ({c[1]})" if c[1] is not None else f" & {c[0]}"))
+        extra = "" if m == REF[cond] else f" & {cnt[m]}"
         out.append(m + " & " + " & ".join(cells[m][t] for t in REAL) + extra + r" \\")
     out += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(out), cells
 
 
-def make_s7():
-    cond = 0
-    a, _ = tabular_s7a(cond)
-    cap = (r"Single-strength placement with the unconditioned decoder, corresponding to Supplementary Table~\ref{tab:4}. Selection scores average seeds at strengths chosen on other task families. Parentheses give each task's own best setting as an optimistic bound. Plain scVI receives no batch information. scANVI, sysVI, Harmony, Scanorama and PCA were not run with the two decoders, so their values repeat Supplementary Table~\ref{tab:4}. The scvi-tools adversary, run with the batch-conditioned decoder only, is not shown. The last column counts tasks exceeding plain scVI at transferred and own-best settings. Supplementary Notes 7 and 8 give selection rules.")
+CAP_COND = (r"Selection scores at each task's tuned strength with the batch-conditioned decoder. The selection score is $0.4B+0.6C$, averaged over three seeds. "
+            r"For each penalty, the tuned strength is the fitted strength with the highest selection score on that task. Harmony, Scanorama and sysVI are tuned in the same way over their own grids at 10 dimensions. "
+            r"scANVI and PCA have one primary setting and the scvi-tools adversary has one fixed setting. scANVI uses cell-type labels. The last column counts the real tasks on which the method exceeds conditioned scVI. "
+            r"Supplementary Notes 6 and 7 describe the tuned strengths and the baseline settings; Supplementary Table S5 gives the unconditioned comparison.")
+CAP_UNCOND = (r"Selection scores at each task's tuned strength with the unconditioned decoder, corresponding to Supplementary Table~\ref{tab:4}. "
+              r"The selection score is $0.4B+0.6C$, averaged over three seeds, and the tuned strength is the fitted strength with the highest selection score on that task. "
+              r"Unconditioned scVI receives no batch information. scANVI, sysVI, Harmony, Scanorama and PCA were not run with the two decoders, so their scores repeat Supplementary Table~\ref{tab:4}. "
+              r"The scvi-tools adversary, run with the batch-conditioned decoder only, is not shown. The last column counts the real tasks on which the method exceeds unconditioned scVI. "
+              r"Supplementary Notes 6 and 7 describe the tuned strengths and the baseline settings.")
+
+
+def make_table(cond):
+    a, _ = tabular(cond)
+    name, num, label, cap = ("tableS7.tex", "S7", "tab:4", CAP_COND) if cond == 1 else ("tableS5.tex", "S5", "tab:s7", CAP_UNCOND)
     tex = [r"% generated by paper/tools/make_supp_tables.py; do not edit",
-           r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S7}%",
-           rf"\caption{{{cap}}}\label{{tab:s7}}", a, r"\end{table}"]
-    (OUT / "tableS7.tex").write_text("\n".join(tex) + "\n")
+           r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}" + rf"\renewcommand{{\thetable}}{{{num}}}%",
+           rf"\caption{{{cap}}}\label{{{label}}}", a, r"\end{table}"]
+    (OUT / name).write_text("\n".join(tex) + "\n")
+    return a
 
 
-# ------------------------------------------------------------------ Table S15 (Pass 24)
 SENSITIVITY = [("harmony|2|50", "Harmony, 50 principal components"), ("scanorama|20|100", "Scanorama, 100 dimensions"),
                ("pca|0|50", "PCA, 50 components")]
 
 
-def make_s15():
-    """Selection scores of the three settings at each tool's default size (Supplementary Note 8), which choose nothing in the
-    placement, beside batch-conditioned plain scVI: the tool results of the paper hold for the 10-dimension settings tested."""
+def make_s8():
+    """Selection scores of the three settings at each tool's default size (Supplementary Note 7), which are not tuned,
+    beside conditioned scVI."""
     sm = read("single_methods.csv")
     sm = sm[(sm.cond == 1) & sm.task.isin(REAL)].set_index(["name", "task"])
     rows, above = [], {}
-    for name, label in [("none|0|10", "Plain scVI, batch-conditioned decoder")] + SENSITIVITY:
+    for name, label in [("none|0|10", "Conditioned scVI")] + SENSITIVITY:
         g = sm.loc[name].loc[REAL]
         above[name] = int((g.S_minus_plain_scvi > 0).sum())
         n = "--" if name == "none|0|10" else str(above[name])
         rows.append(f"{label} & " + " & ".join(f3(x) for x in g.S) + f" & {n} \\\\")
-    cap = (r"Selection scores at standard tools' default embedding sizes: Harmony with $\theta=2$ on 50 principal components, Scanorama with 20 neighbours at 100 dimensions and PCA with 50 components. Each uses one run, beside mean batch-conditioned plain scVI over three seeds. These default-size settings do not enter the 10-dimension placement in Supplementary Table~\ref{tab:4}. The last column counts real tasks exceeding plain scVI (Supplementary Note 8).")
+    cap = (r"Selection scores at standard tools' default embedding sizes: Harmony with $\theta=2$ on 50 principal components, Scanorama with 20 neighbours at 100 dimensions and PCA with 50 components. "
+           r"Each uses one run, beside mean conditioned scVI over three seeds. These default-size settings are not tuned and are not in the 10-dimension rows of Supplementary Table~\ref{tab:4}. "
+           r"The last column counts real tasks exceeding conditioned scVI (Supplementary Note 7).")
     tex = [r"% generated by paper/tools/make_supp_tables.py; do not edit",
-           r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S15}%",
+           r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S8}%",
            rf"\caption{{{cap}}}\label{{tab:s15}}", r"\setlength{\tabcolsep}{3pt}",
            r"\begin{tabular}{@{}l" + "c" * len(REAL) + r"c@{}}", r"\toprule",
-           "Setting & " + " & ".join(TASK_LABEL[t] for t in REAL) + r" & Above plain scVI \\", r"\midrule", *rows,
+           "Setting & " + " & ".join(TASK_LABEL[t] for t in REAL) + r" & Above conditioned scVI \\", r"\midrule", *rows,
            r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    (OUT / "tableS15.tex").write_text("\n".join(tex) + "\n")
+    (OUT / "tableS8.tex").write_text("\n".join(tex) + "\n")
     return above
 
 
-def check_table4():
-    """The cond=1 table must equal the placement table (label tab:4, Supplementary Table S14) (cell strings)."""
-    txt = (ROOT / "supp/tableS14.tex").read_text()  # Pass 23: moved from the outline
-    blk = txt.split(r"\label{tab:4}")[1].split(r"\end{tabular}")[0]
-    ref = {}
-    for ln in blk.splitlines():
-        if "&" in ln and not ln.startswith("Method"):
-            parts = [p.strip() for p in ln.replace(r"\\", "").split("&")]
-            ref[parts[0]] = parts[1:7]
-    cells, _ = transfer_cells(1)
-    name = {"Plain scVI": "Plain scVI", "scvi-tools adversary": "scvi-tools adversary", "JS discriminator": "JS discriminator",
-            "Reference critic": "Reference critic", "Pooled critic": "Pooled critic", "Barycenter critic": "Barycenter critic", "MMD": "MMD",
-            "Sinkhorn": "Sinkhorn", "Harmony": "Harmony", "Scanorama": "Scanorama", "sysVI": "sysVI", "scANVI (labels)": "scANVI (labels)",
-            "PCA (uncorrected)": "PCA (uncorrected)"}
-    order = [r"Pancreas", "Lung", "Immune", "ATAC small", "ATAC large", "Human--mouse immune"]
-    assert [TASK_LABEL[t] for t in REAL] == order
+def check_fig_scores():
+    """The tuned scores of the tables must equal the scores plotted in Figure 3 (fig_scores_points.csv). Returns the number compared."""
+    fp = read("fig_scores_points.csv")
+    names = {PEN_LABEL[p]: PEN_LABEL[p].replace("Reference", "reference").replace("Pooled", "pooled").replace("Barycenter", "barycenter")
+             for p in PEN}
+    names.update({"Harmony": "Harmony, 10 dims (tuned)", "Scanorama": "Scanorama, 10 dims (tuned)", "sysVI": "sysVI, 10 dims (tuned)"})
     n = 0
-    for m, row in cells.items():
-        assert m in ref, m
-        got = [row[t] for t in REAL]
-        assert got == ref[m], (m, got, ref[m])
-        n += len(got)
-    print(f"placement table (tab:4) reproduced: {len(cells)} rows, {n} cells identical")
+    for cond, panel in ((1, "a"), (0, "b")):
+        cells, _ = tuned_cells(cond)
+        g = fp[fp.panel == panel]
+        for label, fig_name in names.items():
+            for t in REAL:
+                v = g[(g.method == fig_name) & (g.task == t)].S
+                if len(v) != 1:
+                    continue  # a tool row that Figure 3 draws for one decoder only
+                assert abs(float(cells[label][t]) - v.iloc[0]) < 5e-4, (cond, label, t, cells[label][t], v.iloc[0])
+                n += 1
+    assert n >= 60, n
+    return n
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check-table4", action="store_true")
-    a = ap.parse_args()
+if __name__ == "__main__":  # pragma: no cover  # command-line entry; the functions are tested
+    argparse.ArgumentParser().parse_args()
     OUT.mkdir(exist_ok=True)
-    if a.check_table4:
-        check_table4()
-    print(make_s6())
-    make_s7()
-    print(make_s15())  # pragma: no cover  # command-line entry; make_s15() is tested
-    print("wrote", OUT / "tableS6.tex", OUT / "tableS7.tex", OUT / "tableS15.tex")  # pragma: no cover  # command-line entry
+    print("tuned scores equal Figure 3 scores:", check_fig_scores(), "cells compared")
+    make_table(1)
+    make_table(0)
+    print(make_s8())
+    print("wrote", OUT / "tableS5.tex", OUT / "tableS7.tex", OUT / "tableS8.tex")

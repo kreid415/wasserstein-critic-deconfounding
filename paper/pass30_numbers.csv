@@ -77,14 +77,11 @@ P30-0022,paper/supp/note2.tex::rate $10^{-4}$ and,$10^{-4}$,paper/figure_data/su
 P30-0023,paper/supp/note2.tex::0 and 0.9. These,0.9,paper/figure_data/supp_methods/settings.csv,"re=A1,barycenter,fit\.optimizer1,""\{""""cls"""": """"Adam"""", """"param_groups"""": \[\{""""amsgrad"""": false, """"betas"""": \[0\.0, 0\.9\], """"eps"""": 1e-08, """"lr"""": 0\.0001, """"weight_decay"""": 0\}\]\}""",present,re-anchored in the rewritten supplement,SM2_15d
 P30-0024,,three,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=A2: (3) arms x 2 tasks x 2 decoders x 3 lambda x 3 seeds,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_16
 P30-0025,,five,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=A3: (5) arms x 2 x 2 x 3 x 3,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_17
-P30-0026,paper/supp/note2.tex::seeds 100--102 and,100--102,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=seed: (100-102),,re-anchored in the rewritten supplement,SM2_18
+P30-0026,paper/supp/note2.tex::seeds 100--102.,100--102,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=seed: (100-102),,re-anchored in the rewritten supplement,SM2_18
 P30-0027,,three,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=x 2 decoders x (3) lambda x 3 seeds,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_19
 P30-0028,,two-thirds,git:10a1ca5:scripts/prereg_rules.py,re=need = math\.ceil\(2 \* n / 3\),present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_20
-P30-0029,paper/supp/note2.tex::exceed 0.01 and,0.01,git:2168d75:docs/prereg/r2r3_record.json,key=constants.ROPE,,re-anchored in the rewritten supplement,SM2_21
-P30-0030,paper/supp/note2.tex::improvement $-0.004$ with,-0.004,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R2.mean_D,.3f,re-anchored in the rewritten supplement,SM2_22
 P30-0031,,9,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R2.n_evaluable,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_23
 P30-0032,,12,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R2.n_cells,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_24
-P30-0033,paper/supp/note2.tex::gave $-0.003$ with,-0.003,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R3.mean_D,.3f,re-anchored in the rewritten supplement,SM2_25
 P30-0034,,14,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R3.n_evaluable,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_26
 P30-0035,,20,git:2168d75:docs/prereg/r2r3_record.json,key=decisions.R3.n_cells,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_27
 P30-0036,,-0.001,git:cea50ca:docs/prereg/r2r3_record.json,key=decisions.R2.mean_D,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,SM2_28
@@ -171,23 +168,23 @@ P30-0116,,10,git:10a1ca5:scripts/fit_paper_config.py,"re=m\.train\(max_epochs=in
 P30-0117,,2,git:10a1ca5:scripts/fit_paper_config.py,"re=m\.train\(max_epochs=int\(min\(10, max\(2, round\(common\[""max_epochs""\] / 3\.0\)\)\)\)",present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_04
 P30-0118,,3,git:10a1ca5:scripts/fit_paper_config.py,"re=m\.train\(max_epochs=int\(min\(10, max\(2, round\(common\[""max_epochs""\] / 3\.0\)\)\)\)",present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_05
 P30-0119,,10,,"expr=min(10, max(2, int(SM2_39 / 3.0 + 0.5)))",,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_06
-P30-0120,"paper/supp/note8.tex::1, 2, 5, 10, 20 and 50","1, 2, 5, 10, 20 and 50",git:10a1ca5:scripts/build_paper_manifest.py,"re=for w in \[1, 2, 5, 10, 20, 50\]",present,re-anchored in the rewritten supplement,SM8_07
+P30-0120,"paper/supp/note7.tex::1, 2, 5, 10, 20 and 50","1, 2, 5, 10, 20 and 50",git:10a1ca5:scripts/build_paper_manifest.py,"re=for w in \[1, 2, 5, 10, 20, 50\]",present,re-anchored in the rewritten supplement,SM8_07
 P30-0121,,1,paper/figure_data/supp_methods/manifest.tsv,where=arm==sysvi ; col=lam ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_08
 P30-0122,,50,paper/figure_data/supp_methods/manifest.tsv,where=arm==sysvi ; col=lam ; agg=max,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_09
 P30-0123,,2,git:10a1ca5:scripts/fit_paper_config.py,re=z_distance_cycle_weight \(= lam; scvi-tools default (2)\.0\),,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_10
 P30-0124,,five,paper/figure_data/supp_methods/manifest.tsv,where=arm in scvi_adv|scanvi|sysvi ; col=seed ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_11
 P30-0125,,0,paper/figure_data/supp_methods/manifest.tsv,where=arm in scvi_adv|scanvi|sysvi ; col=seed ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_12
 P30-0126,,4,paper/figure_data/supp_methods/manifest.tsv,where=arm in scvi_adv|scanvi|sysvi ; col=seed ; agg=max,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_13
-P30-0127,paper/supp/note8.tex::harmony-pytorch 0.1.7 on,0.1.7,paper/figure_data/supp_methods/settings.csv,"re=X13,harmony,version\.harmony-pytorch,""""""(0\.1\.7)""""""",,re-anchored in the rewritten supplement,SM8_14
+P30-0127,paper/supp/note7.tex::harmony-pytorch 0.1.7 on,0.1.7,paper/figure_data/supp_methods/settings.csv,"re=X13,harmony,version\.harmony-pytorch,""""""(0\.1\.7)""""""",,re-anchored in the rewritten supplement,SM8_14
 P30-0128,,10,paper/figure_data/supp_methods/manifest.tsv,where=arm==harmony ; col=n_latent ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_15
 P30-0129,,0,git:10a1ca5:scripts/run_cpu_baselines.py,"re=theta 0 = no penalty, default 2",present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_16
 P30-0130,,2,git:10a1ca5:scripts/run_cpu_baselines.py,"re=theta 0 = no penalty, default (2)",,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_17
-P30-0131,"paper/supp/note8.tex::0, 0.5, 1, 2, 4 and 8","0, 0.5, 1, 2, 4 and 8",git:10a1ca5:scripts/run_cpu_baselines.py,"re=harmony    theta in \{0, 0\.5, 1, 2, 4, 8\} at 10 PCs",present,re-anchored in the rewritten supplement,SM8_18
+P30-0131,"paper/supp/note7.tex::0, 0.5, 1, 2, 4 and 8","0, 0.5, 1, 2, 4 and 8",git:10a1ca5:scripts/run_cpu_baselines.py,"re=harmony    theta in \{0, 0\.5, 1, 2, 4, 8\} at 10 PCs",present,re-anchored in the rewritten supplement,SM8_18
 P30-0132,,0,paper/figure_data/supp_methods/manifest.tsv,where=arm==harmony&n_latent==10 ; col=lam ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_19
 P30-0133,,8,paper/figure_data/supp_methods/manifest.tsv,where=arm==harmony&n_latent==10 ; col=lam ; agg=max,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_20
-P30-0134,paper/supp/note8.tex::Scanorama 1.7.4 gives,1.7.4,paper/figure_data/supp_methods/settings.csv,"re=X13,scanorama,version\.scanorama,""""""(1\.7\.4)""""""",,re-anchored in the rewritten supplement,SM8_22
+P30-0134,paper/supp/note7.tex::Scanorama 1.7.4 gives,1.7.4,paper/figure_data/supp_methods/settings.csv,"re=X13,scanorama,version\.scanorama,""""""(1\.7\.4)""""""",,re-anchored in the rewritten supplement,SM8_22
 P30-0135,,10,paper/figure_data/supp_methods/manifest.tsv,where=arm==scanorama ; col=n_latent ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_23
-P30-0136,"paper/supp/note8.tex::2, 5, 10, 20, 40 and 80","2, 5, 10, 20, 40 and 80",git:10a1ca5:scripts/run_cpu_baselines.py,"re=scanorama  knn in \{2, 5, 10, 20, 40, 80\} at dimred 10",present,re-anchored in the rewritten supplement,SM8_24
+P30-0136,"paper/supp/note7.tex::2, 5, 10, 20, 40 and 80","2, 5, 10, 20, 40 and 80",git:10a1ca5:scripts/run_cpu_baselines.py,"re=scanorama  knn in \{2, 5, 10, 20, 40, 80\} at dimred 10",present,re-anchored in the rewritten supplement,SM8_24
 P30-0137,,2,paper/figure_data/supp_methods/manifest.tsv,where=arm==scanorama&n_latent==10 ; col=lam ; agg=min,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_25
 P30-0138,,80,paper/figure_data/supp_methods/manifest.tsv,where=arm==scanorama&n_latent==10 ; col=lam ; agg=max,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_26
 P30-0139,,20,git:10a1ca5:scripts/run_cpu_baselines.py,"re=Methods: knn nearest\s+neighbours for mutual matching, default (20)",,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_27
@@ -200,7 +197,7 @@ P30-0145,,50,paper/figure_data/supp_methods/manifest.tsv,where=arm==harmony ; co
 P30-0146,,50,paper/figure_data/supp_methods/manifest.tsv,where=arm==pca ; col=n_latent ; agg=max,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_36
 P30-0147,,one,paper/figure_data/supp_methods/manifest.tsv,where=arm==scanvi ; col=lam ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_37
 P30-0148,,one,paper/figure_data/supp_methods/manifest.tsv,where=arm==pca&n_latent==10 ; col=lam ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_38
-P30-0149,paper/supp/note8.tex::Of 448 planned,448,paper/figure_data/supp_methods/baseline_coverage.csv,col=expected ; agg=sum,,re-anchored in the rewritten supplement,SM8_39
+P30-0149,paper/supp/note7.tex::Of 448 planned,448,paper/figure_data/supp_methods/baseline_coverage.csv,col=expected ; agg=sum,,re-anchored in the rewritten supplement,SM8_39
 P30-0150,,eight,paper/figure_data/supp_methods/baseline_coverage.csv,col=task ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_40
 P30-0151,,40,paper/figure_data/supp_methods/baseline_coverage.csv,where=arm==scvi_adv ; col=expected ; agg=sum,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_41a
 P30-0152,,40,paper/figure_data/supp_methods/baseline_coverage.csv,where=arm==scanvi ; col=expected ; agg=sum,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_41b
@@ -210,7 +207,7 @@ P30-0155,,56,paper/figure_data/supp_methods/baseline_coverage.csv,where=arm==sca
 P30-0156,,16,paper/figure_data/supp_methods/baseline_coverage.csv,where=arm==pca ; col=expected ; agg=sum,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_41f
 P30-0157,,three,paper/figure_data/supp_methods/manifest.tsv,where=n_latent>10 ; col=arm ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_42
 P30-0158,,447,paper/figure_data/before_scanorama_l80/supp_methods/baseline_coverage.csv,col=scored ; agg=sum,,no longer printed with this meaning in the rewritten supplement; value still re-read (Pass 35: from the copy kept from before the Scanorama fit was added),SM8_43
-P30-0159,"paper/supp/note8.tex::fits, 447 were",447,paper/figure_data/before_scanorama_l80/supp_methods/manifest.tsv,where=experiment!=A1 ; agg=count,,re-anchored in the rewritten supplement (Pass 35: from the copy kept from before the Scanorama fit was added),SM8_44
+P30-0159,"paper/supp/note7.tex::fits, 447 were",447,paper/figure_data/before_scanorama_l80/supp_methods/manifest.tsv,where=experiment!=A1 ; agg=count,,re-anchored in the rewritten supplement (Pass 35: from the copy kept from before the Scanorama fit was added),SM8_44
 P30-0160,,80,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/RUN_RECORD.md,re=X13_atac_large_scanorama_l(80)_c0_s0,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_45
 P30-0161,,32,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/RUN_RECORD.md,re=OOM / (32)-bit-index error,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_46
 P30-0162,,5,git:10a1ca5:CONSTRAINTS.md,"re=knn in \{(5), 10, 20, 40, 80, 160\} at dimred 10",,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_47
@@ -230,7 +227,7 @@ P30-0175,,Two,git:10a1ca5:experiments/A2A3_pilot/PREFLIGHT.md,re=A2/A3 pilots \(
 P30-0176,,0,paper/figure_data/supp_methods/scib_1.1.7/ari.py,re=return \(index - expected_index\) / \(max_index - expected_index\),present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM3_54
 P30-0177,,half,paper/figure_data/supp_methods/scib_1.1.7/metrics.py,re=subsample=0\.5,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM3_55
 P30-0178,,one,git:10a1ca5:scripts/prep_scib_task.py,"re=a\.obs\[""batch""\] = pd\.Categorical\(batches\)\s+a\.obs\[""celltype""\]",present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM3_56
-P30-0179,"paper/supp/note8.tex::uses scvi-tools 1.4.2, its",1.4.2,paper/figure_data/supp_methods/settings.csv,"re=X13,sysvi,version\.scvi-tools,""""""(1\.4\.2)""""""",,re-anchored in the rewritten supplement,SM8_58
+P30-0179,"paper/supp/note7.tex::uses scvi-tools 1.4.2, its",1.4.2,paper/figure_data/supp_methods/settings.csv,"re=X13,sysvi,version\.scvi-tools,""""""(1\.4\.2)""""""",,re-anchored in the rewritten supplement,SM8_58
 P30-0180,,one,git:10a1ca5:scripts/scvi_adversarial_plan.py,re=kappa = 1 - kl_weight,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_59
 P30-0181,,three,paper/figure_data/supp_methods/manifest.tsv,where=arm in scvi_adv|scanvi|sysvi ; col=arm ; agg=nunique,,no longer printed with this meaning in the rewritten supplement; value still re-read,SM8_60
 P30-0182,,100,paper/figure_data/paper_numbers.json,key=_meta.seeds.0,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_02
@@ -267,12 +264,8 @@ P30-0212,,198,,expr=SA4_30 + SA4_36,d,no longer printed with this meaning in the
 P30-0213,,10a1ca5,,"expr=SA4_28[:7] if SA4_28 == SA4_33 == SA4_C5 else ""mixed""",,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_29
 P30-0214,,22,,"expr=min(int(x[8:10]) for x in (SA4_C1d, SA4_C2d, SA4_C3d, SA4_C4d, SA4_C5d))",d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_40
 P30-0215,,13,git:a475ea3:experiments/sweep_replication/design_20261102/summary.json,key=ranked_pairs,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_41
-P30-0216,"paper/supp/note4.tex::new seeds, 0--4, for",0--4,git:a475ea3:experiments/sweep_replication/replication_design.py,re=X1 rows \(seeds (0-4)\),,re-anchored in the rewritten supplement,SA4_42
 P30-0217,,46,git:a475ea3:experiments/sweep_replication/design_20261102/summary.json,key=multi_crossing_cells,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_43
 P30-0218,,78,paper/figure_data/ranking_pairs.csv,agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_44
-P30-0219,"paper/supp/note4.tex::lowest strength, 0.1, already",0.1,paper/figure_data/curves.csv,where=task==immune_hum_mou&cond==1&arm==discriminator&lam>0 ; agg=min ; col=lam,,re-anchored in the rewritten supplement,SA4_45
-P30-0220,paper/supp/note4.tex::gave 855 planned,855,git:a475ea3:experiments/sweep_replication/design_20261102/summary.json,key=n_rows,d,re-anchored in the rewritten supplement,SA4_46
-P30-0221,paper/supp/note4.tex::fits: 775 penalty,775,git:a475ea3:experiments/sweep_replication/design_20261102/summary.json,key=n_adversarial,d,re-anchored in the rewritten supplement,SA4_47
 P30-0222,,80,git:a475ea3:experiments/sweep_replication/design_20261102/summary.json,key=n_plain,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_48
 P30-0223,,855,git:a475ea3:experiments/sweep_replication/README.md,re=\((855) rows,,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_50
 P30-0224,,2113ec7,git:2113ec7:experiments/sweep_replication/replication_design.py,re=Replication design from the eight-task penalty-strength sweep,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA4_51
@@ -285,21 +278,10 @@ P30-0230,,0.401,paper/figure_data/curves.csv,where=task==atac_small&cond==0&lam=
 P30-0231,,0.714,paper/figure_data/curves.csv,where=task==atac_small&cond==0&lam==1.0 ; agg=max ; col=B,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_03
 P30-0232,,0.402,paper/figure_data/curves.csv,where=task==atac_small&cond==0&arm==mmd&lam==0.0 ; agg=value ; col=B,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_04
 P30-0233,,three,paper/figure_data/paper_numbers.json,key=_meta.seeds,len,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_05
-P30-0234,"paper/supp/note5.tex::within $10^{-9}$, or",10^{-9},git:8595a16:docs/ANALYSIS_SPEC.md,re=Readings within 1e-9 are equal,present,re-anchored in the rewritten supplement,SA5_06
 P30-0235,,0,paper/figure_data/paper_numbers.json,key=n_failed.total,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_07
 P30-0236,,"3,033",paper/figure_data/paper_numbers.json,key=n_fits.total,",d",no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_08
 P30-0237,,96,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/counts.csv,where=kind==reading_status_bracketed ; agg=sum ; col=n,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_09
-P30-0238,paper/supp/note5.tex::than 0.01 above,0.01,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/analysis_sweep.json,key=constants.DELTA_MIN,.2f,re-anchored in the rewritten supplement,SA5_11
 P30-0239,,Three,paper/figure_data/low_signal_pairs.csv,agg=nunique ; col=task,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA5_13
-P30-0240,paper/supp/note5.tex::scores 0.638 and,0.638,paper/figure_data/low_signal_pairs.csv,where=task==immune&arm==mmd ; agg=value ; col=b0,.3f,re-anchored in the rewritten supplement,SA5_14
-P30-0241,"paper/supp/note5.tex::0.638 and 0.657, gap",0.657,paper/figure_data/low_signal_pairs.csv,where=task==immune&arm==mmd ; agg=value ; col=b_common,.3f,re-anchored in the rewritten supplement,SA5_15
-P30-0242,"paper/supp/note5.tex::0.657, gap 0.019; simulation",0.019,,expr=SA5_15 - SA5_14,.3f,re-anchored in the rewritten supplement,SA5_16
-P30-0243,paper/supp/note5.tex::has 0.812 and,0.812,paper/figure_data/low_signal_pairs.csv,where=task==sim1&arm==mmd ; agg=value ; col=b0,.3f,re-anchored in the rewritten supplement,SA5_17
-P30-0244,"paper/supp/note5.tex::0.812 and 0.819, gap",0.819,paper/figure_data/low_signal_pairs.csv,where=task==sim1&arm==mmd ; agg=value ; col=b_common,.3f,re-anchored in the rewritten supplement,SA5_18
-P30-0245,"paper/supp/note5.tex::0.819, gap 0.007; simulation",0.007,,expr=SA5_18 - SA5_17,.3f,re-anchored in the rewritten supplement,SA5_19
-P30-0246,paper/supp/note5.tex::has 0.656 and,0.656,paper/figure_data/low_signal_pairs.csv,where=task==sim2&arm==mmd ; agg=value ; col=b0,.3f,re-anchored in the rewritten supplement,SA5_20
-P30-0247,"paper/supp/note5.tex::0.656 and 0.665, gap",0.665,paper/figure_data/low_signal_pairs.csv,where=task==sim2&arm==mmd ; agg=value ; col=b_common,.3f,re-anchored in the rewritten supplement,SA5_21
-P30-0248,"paper/supp/note5.tex::0.665, gap 0.009. No",0.009,,expr=SA5_21 - SA5_20,.3f,re-anchored in the rewritten supplement,SA5_22
 P30-0249,,three,paper/figure_data/paper_numbers.json,key=_meta.seeds,len,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_01
 P30-0250,,46,paper/figure_data/ranking_pairs.csv,where=crossings>1 ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_02
 P30-0251,,78,paper/figure_data/ranking_pairs.csv,agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_03
@@ -314,31 +296,29 @@ P30-0259,,four,git:8595a16:docs/SWEEP_ANALYSIS.md,re=reported only when m >= 4 o
 P30-0260,,13,,expr=SA6_12 // 6,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_13
 P30-0261,,16,,expr=(SA6_12 + SA6_14) // 6,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_15
 P30-0262,,five,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/mean_rank.csv,where=cond==1&arm==mmd ; agg=value ; col=n_tasks,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_16
-P30-0263,paper/supp/note6.tex::within $10^{-9}$ tie,10^{-9},git:8595a16:docs/ANALYSIS_SPEC.md,re=Readings within 1e-9 are equal,present,re-anchored in the rewritten supplement,SA6_17
 P30-0264,,2.5,git:8595a16:docs/ANALYSIS_SPEC.md,re=two tied for 2nd both get 2\.5,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_18
 P30-0265,,21,git:8595a16:docs/ANALYSIS_SPEC.md,re=always sum to 21,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_19
 P30-0266,,five,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/mean_rank.csv,where=cond==1&arm==mmd ; agg=value ; col=n_tasks,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_20
 P30-0267,,six,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/mean_rank.csv,where=cond==0&arm==mmd ; agg=value ; col=n_tasks,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_21
-P30-0268,"paper/supp/note6.tex::all 33,506 immune","33,506",git:8595a16:docs/ANALYSIS_SPEC.md,"re=all (33,506) immune cells are in immune_hum_mou",,re-anchored in the rewritten supplement,SA6_22
 P30-0269,,"3,618",git:8595a16:docs/ANALYSIS_SPEC.md,"re=atac_small and atac_large share (3,618) cells",,no longer printed with this meaning in the rewritten supplement; value still re-read,SA6_23
 P30-0270,,0.10,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/analysis_sweep.json,key=constants.COLLAPSE_BIO,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_03
 P30-0271,,0.02,git:8595a16:docs/ANALYSIS_SPEC.md,re=low-signal when b_common - b0 < 0\.02,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_04
 P30-0272,,10^{-9},git:8595a16:docs/ANALYSIS_SPEC.md,"re=within 1e-9, PREREG section 1\) and",present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_05
-P30-0273,paper/supp/note7.tex::least 0.10 below,0.10,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/analysis_sweep.json,key=constants.COLLAPSE_BIO,.2f,re-anchored in the rewritten supplement,SA7_06
+P30-0273,paper/supp/note6.tex::least 0.10 below,0.10,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/analysis_sweep.json,key=constants.COLLAPSE_BIO,.2f,re-anchored in the rewritten supplement,SA7_06
 P30-0274,,30,paper/figure_data/secondary.csv,agg=min ; col=collapse_n,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_07
 P30-0275,,33,paper/figure_data/secondary.csv,where=task==immune&cond==1&arm==pooled ; agg=value ; col=collapse_n,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_08
 P30-0276,,eleven,paper/figure_data/paper_numbers.json,key=n_strengths.pooled.immune.cond1,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_09
 P30-0277,,36,paper/figure_data/secondary.csv,agg=max ; col=collapse_n,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_10
 P30-0278,,95,git:8595a16:scripts/analysis_x1.py,re=beta\.ppf\(0\.025,present,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_11
 P30-0279,,7,paper/analysis_pass10/coverage_sim_sweep.json,key=seed,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_13
-P30-0280,"paper/supp/note7.tex::and 20,000 replicates","20,000",paper/analysis_pass10/coverage_sim_sweep.json,key=replicates,",d",re-anchored in the rewritten supplement,SA7_14
+P30-0280,"paper/supp/note6.tex::and 20,000 replicates","20,000",paper/analysis_pass10/coverage_sim_sweep.json,key=replicates,",d",re-anchored in the rewritten supplement,SA7_14
 P30-0281,,30,paper/analysis_pass10/coverage_sim_sweep.json,key=NL10.fits,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_15
 P30-0282,,36,paper/analysis_pass10/coverage_sim_sweep.json,key=NL12.fits,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_16
-P30-0283,"paper/supp/note7.tex::0.0, 0.0, 0.05, 0.2, 0.6, 0.95","0.0, 0.0, 0.05, 0.2, 0.6, 0.95",paper/analysis_pass10/coverage_sim_sweep.py,re=pA6 = np\.array\(\[([^\]]*)\]\),,re-anchored in the rewritten supplement,SA7_17
-P30-0284,"paper/supp/note7.tex::0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.55","0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.55",paper/analysis_pass10/coverage_sim_sweep.py,re=thr6 = np\.array\(\[([^\]]*)\]\),,re-anchored in the rewritten supplement,SA7_18
-P30-0285,paper/supp/note7.tex::probability 0.3 and,0.3,paper/analysis_pass10/coverage_sim_sweep.py,"re=rng\.random\(\(NS, NL\)\) < (0\.3)",,re-anchored in the rewritten supplement,SA7_19
-P30-0286,paper/supp/note7.tex::least 0.999 with,0.999,,"expr=math.floor(min(SA7_20, SA7_21) * 1000) / 1000",.3f,re-anchored in the rewritten supplement,SA7_22
-P30-0287,paper/supp/note7.tex::at most 0.003. These,0.003,,"expr=math.ceil(1000 * max(math.sqrt(p * (1 - p) / SA7_26b) for p in (SA7_20, SA7_21, SA7_23, SA7_24, SA7_25, SA7_26))) / 1000",.3f,re-anchored in the rewritten supplement,SA7_27
+P30-0283,"paper/supp/note6.tex::0.0, 0.0, 0.05, 0.2, 0.6, 0.95","0.0, 0.0, 0.05, 0.2, 0.6, 0.95",paper/analysis_pass10/coverage_sim_sweep.py,re=pA6 = np\.array\(\[([^\]]*)\]\),,re-anchored in the rewritten supplement,SA7_17
+P30-0284,"paper/supp/note6.tex::0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.55","0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.55",paper/analysis_pass10/coverage_sim_sweep.py,re=thr6 = np\.array\(\[([^\]]*)\]\),,re-anchored in the rewritten supplement,SA7_18
+P30-0285,paper/supp/note6.tex::probability 0.3 and,0.3,paper/analysis_pass10/coverage_sim_sweep.py,"re=rng\.random\(\(NS, NL\)\) < (0\.3)",,re-anchored in the rewritten supplement,SA7_19
+P30-0286,paper/supp/note6.tex::least 0.999 with,0.999,,"expr=math.floor(min(SA7_20, SA7_21) * 1000) / 1000",.3f,re-anchored in the rewritten supplement,SA7_22
+P30-0287,paper/supp/note6.tex::at most 0.003. These,0.003,,"expr=math.ceil(1000 * max(math.sqrt(p * (1 - p) / SA7_26b) for p in (SA7_20, SA7_21, SA7_23, SA7_24, SA7_25, SA7_26))) / 1000",.3f,re-anchored in the rewritten supplement,SA7_27
 P30-0288,,0.975,git:8595a16:scripts/analysis_x1.py,"re=stats\.t\.ppf\((0\.975), n - 1\)",,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_28
 P30-0289,,3,paper/figure_data/paper_numbers.json,key=_meta.seeds,len,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_29
 P30-0290,,19,paper/figure_data/secondary.csv,where=window_gap==True ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA7_30
@@ -354,12 +334,9 @@ P30-0299,,six,git:8595a16:docs/ANALYSIS_SPEC.md,"re=Real tasks: pancreas, lung, 
 P30-0300,,three,paper/figure_data/label_transfer.csv,where=arm==mmd ; agg=max ; col=n_runs,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_01
 P30-0301,,three,paper/figure_data/label_transfer.csv,where=arm==none ; agg=max ; col=n_runs,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_02
 P30-0302,,five,paper/figure_data/label_transfer.csv,where=arm==scvi_adv ; agg=min ; col=n_runs,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_03
-P30-0303,paper/supp/note9.tex::seeds 0--4 and,0--4,git:8595a16:docs/SWEEP_ANALYSIS.md,"re=scvi_adv, scANVI, sysVI: five seeds (0-4)",,re-anchored in the rewritten supplement,SA9_04
 P30-0304,,15,git:8595a16:scripts/analysis_x1.py,re=LABEL_K = (15),,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_06
-P30-0305,paper/supp/note9.tex::All 120 entries,120,paper/figure_data/label_transfer.csv,where=not_evaluable==False&computed==True ; agg=count,d,re-anchored in the rewritten supplement,SA9_07
 P30-0306,,five,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/mean_rank.csv,where=cond==1&arm==mmd ; agg=value ; col=n_tasks,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_08
 P30-0307,,six,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/mean_rank.csv,where=cond==0&arm==mmd ; agg=value ; col=n_tasks,d,no longer printed with this meaning in the rewritten supplement; value still re-read,SA9_09
-P30-0308,"paper/supp/note9.tex::all 3,073 sweep","3,073",/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/analysis_sweep.json,key=primary.label_transfer.n_embeddings,",d",re-anchored in the rewritten supplement,SA9_10
 P30-0309,,six,git:98732ff:docs/PREREG.md,re=one\s+shared\s+(six)-point\s+grid,,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_01
 P30-0310,,five,git:98732ff:docs/PREREG.md,"re=the\s+main\s+benchmark\s+is\s+X1\s+\(8\s+datasets,\s+both\s+decoders,\s+(seeds\s+0\s+to\s+4)\)",present,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_02
 P30-0311,,eight,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/paper_numbers.json,key=_meta.tasks,len,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_03
@@ -421,7 +398,6 @@ P30-0365,,4,git:replication-prediction-v1:experiments/sweep_replication/AGREEMEN
 P30-0366,,1,paper/supp/supp-records_facts.json,"re=""2113ec7"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_58
 P30-0367,,13,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_pairs,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_59
 P30-0368,,four,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_large_gaps,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_60
-P30-0369,paper/supp/note10.tex::of 0.04 or,0.04,git:replication-prediction-v1:experiments/sweep_replication/AGREEMENT.md,re=differences of (0\.04) or more,,re-anchored in the rewritten supplement,N10_61
 P30-0370,,2,paper/supp/supp-records_facts.json,"re=""replication-prediction-v1"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_62
 P30-0371,,five,git:replication-prediction-v1:experiments/sweep_replication/AGREEMENT.md,re=add the next grid strength outward once \((five) seeds\),,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_63
 P30-0372,,21,git:98732ff:docs/PREREG.md,re=The\s+user\s+stopped\s+X1\s+on\s+2026-10-(21),,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_64
@@ -487,7 +463,6 @@ P30-0427,,two,git:98732ff:docs/PREREG.md,re=companion\s+pilots\s+are\s+A2\s,pres
 P30-0428,,0.02,git:8595a16:docs/SWEEP_ANALYSIS.md,re=low-signal flag \(b_common - b0 < (0\.02)\),,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_124
 P30-0429,,13,git:10a1ca5:docs/PREREG.md,"re=P1\s+starts\s+at\s+lambda\s+=\s+0;\s+low-signal\s+blocks\s+are\s+not\s+evaluable\s+\(I072,\s+D-04,\s+SI-56\)\s+\|\s+2026-10-(13)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_125
 P30-0430,,4,git:10a1ca5:docs/PREREG.md,"re=2026-10-0(4),\s+pairing\s+wording",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_126
-P30-0431,,8,paper/REPRODUCE.md,re=make_replication.py` \(2\^(8) patterns\),,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_127
 P30-0432,,5,paper/supp/supp-records_facts.json,"re=""9faac6e"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_128
 P30-0433,,5,paper/supp/supp-records_facts.json,"re=""803ed80"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_129
 P30-0434,,5,paper/supp/supp-records_facts.json,"re=""639c302"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_130
@@ -500,11 +475,11 @@ P30-0440,,two,git:8595a16:docs/SCORER_EQUIVALENCE.json,re=Score rows made on the
 P30-0441,,two,git:8595a16:docs/ANALYSIS_SPEC.md,re=atac_small and atac_large share,present,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_137
 P30-0442,,one,git:8595a16:docs/SCORER_EQUIVALENCE.json,"re=""identity_check"": \{",present,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_138
 P30-0443,,two,git:98732ff:docs/PREREG.md,re=the\s+main\s+benchmark\s+is\s+X1,present,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_139
-P30-0444,"paper/supp/note11.tex::used scvi-tools 1.4.2, PyTorch",1.4.2,paper/supp/supp-records_facts.json,"key=versions.fitting, workstation.scvi-tools",,re-anchored in the rewritten supplement,N11_01
+P30-0444,"paper/supp/note9.tex::used scvi-tools 1.4.2, PyTorch",1.4.2,paper/supp/supp-records_facts.json,"key=versions.fitting, workstation.scvi-tools",,re-anchored in the rewritten supplement,N11_01
 P30-0445,,2.13.0,paper/supp/supp-records_facts.json,"re=""torch"": ""(2\.13\.0)\+cu130""",,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_02
-P30-0446,"paper/supp/note11.tex::used scib 1.1.7, R",1.1.7,paper/supp/supp-records_facts.json,key=versions.scoring.scib,,re-anchored in the rewritten supplement,N11_03
-P30-0447,paper/supp/note11.tex::kBET 0.99.6 and,0.99.6,paper/supp/supp-records_facts.json,key=versions.scoring.R_kBET,,re-anchored in the rewritten supplement,N11_04
-P30-0448,"paper/supp/note11.tex::1.1.7, R 4.5.2, kBET",4.5.2,paper/supp/supp-records_facts.json,key=versions.scoring.r-base,,re-anchored in the rewritten supplement,N11_05
+P30-0446,"paper/supp/note9.tex::used scib 1.1.7, R",1.1.7,paper/supp/supp-records_facts.json,key=versions.scoring.scib,,re-anchored in the rewritten supplement,N11_03
+P30-0447,paper/supp/note9.tex::kBET 0.99.6 and,0.99.6,paper/supp/supp-records_facts.json,key=versions.scoring.R_kBET,,re-anchored in the rewritten supplement,N11_04
+P30-0448,"paper/supp/note9.tex::1.1.7, R 4.5.2, kBET",4.5.2,paper/supp/supp-records_facts.json,key=versions.scoring.r-base,,re-anchored in the rewritten supplement,N11_05
 P30-0449,,10,git:a475ea3:docs/jhpce/GATE_JHPCE.md,re=Local: RTX 3080 (10) GB,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_06
 P30-0450,,6,git:a475ea3:docs/jhpce/GATE_JHPCE.md,re=AMD Ryzen 5 3600 \((6) cores / 12 threads,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_07
 P30-0451,,12,git:a475ea3:docs/jhpce/GATE_JHPCE.md,re=AMD Ryzen 5 3600 \(6 cores / (12) threads,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_08
@@ -527,18 +502,18 @@ P30-0466,,378,git:98732ff:docs/PREREG.md,"re=(378)\s+per
 P30-0467,,12,git:98732ff:docs/PREREG.md,re=the\s+(12)\s+fits\s+that\s+the\s+first\s+extension\s+round,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_25
 P30-0468,,9,git:98732ff:docs/PREREG.md,"re=The\s+(9)\s+fits\s+that\s+R4
 ?\s*added\s+for\s+matching",,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_26
-P30-0469,"paper/supp/note11.tex::comprised 3,033 fits.","3,033",/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/counts.csv,where=kind==sweep_fits ; col=n ; agg=sum,",d",re-anchored in the rewritten supplement,N11_27
+P30-0469,"paper/supp/note9.tex::comprised 3,033 fits.","3,033",/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/counts.csv,where=kind==sweep_fits ; col=n ; agg=sum,",d",re-anchored in the rewritten supplement,N11_27
 P30-0470,,0,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/tables/counts.csv,where=kind==sweep_failed ; col=n ; agg=sum,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_28
 P30-0471,,100,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/paper_numbers.json,key=_meta.seeds.0,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_29
 P30-0472,,102,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/paper_numbers.json,key=_meta.seeds.2,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_30
-P30-0473,paper/supp/note11.tex::added 108 posterior-sample,108,git:10a1ca5:docs/PREREG.md,"re=\(2\s+tasks\s+×\s+2\s+decoders\s+×\s+3\s+arms\),\s+(108)\s+new\s+fits",,re-anchored in the rewritten supplement,N11_31
-P30-0474,paper/supp/note11.tex::and 180 standardised-input,180,git:10a1ca5:docs/PREREG.md,"re=\(2\s+×\s+2\s+×\s+5\),\s+(180)\s+new\s+fits",,re-anchored in the rewritten supplement,N11_32
+P30-0473,paper/supp/note9.tex::added 108 posterior-sample,108,git:10a1ca5:docs/PREREG.md,"re=\(2\s+tasks\s+×\s+2\s+decoders\s+×\s+3\s+arms\),\s+(108)\s+new\s+fits",,re-anchored in the rewritten supplement,N11_31
+P30-0474,paper/supp/note9.tex::and 180 standardised-input,180,git:10a1ca5:docs/PREREG.md,"re=\(2\s+×\s+2\s+×\s+5\),\s+(180)\s+new\s+fits",,re-anchored in the rewritten supplement,N11_32
 P30-0475,,0,/home/kendall/experiment_data/wasserstein-critic-deconfounding/tier12_v3/rules/r23/step.json,key=n_failure_rows,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_33
-P30-0476,paper/supp/note11.tex::of 448 planned,448,git:8595a16:docs/RESCOPE_20261102.md,re=(448) rows in,,re-anchored in the rewritten supplement,N11_34
+P30-0476,paper/supp/note9.tex::of 448 planned,448,git:8595a16:docs/RESCOPE_20261102.md,re=(448) rows in,,re-anchored in the rewritten supplement,N11_34
 P30-0477,,0,git:8595a16:docs/SWEEP_ANALYSIS.md,"re=scANVI, sysVI: five seeds (0)-4",,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_35
 P30-0478,,4,git:8595a16:docs/SWEEP_ANALYSIS.md,"re=scANVI, sysVI: five seeds 0-(4)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_36
 P30-0479,,one,git:8595a16:docs/SWEEP_ANALYSIS.md,"re=Harmony, Scanorama, PCA: (one) run",,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_37
-P30-0480,paper/supp/note11.tex::supplied 447 of,447,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/RUN_RECORD.md,re=\+ (447) baseline rows scored,,re-anchored in the rewritten supplement,N11_38
+P30-0480,paper/supp/note9.tex::supplied 447 of,447,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/RUN_RECORD.md,re=\+ (447) baseline rows scored,,re-anchored in the rewritten supplement,N11_38
 P30-0481,,0,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/inputs/inputs.json,key=n_failed,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_39
 P30-0482,,one,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/inputs/inputs.json,key=baseline_rows_missing,len,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_40
 P30-0483,,80,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/inputs/inputs.json,re=scanorama_l(80)_c0,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_41
@@ -546,13 +521,10 @@ P30-0484,,572,git:98732ff:docs/PREREG.md,re=About\s+(572)\s+main-benchmark\s+lat
 P30-0485,,21,git:98732ff:docs/PREREG.md,re=The\s+user\s+stopped\s+X1\s+on\s+2026-10-(21),,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_43
 P30-0486,,167,paper/analysis_pass12/planned_benchmark_files_20261105.tsv,where=dir==models ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_44
 P30-0487,,405,git:98732ff:docs/PREREG.md,re=(405)\s+on\s+JHPCE\s+scratch,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_45
-P30-0488,paper/supp/note11.tex::comprised 855 planned,855,git:replication-prediction-v1:experiments/sweep_replication/design_20261102/summary.json,key=n_rows,d,re-anchored in the rewritten supplement,N11_46
 P30-0489,,775,git:replication-prediction-v1:experiments/sweep_replication/design_20261102/summary.json,key=n_adversarial,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_47
 P30-0490,,80,git:replication-prediction-v1:experiments/sweep_replication/design_20261102/summary.json,key=n_plain,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_48
 P30-0491,,40,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/README.md,re=Extension run list: manifests/sweep_replication_ext1.tsv \((40) rows,,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_49
-P30-0492,paper/supp/note11.tex::giving 895 fits.,895,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_scored,d,re-anchored in the rewritten supplement,N11_50
 P30-0493,,0,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_failed_rows,d,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_51
-P30-0494,"paper/supp/note11.tex::reused 783 fits,",783,git:697cc6c:docs/biology_check/summary.md,re=(783) saved fits on 8 tasks,,re-anchored in the rewritten supplement,N11_52
 P30-0495,,eight,/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261105/paper_numbers.json,key=_meta.tasks,len,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_53
 P30-0496,,5,paper/supp/supp-records_facts.json,"re=""639c302"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-11-0?(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_01
 P30-0497,,5,git:697cc6c:docs/biology_check/biology_check.json,re=biology_check_2026110(5)/run,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_02
@@ -560,18 +532,15 @@ P30-0498,,eight,git:697cc6c:docs/biology_check/summary.md,re=averaged all (8) ta
 P30-0499,,six,git:697cc6c:docs/biology_check/summary.md,re=mean over the (6) real tasks of the SD,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_04
 P30-0500,,100,git:697cc6c:docs/BIOLOGY_CHECK.md,"re=\((100), 101, 102\)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_05
 P30-0501,,102,git:697cc6c:docs/BIOLOGY_CHECK.md,"re=\(100, 101, (102)\)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_06
-P30-0502,paper/supp/note12.tex::over seeds 100--102. Differences,100,git:697cc6c:docs/BIOLOGY_CHECK.md,"re=both decoders, seeds (100)-102",,re-anchored in the rewritten supplement,N12_07
 P30-0503,,102,git:697cc6c:docs/BIOLOGY_CHECK.md,"re=both decoders, seeds 100-(102)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_08
 P30-0504,,0,git:697cc6c:docs/BIOLOGY_CHECK.md,re=x seeds (0)-4,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_09
 P30-0505,,4,git:697cc6c:docs/BIOLOGY_CHECK.md,re=x seeds 0-(4),,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_10
 P30-0506,,one,git:697cc6c:docs/BIOLOGY_CHECK.md,"re=Harmony, Scanorama, PCA \((one) run per setting\)",,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_11
-P30-0507,paper/supp/note12.tex::reuses 783 fits,783,git:697cc6c:docs/biology_check/summary.md,re=(783) saved fits on 8 tasks,,re-anchored in the rewritten supplement,N12_12
 P30-0508,,eight,git:697cc6c:docs/biology_check/biology_check.json,key=tasks,len,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_13
 P30-0509,,15,git:697cc6c:docs/biology_check/biology_check.json,key=constants.K,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_14
 P30-0510,,15,git:697cc6c:docs/biology_check/biology_check.json,key=constants.K,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_15
 P30-0511,,1,git:697cc6c:docs/BIOLOGY_CHECK.md,re=fewer than (1)% of the task's cells,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_16
 P30-0512,,four,git:697cc6c:docs/biology_check/biology_check.json,key=constants.MARKER_TASKS,len,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_17
-P30-0513,"paper/supp/note12.tex::their 2,000 highly","2,000",git:697cc6c:docs/BIOLOGY_CHECK.md,"re=restricted to its (2,000) highly variable genes",,re-anchored in the rewritten supplement,N12_18
 P30-0514,,20,git:697cc6c:docs/biology_check/biology_check.json,key=constants.N_MARKERS,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_19
 P30-0515,,15,git:697cc6c:docs/biology_check/biology_check.json,key=constants.K,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_20
 P30-0516,,20,git:697cc6c:docs/biology_check/biology_check.json,key=constants.N_MARKERS,,no longer printed with this meaning in the rewritten supplement; value still re-read,N12_21
@@ -589,7 +558,6 @@ P30-0525,,six,git:697cc6c:docs/biology_check/summary.md,re=Real = (6) real tasks
 P30-0526,,one,git:replication-prediction-v1:experiments/sweep_replication/AGREEMENT.md,re=add the next grid strength outward (once),present,no longer printed with this meaning in the rewritten supplement; value still re-read,N10_140
 P30-0527,,one,git:a475ea3:docs/jhpce/GATE_JHPCE.md,re=Local: RTX 3080 10 GB,present,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_54
 P30-0528,,one,git:98732ff:docs/PREREG.md,re=Each\s+dataset's\s+pilot\s+therefore\s+sits\s+on\s+one\s+machine,present,no longer printed with this meaning in the rewritten supplement; value still re-read,N11_55
-P30-0529,"paper/supp/note6.tex::all 11,270 ATAC","11,270",paper/figure_data/supp_methods/tasks.csv,where=task==atac_small ; col=cells ; agg=value,",d",re-anchored in the rewritten supplement,P17N6a
 P30-0530,,"3,618",git:8595a16:docs/ANALYSIS_SPEC.md,"re=atac_small and atac_large share (3,618) cells",,no longer printed with this meaning in the rewritten supplement; value still re-read,P17N6b
 P30-0531,,0.0156,paper/replication_data/replication_numbers.json,key=p_family,.4f,no longer printed with this meaning in the rewritten supplement; value still re-read,P17N10a
 P30-0532,,1,paper/replication_data/replication_numbers.json,key=p_family_hits,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P17N10b
@@ -601,7 +569,6 @@ P30-0537,,1,paper/figure_data/supp_methods/scib_1.1.7/trajectory.py,"re=adata_po
 P30-0538,,0,paper/figure_data/supp_methods/scib_1.1.7/trajectory.py,"re=adata_post_ti\.obs\[""dpt_pseudotime""\]\.fillna\((0), inplace=True\)",,no longer printed with this meaning in the rewritten supplement; value still re-read,P17N3b
 P30-0539,,895,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_scored,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S01
 P30-0540,,0,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_failed_rows,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S02
-P30-0541,"paper/supp/note13.tex::the planned 855, with",855,git:a475ea3:experiments/sweep_replication/agreement_result/replication_agreement_summary.json,key=n_manifest,d,re-anchored in the rewritten supplement,P23S03
 P30-0542,,40,,expr=P23S01 - P23S03,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S04
 P30-0543,,8,git:a475ea3:experiments/sweep_replication/agreement_result/replication_readings.csv,where=status!=bracketed ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S05
 P30-0544,,-0.006,paper/replication_data/replication_numbers.json,key=plain_diff_min,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S06
@@ -609,10 +576,6 @@ P30-0545,,0.005,paper/replication_data/replication_numbers.json,key=plain_diff_m
 P30-0546,,70,git:a475ea3:experiments/sweep_replication/agreement_result/replication_readings.csv,where=status==bracketed ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S08
 P30-0547,,78,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_readings.csv,agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S09
 P30-0548,,77,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_readings.csv,where=status==bracketed ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S10
-P30-0549,paper/supp/note13.tex::reaching 0.674 against,0.674,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_readings.csv,where=status==unreached_low ; col=B_max,.3f,re-anchored in the rewritten supplement,P23S11
-P30-0550,"paper/supp/note13.tex::0.674 against 0.684, and",0.684,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_readings.csv,where=status==unreached_low ; col=bstar,.3f,re-anchored in the rewritten supplement,P23S12
-P30-0551,paper/supp/note13.tex::median 0.004 and,0.004,paper/replication_data/replication_numbers.json,key=absdiff_median,.3f,re-anchored in the rewritten supplement,P23S13
-P30-0552,paper/supp/note13.tex::and maximum 0.024. The,0.024,paper/replication_data/replication_numbers.json,key=absdiff_max,.3f,re-anchored in the rewritten supplement,P23S14
 P30-0553,,77,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_readings.csv,where=status==bracketed ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S15
 P30-0554,,0.002,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=mean_abs_reading_diff ; agg=min,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S16
 P30-0555,,0.011,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=mean_abs_reading_diff ; agg=max,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S17
@@ -622,13 +585,9 @@ P30-0558,,13,git:a475ea3:experiments/sweep_replication/agreement_result_with_ext
 P30-0559,,29,paper/replication_data/replication_numbers.json,key=n_rank_same,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S21
 P30-0560,,56,paper/replication_data/replication_numbers.json,key=n_rank_within1,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S22
 P30-0561,,4,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_large_gaps.csv,where=sign_kept==True ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S23
-P30-0562,paper/supp/note13.tex::small: $+0.041$ in,+0.041,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_large_gaps.csv,where=pair==atac_small|0 ; col=sweep_diff,+.3f,re-anchored in the rewritten supplement,P23S24
-P30-0563,paper/supp/note13.tex::and $+0.013$ in,+0.013,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_large_gaps.csv,where=pair==atac_small|0 ; col=rep_diff,+.3f,re-anchored in the rewritten supplement,P23S25
 P30-0564,,-0.067,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=tau ; agg=min,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S26
 P30-0565,,0.867,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=tau ; agg=max,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S27
 P30-0566,,11,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_pairs_tau_positive,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S28
-P30-0567,"paper/supp/note13.tex::$\tau_b$ was 0.456, with",0.456,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=mean_tau,.3f,re-anchored in the rewritten supplement,P23S29
-P30-0568,"paper/supp/note13.tex::with $p=0.00049$, meeting",0.00049,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=p_value,.5f,re-anchored in the rewritten supplement,P23S30
 P30-0569,,4,paper/replication_data/replication_numbers.json,key=p_pair_hits,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S31
 P30-0570,,3,git:a475ea3:experiments/sweep_replication/agreement_result/replication_agreement_summary.json,key=sign_kept,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S32
 P30-0571,,0.426,git:a475ea3:experiments/sweep_replication/agreement_result/replication_agreement_summary.json,key=mean_tau,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S33
@@ -638,8 +597,6 @@ P30-0574,,1,paper/replication_data/replication_numbers.json,key=p_task_hits,d,no
 P30-0575,,256,paper/replication_data/replication_numbers.json,key=p_task_patterns,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S37
 P30-0576,,8,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=task ; agg=nunique,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S38
 P30-0577,,8,paper/replication_data/replication_numbers.json,key=n_tasks_tau_sum_positive,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S39
-P30-0578,paper/supp/note13.tex::Of 160 sweep,160,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_near_ties,d,re-anchored in the rewritten supplement,P23S40
-P30-0579,"paper/supp/note13.tex::0.02, 155 remained",155,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=near_ties_within_0p04,d,re-anchored in the rewritten supplement,P23S41
 P30-0580,,127,git:a475ea3:experiments/sweep_replication/agreement_result/replication_agreement_summary.json,key=near_ties_within_0p04,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S42
 P30-0581,,4,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=sign_kept_slope_adj,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S43
 P30-0582,,4,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_agreement_summary.json,key=n_large_gaps,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P23S44
@@ -653,7 +610,6 @@ P30-0589,,5.00,paper/figure_data/replication_mean_ranks.json,key=batch_condition
 P30-0590,,2.60,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.reference.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M03
 P30-0591,,3.80,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.reference.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M04
 P30-0592,,3.60,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.pooled.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M05
-P30-0593,"paper/supp/note13.tex::decoder (2.20), replacing",2.20,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.pooled.sweep,.2f,re-anchored in the rewritten supplement,P23M06
 P30-0594,,3.60,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.barycenter.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M07
 P30-0595,,3.00,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.barycenter.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M08
 P30-0596,,3.80,paper/figure_data/replication_mean_ranks.json,key=batch_conditioned.mmd.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M09
@@ -664,7 +620,6 @@ P30-0600,,3.00,paper/figure_data/replication_mean_ranks.json,key=unconditioned.d
 P30-0601,,3.50,paper/figure_data/replication_mean_ranks.json,key=unconditioned.discriminator.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M14
 P30-0602,,3.83,paper/figure_data/replication_mean_ranks.json,key=unconditioned.reference.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M15
 P30-0603,,3.33,paper/figure_data/replication_mean_ranks.json,key=unconditioned.reference.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M16
-P30-0604,"paper/supp/note13.tex::led (2.67), replacing",2.67,paper/figure_data/replication_mean_ranks.json,key=unconditioned.pooled.replication,.2f,re-anchored in the rewritten supplement,P23M17
 P30-0605,,3.33,paper/figure_data/replication_mean_ranks.json,key=unconditioned.pooled.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M18
 P30-0606,,4.17,paper/figure_data/replication_mean_ranks.json,key=unconditioned.barycenter.replication,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M19
 P30-0607,,4.00,paper/figure_data/replication_mean_ranks.json,key=unconditioned.barycenter.sweep,.2f,no longer printed with this meaning in the rewritten supplement; value still re-read,P23M20
@@ -683,10 +638,8 @@ P30-0619,,14,paper/analysis_pass10/reference_coverage.json,key=immune_hum_mou.ty
 P30-0620,,19,paper/analysis_pass10/reference_coverage.json,key=immune_hum_mou.types_in_task,,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_R04
 P30-0621,,3,paper/analysis_pass10/reference_coverage.json,key=sim2.types_in_reference,,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_R05
 P30-0622,,4,paper/analysis_pass10/reference_coverage.json,key=sim2.types_in_task,,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_R06
-P30-0623,paper/supp/note13.tex::giving $p=0.0039$ over,0.0039,paper/replication_data/replication_numbers.json,key=p_task,.4f,re-anchored in the rewritten supplement,P24_P14D3
 P30-0624,,-0.067,git:a475ea3:experiments/sweep_replication/agreement_result_with_extension/replication_task_readings.csv,col=tau ; agg=min,.3f,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_P14D6
 P30-0625,,six,paper/replication_data/replication_numbers.json,key=n_families,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_P16R6
-P30-0626,paper/supp/note13.tex::gave $p=0.0156$ over,0.0156,paper/replication_data/replication_numbers.json,key=p_family,.4f,re-anchored in the rewritten supplement,P24_P16D1
 P30-0627,,22,git:8595a16:docs/ANALYSIS_SPEC.md,re=decided the replacement on 2026-10-(22) and 2026-10-23,,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_P17M2
 P30-0628,,23,git:8595a16:docs/ANALYSIS_SPEC.md,re=decided the replacement on 2026-10-22 and 2026-10-(23),,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_P17M3
 P30-0629,,22,paper/supp/supp-records_facts.json,"re=""065a486"": \{\s*""commit"": ""\w+"",\s*""date"": ""2026-10-(\d+)T",,no longer printed with this meaning in the rewritten supplement; value still re-read,P24_P17M4
@@ -706,9 +659,8 @@ P30-0642,,1,paper/figure_data/single_methods.csv,where=cond==1&name==scanorama|2
 P30-0643,,1,paper/figure_data/single_methods.csv,where=cond==1&name==pca|0|50&task in pancreas|lung|immune|atac_small|atac_large|immune_hum_mou&S_minus_plain_scvi>0 ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P24N16
 P30-0644,,1,paper/figure_data/transfer_strength.csv,where=cond==1&family==harmony&task in pancreas|lung|immune|atac_small|atac_large|immune_hum_mou&S_minus_plain_scvi>0 ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P24N17
 P30-0645,,0,paper/figure_data/transfer_strength.csv,where=cond==1&family==scanorama&task in pancreas|lung|immune|atac_small|atac_large|immune_hum_mou&S_minus_plain_scvi>0 ; agg=count,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P24N18
-P30-0646,paper/supp/tableS13.tex::strength 0.03 on,0.03,paper/figure_data/curves.csv,where=task==immune&cond==1&arm==discriminator&lam>0 ; col=lam ; agg=min,,re-anchored in the rewritten supplement,P24N25
+P30-0646,paper/supp/tableS6.tex::strength 0.03 on,0.03,paper/figure_data/curves.csv,where=task==immune&cond==1&arm==discriminator&lam>0 ; col=lam ; agg=min,,re-anchored in the rewritten supplement,P24N25
 P30-0647,,three,paper/figure_data/label_transfer.csv,where=arm==mmd ; col=n_runs ; agg=max,d,no longer printed with this meaning in the rewritten supplement; value still re-read,P24B0171
-P30-0648,"paper/supp/note12.tex::and seeds 100--102, alongside",100,paper/figure_data/biology_check_first_crossing/summary.md,re=seeds (100)-102,,re-anchored in the rewritten supplement,P24B0172
 P30-0649,,102,paper/figure_data/biology_check_first_crossing/summary.md,re=seeds 100-(102),,no longer printed with this meaning in the rewritten supplement; value still re-read,P24B0173
 P30-0650,,six,paper/figure_data/res5_label_transfer.json,key=n_pairs.0,,no longer printed with this meaning in the rewritten supplement; value still re-read,P24B1011
 P30-0651,,four,paper/figure_data/biology_check_first_crossing/biology_check.json,key=constants.MARKER_TASKS,len,no longer printed with this meaning in the rewritten supplement; value still re-read,P24B1118
