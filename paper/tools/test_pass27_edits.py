@@ -74,4 +74,4 @@ def test_placement_figure_files_are_figure_4():  # test-reason: runs no code; ca
     manifest = dict(ln.split()[::-1] for ln in (figures / "MANIFEST.sha256").read_text().splitlines())
     assert not {"fig5.png", "fig5.pdf"} & manifest.keys()
     assert all(manifest[f"fig4.{ext}"] == sha((figures / f"fig4.{ext}").read_bytes()) for ext in ("png", "pdf"))
-    assert "for n in 1 2 3 4; do" in (REPO / "paper/figure_scripts/make_figures.sh").read_text()
+    assert "python paper/figure_scripts/fig4.py" in (REPO / "paper/figure_scripts/make_figures.sh").read_text()   # Pass 42: the loop over fig1-fig4 became one line per figure

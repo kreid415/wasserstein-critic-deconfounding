@@ -653,3 +653,16 @@ rescaling, as the scib-metrics default). No numbers added. Five references added
 kassab2026hyperparameter, zhai2026integraterigor, hu2022versatile, scibmetrics. The rest of the Discussion still has the
 Pass 40 framing (b*, plain scVI, scANVI) and is rewritten in the edit pass. Build: same four overfull boxes at main.tex line 41
 as Pass 40 (the author's draft sentence with a todo note); ledger check OK; 152 tests pass.
+
+## Pass 42 (2026-11-18): five main figures ported into scripts (branch redraft-figures, from manuscript-bmc 70d1e04)
+The five approved main-figure drafts are now committed scripts in paper/figure_scripts that read only paper/figure_data: Figure 1 fig1.py
+(schematic), Figure 2 fig2_methods.py (also writes table1_tuned.csv and fig2_tuned_points.csv), Figure 3 fig_scores.py (2 x 2 scores),
+Figure 4 fig4.py (batch against biology, median panel and six task panels), Figure 5 fig5_strong.py (reach and cost of strong settings;
+writes fig5_strong_points.csv). make_figures.sh runs them; rerunning it after new fits regenerates every figure and table. The scripts
+stop on a missing task, a missing method or a NaN. The names on the figures are conditioned scVI, unconditioned scVI and JS discriminator
+(figcommon ARM_LABEL). The two gain panels of Figure 3 (a, c) share one y-scale; this is the only difference from the approved draft.
+Removed (git history only): fig3.py, fig6.py, fig_downstream.py with their images, tests and points files. paper/manuscript/main.tex and
+supplement.tex were not edited: main.tex still cites figures/fig3.png and figures/fig_downstream.png, which no longer exist, and the old
+figure order and legends, until the text pass. fig2.py and fig2.png (ranks at b*) are kept because the supplement includes them.
+Check results: derived tables equal the draft tables (maximum absolute difference 0); Figures 1, 2, 4 and 5 are pixel-identical to the
+drafts; paper tools tests pass; ledger check OK.

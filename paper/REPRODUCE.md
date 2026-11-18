@@ -141,7 +141,7 @@ $PY experiments/biology_check/make_summary.py $D/biology_check_20261112_scanoram
 python paper/tools/pareto_frontier.py             # Pass 23: Pareto frontier and hypervolume up to b_common (inputs of fig3.png, manuscript Figure 4 since Pass 34, Figure S8 and Table S8)
 python paper/tools/collapse_common_range.py       # Pass 23: collapse rate up to b_common, rebuilt per fit from metric_scores.csv (Table 1 and Res-4 of the working outline only; since Pass 33 neither the manuscript nor Table S8 uses it)
 python paper/tools/make_table1.py                 # Pass 27: Table 1 (paper/table1.tex, paper/figure_data/table1_collapse.csv) from collapse_common_range.csv
-bash paper/figure_scripts/make_figures.sh          # fig1.png-fig4.png and (Pass 37) fig_downstream.png from paper/figure_data (checks its MANIFEST.sha256 first; file names keep the Pass 27 numbering)
+bash paper/figure_scripts/make_figures.sh          # Pass 42: main Figures 1-5 = fig1.png, fig2_methods.png, fig_scores.png, fig4.png, fig5_strong.png (and table1_tuned.csv) from paper/figure_data (checks its MANIFEST.sha256 first); fig2.png (ranks at b*) is kept for the supplement
 python paper/figure_scripts/copy_sweep_tables.py  # Pass 35: copies of the sweep analysis and biology check tables from $D, checked against their runs' MANIFEST.sha256 (step 1 of the next line)
 bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and sweep-paper, figS1.png-figS9.png, Tables S6-S7 and S15 (figS7-figS9 read paper/figure_data only)
 # Manuscript numbering since Pass 34 (file names unchanged, the frozen outline uses them): Figure 1 = fig1.png (fig1.py);
@@ -325,7 +325,6 @@ Figure 6; Supplementary Figure S3 keeps only its per-cell-type panel. No data or
 `paper/pass37_changelog.md`. Commands of this pass, from the repository root with the paper-tools Python (in this order):
 ```
 python paper/figure_scripts/figS3.py                                # figS3.png/.pdf (one panel); figS3_values.csv byte-identical
-python paper/figure_scripts/fig_downstream.py                       # fig_downstream.png/.pdf and figure_data/fig_downstream_points.csv
 python paper/tools/check_ledger.py; python paper/manuscript/check_conversion.py
 python -m pytest -q -p no:cacheprovider paper/tools
 python scripts/check_tests.py --base 9240c1f --src paper/tools paper/figure_scripts -- paper/tools
@@ -338,11 +337,14 @@ python paper/manuscript/build.py
 Change log: `paper/pass40_changelog.md`. From the repository root, with the paper-tools Python:
 ```
 python paper/tools/biology_check_table.py        # res5_biology.json (unchanged), res5_biology_all_settings.json, res5_biology_tuned.json (new)
-bash paper/figure_scripts/make_figures.sh        # fig1-fig4, figS9 (Figure 2), figS7 (Figure 3), fig_scores, fig_downstream; figures MANIFEST
+bash paper/figure_scripts/make_figures.sh        # Pass 42: fig1, fig2_methods, fig_scores, fig4, fig5_strong, fig2 (supplement); figures MANIFEST
 python -m pytest -q paper/tools
 python paper/manuscript/check_conversion.py
 python paper/tools/check_ledger.py               # now also reads paper/pass40_numbers.csv
 python paper/manuscript/build.py
 ```
-The new points files (fig3_strongest_points.csv, fig4_points.csv, figS7_points.csv) and res5_biology_tuned.json are listed in
+The points files (fig4_points.csv, fig5_strong_points.csv, figS7_points.csv) and res5_biology_tuned.json are listed in
 `paper/figure_data/MANIFEST.sha256`.
+
+## Pass 42: main figures redrawn (branch redraft-figures)
+Main Figures 1-5 are fig1.png, fig2_methods.png, fig_scores.png, fig4.png and fig5_strong.png; the scripts and the tables they write are listed in paper/figure_data/README.md. fig3.png, fig6.png and fig_downstream.png (and their scripts, tests and points files) were removed; paper/manuscript/main.tex still cites some of them until the text pass.
