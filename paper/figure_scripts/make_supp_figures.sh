@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Rebuild Supplementary Tables S5, S7 and S8 and Supplementary Figures S1a, S1b and S2 (files figS4a, figS4b and figS5: PNG 300 dpi + PDF in paper/figures/, LaTeX in paper/supp/).
+# Rebuild Supplementary Tables S5, S7, S8 and S9 and Supplementary Figures S1a and S1b (files figS4a, figS4b: PNG 300 dpi + PDF in paper/figures/, LaTeX in paper/supp/).
 # Run from the repository root on the workstation (the figures read paper/figure_data and the sweep tables copied by step 1).
 # Environment: PY = Python with matplotlib, pandas, scipy, numpy (versions in figure_scripts/ENVIRONMENT_supp.txt).
-# No random numbers are used except a fixed-seed jitter of dots in Figure S2a (file figS5).
+# No random numbers are used.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=${PY:-python}
@@ -11,7 +11,8 @@ $PY paper/figure_scripts/prep_supp_figure_data.py                               
 for f in sensitivity_ranks metric_scores; do                                               # derived files: checksum recorded once
   grep -q " $f.csv$" paper/figure_data/MANIFEST.sha256 || (cd paper/figure_data && sha256sum "$f.csv" >> MANIFEST.sha256)
 done
-for n in 4 5; do $PY paper/figure_scripts/figS$n.py; done                                  # 3 figures (figS5 also writes scaling_check_ranks.csv)
+$PY paper/figure_scripts/figS4.py                                                          # Figures S1a, S1b
+$PY paper/tools/rescaled_score_check.py paper/figure_data paper/figure_data                # Table S9 data (Supplementary Note 5)
 grep -q " scaling_check_ranks.csv$" paper/figure_data/MANIFEST.sha256 || (cd paper/figure_data && sha256sum scaling_check_ranks.csv >> MANIFEST.sha256)
 (cd paper/figure_data && sha256sum -c MANIFEST.sha256)
 $PY paper/tools/make_supp_tables.py                                                        # 4 tables S5, S7 (tuned selection scores, checked against Figure 3 data) and S8

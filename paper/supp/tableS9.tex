@@ -1,0 +1,25 @@
+% generated from paper/figure_data/rescaled_score_check_summary.csv (paper/tools/rescaled_score_check.py)
+\begin{table}[t]
+\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S9}%
+\caption{Number of the six real tasks on which each penalty and tool scored above conditioned scVI, with the unscaled selection score of the main text and with each metric min--max scaled across the 15 methods of Figure 3a within each task, as in scIB (Supplementary Note 5). Penalties are at their tuned strengths and tools at their Figure 3 settings; settings were not re-chosen on the scaled score.}\label{tab:s9}
+\begin{tabular}{lcc}
+\toprule
+Method & Unscaled & Min--max scaled \\
+\midrule
+JS discriminator & 5 & 3 \\
+reference critic & 6 & 4 \\
+pooled critic & 6 & 3 \\
+barycenter critic & 5 & 3 \\
+MMD & 5 & 3 \\
+Sinkhorn & 6 & 4 \\
+scvi-tools adversary & 3 & 3 \\
+Harmony, 10 dims (tuned) & 2 & 1 \\
+Harmony, 50 PCs (default) & 3 & 1 \\
+Scanorama, 10 dims (tuned) & 1 & 1 \\
+Scanorama, 100 dims (default) & 1 & 1 \\
+sysVI, 10 dims (tuned) & 2 & 2 \\
+PCA, 10 dims & 0 & 0 \\
+PCA, 50 dims & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

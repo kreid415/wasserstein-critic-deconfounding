@@ -5,6 +5,13 @@ Source: `paper/outline_clean.tex` (the outline with every tracked change accepte
 `paper/supp/tableS10.tex` (Table S10 moved out of the outline), `paper/manuscript/check_conversion.py` (number listing and
 conversion checks). `paper/outline.tex`, `paper/outline_clean.tex` and every other existing file are unchanged.
 
+## Pass 44 (2026-11-18): scaling check at tuned strengths; best-of-grid sentences removed
+
+- Supplementary Note 5 rewritten: min-max scaling of each metric across the 15 methods of Figure 3a at tuned settings (new Supplementary Table S9; paper/tools/rescaled_score_check.py with tests; data paper/figure_data/rescaled_score_check*.csv). Replaces the b*-based ranking figure (old Supplementary Figure S2, files figS5.png/pdf removed).
+- Limitations: the scaling sentence now reports the tuned-strength check (20 of 36 vs 33 of 36); the sentences describing tuned gains as the best of the grid were removed from Results and Limitations (user rule of 2026-11-17).
+- Methods: classifier depth stated (two hidden layers for both the JS discriminator and the scvi-tools adversary; 128 vs 32 units). Results: Figure 5b reading rule and lung seed sensitivity worded from the reading code (fig5_strong.py).
+- Ledger paper/pass44_numbers.csv (31 rows) registered in check_ledger.py.
+
 ## Summary
 - Commits on branch `manuscript-bmc` after tag `manuscript-bmc-base`, one per step of section 4 (steps 1 and 2 in one
   commit; steps 8 and 9 needed no change to the text, see below), plus this file:
