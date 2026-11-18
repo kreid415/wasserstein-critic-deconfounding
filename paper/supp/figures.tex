@@ -41,12 +41,6 @@
 \end{figure}
 
 \begin{figure}[p]
-\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S7}%
-\includegraphics[width=\textwidth]{figures/fig2.png}
-\caption{Ranking of the six penalties by biology at matched batch removal $b^*$. \textbf{(a)} Rank (number) in each real task's row, and biology at $b^*$ minus the median of the six penalties in that row (colour). Batch-conditioned decoder above, unconditioned below. Hatched row: the low-signal immune pair, not ranked. \textbf{(b)} Mean rank over ranked real tasks, five batch-conditioned and six unconditioned, sorted from best to worst. Dot, mean rank; bar, lowest to highest rank over those tasks, not a confidence interval. Rank 1 is at the right. The differences behind these ranks are small (Figure 3), and the order changes with the decoder and is only partly reproduced on new seeds (Supplementary Note 13). Supplementary Table S6 gives leave-one-seed-out errors and rank ranges; Supplementary Figure S1 gives simulations.}\label{fig:s7}
-\end{figure}
-
-\begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S8}%
 \includegraphics[width=\textwidth]{figures/figS8.png}
 \caption{Hypervolume capped at the highest common batch score, with batch-conditioned \textbf{(a)} and unconditioned \textbf{(b)} decoders. Dots, ranked real tasks; black ticks, their median. Area under each Pareto frontier above biology difference $-0.10$, divided by the common batch gap. The dashed value 0.10 marks plain-scVI biology retained throughout. Supplementary Note 7 defines the measure; Supplementary Table S8 gives uncapped values.}\label{fig:s8}

@@ -477,8 +477,8 @@ def table_s4(manifest, settings, coverage):
     return "\n".join([
         HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.11) + P(0.1) + P(0.1) + "r" + P(0.09) + "lrr" + P(0.15) + P(0.08) + "@{}}",
-        r"\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Sensitivity settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 8).}\label{tab:s4}\\",
-        r"\toprule Tool & Knob & Grid & Dims & Sensitivity & Seeds & Planned & Scored & Input & Version \\", r"\midrule",
+        r"\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Default-size settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 8).}\label{tab:s4}\\",
+        r"\toprule Tool & Knob & Grid & Dims & Default size & Seeds & Planned & Scored & Input & Version \\", r"\midrule",
         *body, r"\midrule", f"All & & & & & & {planned} & {scored} & & \\\\", r"\bottomrule", r"\end{longtable}", "}",
         ""])
 

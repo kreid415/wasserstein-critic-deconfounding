@@ -666,3 +666,36 @@ supplement.tex were not edited: main.tex still cites figures/fig3.png and figure
 figure order and legends, until the text pass. fig2.py and fig2.png (ranks at b*) are kept because the supplement includes them.
 Check results: derived tables equal the draft tables (maximum absolute difference 0); Figures 1, 2, 4 and 5 are pixel-identical to the
 drafts; paper tools tests pass; ledger check OK.
+
+## Pass 43 (2026-11-18): text redrafted around the five new main figures
+
+Branch `redraft-text`, on top of `redraft-figures` (4c2ee8d). Form of the text only; no result was recomputed. Every number in
+the new text is a row of `paper/pass41_numbers.csv` (113 rows) that reads it from a committed data file.
+
+- **New data files** (from committed scripts): `figure_data/tuned_gain_seed_noise.csv` and `tuned_pairwise_penalty_gaps.csv`
+  (`tools/seed_noise_tuned.py`: 33/36 gains above zero, median +0.015, 20/36 beyond 2 SE, 0/36 below -2 SE; 75/90 penalty
+  differences within 2 SE) and `figure_data/fig5_reach_check.csv` (`tools/fig5_reach_check.py`, with a test: which penalties reach
+  the shared strong level, and who loses least biology there).
+- **Abstract, Background end, Conclusions:** rewritten to the six findings. The stray fragment after the last Background
+  paragraph and the sentence "We find ... differ mainly at strong settings" were replaced. The user's own sentence with the
+  `\todo` about pooled and barycenter targets is unchanged.
+- **Methods:** JS discriminator (non-saturating GAN generator loss for two batches; three differences from the scvi-tools
+  adversary); reference batch chosen from labels (annotation-tool sentence); new subsections Data and tasks (count-only design),
+  Scores and comparison methods (unscaled means as in scib-metrics; scANVI as label-aware comparator), Choosing the penalty strength
+  (Figure 2 and Table 1), Seed noise. Removed: matched level b*, trade-off curves and Pareto frontiers, downstream checks.
+- **Results:** six subsections, one per finding, with Figure 3 under the first, Figure 4 under the fourth and Figure 5 under the
+  sixth. Removed: b*, first crossing, hypervolume cap, downstream checks, placement and transfer readings, the word "unfair".
+- **Discussion and Limitations:** the three Pass 41a paragraphs are kept and made consistent; Limitations lose the b* items and gain
+  the label-based reference batch and the selection of strength on the scored fits.
+- **Supplement:** Supplementary Figure S7 (ranks at b*) removed; Note 8, Table S4 and Table S15 call the default-size tool runs
+  "default-size settings", not "sensitivity".
+- **Ledger:** rows of earlier ledgers whose sentence was removed lost their `location` (value still re-read), the convention of
+  MS-0128; `pass41_numbers.csv` is registered in `check_ledger.py`.
+- **Placeholders (todo notes):** one "refresh after count-only refit" per paragraph that rests on as-distributed files; seed
+  sensitivity numbers for the pooled critic on lung; scANVI is not drawn in Figure 3; JS classifier depth.
+- **Build:** each `\todo` produces four overfull-box warnings in this class (the baseline has four, from the user's sentence), so
+  `build.py` reports FAIL; the sources zip was built by hand from the bundle and compiled in an empty folder. Table 1 uses
+  `[!htbp]` because `[H]` fails for tables in `sn-jnl`.
+- **Left for later:** b* material in Supplementary Notes 4 to 7, 9, 10 and 13, Tables S6, S8, S9, S11, S12, Figures S1, S2, S5, S6
+  and S8; transfer-rule wording in Notes 7 and 8 and Tables S7 and S14; Table S1 (batches) after the refit; Figure 1 caption still
+  says "plain scVI" (user's edit); supplement figure numbering has a gap at S7.

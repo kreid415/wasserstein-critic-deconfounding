@@ -1,9 +1,9 @@
 id,location,written,source,selector,fmt,note,supersedes
 P36_01,paper/manuscript/main.tex::in 33 of the 36,33,paper/figure_data/placement_components.json,key=n_batch_higher,d,Results (last subsection): combinations of task and penalty with a batch score above plain scVI's; batch-conditioned decoder; penalty strength chosen on other task families (Pass 36),
 P36_02,paper/manuscript/main.tex::in 33 of the 36,36,paper/figure_data/placement_components.json,key=n_combinations,d,Results (last subsection): six real tasks x six penalties (Pass 36),
-P36_03,paper/manuscript/main.tex::all three exceptions on pancreas,three,paper/figure_data/placement_components.json,key=n_batch_not_higher,d,Results (last subsection): combinations without a higher batch score (Pass 36),
-P36_04,paper/manuscript/main.tex::all three exceptions on pancreas,pancreas,paper/figure_data/placement_components.json,key=tasks_batch_not_higher.0,,Results (last subsection): the task of the first exception (Pass 36),
+P36_03,,three,paper/figure_data/placement_components.json,key=n_batch_not_higher,d,Results (last subsection): combinations without a higher batch score (Pass 36); redraft-text: the sentence was removed or rewritten; value still re-read,
+P36_04,,pancreas,paper/figure_data/placement_components.json,key=tasks_batch_not_higher.0,,Results (last subsection): the task of the first exception (Pass 36); redraft-text: the sentence was removed or rewritten; value still re-read,
 P36_04a,,1,paper/figure_data/placement_components.json,key=n_tasks_batch_not_higher,d,number of distinct tasks among the exceptions (Pass 36),
 P36_04b,,3,paper/figure_data/placement_components.json,key=n_batch_not_higher_on_pancreas,d,exceptions on pancreas (Pass 36),
-P36_05,paper/manuscript/main.tex::all three exceptions on pancreas,pancreas,,expr='pancreas' if (P36_04a == 1 and P36_04b == P36_03 and P36_04 == 'pancreas') else 'not pancreas only',,the exceptions are on pancreas only: one distinct task and all of them on pancreas (Pass 36),
-P36_06,paper/manuscript/main.tex::raised the biology score in only 14,14,paper/figure_data/placement_components.json,key=n_bio_higher,d,Results (last subsection): combinations with a biology score above plain scVI's (Pass 36),
+P36_05,,pancreas,,expr='pancreas' if (P36_04a == 1 and P36_04b == P36_03 and P36_04 == 'pancreas') else 'not pancreas only',,the exceptions are on pancreas only: one distinct task and all of them on pancreas (Pass 36); redraft-text: the sentence was removed or rewritten; value still re-read,
+P36_06,,14,paper/figure_data/placement_components.json,key=n_bio_higher,d,Results (last subsection): combinations with a biology score above plain scVI's (Pass 36); redraft-text: the sentence was removed or rewritten; value still re-read,
