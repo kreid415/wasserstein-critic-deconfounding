@@ -1,10 +1,11 @@
-"""Placement figure (file fig4.py / fig4.png; Pass 40 rewrite for the tuned frame), batch-conditioned decoder: batch against
-biology score per real task (a-f, one panel per task) and the median change from plain scVI over the six tasks (g).
-Penalties at the strength with the highest selection score on that task (figure_data/transfer_strength.csv best_B, best_C);
-Harmony, Scanorama and sysVI at 10 dimensions at their best setting on that task (open markers, same file); fixed settings
-from figure_data/single_methods.csv (plain scVI none|0|10, scvi-tools adversary scvi_adv|0|10, Harmony at its default 50 PCs
-harmony|2|50, Scanorama at its default 100 dimensions scanorama|20|100, PCA pca|0|10 open and pca|0|50 filled). Default-size
-settings are filled markers. scANVI is not shown (Pass 40). Writes figure_data/fig4_points.csv with every value drawn."""
+"""Main Figure 4, batch score against biology score (file fig4.py / fig4.png), batch-conditioned decoder. a: change from conditioned scVI,
+median over the six real tasks (large markers, black edge); b-g: each task (order of Figure 3; markers smaller).
+Penalties at the strength with the highest selection score on that task (figure_data/transfer_strength.csv best_B, best_C); sysVI at
+10 dimensions at its best setting on that task (same file); fixed settings from figure_data/single_methods.csv (conditioned scVI none|0|10,
+scvi-tools adversary scvi_adv|0|10, Harmony at its default 50 PCs harmony|2|50, Scanorama at its default 100 dimensions scanorama|20|100,
+PCA pca|0|50). The points file also holds the tools not drawn (Harmony and Scanorama at 10 dimensions, PCA at 10 dimensions).
+Reads figure_data/transfer_strength.csv and single_methods.csv; writes figure_data/fig4_points.csv with every value computed.
+"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,18 +13,17 @@ from figcommon import *
 from matplotlib.lines import Line2D
 
 apply_style()
-mpl.rcParams.update({"xtick.labelsize": 7, "ytick.labelsize": 7, "axes.labelsize": 8, "axes.titlesize": 8.5})
+mpl.rcParams.update({"xtick.labelsize": 8, "ytick.labelsize": 8, "axes.labelsize": 9})
 COND = 1
 ts = pd.read_csv(DATA / "transfer_strength.csv"); ts = ts[(ts.cond == COND) & ts.task.isin(REAL_TASKS)]
 sm = pd.read_csv(DATA / "single_methods.csv"); sm = sm[(sm.cond == COND) & sm.task.isin(REAL_TASKS)]
-assert ts[["best_B", "best_C"]].notna().all().all()
+assert ts[["best_B", "best_C"]].notna().all().all() and sm[["B", "C"]].notna().all().all(), "NaN in transfer_strength.csv or single_methods.csv"
 # (key, source, marker, filled, label)
-TOOLS = [("scvi_adv|0|10", "fixed", "o", False, "scvi-tools adversary"),
+ALL_TOOLS = [("scvi_adv|0|10", "fixed", "o", False, "scvi-tools adversary"),
          ("harmony", "tuned", "s", False, "Harmony, 10 dims (tuned)"), ("harmony|2|50", "fixed", "s", True, "Harmony, 50 PCs (default)"),
          ("scanorama", "tuned", "D", False, "Scanorama, 10 dims (tuned)"), ("scanorama|20|100", "fixed", "D", True, "Scanorama, 100 dims (default)"),
          ("sysvi", "tuned", "^", False, "sysVI, 10 dims (tuned)"),
          ("pca|0|10", "fixed", "X", False, "PCA, 10 dims"), ("pca|0|50", "fixed", "X", True, "PCA, 50 dims")]
-FILL = "#9a9a9a"
 
 
 def point(key, source, t):
@@ -32,56 +32,64 @@ def point(key, source, t):
     r = ts[(ts.family == key) & (ts.task == t)]; assert len(r) == 1, (key, t); return float(r.best_B.iloc[0]), float(r.best_C.iloc[0])
 
 
-def tool_style(mk, filled):
-    return dict(marker=mk, mfc=FILL if filled else "none", mec=GREY, ms=4.2, mew=0.9, ls="none")
-
-
 rows = []
 for t in REAL_TASKS:
     b0, c0 = point("none|0|10", "fixed", t)
-    rows.append(dict(task=t, method="plain scVI", setting="fixed", B=b0, C=c0, dB=0.0, dC=0.0))
+    rows.append(dict(task=t, method="conditioned scVI", setting="fixed", B=b0, C=c0, dB=0.0, dC=0.0))
     for a in ARMS:
         b, c = point(a, "tuned", t); rows.append(dict(task=t, method=ARM_LABEL[a], setting="tuned", B=b, C=c, dB=b - b0, dC=c - c0))
-    for key, src, _, _, lab in TOOLS:
+    for key, src, _, _, lab in ALL_TOOLS:
         b, c = point(key, src, t); rows.append(dict(task=t, method=lab, setting=src, B=b, C=c, dB=b - b0, dC=c - c0))
 pts = pd.DataFrame(rows)
-med = pts.groupby("method", sort=False)[["dB", "dC"]].median()
-
-fig = plt.figure(figsize=(WIDTH_IN, 4.6))
-outer = fig.add_gridspec(1, 2, width_ratios=[3, 1.1], wspace=0.2, left=0.07, right=0.915, top=0.93, bottom=0.25)
-gs = outer[0, 0].subgridspec(2, 3, wspace=0.34, hspace=0.5)
-axes = []
-for n, t in enumerate(REAL_TASKS):
-    ax = fig.add_subplot(gs[n // 3, n % 3]); axes.append(ax)
-    p = pts[pts.task == t].set_index("method")
-    for a in ARMS:
-        ax.plot(p.loc[ARM_LABEL[a], "B"], p.loc[ARM_LABEL[a], "C"], "o", color=ARM_COLOR[a], ms=3.6, mew=0, zorder=3)
-    for _, _, mk, filled, lab in TOOLS:
-        ax.plot(p.loc[lab, "B"], p.loc[lab, "C"], zorder=2, **tool_style(mk, filled))
-    ax.plot(p.loc["plain scVI", "B"], p.loc["plain scVI", "C"], "*", color="black", ms=9, mec="white", mew=0.4, zorder=5)
-    ax.set_title(TASK_LABEL[t], loc="left", pad=3)
-    ax.margins(0.1); ax.locator_params(nbins=3)
-    if n // 3 == 1: ax.set_xlabel("batch score")
-    if n % 3 == 0: ax.set_ylabel("biology score")
-ax = fig.add_subplot(outer[0, 1]); axes.append(ax)
-ax.axhline(0, color="#bbbbbb", lw=0.6, zorder=0); ax.axvline(0, color="#bbbbbb", lw=0.6, zorder=0)
-for a in ARMS:
-    ax.plot(*med.loc[ARM_LABEL[a]], "o", color=ARM_COLOR[a], ms=4.5, mew=0, zorder=3)
-for _, _, mk, filled, lab in TOOLS:
-    ax.plot(*med.loc[lab], zorder=2, **{**tool_style(mk, filled), "ms": 5.2})
-ax.plot(0, 0, "*", color="black", ms=11, mec="white", mew=0.4, zorder=5)
-ax.set_title("median over 6 tasks", loc="left", pad=3)
-ax.set_xlabel("batch score\nminus plain scVI's"); ax.set_ylabel("biology score\nminus plain scVI's")
-ax.margins(0.12); ax.locator_params(nbins=4)
-ax.yaxis.tick_right(); ax.yaxis.set_label_position("right")
-ax.spines["left"].set_visible(False); ax.spines["right"].set_visible(True)
-for L, a_ in zip("abcdefg", axes):
-    p_ = a_.get_position()
-    fig.text(p_.x0 - (0.055 if L in "ad" else 0.035 if L != "g" else 0.03), p_.y1 + 0.012, L, fontsize=10, fontweight="bold", va="bottom")
-hb = [Line2D([], [], color="black", marker="*", ms=8, lw=0, label="plain scVI")]
-hb += [Line2D([], [], color=ARM_COLOR[a], marker="o", ms=3.8, lw=0, label=ARM_LABEL[a]) for a in ARMS]
-hb += [Line2D([], [], **tool_style(mk, filled), label=lab) for _, _, mk, filled, lab in TOOLS]
-fig.legend(handles=hb, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.0), columnspacing=1.0, handletextpad=0.2, fontsize=7)
+assert pts[["B", "C", "dB", "dC"]].notna().all().all(), "NaN in the placement table"
 pts.to_csv(DATA / "fig4_points.csv", index=False)
-check_and_save(fig, "fig4")
-print(med.round(3).to_string())
+f = pts
+
+PEN = {ARM_LABEL[a]: a for a in ARMS}
+TOOLS = {"scvi-tools adversary": "P", "Harmony, 50 PCs (default)": "s", "Scanorama, 100 dims (default)": "^",
+         "sysVI, 10 dims (tuned)": "D", "PCA, 50 dims": "v"}
+TNAME = {"Harmony, 50 PCs (default)": "Harmony, 50 PCs", "Scanorama, 100 dims (default)": "Scanorama, 100 dims", "sysVI, 10 dims (tuned)": "sysVI"}
+ORDER = ["atac_large", "immune", "pancreas", "lung", "atac_small", "immune_hum_mou"]      # Figure 3's order
+assert set(PEN) | set(TOOLS) | {"conditioned scVI"} <= set(f.method)
+assert (f.groupby("method").task.nunique() == 6).all()
+med = f.groupby("method")[["dB", "dC"]].median()
+
+def style(m):
+    if m == "conditioned scVI": return dict(marker="*", color="black", ms=11, mec="white", mew=0.4)
+    if m in PEN: return dict(marker="o", color=ARM_COLOR[PEN[m]], ms=6, mec="white", mew=0.4)
+    return dict(marker=TOOLS[m], color="#8a8a8a", ms=6, mec="#3a3a3a", mew=0.6)
+SHOW = ["conditioned scVI"] + list(PEN) + list(TOOLS)
+handles = [Line2D([], [], ls="none", label=TNAME.get(m, m), **style(m)) for m in SHOW]
+
+def median_panel(ax):
+    ax.axhline(0, color="#bbbbbb", lw=0.7, zorder=0); ax.axvline(0, color="#bbbbbb", lw=0.7, zorder=0)
+    for m in SHOW:
+        ax.plot(med.loc[m, "dB"], med.loc[m, "dC"], ls="none", zorder=5 if m == "conditioned scVI" else 4, **style(m))
+    ax.set_xlabel("batch score minus conditioned scVI's"); ax.set_ylabel("biology score minus conditioned scVI's")
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+
+# ---- B2: median panel large (left), six task panels small (right, 2 x 3) ----
+fig = plt.figure(figsize=(7.0, 5.0))
+axg = fig.add_axes([0.10, 0.30, 0.40, 0.63])
+median_panel(axg)
+for m in SHOW:                                                         # medians drawn larger, as in option C
+    s_ = style(m); s_["ms"] *= 1.5; s_["mec"] = "black"; s_["mew"] = 0.9
+    axg.plot(med.loc[m, "dB"], med.loc[m, "dC"], ls="none", zorder=5 if m == "conditioned scVI" else 4, **s_)
+axg.set_title("median over the six tasks", fontsize=10, loc="left")
+axg.text(-0.16, 1.03, "a", transform=axg.transAxes, fontsize=12, fontweight="bold")
+gs = fig.add_gridspec(3, 2, left=0.62, right=0.99, top=0.93, bottom=0.30, wspace=0.42, hspace=0.75)
+for k, t in enumerate(ORDER):
+    ax = fig.add_subplot(gs[k // 2, k % 2]); e = f[f.task == t]
+    for m in SHOW:
+        r = e[e.method == m].iloc[0]
+        ax.plot(r.B, r.C, ls="none", zorder=4 if m == "conditioned scVI" else 3, **{**style(m), "ms": style(m)["ms"] * 0.6})
+    ax.set_title("human–mouse" if t == "immune_hum_mou" else TASK_LABEL[t], fontsize=8, loc="left", pad=2)
+    ax.tick_params(labelsize=6.5, length=2)
+    ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(3)); ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(3))
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    if k % 2 == 0: ax.set_ylabel("biology", fontsize=7.5)
+    if k // 2 == 2: ax.set_xlabel("batch score", fontsize=7.5)
+    ax.text(-0.42, 1.12, "bcdefg"[k], transform=ax.transAxes, fontsize=10, fontweight="bold")
+fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=8, frameon=False, handletextpad=0.3, columnspacing=1.0)
+bad = check_and_save(fig, "fig4", exts=("png", "pdf")); assert not bad, bad
+print(med.loc[SHOW].round(3).to_string())
