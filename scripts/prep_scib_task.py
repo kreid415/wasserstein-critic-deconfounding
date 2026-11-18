@@ -65,6 +65,12 @@ TASKS = {
                            label="final_cell_label", modality="atac", organism="mouse", repairs={}),
     "atac_large":     dict(file="large_atac_gene_activity.h5ad", batch="batchname_all",
                            label="final_cell_label", modality="atac", organism="mouse", repairs={}),
+    # peak feature space (scIB figshare 12420968: small_atac_peaks.h5ad, large_atac_peaks.h5ad);
+    # counts layer is binary accessibility, all peaks kept as in scIB's full_feature runs
+    "atac_small_peaks": dict(file="small_atac_peaks.h5ad", batch="batchname_all",
+                             label="final_cell_label", modality="atac", organism="mouse", repairs={}),
+    "atac_large_peaks": dict(file="large_atac_peaks.h5ad", batch="batchname_all",
+                             label="final_cell_label", modality="atac", organism="mouse", repairs={}),
 }
 INT_TOL = 1e-3
 
@@ -168,11 +174,15 @@ def main():
                         n_selected=int(a.var["highly_variable"].sum()))
     else:
         a.var["highly_variable"] = True
-        hvg_info = dict(method="all features (scIB full_feature for ATAC gene activity)",
+        hvg_info = dict(method="all features (scIB full_feature for ATAC)",
                         n_selected=int(a.n_vars))
     sub = a[:, a.var["highly_variable"].values]
-    Xs = sub.X.toarray() if sp.issparse(sub.X) else np.asarray(sub.X)
-    a.obsm["X_pca"] = sc.pp.pca(Xs.astype(np.float32), n_comps=50, random_state=0)
+    if sp.issparse(sub.X) and sub.n_vars > 20000:
+        # peak tasks: a dense copy would need tens of GB; scanpy PCA on sparse input centres implicitly
+        a.obsm["X_pca"] = sc.pp.pca(sub.X.astype(np.float32), n_comps=50, random_state=0)
+    else:
+        Xs = sub.X.toarray() if sp.issparse(sub.X) else np.asarray(sub.X)
+        a.obsm["X_pca"] = sc.pp.pca(Xs.astype(np.float32), n_comps=50, random_state=0)
 
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     a.uns.update(dict(
