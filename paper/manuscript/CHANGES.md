@@ -642,3 +642,14 @@ All seven main figures were redrawn or re-read at the strength tuned on each tas
 Scanorama and PCA 50 were added, the b* figure was split (Figure 3 b* dots with seed bars; Figure 4a,b strongest settings),
 Figure 7 gained a median summary panel and Figure 1 is the new schematic. Captions updated; text, abstract and Supplementary
 Tables S7, S10, S14, S15 follow in the next pass. Details and check results: paper/pass40_changelog.md.
+
+
+## Pass 41a (2026-11-18): Discussion, comparison with earlier studies
+Three paragraphs added to the Discussion before Limitations: agreement with earlier studies (scVI as a strong default,
+alignment terms raise batch removal, strong alignment costs biology, the batch-biology trade-off), what earlier studies did not
+test (each penalty family used before but never compared on a fixed backbone with tuned strength), and differences from
+earlier studies (Scanorama and Harmony rank lower here than in scIB and Tran et al.; scores averaged without per-task
+rescaling, as the scib-metrics default). No numbers added. Five references added to paper/refs.bib: song2023benchmarking,
+kassab2026hyperparameter, zhai2026integraterigor, hu2022versatile, scibmetrics. The rest of the Discussion still has the
+Pass 40 framing (b*, plain scVI, scANVI) and is rewritten in the edit pass. Build: same four overfull boxes at main.tex line 41
+as Pass 40 (the author's draft sentence with a todo note); ledger check OK; 152 tests pass.
