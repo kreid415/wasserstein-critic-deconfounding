@@ -1,0 +1,6 @@
+job,rows,tasks,lanes,lane_hours,gpu_hours
+cpL,85,atac_large_peaks,3,148.3,49.4
+cr1,437,atac_small_peaks immune immune_hum_mou lung pancreas,8,379.2,47.4
+cr2,446,atac_small_peaks immune immune_hum_mou lung pancreas,8,378.9,47.4
+cr3,469,atac_small_peaks immune immune_hum_mou lung pancreas,8,379.2,47.4
+cr4,414,atac_small_peaks immune immune_hum_mou lung pancreas,8,379.1,47.4

@@ -31,6 +31,17 @@ JOBS = {
                 tasks="atac_large_peaks immune_hum_mou lung", manifest="manifests/count_refit_test.tsv"),
     "ctB": dict(stage="count_refit_test", tags="cluster/jhpce/tags/count_refit_test_ctB.tags", experiments="CT",
                 tasks="atac_small_peaks immune pancreas", manifest="manifests/count_refit_test.tsv"),
+    # count-only refit (user approval 2026-11-19): five jobs with disjoint tags, balanced by measured fit minutes
+    "cr1": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cr1.tags", experiments="CP CR",
+                tasks="atac_small_peaks immune immune_hum_mou lung pancreas", manifest="manifests/count_refit.tsv"),
+    "cr2": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cr2.tags", experiments="CP CR",
+                tasks="atac_small_peaks immune immune_hum_mou lung pancreas", manifest="manifests/count_refit.tsv"),
+    "cr3": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cr3.tags", experiments="CP CR",
+                tasks="atac_small_peaks immune immune_hum_mou lung pancreas", manifest="manifests/count_refit.tsv"),
+    "cr4": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cr4.tags", experiments="CP CR",
+                tasks="atac_small_peaks immune immune_hum_mou lung pancreas", manifest="manifests/count_refit.tsv"),
+    "cpL": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cpL.tags", experiments="CP",
+                tasks="atac_large_peaks", manifest="manifests/count_refit.tsv"),
 }
 WALL_RE = re.compile(r"^(\d+-)?\d{1,2}:\d{2}:\d{2}$")
 

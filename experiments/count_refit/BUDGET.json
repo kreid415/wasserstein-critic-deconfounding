@@ -1,0 +1,18 @@
+{
+ "plan": "count-refit",
+ "approved": "2026-11-19 user: card answer 'Approve the refit budget (Recommended)' (1,851 GPU + 64 CPU fits; 5 L40S jobs; 360 GPU-h, 6,000 CPU-h, max 5 GPUs/200 CPUs, 192 GB, 72 h, expires 2026-12-06); earlier 'use jhpce for the fits' and 'accept' (split large tasks across 5 GPUs)",
+ "expires": "2026-12-06",
+ "limits": {
+  "max_cpus_held": 200,
+  "max_gpus_held": 5,
+  "cpu_hours": 6000,
+  "gpu_hours": 360,
+  "max_job_mem_gb": 192,
+  "max_job_time_h": 72,
+  "max_jobs": 3000
+ },
+ "warn_fraction": 0.8,
+ "max_fail_fraction": 0.2,
+ "timeout_expected": true,
+ "time_floor_h": 4
+}
