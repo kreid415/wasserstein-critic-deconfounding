@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-"""X13 CPU baselines: PCA, Harmony and Scanorama on scIB's normalised X of one prepped task, one manifest row each.
+"""X13 and count-only CR CPU baselines: PCA, Harmony and Scanorama on one prepped task, one manifest row each.
+Rows read <prepped_dir>/<task>__<counts>.h5ad, where counts is scib or valid.
 
 Rows: the X13 block of scripts/build_paper_manifest.py (CPU_BASELINES; CONSTRAINTS.md SI-34..SI-36), arm in
 {harmony, scanorama, pca}; the knob value is the row's 'lam', the embedding size its 'n_latent', seed 0 (each
@@ -52,9 +53,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # scripts/ (host_info, fit_outcome), also under PYTHONSAFEPATH=1
 
 CPU_ARMS = {"harmony": "theta", "scanorama": "knn", "pca": None}   # arm: knob (manifest 'lam')
+CPU_EXPERIMENTS = ("X13", "CR")
+PREPPED_COUNTS = ("scib", "valid")
 # scVI-backbone columns do not apply to CPU rows: they must hold these placeholders (cpu_row in the builder), so a
 # row that sets one of them is refused instead of being silently ignored
-NOT_APPLICABLE = {"counts": "scib", "n_critic": 0, "adv_input": "na", "zstd": 0, "cond": 0, "decoder": "na",
+NOT_APPLICABLE = {"n_critic": 0, "adv_input": "na", "zstd": 0, "cond": 0, "decoder": "na",
                   "n_layers": 0, "n_hidden": 0, "likelihood": "na", "batch_size": 0, "max_epochs": 0,
                   "train_size": 0, "reference": "auto"}
 
@@ -66,6 +69,14 @@ def _matches(value, expected):
         return float(value) == float(expected)
     except ValueError:
         return False
+
+
+def prepped_path(prepped_dir, task, counts):
+    if counts not in PREPPED_COUNTS:
+        raise ValueError(f"unsupported prepped counts {counts!r}; expected one of {PREPPED_COUNTS}")
+    return os.path.join(prepped_dir, f"{task}__{counts}.h5ad")
+
+
 THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
 
 
@@ -167,23 +178,25 @@ def record_nonfinite(out_dir, row, npz, prov):
 
 
 def select_rows(manifest, task=None, tags=None):
-    """X13 CPU rows of the manifest (all, one task's, or the named tags); refuses unknown or non-CPU tags."""
+    """X13 or CR CPU rows of the manifest (all, one task's, or the named tags); refuses unknown or non-CPU tags."""
     import pandas as pd
     m = pd.read_csv(manifest, sep="\t", comment="#", dtype=str, keep_default_na=False)
-    cpu = m[(m.experiment == "X13") & m.arm.isin(list(CPU_ARMS))]
+    cpu = m[m.experiment.isin(CPU_EXPERIMENTS) & m.arm.isin(list(CPU_ARMS))]
     if tags:
         unknown = sorted(set(tags) - set(m.tag))
         if unknown:
             raise KeyError(f"tags not in the manifest: {unknown}")
         not_cpu = sorted(set(tags) - set(cpu.tag))
         if not_cpu:
-            raise ValueError(f"not X13 CPU rows (run them with scripts/fit_paper_config.py): {not_cpu}")
+            raise ValueError(f"not X13 or CR CPU rows (run them with scripts/fit_paper_config.py): {not_cpu}")
         cpu = cpu[cpu.tag.isin(tags)]
     if task:
         cpu = cpu[cpu.task == task]
     if cpu.empty:
-        raise ValueError(f"no X13 CPU rows selected (task={task}, tags={tags})")
+        raise ValueError(f"no X13 or CR CPU rows selected (task={task}, tags={tags})")
     for r in cpu.itertuples():
+        if r.counts not in PREPPED_COUNTS:
+            raise ValueError(f"{r.tag}: counts must be one of {PREPPED_COUNTS}, got {r.counts!r}")
         extra = json.loads(r.extra)
         if extra != ({"knob": CPU_ARMS[r.arm]} if CPU_ARMS[r.arm] else {}) or int(r.seed) != 0:
             raise ValueError(f"{r.tag}: expected extra knob {CPU_ARMS[r.arm]!r} and seed 0, got {extra} and seed {r.seed}")
@@ -219,8 +232,9 @@ def main():
     rows = select_rows(a.manifest, a.task, a.tag)
     os.makedirs(os.path.join(a.out_dir, "latents"), exist_ok=True)
     expected = []
-    for task, rows_t in rows.groupby("task", sort=True):
-        adata = ad.read_h5ad(os.path.join(a.prepped_dir, f"{task}__scib.h5ad"))
+    for (task, counts), rows_t in rows.groupby(["task", "counts"], sort=True):
+        prepped = prepped_path(a.prepped_dir, task, counts)
+        adata = ad.read_h5ad(prepped)
         for col in ("batch", "celltype"):
             if col not in adata.obs:
                 raise KeyError(f"{task}: obs lacks {col!r}")
@@ -252,7 +266,8 @@ def main():
                 raise ValueError(f"{r.tag}: latent shape {z.shape}, expected {(x.n_obs, dims)}")
             cfg = dict(row=r._asdict(), tool_kwargs=kw, knob=CPU_ARMS[r.arm], knob_value=float(r.lam),
                        features="highly_variable", n_cells=int(x.n_obs), n_hvg=int(hvg.sum()),
-                       n_batches=int(x.obs["batch"].nunique()), fit_seconds=round(secs, 1), **prov)
+                       n_batches=int(x.obs["batch"].nunique()), fit_seconds=round(secs, 1),
+                       prepped_file=os.path.basename(prepped), **prov)
             cfg["row"].pop("Index", None)
             tmp = npz + ".tmp.npz"
             np.savez_compressed(tmp, z=z.astype(np.float32), obs_names=x.obs_names.to_numpy(dtype="U128"),
