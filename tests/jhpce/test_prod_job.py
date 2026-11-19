@@ -449,10 +449,18 @@ def test_concurrency_slots(sim):
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_overlapping_live_job_refused(sim):
-    write(sim.scratch / "prod/slots/slot1/owner.json", json.dumps(dict(slurm_job_id="111", tasks=["taskA"])))
+@pytest.mark.parametrize("tags,code", [(None, 7),            # older owner record without tags: tasks decide
+                                       (["other_tag"], 0),   # same task, disjoint tags: may run (claims are per tag)
+                                       ("own", 7)])          # a shared tag: refused
+def test_overlapping_live_job_refused(sim, tags, code):
+    rec = dict(slurm_job_id="111", tasks=["taskA"])
+    if tags is not None:
+        rec["tags"] = [TAGS[0]] if tags == "own" else tags
+    write(sim.scratch / "prod/slots/slot1/owner.json", json.dumps(rec))
     sim.set_states({"111": "RUNNING"})
-    assert sim.run().returncode == 7 and not sim.runner_started()
+    r = sim.run()
+    assert r.returncode == code, r.stdout + r.stderr
+    assert sim.runner_started() == (code == 0)
 
 
 def test_unknown_slurm_state_counts_as_live(sim):

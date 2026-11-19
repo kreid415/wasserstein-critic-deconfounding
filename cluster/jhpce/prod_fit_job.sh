@@ -113,8 +113,8 @@ release_slot() {
 }
 trap release_slot EXIT
 # shellcheck disable=SC2086
-"$FIT_PY" "$H" slot acquire --slots-dir "$SLOTDIR" --n "$SLOTS" --job "$SLURM_JOB_ID" --tasks $TASKS > "$LOGS/slot.json" \
-  || { cat "$LOGS/slot.json"; echo "FATAL: concurrency guard refused (<= $SLOTS production GPU jobs, disjoint tasks)" >&2; exit 7; }
+"$FIT_PY" "$H" slot acquire --slots-dir "$SLOTDIR" --n "$SLOTS" --job "$SLURM_JOB_ID" --tasks $TASKS --tags "$REPO/$TAGS_REL" > "$LOGS/slot.json" \
+  || { cat "$LOGS/slot.json"; echo "FATAL: concurrency guard refused (<= $SLOTS production GPU jobs, disjoint tags)" >&2; exit 7; }
 SLOT_HELD=1
 log "slot: $(tr -d '\n ' < "$LOGS/slot.json" | cut -c1-200)"
 

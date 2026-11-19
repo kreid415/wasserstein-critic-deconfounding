@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--mem", default="96G")
     ap.add_argument("--cpus", type=int, default=10)
     ap.add_argument("--fit-lanes", type=int, default=8)
+    ap.add_argument("--slots", type=int, default=2, help="production GPU jobs allowed at once (prod_fit_job.sh --slots)")
     ap.add_argument("--fit-timeout-s", type=int, default=7200)
     ap.add_argument("--guard-margin-s", type=int, default=2700)
     ap.add_argument("--queue-allowance-h", type=float, default=120, help="added to the walltime for run_timeout_s "
@@ -80,7 +81,7 @@ def main():
     args = ["--expected-sha", a.expected_sha, "--stage", j["stage"], "--tags-file", j["tags"], "--tags-sha256", tags_sha,
             "--manifest", manifest, "--manifest-sha256", man_sha, "--experiments", j["experiments"], "--tasks", j["tasks"],
             "--fit-lanes", str(a.fit_lanes), "--fit-timeout-s", str(a.fit_timeout_s), "--max-attempts", "2",
-            "--guard-margin-s", str(a.guard_margin_s)]
+            "--guard-margin-s", str(a.guard_margin_s), "--slots", str(a.slots)]
     command = "\n".join([
         "#SBATCH --partition=gpu",
         "#SBATCH --account=jhpce",

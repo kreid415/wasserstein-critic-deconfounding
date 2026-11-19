@@ -131,6 +131,7 @@ def cmd_slot(a):
                 rel.append(os.path.basename(d))
         out(dict(released=rel, unreadable=unreadable), 0 if rel else 1)
     me = set(a.tasks)
+    my_tags = set(read_tags(a.tags)) if a.tags else None   # disjoint tags may share a task (claims are per tag)
     held, free = [], []
     for i in range(1, a.n + 1):
         d = os.path.join(a.slots_dir, f"slot{i}")
@@ -148,7 +149,7 @@ def cmd_slot(a):
         if not o and time.time() - os.path.getmtime(d) > 60:
             st = "NO_OWNER_RECORD"
         if st in LIVE:
-            held.append(dict(slot=os.path.basename(d), state=st, **{k: o.get(k) for k in ("slurm_job_id", "host", "tasks")}))
+            held.append(dict(slot=os.path.basename(d), state=st, **{k: o.get(k) for k in ("slurm_job_id", "host", "tasks", "tags")}))
         else:                                       # owner job ended: move the record aside, the slot is free
             dst = os.path.join(a.slots_dir, "ended", f"{os.path.basename(d)}.{int(time.time())}.{os.getpid()}")
             os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -157,20 +158,27 @@ def cmd_slot(a):
                 free.append(d)
             except OSError:
                 held.append(dict(slot=os.path.basename(d), state="RACE"))
-    overlap = [h for h in held if me & set(h.get("tasks") or [])]
-    if overlap:
-        out(dict(ok=False, reason="a live production job holds overlapping tasks", held=held), EXIT_REFUSED_CONC)
+    def clash(h):      # with tag lists on both sides compare tags; otherwise fall back to tasks (older records)
+        if my_tags is not None and h.get("tags") is not None:
+            return bool(my_tags & set(h["tags"]))
+        return bool(me & set(h.get("tasks") or []))
+    if [h for h in held if clash(h)]:
+        out(dict(ok=False, reason="a live production job holds overlapping tags or tasks",
+                 held=[{k: v for k, v in h.items() if k != "tags"} for h in held]), EXIT_REFUSED_CONC)
     for d in free:
         try:
             os.mkdir(d)
         except FileExistsError:     # fl: allow FL102 another job took this slot first; try the next one
             continue
         rec = dict(slurm_job_id=str(a.job), host=socket.gethostname(), tasks=sorted(me), acquired_at=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+        if my_tags is not None:
+            rec["tags"] = sorted(my_tags)
         tmp = os.path.join(d, f".owner.{os.getpid()}")
         with open(tmp, "w") as f:
             json.dump(rec, f)
         os.replace(tmp, os.path.join(d, "owner.json"))
-        out(dict(ok=True, slot=os.path.basename(d), owner=rec, held_by_others=held))
+        out(dict(ok=True, slot=os.path.basename(d), owner={k: v for k, v in rec.items() if k != "tags"},
+                 held_by_others=[{k: v for k, v in h.items() if k != "tags"} for h in held]))
     out(dict(ok=False, reason=f"all {a.n} concurrency slots are held by live jobs", held=held), EXIT_REFUSED_CONC)
 
 
@@ -513,6 +521,7 @@ def main():
     p.add_argument("--n", type=int, default=2)
     p.add_argument("--job", required=True)
     p.add_argument("--tasks", nargs="*", default=[])
+    p.add_argument("--tags", default=None, help="tags file of the job; live jobs with disjoint tags may share tasks")
     p = sub.add_parser("claims")
     p.add_argument("--out-dir", required=True)
     p.add_argument("--tags", required=True)
