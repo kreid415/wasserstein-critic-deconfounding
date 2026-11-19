@@ -1,9 +1,27 @@
 {
- "_note": "Request of ONE scoring task (1 CPU) per task family, for cluster/jhpce/score_plan.py --sizes. Updated 2026-11-19 from the scoring test of the 57 timing-test latents (Slurm arrays 37147970-37147975, shared, znver2; sacct MaxRSS of the batch step, which sums process memory and can exceed the cgroup limit; COMPLETED tasks): pancreas valid 14.82 GiB / 464 s at a 17G request; lung valid 1.87 GiB / 258 s at 12G; immune valid 11.82 GiB / 1,578 s at 12G; immune_hum_mou valid 33.31 GiB / 4,336 s at 40G; atac_small_peaks 6 tasks done with a reported 20.37 GiB / 447 s at 12G and 1 task out of memory at 12G; atac_large_peaks 7 of 7 tasks out of memory at 64G. Rule: GB = measured peak x 1.15 rounded up; wall = 2 x longest run, 30 min floor, rounded up to 15 min. The two ATAC peak sizes (24G and 128G) are PROVISIONAL, not measured: rerun the failed peak tasks with them and replace them by the measured peak (SCORING.md step 5). Earlier basis: replication sacct (arrays wcdscore-repl*, wcdscore-ext*): atac_large 55.8 GiB / 4,077 s, immune_hum_mou 34.0 GiB / 4,375 s, pancreas 14.0 GiB, lung 10.2 GiB (the old scib lung file; the count-only valid lung file needs far less), immune 9.67 GiB (chaining test 2026-10-28).",
- "pancreas": [18, "00:30:00"],
- "lung": [3, "00:30:00"],
- "immune": [14, "01:00:00"],
- "immune_hum_mou": [40, "02:30:00"],
- "atac_small_peaks": [24, "00:30:00"],
- "atac_large_peaks": [128, "02:30:00"]
+ "_note": "Request of ONE scoring task (1 CPU) per task family, for cluster/jhpce/score_plan.py --sizes. Updated 2026-11-19 from the scoring test of the 57 timing-test latents (Slurm arrays 37147970-37147975, shared, znver2; sacct MaxRSS of the batch step, which sums process memory and can exceed the cgroup limit; COMPLETED tasks): pancreas valid 14.82 GiB / 464 s at a 17G request; lung valid 1.87 GiB / 258 s at 12G; immune valid 11.82 GiB / 1,578 s at 12G; immune_hum_mou valid 33.31 GiB / 4,336 s at 40G; atac_small_peaks 6 tasks done with a reported 20.37 GiB / 447 s at 12G and 1 task out of memory at 12G; atac_large_peaks 7 of 7 tasks out of memory at 64G. Rule: GB = measured peak x 1.15 rounded up; wall = 2 x longest run, 30 min floor, rounded up to 15 min. The two ATAC peak sizes (24G and 128G) are PROVISIONAL, not measured: rerun the failed peak tasks with them and replace them by the measured peak (SCORING.md step 5). Earlier basis: replication sacct (arrays wcdscore-repl*, wcdscore-ext*): atac_large 55.8 GiB / 4,077 s, immune_hum_mou 34.0 GiB / 4,375 s, pancreas 14.0 GiB, lung 10.2 GiB (the old scib lung file; the count-only valid lung file needs far less), immune 9.67 GiB (chaining test 2026-10-28). 2026-11-19 lead: test arrays 37147970 (atac_large_peaks) went out of memory at 64G after 36-50 min with sacct batch MaxRSS 124-133 GB; raised to 192G (the budget's per-job limit) and 4 h for the rerun of the 7 tasks; atac_small_peaks 24G for its 1 failed task (MaxRSS of the completed ones 16-19 GB).",
+ "pancreas": [
+  18,
+  "00:30:00"
+ ],
+ "lung": [
+  3,
+  "00:30:00"
+ ],
+ "immune": [
+  14,
+  "01:00:00"
+ ],
+ "immune_hum_mou": [
+  40,
+  "02:30:00"
+ ],
+ "atac_small_peaks": [
+  24,
+  "00:30:00"
+ ],
+ "atac_large_peaks": [
+  192,
+  "04:00:00"
+ ]
 }
