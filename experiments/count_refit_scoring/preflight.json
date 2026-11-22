@@ -1,0 +1,519 @@
+{
+  "experiment_id": "count_refit_scoring",
+  "created_at": "2026-11-22T16:28:44Z",
+  "pf_version": "1.0",
+  "plan": {
+    "question": "Score every finished count-only refit latent (1,823 GPU fits fitted by 2026-11-22 11:28 EST + 64 CPU tool fits) with the paper's unchanged scIB scorer (commit 10a1ca5) under the fixed-seed JHPCE wrapper, so the refit numbers can replace the as-distributed fits in the figures.",
+    "primary_outcome": "Per-latent scIB metric row (13 metrics) written by score_scib_native.py, from which the PLAN.md batch and biology scores are later computed; scoring only, no comparison is made in this run.",
+    "unit_of_analysis": "one fitted latent (tag = experiment x task x arm x strength x condition x seed)",
+    "split_unit": "none: unsupervised scoring of each latent on all cells of its task; no train/test split",
+    "selection_rule": "none in this run; tuned-strength selection happens later in the existing figure scripts, unchanged",
+    "n_comparisons": 1,
+    "multiple_comparison_correction": "none needed: this run makes no comparison or test (scoring only); the paper's pre-registered analysis and its correction are unchanged",
+    "data_filters": "count-only cells: prepped_scib/<task>__valid.h5ad for the four RNA tasks; scIB peak files <task>__scib.h5ad for atac_small_peaks/atac_large_peaks; only tags in ledger state 'fitted' with a non-empty latent"
+  },
+  "plan_sha": "d2905e72878f8769",
+  "extra_items": [
+    {
+      "id": "SC-01",
+      "area": "splits",
+      "severity": "blocking",
+      "question": "Are any evaluated labels constant within a donor/patient (donor-level), and if so is the train/test split grouped by donor rather than by cell?",
+      "applies_if": "A probe, classifier or held-out metric uses labels such as response, treatment time, disease, genotype or any per-sample/per-patient annotation.",
+      "how_to_check": "Run scpf_check_donor_split(adata, label_cols, donor_col, split_col=...) on the realized split; a label with one value per donor is donor-level and needs a donor-grouped split.",
+      "auto": "scpf_check_donor_split"
+    },
+    {
+      "id": "SC-02",
+      "area": "splits",
+      "severity": "blocking",
+      "question": "Is the grouping key unique across cohorts (composite cohort.patient), with the sample-to-patient mapping verified rather than assumed?",
+      "applies_if": "Data from more than one cohort/study/assay is pooled, or the grouping column is a sample/batch id that is assumed to equal one patient.",
+      "how_to_check": "Run scpf_check_donor_split(..., cohort_col=..., sample_col=...) and inspect id collisions and sample-to-donor nesting; check prior notes/memory for recorded collisions before writing guidance.",
+      "auto": "scpf_check_donor_split"
+    },
+    {
+      "id": "SC-03",
+      "area": "splits",
+      "severity": "blocking",
+      "question": "On the realized train/test assignment, does any donor/group appear on both sides?",
+      "applies_if": "Any train/test, held-out or cross-validation split exists for data with repeated cells per donor/sample.",
+      "how_to_check": "Run scpf_check_split_leakage(adata, group_col, split_col) on the saved split labels, not on the splitting code.",
+      "auto": "scpf_check_split_leakage"
+    },
+    {
+      "id": "SC-04",
+      "area": "splits",
+      "severity": "major",
+      "question": "Are guarantees claimed for a custom grouped-split function (no straddling, target fraction, optimality) verified empirically over many seeds?",
+      "applies_if": "A custom grouped/stratified split function is written or its docstring states a guarantee.",
+      "how_to_check": "Run scpf_check_split_fn(split_fn, group_ids, n_seeds=10, check_optimal=True) and compare reported side stability and optimality gap with the docstring.",
+      "auto": "scpf_check_split_fn"
+    },
+    {
+      "id": "SC-05",
+      "area": "gene panel",
+      "severity": "blocking",
+      "question": "Does every feature in the gene panel / program gene set belong to the intended species (ENSG vs ENSMUSG, symbol case)?",
+      "applies_if": "A gene panel, feature set or program gene set is built from a reference or dataset that may combine species, or a dataset's species is assumed from its name.",
+      "how_to_check": "Run scpf_check_species(adata_or_var_names, expected='human') on the final panel, the program gene set and each model input.",
+      "auto": "scpf_check_species"
+    },
+    {
+      "id": "SC-06",
+      "area": "gene panel",
+      "severity": "major",
+      "question": "Does each model's required gene vocabulary cover the dataset's genes, and are models with incompatible species/ID types excluded or reported on the compatible subset?",
+      "applies_if": "A foundation model with a fixed gene vocabulary (token dictionary, species-specific ID list) is evaluated.",
+      "how_to_check": "Run scpf_check_vocab_coverage(var_names, vocab, min_frac=...) per model x dataset; list which datasets each model is excluded from and why.",
+      "auto": "scpf_check_vocab_coverage"
+    },
+    {
+      "id": "SC-07",
+      "area": "perturbation",
+      "severity": "blocking",
+      "question": "Is the zero-intensity perturbation exactly the raw input (a true no-op), for every dataset and every perturbation type, including default dispersion/shape parameters?",
+      "applies_if": "A perturbation axis (noise, dropout, variance shift, batch effect, etc.) includes a level that is meant to be the unperturbed baseline.",
+      "how_to_check": "Run scpf_check_noop_perturbation(raw, perturbed_at_zero) per dataset; any nonzero difference or changed shape blocks the run.",
+      "auto": "scpf_check_noop_perturbation"
+    },
+    {
+      "id": "SC-08",
+      "area": "perturbation",
+      "severity": "blocking",
+      "question": "Are cell counts (and per-cell QC statistics) reported along each perturbation axis, and does the retained sample size stay within a stated ratio?",
+      "applies_if": "A perturbation or filtering step varies in severity and downstream metrics are compared across its levels.",
+      "how_to_check": "Tabulate n_cells (and median genes/cell) per dataset x level and run scpf_check_cell_counts(table, axis_col, max_ratio=...).",
+      "auto": "scpf_check_cell_counts"
+    },
+    {
+      "id": "SC-09",
+      "area": "perturbation",
+      "severity": "blocking",
+      "question": "Can the perturbation generator produce empty cells or genes, and is that guarded before the model runners see the data?",
+      "applies_if": "Dropout, thinning, subsampling or count-level noise is applied before model fitting.",
+      "how_to_check": "Run scpf_check_empty_cells(perturbed, min_genes=1) over the full perturbation grid, not one setting.",
+      "auto": "scpf_check_empty_cells"
+    },
+    {
+      "id": "SC-10",
+      "area": "gene panel",
+      "severity": "major",
+      "question": "Do the number of genes reaching each model match the declared panel size, and is HVG selection a real ranking (n_top_genes < n_vars) applied exactly once?",
+      "applies_if": "HVG selection or a fixed gene-panel size is configured and results are compared across models or datasets.",
+      "how_to_check": "Record n_genes at model input per model x dataset and run scpf_check_gene_counts(n_genes_by_model, expected_n, hvg_n, n_vars_input, n_hvg_stages).",
+      "auto": "scpf_check_gene_counts"
+    },
+    {
+      "id": "SC-11",
+      "area": "inputs",
+      "severity": "blocking",
+      "question": "Are batch key, condition and donor columns resolved by explicit name and validated by expected values, never by column position or a heuristic first match?",
+      "applies_if": "A script, smoke test or loader selects obs/metadata columns (batch_key, condition, donor, label).",
+      "how_to_check": "Run scpf_check_obs_keys(adata, required={role: column}, expected_values=..., used={role: resolved column}) in the loader and the smoke test.",
+      "auto": "scpf_check_obs_keys"
+    },
+    {
+      "id": "SC-12",
+      "area": "claims",
+      "severity": "major",
+      "question": "Does the claimed finding (e.g. batch demoted below biology) go beyond what the model's batch/covariate conditioning mechanism does by construction?",
+      "applies_if": "A claim of disentanglement, invariance or integration is made for a model whose decoder or encoder is explicitly conditioned on the covariate in question.",
+      "how_to_check": "List each model's conditioning inputs from its source; label such results as conditioning/integration effects, and require an unconditioned comparison or ablation before claiming disentanglement.",
+      "auto": null
+    },
+    {
+      "id": "SC-13",
+      "area": "metrics",
+      "severity": "major",
+      "question": "Are factor pairs deterministically nested (one factor fully determines the other) and excluded from collision/overlap counts and dependence metrics?",
+      "applies_if": "Several covariates (batch, response, time, cancer type, donor) are scored against each other or against latent dimensions.",
+      "how_to_check": "Run scpf_check_nesting(adata, factors, pairs=...) and drop or separately report nested pairs.",
+      "auto": "scpf_check_nesting"
+    },
+    {
+      "id": "SC-14",
+      "area": "metrics",
+      "severity": "blocking",
+      "question": "Is each model scored in its native concept basis (block metrics for block-structured latents, per-dimension only for one-dimension-per-factor), and are block-sensitive probes and reproducibility scores valid for residual blocks?",
+      "applies_if": "Models with multi-dimensional concept blocks (shared/private/residual subspaces) are compared with per-dimension disentanglement metrics (MIG, DCI, SAP, completeness).",
+      "how_to_check": "Build layouts from each model's source (None if no block structure) and run scpf_check_block_scoring(layouts, bases); fail on silent fallback to per-dimension.",
+      "auto": "scpf_check_block_scoring"
+    },
+    {
+      "id": "SC-15",
+      "area": "metrics",
+      "severity": "major",
+      "question": "Is block-to-factor pairing an explicit name map, with unowned/shared blocks not credited to any factor?",
+      "applies_if": "A block-aware metric pairs latent blocks with annotated factors.",
+      "how_to_check": "Run scpf_check_block_pairing(blocks, factors, pairing, shared_blocks).",
+      "auto": "scpf_check_block_pairing"
+    },
+    {
+      "id": "SC-16",
+      "area": "metrics",
+      "severity": "blocking",
+      "question": "Are kNN-based metric parameters valid for the smallest sample at every condition (trustworthiness k < n/2; kNN k < n; kBET k <= n)?",
+      "applies_if": "A kNN-derived metric (trustworthiness, kNN purity/NMI, kBET, LISI) is computed on subsampled, filtered or perturbed data of varying size.",
+      "how_to_check": "Run scpf_check_knn_validity(n_cells_by_condition, k, kind) before computing; ensure invalid cells are NaN with a status string.",
+      "auto": "scpf_check_knn_validity"
+    },
+    {
+      "id": "SC-17",
+      "area": "metrics",
+      "severity": "major",
+      "question": "Are non-computable metric cells reported as NaN with a status string (never a placeholder value), and are NaN columns traced to their true cause?",
+      "applies_if": "Any metric can be undefined for some dataset/model/condition.",
+      "how_to_check": "Scan result tables for constants such as 1.0000/0.0 on infeasible cells; confirm each NaN has a status and the cause is read from the code path, not guessed.",
+      "auto": null
+    },
+    {
+      "id": "SC-18",
+      "area": "aggregation",
+      "severity": "major",
+      "question": "Do all pooled models cover the same datasets; if not, is pooling restricted to the common subset (or coverage shown) and rank stability checked?",
+      "applies_if": "Metrics are averaged across datasets per model and some models run on a subset (species restriction, memory, failed fits).",
+      "how_to_check": "Run scpf_check_pool_coverage(table, model_col, dataset_col, value_col); report coverage next to every pooled figure.",
+      "auto": "scpf_check_pool_coverage"
+    },
+    {
+      "id": "SC-19",
+      "area": "inputs",
+      "severity": "major",
+      "question": "Do results loaders reject retired/stale perturbation types and result files by their value, not only by a missing field?",
+      "applies_if": "Result JSON/CSV files from earlier code versions can exist in the same directory as current outputs.",
+      "how_to_check": "Run scpf_check_allowed_values(pert_types_in_files, allowed, name='perturbation type') over every loaded file; confirm baseline slices contain only current-run files.",
+      "auto": "scpf_check_allowed_values"
+    },
+    {
+      "id": "SC-20",
+      "area": "runners",
+      "severity": "blocking",
+      "question": "Did any runner catch an exception and continue with a different method (e.g. refit on all cells instead of held-out projection, retry-then-ignore)?",
+      "applies_if": "Model runners wrap fits/projections in try/except, retry-then-ignore, or version-sensitive library calls.",
+      "how_to_check": "Run scpf_scan_fallbacks(log_text_or_path) on all runner logs and grep runner code for broad excepts around projection/transform; confirm every expected cell of the result grid exists.",
+      "auto": "scpf_scan_fallbacks"
+    },
+    {
+      "id": "SC-21",
+      "area": "metrics",
+      "severity": "minor",
+      "question": "Are continuous factors (program scores, pseudotime, dose) kept as ordered axes, not binned into unordered classes for classifier-based metrics?",
+      "applies_if": "A classifier- or MI-based disentanglement metric is applied to a continuous factor.",
+      "how_to_check": "Confirm the metric variant used for continuous factors is regression/ordered; document any binning and its justification.",
+      "auto": null
+    },
+    {
+      "id": "SC-22",
+      "area": "claims",
+      "severity": "minor",
+      "question": "Is every statement that a metric is standard in single-cell benchmarking backed by a cited single-cell source?",
+      "applies_if": "A metric suite is justified by field convention in a plan, README or manuscript.",
+      "how_to_check": "Find a single-cell benchmark paper using the metric (open the full text); otherwise word it as borrowed from general ML disentanglement.",
+      "auto": null
+    }
+  ],
+  "answers": {
+    "PF-01": {
+      "status": "pass",
+      "evidence": "[auto:pf_check_plan] plan complete (sha d2905e72878f8769)",
+      "at": "2026-11-22T16:28:44Z",
+      "history": [],
+      "auto": {
+        "check": "pf_check_plan",
+        "ok": true,
+        "summary": "plan complete (sha d2905e72878f8769)",
+        "warnings": null
+      }
+    },
+    "PF-02": {
+      "status": "n/a",
+      "evidence": "no comparison or test is made in this run (scoring only); paper analysis and its comparisons are unchanged",
+      "at": "2026-11-22T16:29:40Z",
+      "history": [
+        {
+          "status": "pass",
+          "evidence": "plan declares n_comparisons=1; correction: none needed: this run makes no comparison or test (scoring only); the paper's pre-registered analysis and its correction are unchanged",
+          "at": "2026-11-22T16:28:44Z"
+        }
+      ]
+    },
+    "PF-03": {
+      "status": "n/a",
+      "evidence": "scoring-only run: each latent is scored once on all cells of its task; no fitting, split, tuning or selection happens in this run (unsupervised scIB scoring, no train/test split)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-01": {
+      "status": "n/a",
+      "evidence": "scoring-only run: each latent is scored once on all cells of its task; no fitting, split, tuning or selection happens in this run (unsupervised scIB scoring, no train/test split)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-03": {
+      "status": "n/a",
+      "evidence": "scoring-only run: each latent is scored once on all cells of its task; no fitting, split, tuning or selection happens in this run (unsupervised scIB scoring, no train/test split)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-04": {
+      "status": "n/a",
+      "evidence": "scoring-only run: each latent is scored once on all cells of its task; no fitting, split, tuning or selection happens in this run (unsupervised scIB scoring, no train/test split)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-04": {
+      "status": "pass",
+      "evidence": "1,823 fitted tags unique in ledgers (1823 unique of 1823) and all present in manifests/count_refit.tsv (1851 rows, 1851 unique), sha256 8a5f9c48e57c8506... identical on cluster job copy and local HEAD 334d3d0; CPU tool tags in count_refit_cpu.tsv (sha 11870ce3...) use different arm names (harmony/scanorama/pca)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-05": {
+      "status": "n/a",
+      "evidence": "no factors are compared against each other in this run; scIB batch/label keys come from the unchanged dataset registry",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-06": {
+      "status": "n/a",
+      "evidence": "scoring-only run: each latent is scored once on all cells of its task; no fitting, split, tuning or selection happens in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-07": {
+      "status": "n/a",
+      "evidence": "no arms are compared in this run; all latents are scored by the same scorer commit 10a1ca5, same wrapper, same znver2 node type, same fixed LISI seed",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-08": {
+      "status": "n/a",
+      "evidence": "no pooling in this run; coverage is checked later when the figure tables are rebuilt from all 1,915 scores",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-09": {
+      "status": "n/a",
+      "evidence": "no perturbation or identity knob in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-10": {
+      "status": "n/a",
+      "evidence": "no subsampling or stratification: every task scored on all its cells",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-11": {
+      "status": "n/a",
+      "evidence": "metric suite and model structures unchanged from the paper (all latents n_latent-dim vectors, scored per scIB)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-12": {
+      "status": "pass",
+      "evidence": "scorer unchanged (10a1ca5); fixed-seed wrapper ported to count-refit at a2fff3a (wrapper 788af05) and exercised on 57 timing-test latents 2026-11-19 (arrays 37147970-75, rerun 37148509/10): 57/57 score files in count_refit_scoring/count_refit_test/run1/scores; scorer equivalence record docs/SCORER_EQUIVALENCE.json on the pilot branch",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-13": {
+      "status": "n/a",
+      "evidence": "LISI subsample seed fixed by the preload library (pinned sha256), so rescoring is deterministic; seed variance across fits is handled in the paper analysis, not here",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-14": {
+      "status": "n/a",
+      "evidence": "no new design; same scoring as the paper's pre-registered analysis",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-15": {
+      "status": "n/a",
+      "evidence": "no mechanism is attributed in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-16": {
+      "status": "n/a",
+      "evidence": "no runtime number is reported; times below are used only to size requests",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-17": {
+      "status": "pass",
+      "evidence": "pilot = 57-latent scoring test at production settings (same scorer, wrapper, node type, data files). Measured per task: pancreas 464 s, lung 258 s, immune 1,578 s, immune_hum_mou 4,336 s, atac_small 381-447 s, atac_large 2,432-4,246 s (rerun 37148509, 7/7 COMPLETED at 192G). Time limits (score_sizes.json) 0.5/0.5/1/2.5/0.5/4 h are >= 2x longest measured, or the 30 min floor. Cost bound at limits 1.22 h x 1,887 tasks = 2,302 CPU-h; budget_check allow (usage 1,795.04 of 6,000 CPU-h)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-18": {
+      "status": "pass",
+      "evidence": "1 CPU per task; memory from measured peaks x ~1.1-1.15: pancreas 18G (14.8 GiB), lung 3G (1.87), immune 14G (11.8), immune_hum_mou 40G (33.3), atac_small 24G (20.3 GiB in rerun 37148510), atac_large 192G (peak 147-174 GiB in rerun 37148509; ~9% headroom, cannot be raised: budget per-job limit 192 GB). At most 30+6 tasks at once (SCORE_CPUS), well under the 200-CPU cap",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-19": {
+      "status": "pass",
+      "evidence": "every one of 1,823 fitted tags: in manifest, manifest 'counts' flag = valid for RNA tasks (1,681) and scib for ATAC peak tasks (142), task/arm equal ledger row, latent .npz non-empty; problems {} (check run on JHPCE 2026-11-22 11:28 EST). Planner re-checks manifest membership, latent and data file existence; each array task checks the latent sha256",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-20": {
+      "status": "pass",
+      "evidence": "independent count: ledger state 'fitted' = 1,823 (1,748 in cr1-cr4 ledger, 75 in cpL ledger) = non-empty .npz count 1,823 in latents/; CPU tool latents 64 = 64 rows of count_refit_cpu.tsv and 64 OK lines of MANIFEST.sha256 (sha256sum -c). Remaining 28 GPU fits still running are scored in a later batch (valid files are skipped)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-21": {
+      "status": "n/a",
+      "evidence": "seeds are a property of the fits, already run; scoring itself is deterministic with the fixed LISI seed",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-22": {
+      "status": "pass",
+      "evidence": "each task writes scores/<tag>.csv (one row: tag, experiment, task, arm, lam, n_latent, cond, seed, latent_sha256, 13 metrics, provenance incl. score_site, lisi_preload_sha256) plus logs/<tag>.log; valid files are kept and skipped on rerun; scratch purge (30 days) handled by harvesting the concatenated table as an artifact after scoring (SCORING.md step 6)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-23": {
+      "status": "pass",
+      "evidence": "data filters fixed by manifest 'counts' column: RNA tasks use prepped_scib/<task>__valid.h5ad (count-only cells; fingerprints checked in each fit job against docs/prepped_fingerprints_valid.json), ATAC uses <task>__scib.h5ad (docs/prepped_fingerprints_scib.json)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "PF-24": {
+      "status": "pass",
+      "evidence": "same scorer and parameters ran on all six task families in the scoring test (57/57 score files); blank cell_cycle_conservation/trajectory on ATAC and trajectory on pancreas/lung are expected (SCORING.md step 6)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-02": {
+      "status": "n/a",
+      "evidence": "no cohorts pooled and no factor-vs-factor scoring in this run; batch/label keys per task from configs/dataset_registry.json, unchanged",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-13": {
+      "status": "n/a",
+      "evidence": "no cohorts pooled and no factor-vs-factor scoring in this run; batch/label keys per task from configs/dataset_registry.json, unchanged",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-05": {
+      "status": "n/a",
+      "evidence": "no gene panel, vocabulary or HVG step in scoring; features fixed in the prepped files used by the fits",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-06": {
+      "status": "n/a",
+      "evidence": "no gene panel, vocabulary or HVG step in scoring; features fixed in the prepped files used by the fits",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-10": {
+      "status": "n/a",
+      "evidence": "no gene panel, vocabulary or HVG step in scoring; features fixed in the prepped files used by the fits",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-07": {
+      "status": "n/a",
+      "evidence": "no perturbation, thinning or filtering axis in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-08": {
+      "status": "n/a",
+      "evidence": "no perturbation, thinning or filtering axis in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-09": {
+      "status": "n/a",
+      "evidence": "no perturbation, thinning or filtering axis in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-11": {
+      "status": "pass",
+      "evidence": "batch and label keys resolved by name from configs/dataset_registry.json in the archived commit; the same registry scored the 57 test latents of all six task families without error",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-12": {
+      "status": "n/a",
+      "evidence": "no disentanglement claim is made in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-14": {
+      "status": "n/a",
+      "evidence": "no block-structured latents; every latent is scored as one embedding",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-15": {
+      "status": "n/a",
+      "evidence": "no block-structured latents; every latent is scored as one embedding",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-16": {
+      "status": "pass",
+      "evidence": "no subsampling: kNN metrics (kBET, LISI, graph connectivity) run on all cells of each task, as in the paper; all six task families scored without error in the test",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-17": {
+      "status": "pass",
+      "evidence": "scorer leaves non-computable metrics blank (cell_cycle_conservation/trajectory on ATAC, trajectory on pancreas/lung), checked again in SCORING.md step 6; no placeholder values",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-18": {
+      "status": "n/a",
+      "evidence": "no pooling across datasets in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-19": {
+      "status": "pass",
+      "evidence": "score_array.sh accepts an existing file only if it holds exactly one row of this tag, this latent sha256, scored at the expected commit from a clean checkout; stage folder count_refit/scores is new (no earlier files)",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-20": {
+      "status": "pass",
+      "evidence": "scpf_scan_fallbacks on score_array_fixed_seed.sh + score_array.sh: ok, 0 problems; every failure path exits non-zero (codes 3/8/9/10) with FATAL message",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-21": {
+      "status": "n/a",
+      "evidence": "no continuous-factor metric or field-standard claim in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    },
+    "SC-22": {
+      "status": "n/a",
+      "evidence": "no continuous-factor metric or field-standard claim in this run",
+      "at": "2026-11-22T16:29:40Z",
+      "history": []
+    }
+  },
+  "verdict": {
+    "go": true,
+    "blocking": [],
+    "unanswered": [],
+    "major_fail": [],
+    "minor_fail": [],
+    "plan_changed": false,
+    "n_items": 46,
+    "n_pass": 15,
+    "n_na": 31,
+    "at": "2026-11-22T16:29:40Z"
+  },
+  "path": "pf/experiments/count_refit_scoring"
+}
