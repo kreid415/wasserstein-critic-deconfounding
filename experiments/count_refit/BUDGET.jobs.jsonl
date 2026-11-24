@@ -19,3 +19,7 @@
 {"job": "37270201", "batch": "helper-scoring-20261123", "at": "2026-11-23T16:40:40+00:00"}
 {"job": "37270202", "batch": "scoring-gpu-20261123", "at": "2026-11-23T16:40:40+00:00"}
 {"job": "37270203", "batch": "scoring-gpu-20261123", "at": "2026-11-23T16:40:40+00:00"}
+{"ack": "2026-11-24 user card answer 'Override and rescore (Recommended)': rescore last 28 ATAC latents despite 28/28 failed in scoring-gpu-20261123; cause = scorer checkout git objects lost on fastscratch, checkout rebuilt at 10a1ca5 before rescoring", "at": "2026-11-24T13:56:06+00:00"}
+{"job": "37321548", "batch": "helper-scoring-20261124", "at": "2026-11-24T13:59:11+00:00"}
+{"job": "37321549", "batch": "scoring-gpu-20261124", "at": "2026-11-24T13:59:11+00:00"}
+{"job": "37321550", "batch": "scoring-gpu-20261124", "at": "2026-11-24T13:59:11+00:00"}
