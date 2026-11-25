@@ -22,7 +22,7 @@ def test_composites_keep_batch_nan_and_ignore_biology_nan():  # test-reason: req
     assert np.isnan(frame.bio.iloc[2])
 
 
-def test_seed_outlier_threshold_flags_only_value_above_point_one():
+def test_seed_outlier_threshold_flags_only_value_above_point_one():  # test-reason: checks fixed 0.10 cutoff on both sides for batch and biology composites
     rows = []
     for lam, values in ((0.0, [0, 0, 0]), (1.0, [0, 0, .099]), (2.0, [0, 0, .101])):
         for seed, value in enumerate(values):
@@ -35,6 +35,22 @@ def test_seed_outlier_threshold_flags_only_value_above_point_one():
     assert set(got.tag) == {"t2.0-2"}
     assert set(got.metric) == {"batch", "bio"}
     assert np.allclose(got.threshold, .10)
+
+
+def test_seed_outlier_scale_uses_within_config_deviations():  # test-reason: regression, scale must use within-config deviations
+    rows = []
+    for lam, values in ((0.0, [.2, .2, .35]), (1.0, [.8, .8, .8])):
+        for seed, value in enumerate(values):
+            rows.append({"tag": f"config{lam}-seed{seed}", "experiment": "CR", "task": "t", "arm": "a",
+                         "lam": lam, "cond": 1, "seed": seed, "n_latent": 10,
+                         "batch": value, "bio": value, "original_batch": .5, "original_bio": .5,
+                         "d_batch": value - .5, "d_bio": value - .5})
+    flags = qc.flag_rows(pd.DataFrame(rows), [], [])
+    outliers = flags[flags.check == "seed_outlier"]
+    assert set(outliers.tag) == {"config0.0-seed2"}
+    assert set(outliers.metric) == {"batch", "bio"}
+    assert np.allclose(outliers.deviation, .15)
+    assert np.allclose(outliers.threshold, .10)
 
 
 def test_pair_key_includes_n_latent_to_separate_duplicate_candidates():  # test-reason: catches CPU-tool collisions if n_latent is dropped from the pairing key

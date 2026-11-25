@@ -2,7 +2,36 @@
 
 Quality control (QC) merged and paired 1915 refit score rows with original fits. The batch composite is the mean of five batch-removal metrics and is missing if any component is missing. The biology composite is the mean of eight biology-conservation metrics, ignoring missing components. Spearman correlation compares seed-mean refit and original scores across configurations. Interquartile range (IQR) spans the 25th to 75th percentiles.
 
-Flag counts (each count is a flag row): out_of_range: 0 nan_pattern: 868 seed_outlier: 0 large_shift: 133. Missingness differences by metric: isolated_label_F1: 434; isolated_label_silhouette: 434. Diagnostic counts are numbers of fits per experiment and task.
+Flag counts (each count is a flag row): out_of_range: 0 nan_pattern: 868 seed_outlier: 24 large_shift: 133. Missingness differences by metric: isolated_label_F1: 434; isolated_label_silhouette: 434. For lung, all 434 refit fits have missing isolated-label F1 and isolated-label silhouette scores. The count-only lung file retains 4 of 16 batches, and every cell type occurs in all 4, so single-cell integration benchmarking (scIB) finds no isolated label. The biology composite averages 6 rather than 8 metrics. Lung refit and original differences compare different datasets: 9,701 cells in 4 batches versus 32,472 cells in 16 batches.
+
+Seed outliers (deviation from that configuration's median):
+
+| tag | metric | deviation | threshold |
+| --- | --- | ---: | ---: |
+| CR_pancreas_barycenter_l1000_c0_s102_d7c873b8 | batch | -0.12513 | 0.1 |
+| CR_pancreas_barycenter_l3000_c0_s102_a871dbc2 | batch | -0.10858 | 0.1 |
+| CR_lung_barycenter_l1000_c1_s100_72744904 | batch | 0.11703 | 0.1 |
+| CR_lung_barycenter_l3000_c1_s100_68bf1364 | batch | 0.10348 | 0.1 |
+| CR_lung_barycenter_l300_c0_s100_c72a6464 | batch | 0.11967 | 0.1 |
+| CR_lung_reference_l1000_c0_s101_56d8e7c5 | batch | -0.1876 | 0.1 |
+| CR_immune_barycenter_l3000_c0_s100_33d3f8c8 | batch | -0.15858 | 0.1 |
+| CR_immune_barycenter_l3000_c0_s102_5138dea1 | batch | 0.13267 | 0.1 |
+| CR_pancreas_barycenter_l1000_c0_s100_10ab7461 | bio | -0.11418 | 0.1 |
+| CR_lung_barycenter_l300_c0_s100_c72a6464 | bio | -0.1346 | 0.1 |
+| CR_lung_barycenter_l1000_c1_s101_4f603909 | bio | -0.16437 | 0.1 |
+| CR_lung_discriminator_l3_c0_s101_5ac7df3d | bio | -0.11868 | 0.1 |
+| CR_lung_discriminator_l10_c0_s101_ed0c94af | bio | 0.11598 | 0.1 |
+| CR_lung_barycenter_l300_c1_s102_ad03567b | bio | 0.13756 | 0.1 |
+| CR_immune_barycenter_l3000_c0_s100_33d3f8c8 | bio | -0.10873 | 0.1 |
+| CR_immune_sinkhorn_l300_c1_s101_5638e038 | bio | 0.11864 | 0.1 |
+| CR_immune_barycenter_l300_c1_s102_9545284c | bio | -0.12916 | 0.1 |
+| CR_immune_barycenter_l1000_c1_s102_b8681764 | bio | -0.21831 | 0.1 |
+| CR_immune_barycenter_l3000_c1_s102_fc85ac48 | bio | 0.11294 | 0.1 |
+| CR_immune_barycenter_l3000_c0_s102_5138dea1 | bio | 0.13392 | 0.1 |
+| CR_immune_hum_mou_pooled_l1000_c1_s100_84a55e24 | bio | -0.10093 | 0.1 |
+| CR_immune_hum_mou_barycenter_l1000_c0_s101_9bb87e05 | bio | 0.10786 | 0.1 |
+| CR_immune_hum_mou_barycenter_l3000_c0_s101_28b793a4 | bio | 0.10848 | 0.1 |
+| CR_immune_hum_mou_sysvi_l50_c1_s2_f057a4a7 | bio | -0.10761 | 0.1 |
 
 Short paired summary, pooled across methods within each task; Spearman correlations use seed-mean configurations:
 

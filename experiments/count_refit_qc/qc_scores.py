@@ -117,25 +117,25 @@ def flag_rows(paired, batch_metrics, bio_metrics):
     for metric, value_col, delta_col in (("batch", "batch", "d_batch"), ("bio", "bio", "d_bio")):
         cfg = [c for c in PAIR if c != "seed"]
         for (experiment, task), task_rows in paired.groupby(["experiment", "task"], sort=False):
-            values = task_rows[value_col].dropna()
-            scale = 1.4826 * (values - values.median()).abs().median() if len(values) else np.nan
-            threshold = max(0.10, 5 * scale) if pd.notna(scale) else 0.10
             medians = task_rows.groupby(cfg, dropna=False)[value_col].transform("median")
             counts = task_rows.groupby(cfg, dropna=False)["seed"].transform("nunique")
             dev = task_rows[value_col] - medians
-            for idx in task_rows.index[(counts >= 3) & (dev.abs() > threshold)]:
+            eligible = (counts >= 3) & dev.notna()
+            scale = 1.4826 * dev.loc[eligible].abs().median() if eligible.any() else np.nan
+            threshold = max(0.10, 5 * scale) if pd.notna(scale) else 0.10
+            for idx in task_rows.index[eligible & (dev.abs() > threshold)]:
                 row = paired.loc[idx].to_dict()
-                flags.append(_flag(row, "seed_outlier", metric, row[value_col], threshold))
+                flags.append(_flag(row, "seed_outlier", metric, row[value_col], threshold, dev.loc[idx]))
     for _, row in paired.iterrows():
         for delta, metric in (("d_batch", "batch"), ("d_bio", "bio")):
             if pd.notna(row[delta]) and abs(row[delta]) > 0.2:
                 flags.append(_flag(row.to_dict(), "large_shift", metric, row[delta], 0.2))
-    return pd.DataFrame(flags, columns=["tag", "experiment", "task", "arm", "lam", "cond", "seed", "check", "metric", "value", "threshold"])
+    return pd.DataFrame(flags, columns=["tag", "experiment", "task", "arm", "lam", "cond", "seed", "check", "metric", "value", "deviation", "threshold"])
 
 
-def _flag(row, check, metric, value, threshold):
+def _flag(row, check, metric, value, threshold, deviation=np.nan):
     return {key: row.get(key, np.nan) for key in ("tag", "experiment", "task", "arm", "lam", "cond", "seed")} | {
-        "check": check, "metric": metric, "value": value, "threshold": threshold}
+        "check": check, "metric": metric, "value": value, "deviation": deviation, "threshold": threshold}
 
 
 def paired_summary(paired):
@@ -200,6 +200,10 @@ def write_report(out, inputs, paired, flags, summary, command, python):
     count_lines = " ".join(f"{name}: {counts.get(name, 0)}" for name in ("out_of_range", "nan_pattern", "seed_outlier", "large_shift"))
     nan_counts = flags.loc[flags.check == "nan_pattern", "metric"].value_counts().sort_index()
     nan_detail = "; ".join(f"{metric}: {count}" for metric, count in nan_counts.items()) or "none"
+    seed_flags = flags.loc[flags.check == "seed_outlier"]
+    seed_table = ("| tag | metric | deviation | threshold |\n| --- | --- | ---: | ---: |\n" + "\n".join(
+        f"| {row.tag} | {row.metric} | {row.deviation:.5g} | {row.threshold:.5g} |"
+        for row in seed_flags.itertuples())) if len(seed_flags) else "None."
     short_rows = []
     for (experiment, task), group in paired.groupby(["experiment", "task"], sort=True):
         row = {"experiment/task": f"{experiment}/{task}", "n": len(group)}
@@ -229,7 +233,8 @@ def write_report(out, inputs, paired, flags, summary, command, python):
     hashes = [f"{name}: {sha256(inputs / name)}" for name in source_files if (inputs / name).is_file()]
     text = ("# Count-only refit score value check\n\n"
             f"Quality control (QC) merged and paired {len(paired)} refit score rows with original fits. The batch composite is the mean of five batch-removal metrics and is missing if any component is missing. The biology composite is the mean of eight biology-conservation metrics, ignoring missing components. Spearman correlation compares seed-mean refit and original scores across configurations. Interquartile range (IQR) spans the 25th to 75th percentiles.\n\n"
-            f"Flag counts (each count is a flag row): {count_lines}. Missingness differences by metric: {nan_detail}. Diagnostic counts are numbers of fits per experiment and task.\n\n"
+            f"Flag counts (each count is a flag row): {count_lines}. Missingness differences by metric: {nan_detail}. For lung, all 434 refit fits have missing isolated-label F1 and isolated-label silhouette scores. The count-only lung file retains 4 of 16 batches, and every cell type occurs in all 4, so single-cell integration benchmarking (scIB) finds no isolated label. The biology composite averages 6 rather than 8 metrics. Lung refit and original differences compare different datasets: 9,701 cells in 4 batches versus 32,472 cells in 16 batches.\n\n"
+            "Seed outliers (deviation from that configuration's median):\n\n" + seed_table + "\n\n"
             "Short paired summary, pooled across methods within each task; Spearman correlations use seed-mean configurations:\n\n" + markdown_table(short) +
             "\n\nDiagnostic counts (fits; skipped labels, forced-one labels, trajectory-root fallback):\n\n" + markdown_table(diag) +
             "\n\nTen largest absolute paired differences in each composite:\n\n" + "\n".join(largest) +
