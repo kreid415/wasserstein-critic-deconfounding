@@ -1,0 +1,250 @@
+{
+ "n_fits": {
+  "description": "Replication fits",
+  "value": 895
+ },
+ "n_fits_planned": {
+  "description": "Fits in the run list before extension",
+  "value": 855
+ },
+ "n_fits_extension": {
+  "description": "Fits in the extension run list",
+  "value": 40
+ },
+ "n_penalty_fits": {
+  "description": "Replication fits with a penalty",
+  "value": 815
+ },
+ "n_scvi_fits": {
+  "description": "Replication scVI fits",
+  "value": 80
+ },
+ "n_cells": {
+  "description": "Replicated penalty strengths across tasks and decoders",
+  "value": 163
+ },
+ "n_pairs": {
+  "description": "Task and decoder pairs with penalty replication fits",
+  "value": 13
+ },
+ "cell_diff_mean": {
+  "description": "Mean new score minus sweep score across replicated strengths",
+  "value": -0.001240744799312322
+ },
+ "cell_diff_median_abs": {
+  "description": "Median absolute score difference across replicated strengths",
+  "value": 0.0038732700706261003
+ },
+ "cell_diff_max_abs": {
+  "description": "Maximum absolute score difference across replicated strengths",
+  "value": 0.026308729171454548
+ },
+ "n_gain_sign_kept": {
+  "description": "Replicated strengths retaining the sign of the gain over scVI",
+  "value": 145
+ },
+ "n_tuned_cells": {
+  "description": "Task, decoder and penalty combinations tuned on the full sweep",
+  "value": 96
+ },
+ "n_tuned_replicated": {
+  "description": "Tuned strengths that were replicated",
+  "value": 20
+ },
+ "tuned_diff_mean": {
+  "description": "Mean new minus sweep score at replicated tuned strengths",
+  "value": -0.007337633243071154
+ },
+ "tuned_diff_min": {
+  "description": "Minimum new minus sweep score at replicated tuned strengths",
+  "value": -0.020708725280848717
+ },
+ "tuned_diff_max": {
+  "description": "Maximum new minus sweep score at replicated tuned strengths",
+  "value": -0.0005762778308837646
+ },
+ "n_tuned_diff_negative": {
+  "description": "Replicated tuned strengths with lower new scores",
+  "value": 20
+ },
+ "n_other_cells": {
+  "description": "Replicated strengths other than the tuned strength",
+  "value": 143
+ },
+ "other_diff_mean": {
+  "description": "Mean new minus sweep score at the other strengths",
+  "value": -0.00038803312885654135
+ },
+ "n_other_diff_negative": {
+  "description": "Other replicated strengths with lower new scores",
+  "value": 74
+ },
+ "tuned_gain_sweep_mean": {
+  "description": "Mean sweep gain over scVI at replicated tuned strengths",
+  "value": 0.016975894062616934
+ },
+ "tuned_gain_rep_mean": {
+  "description": "Mean new gain over scVI at replicated tuned strengths",
+  "value": 0.00929554725211984
+ },
+ "n_tuned_gain_positive_sweep": {
+  "description": "Replicated tuned strengths above scVI on sweep seeds",
+  "value": 17
+ },
+ "n_tuned_gain_positive_rep": {
+  "description": "Replicated tuned strengths above scVI on new seeds",
+  "value": 13
+ },
+ "scvi_diff_min": {
+  "description": "Minimum new minus sweep scVI score",
+  "value": -0.008232286660143195
+ },
+ "scvi_diff_max": {
+  "description": "Maximum new minus sweep scVI score",
+  "value": 0.03471331983139703
+ },
+ "tau_mean": {
+  "description": "Mean Kendall tau-b over ranked pairs",
+  "value": 0.4871794871794871
+ },
+ "tau_min": {
+  "description": "Minimum Kendall tau-b over ranked pairs",
+  "value": -0.2
+ },
+ "tau_max": {
+  "description": "Maximum Kendall tau-b over ranked pairs",
+  "value": 0.8666666666666666
+ },
+ "n_tau_positive": {
+  "description": "Pairs with positive Kendall tau-b",
+  "value": 12
+ },
+ "n_top_same": {
+  "description": "Pairs retaining the highest-scoring penalty",
+  "value": 6
+ },
+ "p_pair": {
+  "description": "One-sided sign-flip probability, grouped by pair",
+  "value": 0.0003662109375
+ },
+ "p_pair_hits": {
+  "description": "Patterns reaching the observed mean, grouped by pair",
+  "value": 3
+ },
+ "p_pair_patterns": {
+  "description": "Sign patterns grouped by pair",
+  "value": 8192
+ },
+ "p_task": {
+  "description": "One-sided sign-flip probability, grouped by task",
+  "value": 0.0078125
+ },
+ "p_task_hits": {
+  "description": "Patterns reaching the observed mean, grouped by task",
+  "value": 2
+ },
+ "p_task_patterns": {
+  "description": "Sign patterns grouped by task",
+  "value": 256
+ },
+ "p_family": {
+  "description": "One-sided sign-flip probability, grouped by family",
+  "value": 0.015625
+ },
+ "p_family_hits": {
+  "description": "Patterns reaching the observed mean, grouped by family",
+  "value": 1
+ },
+ "p_family_patterns": {
+  "description": "Sign patterns grouped by family",
+  "value": 64
+ },
+ "n_families": {
+  "description": "Task families among the ranked pairs",
+  "value": 6
+ },
+ "n_gaps": {
+  "description": "Within-pair comparisons of two penalties at their read strengths",
+  "value": 195
+ },
+ "n_gaps_sign_kept": {
+  "description": "Comparisons retaining the sign of the sweep difference",
+  "value": 145
+ },
+ "n_large_gaps": {
+  "description": "Sweep differences of at least 0.04 in absolute value",
+  "value": 17
+ },
+ "n_large_gaps_kept": {
+  "description": "Large differences retaining their sign",
+  "value": 17
+ },
+ "n_near_ties": {
+  "description": "Sweep differences below 0.02 in absolute value",
+  "value": 163
+ },
+ "n_near_ties_within": {
+  "description": "Near-ties with new differences at most 0.04 in absolute value",
+  "value": 160
+ },
+ "mean_rank_conditioned": {
+  "description": "Mean penalty ranks across real tasks with the conditioned decoder",
+  "value": {
+   "n_tasks": 5,
+   "discriminator": {
+    "sweep": 4.2,
+    "rep": 5.0
+   },
+   "reference": {
+    "sweep": 3.8,
+    "rep": 3.0
+   },
+   "pooled": {
+    "sweep": 2.6,
+    "rep": 2.2
+   },
+   "barycenter": {
+    "sweep": 2.6,
+    "rep": 3.4
+   },
+   "mmd": {
+    "sweep": 5.0,
+    "rep": 4.4
+   },
+   "sinkhorn": {
+    "sweep": 2.8,
+    "rep": 3.0
+   }
+  }
+ },
+ "mean_rank_unconditioned": {
+  "description": "Mean penalty ranks across real tasks with the unconditioned decoder",
+  "value": {
+   "n_tasks": 6,
+   "discriminator": {
+    "sweep": 3.1666666666666665,
+    "rep": 3.8333333333333335
+   },
+   "reference": {
+    "sweep": 4.333333333333333,
+    "rep": 4.666666666666667
+   },
+   "pooled": {
+    "sweep": 2.5,
+    "rep": 1.8333333333333333
+   },
+   "barycenter": {
+    "sweep": 4.166666666666667,
+    "rep": 4.0
+   },
+   "mmd": {
+    "sweep": 3.5,
+    "rep": 2.8333333333333335
+   },
+   "sinkhorn": {
+    "sweep": 3.3333333333333335,
+    "rep": 3.8333333333333335
+   }
+  }
+ }
+}

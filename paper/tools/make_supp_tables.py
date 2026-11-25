@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Supplementary Tables S5, S7 and S8 as LaTeX, generated from paper/figure_data (no typed numbers).
+"""Supplementary Tables S5, S7, S8 and S12 as LaTeX, generated from paper/figure_data (no typed numbers).
 
 Inputs (paper/figure_data, checksums in MANIFEST.sha256):
   transfer_strength.csv, single_methods.csv   Tables S5 and S7: selection score at each task's tuned strength (columns best_*; the
@@ -7,7 +7,9 @@ Inputs (paper/figure_data, checksums in MANIFEST.sha256):
                                               over the 10-dimension grid for Harmony, Scanorama and sysVI), one row per method
   single_methods.csv                          Table S8: selection score of the three default-size settings
   fig_scores_points.csv                       cross-check: the tuned scores equal the scores plotted in Figure 3 (check_fig_scores)
-Outputs: paper/supp/tableS5.tex (unconditioned decoder), tableS7.tex (batch-conditioned decoder), tableS8.tex.
+Outputs: paper/supp/tableS5.tex (unconditioned decoder), tableS7.tex (batch-conditioned decoder), tableS8.tex, tableS12.tex,
+         paper/figure_data/simulation_tuned.csv (simulation scores from transfer_strength.csv and single_methods.csv).
+Run from the repository root: python paper/tools/make_supp_tables.py
 """
 import argparse
 from pathlib import Path
@@ -37,33 +39,42 @@ def fr(x):  # ranks are integers or averages of tied integers (used by make_repl
     return f"{x:.0f}" if float(x).is_integer() else f"{x:.1f}"
 
 
+def lam_str(x):
+    return "0" if x == 0 else (f"{int(x):,}".replace(",", "{,}") if x >= 1000 else f"{x:g}")
+
+
+def signed(x):
+    return f"${x:+.3f}$"
+
+
 def read(name):
-    df = pd.read_csv(DATA / name)
+    df = pd.read_csv(DATA / name, float_precision="round_trip")
     assert len(df), name
     return df
 
 
+def method_rows(cond, tr, sm):
+    """Yield each table label, its task-indexed source rows and the source column prefix."""
+    singles = {REF[cond]: "none|0|10", "scANVI (labels)": "scanvi|0|10", "PCA (uncorrected)": "pca|0|10"}
+    if cond == 1:
+        singles["scvi-tools adversary"] = "scvi_adv|0|10"
+    families = {label: fam for fam, label in [(p, PEN_LABEL[p]) for p in PEN] + TOOLS}
+    for label in ORDER:
+        if label in singles:
+            rows = sm[(sm.cond == cond) & (sm.name == singles[label])]
+            yield label, rows.set_index("task", verify_integrity=True), ""
+        elif label in families:
+            rows = tr[(tr.cond == cond) & (tr.family == families[label])]
+            yield label, rows.set_index("task", verify_integrity=True), "best_"
+
+
 def tuned_cells(cond):
-    """{method label: {task: tuned selection score}} and {label: number of real tasks above the same-decoder scVI}."""
-    tr, sm = read("transfer_strength.csv"), read("single_methods.csv")
+    """Tuned scores by real task and the number above scVI with the same decoder."""
     cells, cnt = {}, {}
-
-    def single(label, name):
-        g = sm[(sm.cond == cond) & (sm.name == name)].set_index("task")
-        assert set(REAL) <= set(g.index), (label, name)
-        cells[label] = {t: f3(g.loc[t, "S"]) for t in REAL}
-        cnt[label] = int((g.loc[REAL, "S_minus_plain_scvi"] > 0).sum())
-
-    single(REF[cond], "none|0|10")
-    if cond == 1:                       # the scvi-tools adversary is run with the batch-conditioned decoder only
-        single("scvi-tools adversary", "scvi_adv|0|10")
-    for fam, label in [(p, PEN_LABEL[p]) for p in PEN] + TOOLS:
-        g = tr[(tr.cond == cond) & (tr.family == fam)].set_index("task")
-        assert set(REAL) <= set(g.index), (fam, cond)
-        cells[label] = {t: f3(g.loc[t, "best_S"]) for t in REAL}
-        cnt[label] = int((g.loc[REAL, "best_S_minus_plain_scvi"] > 0).sum())
-    single("scANVI (labels)", "scanvi|0|10")
-    single("PCA (uncorrected)", "pca|0|10")
+    for label, rows, prefix in method_rows(cond, read("transfer_strength.csv"), read("single_methods.csv")):
+        g = rows.loc[REAL]
+        cells[label] = {t: f3(g.loc[t, prefix + "S"]) for t in REAL}
+        cnt[label] = int((g[prefix + "S_minus_plain_scvi"] > 0).sum())
     return cells, cnt
 
 
@@ -132,6 +143,45 @@ def make_s8():
     return above
 
 
+CAP_SIM = (r"Simulated tasks at each task's tuned strength. B and C are the batch and biology scores and S is the selection score "
+           r"$0.4B+0.6C$, averaged over three seeds; Gain is S minus that of scVI with the same decoder. For each penalty, the "
+           r"tuned strength is the fitted strength with the highest selection score on that task, and Harmony, Scanorama and sysVI "
+           r"are tuned in the same way over their own grids at 10 dimensions. Strength gives the penalty strength, the Harmony "
+           r"diversity penalty, the number of Scanorama neighbours or the sysVI cycle-consistency weight. scANVI uses cell-type "
+           r"labels. The scvi-tools adversary was run with the batch-conditioned decoder only. Supplementary Note 11 describes these results.")
+
+
+def make_s12():
+    tr, sm = read("transfer_strength.csv"), read("single_methods.csv")
+    records = []
+    tex = [r"% generated by paper/tools/make_supp_tables.py; do not edit", r"\begin{table}[t]",
+           r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S12}%",
+           rf"\caption{{{CAP_SIM}}}\label{{tab:s12}}", r"\setlength{\tabcolsep}{3pt}",
+           r"\begin{tabular}{@{}l*{10}{r}@{}}", r"\toprule",
+           " & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{TASK_LABEL[t]}}}" for t in SIMS) + r" \\",
+           r"\cmidrule(lr){2-6}\cmidrule(lr){7-11}",
+           "Method & " + " & ".join(["Strength & B & C & S & Gain"] * len(SIMS)) + r" \\"]
+    for cond, part in [(1, "A"), (0, "B")]:
+        tex += [r"\midrule", rf"\multicolumn{{11}}{{@{{}}l}}{{\textit{{Part {part}, {DEC_LABEL[cond]} decoder}}}} \\"]
+        for label, rows, prefix in method_rows(cond, tr, sm):
+            line = [label]
+            for t in SIMS:
+                row = rows.loc[t]
+                setting = row.best_lam if prefix else None
+                gain = None if label == REF[cond] else row[prefix + "S_minus_plain_scvi"]
+                scores = [row[prefix + k] for k in ["B", "C", "S", "S_sd"]]
+                records.append([t, cond, label, setting, *scores, gain])
+                line.extend([lam_str(setting) if prefix else "--", *map(f3, scores[:3]),
+                             "--" if gain is None else signed(gain)])
+            tex.append(" & ".join(line) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
+            "The three-seed average applies to scVI and the six penalties. The other methods use their available runs.",
+            r"\end{table}"]
+    df = pd.DataFrame(records, columns=["task", "cond", "method", "setting", "B", "C", "S", "S_sd", "S_minus_scvi"])
+    df.sort_values("task", kind="stable").to_csv(DATA / "simulation_tuned.csv", index=False)
+    (OUT / "tableS12.tex").write_text("\n".join(tex) + "\n")
+
+
 def check_fig_scores():
     """The tuned scores of the tables must equal the scores plotted in Figure 3 (fig_scores_points.csv). Returns the number compared."""
     fp = read("fig_scores_points.csv")
@@ -160,4 +210,5 @@ if __name__ == "__main__":  # pragma: no cover  # command-line entry; the functi
     make_table(1)
     make_table(0)
     print(make_s8())
-    print("wrote", OUT / "tableS5.tex", OUT / "tableS7.tex", OUT / "tableS8.tex")
+    make_s12()
+    print("wrote", OUT / "tableS5.tex", OUT / "tableS7.tex", OUT / "tableS8.tex", OUT / "tableS12.tex", DATA / "simulation_tuned.csv")

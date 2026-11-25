@@ -89,3 +89,16 @@ commit 6c18b74 (the last commit before Pass 35), and the test or row reads it th
 
 The tests read the earlier data through the fixture `figure_data_before_l80` of `paper/tools/conftest.py`: a temporary copy of this
 folder with the files of `before_scanorama_l80/` put in place of the current ones. SHA-256 of every kept file: MANIFEST.sha256.
+
+## Replication and simulated tasks at fitted strengths
+
+| File | Generator in `paper/tools/` | Contents |
+|---|---|---|
+| `replication_metric_scores.csv` | `replication_scores_extract.py` | Individual metrics, fit identifiers, and latent and score file hashes from the X1 score files listed at commit `a475ea3`. |
+| `replication_scvi.csv` | `replication_tuned.py` | Mean batch, biology and selection scores on sweep and new seeds for scVI with each decoder. |
+| `replication_cells.csv` | `replication_tuned.py` | Scores at every replicated penalty strength, gains over scVI on the same seeds, and whether the full sweep selected that strength. |
+| `replication_readings.csv` | `replication_tuned.py` | Replicated strengths and the scores and ranks at the one with the highest sweep score. |
+| `replication_pairs.csv` | `replication_tuned.py` | Kendall rank correlations, highest-scoring penalties, and scVI scores by task and decoder. |
+| `replication_headroom.csv` | `replication_tuned.py` | Smallest of the six penalties’ best batch scores, its difference from scVI, and whether penalties were replicated. |
+| `replication_numbers.json` | `replication_tuned.py` | Fit counts, score and rank comparisons, and exact sign-flip tests grouped by decoder–task pair, task or task family. |
+| `simulation_tuned.csv` | `make_supp_tables.py` | Tuned or fixed settings, batch and biology scores, mean selection scores, standard deviations and gains over scVI for the simulated tasks in Table S12. |

@@ -1,8 +1,10 @@
 """Tests of the supplement helpers (run from the repository root: python -m pytest paper/tools/test_supp.py)."""
 import re
+import shutil
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,3 +40,39 @@ def test_tuned_tables_match_the_scores_of_figure_3_and_cite_each_other_by_label(
     assert not re.search(r"\d\.\d{3} \(", cond)            # one tuned score per cell, no transferred score with a bracketed best
     above = mt.make_s8()
     assert above["none|0|10"] == 0 and (tmp_path / "tableS8.tex").is_file()
+
+    data = mt.DATA
+    for name in ("transfer_strength.csv", "single_methods.csv"):
+        shutil.copyfile(data / name, tmp_path / name)
+    monkeypatch.setattr(mt, "DATA", tmp_path)
+    mt.make_s12()
+    for name in ["tableS5.tex", "tableS7.tex", "tableS8.tex", "tableS12.tex"]:
+        assert (tmp_path / name).read_bytes() == (ROOT / "supp" / name).read_bytes()
+    assert (tmp_path / "simulation_tuned.csv").read_bytes() == (data / "simulation_tuned.csv").read_bytes()
+    sim = mt.read("simulation_tuned.csv")
+    assert list(sim.columns) == ["task", "cond", "method", "setting", "B", "C", "S", "S_sd", "S_minus_scvi"]
+    assert list(sim.groupby(["task", "cond"], sort=False).size().items()) == [
+        (("sim1", 1), 13), (("sim1", 0), 12), (("sim2", 1), 13), (("sim2", 0), 12)]
+    tr = mt.read("transfer_strength.csv").set_index(["task", "cond", "family"])
+    sm = mt.read("single_methods.csv").set_index(["task", "cond", "name"])
+    families = {label: fam for fam, label in list(mt.PEN_LABEL.items()) + mt.TOOLS}
+    names = {"scvi-tools adversary": "scvi_adv", "PCA (uncorrected)": "pca", "scANVI (labels)": "scanvi"}
+    for (task, cond), group in sim.groupby(["task", "cond"]):
+        omitted = {mt.REF[1 - cond]} | (set() if cond else {"scvi-tools adversary"})
+        assert group.method.tolist() == [m for m in mt.ORDER if m not in omitted]
+        for r in group.itertuples():
+            if r.method in families:
+                source = tr.loc[task, cond, families[r.method]]
+                prefix = "best_"
+                assert r.setting == source.best_lam
+            else:
+                source = sm.loc[task, cond, names.get(r.method, "none") + "|0|10"]
+                prefix = ""
+                assert pd.isna(r.setting)
+            for metric in ["B", "C", "S", "S_sd"]:
+                actual, expected = getattr(r, metric), source[prefix + metric]
+                assert (pd.isna(actual) and pd.isna(expected)) or actual == expected
+            if r.method == mt.REF[cond]:
+                assert pd.isna(r.S_minus_scvi)
+            else:
+                assert r.S_minus_scvi == source[prefix + "S_minus_plain_scvi"]
