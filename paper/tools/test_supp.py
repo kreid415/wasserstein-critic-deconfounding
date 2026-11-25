@@ -81,7 +81,7 @@ def test_tuned_tables_match_the_scores_of_figure_3_and_cite_each_other_by_label(
                 assert r.S_minus_scvi == source[prefix + "S_minus_plain_scvi"]
 
 
-def test_restored_supplement_inputs_and_notation():
+def test_restored_supplement_inputs_and_notation():  # test-reason: reads the supplement sources (inputs in order, no b* anywhere), which no generator line covers
     supplement = (ROOT / "manuscript/supplement.tex").read_text()
     inputs = re.findall(r"^.*?\\input\{supp/(\w+)\}", supplement, re.MULTILINE)
     assert inputs[inputs.index("note9") + 1:][:2] == ["note10", "note11"]
