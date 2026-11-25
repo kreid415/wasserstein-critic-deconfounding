@@ -519,7 +519,7 @@ def table_s5(manifest, coverage):
     return "\n".join([
         HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.12) + P(0.1) + num * len(TASKS) + "r@{}}",
-        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage;}\label{tab:s5}\\",
+        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage; Supplementary Table~S10 gives replication results.}\label{tab:s5}\\",
         r"\toprule Method & Decoder & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & All \\", r"\midrule",
         *body, r"\bottomrule", r"\end{longtable}", "}", ""])
 

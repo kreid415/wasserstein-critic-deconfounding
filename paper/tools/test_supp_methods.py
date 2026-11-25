@@ -200,6 +200,7 @@ def test_tables_reproduce_the_committed_tables(tmp_path):
     assert "Scanorama & -- & 7 & 7 & 7 & 7 & 6 of 7 & 7 & 7 & 7 & 55 of 56" in s5 and "447 of 448" in s5     # missing setting
     assert "holds all cells and batches of Immune" in texts["tableS1.tex"]                       # containment, not name overlap
     assert "holds all cells and batches of ATAC small" in texts["tableS1.tex"]                   # barcodes with other suffixes
+    assert r"describe designs and coverage; Supplementary Table~S10 gives replication results.}" in texts["tableS4.tex"]
     assert "Sweep, all & & 378 & 378 & 387 & 378 & 378 & 378 & 378 & 378 & 3,033" in texts["tableS4.tex"]
     assert "Scanorama & -- & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 56 \\\\" in texts["tableS4.tex"]               # no missing setting
     assert "& 56 & 448 \\\\" in texts["tableS4.tex"] and "scvi-tools adversary & batch-conditioned" in texts["tableS4.tex"]

@@ -45,6 +45,9 @@ def test_tuned_tables_match_the_scores_of_figure_3_and_cite_each_other_by_label(
     for name in ("transfer_strength.csv", "single_methods.csv"):
         shutil.copyfile(data / name, tmp_path / name)
     monkeypatch.setattr(mt, "DATA", tmp_path)
+    for value in (-0.00049, -0.0, 0.0, 0.00049):
+        assert mt.signed(value) == "$0.000$"
+    assert mt.signed(-0.00051) == "$-0.001$" and mt.signed(0.00051) == "$+0.001$"
     mt.make_s12()
     for name in ["tableS5.tex", "tableS7.tex", "tableS8.tex", "tableS12.tex"]:
         assert (tmp_path / name).read_bytes() == (ROOT / "supp" / name).read_bytes()
@@ -76,3 +79,13 @@ def test_tuned_tables_match_the_scores_of_figure_3_and_cite_each_other_by_label(
                 assert pd.isna(r.S_minus_scvi)
             else:
                 assert r.S_minus_scvi == source[prefix + "S_minus_plain_scvi"]
+
+
+def test_restored_supplement_inputs_and_notation():
+    supplement = (ROOT / "manuscript/supplement.tex").read_text()
+    inputs = re.findall(r"^.*?\\input\{supp/(\w+)\}", supplement, re.MULTILINE)
+    assert inputs[inputs.index("note9") + 1:][:2] == ["note10", "note11"]
+    assert inputs[inputs.index("tableS9") + 1:][:3] == ["tableS10", "tableS11", "tableS12"]
+    for path in [ROOT / "manuscript/main.tex", *(ROOT / "supp").rglob("*")]:
+        if path.is_file():
+            assert b"b^*" not in path.read_bytes(), path

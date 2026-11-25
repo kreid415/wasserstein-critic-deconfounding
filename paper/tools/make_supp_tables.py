@@ -44,7 +44,8 @@ def lam_str(x):
 
 
 def signed(x):
-    return f"${x:+.3f}$"
+    value = f"{x:+.3f}"
+    return "$0.000$" if value in ("-0.000", "+0.000") else f"${value}$"
 
 
 def read(name):

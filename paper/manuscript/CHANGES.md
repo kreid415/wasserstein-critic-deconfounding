@@ -716,3 +716,7 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Ledger: rows of deleted or rewritten sentences removed (and the rows they superseded); `pass43_numbers.csv` adds one row per table cell of Tables S5, S7 and S8.
 - Tests: removed the tests of deleted outputs (Table S9 and replication scripts, Table S10 check, pass 12 reproduction case, supp-analysis generator) and rewrote `test_supp.py`.
 - Not regenerated: figS4a, figS4b and figS5 (data not on this machine); they still show the old label 'discriminator', and the S4 legends 'plain scVI'. Figure S2 (file figS5) still ranks the penalties at the matched batch level, but main.tex cites it for the order of the penalties: decision for the first author.
+
+## Pass 45: replication across training seeds and simulated tasks
+- Supplementary Note 10 reports agreement at the replicated strengths and the change in score at tuned strengths (Tables S10 and S11). Supplementary Note 11 reports the simulated tasks separately at tuned strengths (Table S12).
+- Updated the manuscript and supplement cross-references, the replication fit counts, the number ledger and the rebuild commands. Tables S10 to S12 now print differences that round to zero without a sign.

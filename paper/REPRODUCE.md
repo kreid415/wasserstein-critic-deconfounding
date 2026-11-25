@@ -118,6 +118,18 @@ $PY experiments/sweep_replication/agreement_test.py --rules-scripts scripts --ma
 The result before the extension step: the same commands with `manifests/sweep_replication_x1.tsv` and
 `--out experiments/sweep_replication/agreement_result` (its README.md).
 
+### 5.4b Replication scores and simulated tasks in the journal supplement
+
+Run these commands from this repository root in the paper-tools environment. The extractor uses the run list and score-validity record at commit a475ea3 to locate scores in `$D/tier12_v3/sweep_replication/scores` and `$D/sweep_replication/jhpce_scores/scores`. The replication fits used training seeds 0 to 4. The commands read existing scores and use no random numbers.
+
+```sh
+python paper/tools/replication_scores_extract.py
+python paper/tools/replication_tuned.py
+python paper/tools/make_supp_tables.py
+```
+
+The first command writes `paper/figure_data/replication_metric_scores.csv`. The second compares these scores with `metric_scores.csv` in the same directory. It writes the replication summaries and Supplementary Tables S10 and S11. The third reads `transfer_strength.csv` and `single_methods.csv` to write `simulation_tuned.csv` and Supplementary Table S12. It also regenerates Supplementary Tables S5, S7 and S8.
+
 ### 5.5 Direct biology check (biology-check; rules 639c302, run at c4a793f)
 ```
 PY=/home/kendall/.claude-science/conda/envs/scvi-api/bin/python; OUT=$D/biology_check_20261105
@@ -152,8 +164,7 @@ bash paper/figure_scripts/make_supp_figures.sh     # copies inputs from $D and s
 # (fig_scores.py; test paper/tools/test_fig_scores.py) and Figure 7 = fig4.png (fig4.py);
 # Supplementary Figures S1-S6 and S8 = figS1.png-figS6.png and figS8.png (S3 only the per-cell-type panel since Pass 37); Supplementary Figure S7 = fig2.png (fig2.py, the ranking figure); no S9.
 python paper/tools/pass24_edits.py                # Pass 24 text edits, run on the 24f2665 text; then accept_changes.py and check_ledger.py
-python paper/tools/make_replication.py --check     # Table S9 and replication_numbers.json from sweep-replication a475ea3
-python paper/tools/replication_mean_ranks.py      # Pass 23: new-seed mean ranks from Table S9 (Supplementary Note 13)
+# For the journal supplement replication data and Tables S10 to S12, use section 5.4b.
 python paper/tools/res2_seed_noise.py             # Pass 23: Res-2 seed-noise counts
 python paper/tools/res3_curve_numbers.py          # Pass 23: Res-3 curve numbers; Pass 34 adds biology at b* against plain scVI's (n_bstar_readings, n_bstar_within_002_of_plain, median_bstar_minus_plain)
 python paper/tools/res5_label_transfer.py         # Pass 23: Res-5 label transfer per task against plain scVI
