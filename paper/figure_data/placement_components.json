@@ -1,50 +1,48 @@
 {
  "n_combinations": 36,
- "n_batch_higher": 33,
- "n_batch_not_higher": 3,
- "tasks_batch_not_higher": [
-  "pancreas"
- ],
- "n_tasks_batch_not_higher": 1,
- "n_batch_not_higher_on_pancreas": 3,
- "n_bio_higher": 14,
- "n_both_higher": 12,
+ "n_batch_higher": 36,
+ "n_batch_not_higher": 0,
+ "tasks_batch_not_higher": [],
+ "n_tasks_batch_not_higher": 0,
+ "n_batch_not_higher_on_pancreas": 0,
+ "n_bio_higher": 11,
+ "n_both_higher": 11,
  "per_task": {
   "atac_large": {
-   "batch_diff_min": 0.028,
-   "batch_diff_max": 0.125,
-   "bio_diff_min": -0.018,
-   "bio_diff_max": 0.016
+   "batch_diff_min": 0.058,
+   "batch_diff_max": 0.145,
+   "bio_diff_min": -0.021,
+   "bio_diff_max": 0.003
   },
   "atac_small": {
-   "batch_diff_min": 0.001,
-   "batch_diff_max": 0.087,
-   "bio_diff_min": -0.056,
-   "bio_diff_max": -0.021
+   "batch_diff_min": 0.024,
+   "batch_diff_max": 0.105,
+   "bio_diff_min": -0.092,
+   "bio_diff_max": -0.03
   },
   "immune": {
-   "batch_diff_min": 0.011,
-   "batch_diff_max": 0.046,
-   "bio_diff_min": -0.001,
-   "bio_diff_max": 0.049
+   "batch_diff_min": 0.008,
+   "batch_diff_max": 0.045,
+   "bio_diff_min": 0.002,
+   "bio_diff_max": 0.042
   },
   "immune_hum_mou": {
-   "batch_diff_min": 0.014,
-   "batch_diff_max": 0.047,
-   "bio_diff_min": -0.066,
-   "bio_diff_max": -0.013
-  },
-  "lung": {
-   "batch_diff_min": 0.007,
+   "batch_diff_min": 0.009,
    "batch_diff_max": 0.032,
-   "bio_diff_min": -0.012,
+   "bio_diff_min": -0.04,
    "bio_diff_max": 0.002
   },
+  "lung": {
+   "batch_diff_min": 0.015,
+   "batch_diff_max": 0.063,
+   "bio_diff_min": -0.026,
+   "bio_diff_max": 0.0
+  },
   "pancreas": {
-   "batch_diff_min": -0.006,
-   "batch_diff_max": 0.025,
-   "bio_diff_min": 0.0,
-   "bio_diff_max": 0.013
+   "batch_diff_min": 0.012,
+   "batch_diff_max": 0.034,
+   "bio_diff_min": -0.013,
+   "bio_diff_max": 0.016
   }
  }
 }

@@ -102,3 +102,63 @@ folder with the files of `before_scanorama_l80/` put in place of the current one
 | `replication_headroom.csv` | `replication_tuned.py` | Smallest of the six penalties’ best batch scores, its difference from scVI, and whether penalties were replicated. |
 | `replication_numbers.json` | `replication_tuned.py` | Fit counts, score and rank comparisons, and exact sign-flip tests grouped by decoder–task pair, task or task family. |
 | `simulation_tuned.csv` | `make_supp_tables.py` | Tuned or fixed settings, batch and biology scores, mean selection scores, standard deviations and gains over scVI for the simulated tasks in Table S12. |
+
+
+## Count-only refit (2026-11-26; branch refit-refresh)
+
+`paper/figure_data/` (default) now holds the tables of the count-only refit with rule (a): the four RNA tasks (pancreas, lung, immune,
+human-mouse immune) refitted on count-only cells replace their original rows; the ATAC tasks and the simulated tasks keep their original
+fits. Biology score = mean of the metrics that exist (lung averages 5, because its two isolated-label metrics are undefined in the
+count-only data). `paper/figure_data_ruleb/` holds the same for rule (b): the two isolated-label metrics are dropped for every task
+(this also changes the ATAC tasks). The original run (D/sweep_analysis_final_20261112) is the reference: its tables are in git history
+(commit d202ca2) and are rebuilt by `copy_sweep_tables.py --refit-sweep D/sweep_analysis_final_20261112 --data <folder>`.
+
+| Folder | Source (D = /home/kendall/experiment_data/wasserstein-critic-deconfounding) |
+|---|---|
+| figure_data | D/sweep_analysis_countrefit_a_20261126 (WCD_BIO_RULE=available; code commit 5e8b19f of branch count-refit-analysis) |
+| figure_data_ruleb | D/sweep_analysis_countrefit_b_20261126 (WCD_BIO_RULE=no_isolated; same commit) |
+
+Re-run (repository root, workstation, python with pandas, matplotlib, scipy):
+```
+python paper/figure_scripts/copy_sweep_tables.py --refit-sweep $D/sweep_analysis_countrefit_a_20261126 --data paper/figure_data
+python paper/figure_scripts/copy_sweep_tables.py --refit-sweep $D/sweep_analysis_countrefit_b_20261126 --data paper/figure_data_ruleb
+python paper/figure_scripts/prep_supp_figure_data.py --sweep $D/sweep_analysis_countrefit_a_20261126 --only metrics    # metric_scores.csv (same files for both rules)
+python paper/figure_scripts/refit_mockups.py <original data folder> paper/figure_data paper/figure_data_ruleb <out>  # four figures + table1_tuned.csv per run
+python paper/tools/seed_noise_tuned.py paper/figure_data paper/figure_data available ; ... paper/figure_data_ruleb no_isolated   # likewise rescaled_score_check.py
+python paper/tools/fig5_reach_check.py paper/figure_data   # and paper/figure_data_ruleb
+python paper/tools/refit_compare.py <orig> paper/figure_data paper/figure_data_ruleb paper/refit_refresh ; python paper/tools/claims_compare.py <orig> paper/figure_data paper/figure_data_ruleb paper/refit_refresh
+```
+The b*-based derived tables (collapse_common_range, first_crossing_strength, label_transfer, res2, res3, res5_label_transfer,
+placement_components, sensitivity_ranks) were rebuilt from rule (a) only. Files that could not be refreshed, and why, are in
+`REFIT_STATUS.csv`; the main text of the redraft does not read the b*-based files. `paper/figures/` is NOT rebuilt on this branch: the
+mock-ups are written by `refit_mockups.py` to a folder of your choice (the committed copies are in `paper/refit_refresh/mockups/`).
+
+
+## Count-only refit (2026-11-26; branch refit-refresh)
+
+`paper/figure_data/` (default) now holds the tables of the count-only refit with rule (a): the four RNA tasks (pancreas, lung, immune,
+human-mouse immune) refitted on count-only cells replace their original rows; the ATAC tasks and the simulated tasks keep their original
+fits. Biology score = mean of the metrics that exist (lung averages 5, because its two isolated-label metrics are undefined in the
+count-only data). `paper/figure_data_ruleb/` holds the same for rule (b): the two isolated-label metrics are dropped for every task
+(this also changes the ATAC tasks). The original run (D/sweep_analysis_final_20261112) is the reference: its tables are in git history
+(commit d202ca2) and are rebuilt by `copy_sweep_tables.py --refit-sweep D/sweep_analysis_final_20261112 --data <folder>`.
+
+| Folder | Source (D = /home/kendall/experiment_data/wasserstein-critic-deconfounding) |
+|---|---|
+| figure_data | D/sweep_analysis_countrefit_a_20261126 (WCD_BIO_RULE=available; code commit 5e8b19f of branch count-refit-analysis) |
+| figure_data_ruleb | D/sweep_analysis_countrefit_b_20261126 (WCD_BIO_RULE=no_isolated; same commit) |
+
+Re-run (repository root, workstation, python with pandas, matplotlib, scipy):
+```
+python paper/figure_scripts/copy_sweep_tables.py --refit-sweep $D/sweep_analysis_countrefit_a_20261126 --data paper/figure_data
+python paper/figure_scripts/copy_sweep_tables.py --refit-sweep $D/sweep_analysis_countrefit_b_20261126 --data paper/figure_data_ruleb
+python paper/figure_scripts/prep_supp_figure_data.py --sweep $D/sweep_analysis_countrefit_a_20261126 --only metrics    # metric_scores.csv (same files for both rules)
+python paper/figure_scripts/refit_mockups.py <original data folder> paper/figure_data paper/figure_data_ruleb <out>  # four figures + table1_tuned.csv per run
+python paper/tools/seed_noise_tuned.py paper/figure_data paper/figure_data available ; ... paper/figure_data_ruleb no_isolated   # likewise rescaled_score_check.py
+python paper/tools/fig5_reach_check.py paper/figure_data   # and paper/figure_data_ruleb
+python paper/tools/refit_compare.py <orig> paper/figure_data paper/figure_data_ruleb paper/refit_refresh ; python paper/tools/claims_compare.py <orig> paper/figure_data paper/figure_data_ruleb paper/refit_refresh
+```
+The b*-based derived tables (collapse_common_range, first_crossing_strength, label_transfer, res2, res3, res5_label_transfer,
+placement_components, sensitivity_ranks) were rebuilt from rule (a) only. Files that could not be refreshed, and why, are in
+`REFIT_STATUS.csv`; the main text of the redraft does not read the b*-based files. `paper/figures/` is NOT rebuilt on this branch: the
+mock-ups are written by `refit_mockups.py` to a folder of your choice (the committed copies are in `paper/refit_refresh/mockups/`).

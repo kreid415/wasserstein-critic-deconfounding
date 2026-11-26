@@ -1,20 +1,20 @@
 {
- "n_ranked_pairs": 11,
+ "n_ranked_pairs": 12,
  "n_pairs": {
   "0": 6,
-  "1": 5
+  "1": 6
  },
- "cond0_disc_below_plain": 5,
- "cond0_disc_last": 3,
+ "cond0_disc_below_plain": 3,
+ "cond0_disc_last": 1,
  "cond0_disc_median_diff": -0.002,
- "cond1_disc_median_diff": 0.0,
- "cond1_disc_place_min": 1,
+ "cond1_disc_median_diff": 0.001,
+ "cond1_disc_place_min": 2,
  "cond1_disc_place_max": 6,
- "others_median_diff_min": -0.006,
- "others_median_diff_max": 0.001,
- "tau_median": -0.067,
- "tau_min": -0.733,
- "tau_max": 0.6,
+ "others_median_diff_min": -0.002,
+ "others_median_diff_max": 0.003,
+ "tau_median": 0.133,
+ "tau_min": -0.467,
+ "tau_max": 0.733,
  "distance_max": 0.073,
- "distance_median": 0.005
+ "distance_median": 0.006
 }
