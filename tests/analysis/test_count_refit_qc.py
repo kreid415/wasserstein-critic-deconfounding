@@ -22,6 +22,17 @@ def test_composites_keep_batch_nan_and_ignore_biology_nan():  # test-reason: req
     assert np.isnan(frame.bio.iloc[2])
 
 
+def test_biology_metric_counts_use_metrics_finite_in_every_task_row():  # test-reason: catches per-task completeness counts used in the lung report sentence
+    _, metrics = qc.metric_lists(SCRIPT.parents[2])
+    refit = pd.DataFrame([{"task": "lung", **{metric: .5 for metric in metrics}}
+                          for _ in range(2)])
+    original = pd.DataFrame([{"task": "lung", **{metric: .5 for metric in metrics}}
+                             for _ in range(2)])
+    refit[["isolated_label_F1", "isolated_label_silhouette", "trajectory"]] = np.nan
+    original["trajectory"] = np.nan
+    assert qc.biology_metric_counts(refit, original, metrics) == {"lung": (5, 7)}
+
+
 def test_seed_outlier_threshold_flags_only_value_above_point_one():  # test-reason: checks fixed 0.10 cutoff on both sides for batch and biology composites
     rows = []
     for lam, values in ((0.0, [0, 0, 0]), (1.0, [0, 0, .099]), (2.0, [0, 0, .101])):

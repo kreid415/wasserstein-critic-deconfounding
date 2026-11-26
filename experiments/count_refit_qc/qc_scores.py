@@ -37,6 +37,16 @@ def composite(frame, metrics, name, skip_nan):
     return frame
 
 
+def biology_metric_counts(refit, original, bio_metrics):
+    counts = {}
+    for frame in (refit, original):
+        tasks = frame.assign(_task=frame.task.str.replace(r"_peaks$", "", regex=True))
+        for task, group in tasks.groupby("_task"):
+            n_finite = np.isfinite(group[bio_metrics].astype(float)).all(axis=0).sum()
+            counts.setdefault(task, []).append(int(n_finite))
+    return {task: tuple(values) for task, values in counts.items()}
+
+
 def read_inputs(inputs, batch_metrics, bio_metrics):
     manifests = [pd.read_csv(inputs / name, sep="\t", comment="#")
                  for name in ("manifest_gpu.tsv", "manifest_cpu.tsv")]
@@ -195,7 +205,7 @@ def markdown_table(frame, floatfmt=".3f"):
     return "\n".join(lines)
 
 
-def write_report(out, inputs, paired, flags, summary, command, python):
+def write_report(out, inputs, paired, flags, summary, command, python, bio_counts):
     counts = flags.check.value_counts().to_dict()
     count_lines = " ".join(f"{name}: {counts.get(name, 0)}" for name in ("out_of_range", "nan_pattern", "seed_outlier", "large_shift"))
     nan_counts = flags.loc[flags.check == "nan_pattern", "metric"].value_counts().sort_index()
@@ -231,9 +241,11 @@ def write_report(out, inputs, paired, flags, summary, command, python):
         largest.append(f"| {rank} | {bio_row.tag}, {bio_row.d_bio:.3f} | {batch_row.tag}, {batch_row.d_batch:.3f} |")
     source_files = ["manifest_gpu.tsv", "manifest_cpu.tsv", "metric_scores.csv", "scores_files.sha256", "count_refit_scores_20261125.tgz", "env_count-refit-qc.yml"]
     hashes = [f"{name}: {sha256(inputs / name)}" for name in source_files if (inputs / name).is_file()]
+    lung_summary = (f"The biology composite averages {bio_counts['lung'][0]} metrics in refit fits and "
+                    f"{bio_counts['lung'][1]} metrics in original fits. " if "lung" in bio_counts else "")
     text = ("# Count-only refit score value check\n\n"
             f"Quality control (QC) merged and paired {len(paired)} refit score rows with original fits. The batch composite is the mean of five batch-removal metrics and is missing if any component is missing. The biology composite is the mean of eight biology-conservation metrics, ignoring missing components. Spearman correlation compares seed-mean refit and original scores across configurations. Interquartile range (IQR) spans the 25th to 75th percentiles.\n\n"
-            f"Flag counts (each count is a flag row): {count_lines}. Missingness differences by metric: {nan_detail}. For lung, all 434 refit fits have missing isolated-label F1 and isolated-label silhouette scores. The count-only lung file retains 4 of 16 batches, and every cell type occurs in all 4, so single-cell integration benchmarking (scIB) finds no isolated label. The biology composite averages 6 rather than 8 metrics. Lung refit and original differences compare different datasets: 9,701 cells in 4 batches versus 32,472 cells in 16 batches.\n\n"
+            f"Flag counts (each count is a flag row): {count_lines}. Missingness differences by metric: {nan_detail}. For lung, all 434 refit fits have missing isolated-label F1 and isolated-label silhouette scores. The count-only lung file retains 4 of 16 batches, and every cell type occurs in all 4, so single-cell integration benchmarking (scIB) finds no isolated label. {lung_summary}Lung refit and original differences compare different datasets: 9,701 cells in 4 batches versus 32,472 cells in 16 batches.\n\n"
             "Seed outliers (deviation from that configuration's median):\n\n" + seed_table + "\n\n"
             "Short paired summary, pooled across methods within each task; Spearman correlations use seed-mean configurations:\n\n" + markdown_table(short) +
             "\n\nDiagnostic counts (fits; skipped labels, forced-one labels, trajectory-root fallback):\n\n" + markdown_table(diag) +
@@ -256,12 +268,13 @@ def main():
     paired = pair_original(merged, original, batch_metrics, bio_metrics)
     flags = flag_rows(paired, batch_metrics, bio_metrics)
     summary = paired_summary(paired)
+    bio_counts = biology_metric_counts(merged, original, bio_metrics)
     paired.to_csv(args.out / "qc_merged.csv", index=False)
     flags.to_csv(args.out / "qc_flags.csv", index=False)
     summary.to_csv(args.out / "qc_paired_summary.csv", index=False)
     plot_summary(paired, args.out)
     command = f"{Path(__import__('sys').executable)} {Path(__file__).relative_to(repo)} --inputs {args.inputs} --out {args.out}"
-    write_report(args.out, args.inputs, paired, flags, summary, command, __import__('sys').executable)
+    write_report(args.out, args.inputs, paired, flags, summary, command, __import__('sys').executable, bio_counts)
     generated = sorted(p for p in args.out.iterdir() if p.is_file() and p.name != "MANIFEST.sha256")
     (args.out / "MANIFEST.sha256").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in generated))
 
