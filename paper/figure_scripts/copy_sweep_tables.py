@@ -7,6 +7,7 @@ line added). Until Pass 35, paper_numbers.json, curves, baseline_points, transfe
 copied by hand (2026-11-05 and 2026-11-09). Run from the repository root on the workstation (paper-tools Python):
     python paper/figure_scripts/copy_sweep_tables.py
 """
+import argparse
 import hashlib
 import shutil
 from pathlib import Path
@@ -56,6 +57,18 @@ def copy(src, rel, dest, data=DATA, manifest="source"):
     pin(data, dest)
 
 
+def copy_run_tables(sweep, data):
+    """Refit mode: the sweep tables and paper_numbers.json of one sweep analysis run into `data` (each checked against that run's
+    own MANIFEST.sha256 and pinned in data/MANIFEST.sha256). Nothing else is copied: the refit runs have no biology check, no
+    placement summary and no first-crossing label transfer (see figure_data/REFIT_STATUS.csv)."""
+    Path(data).mkdir(parents=True, exist_ok=True)
+    (Path(data) / "MANIFEST.sha256").touch()
+    copy(sweep, "paper_numbers.json", "paper_numbers.json", data)
+    for f in SWEEP_TABLES + ["best_of_k", "best_of_k_real_mean"]:
+        copy(sweep, f"tables/{f}.csv", f"{f}.csv", data)
+    copy(sweep, "tables/label_transfer.csv", "label_transfer_nearest_any_crossing.csv", data)
+
+
 def main(data=DATA):  # pragma: no cover  # the workstation folders; copy and pin are tested
     copy(SWEEP, "paper_numbers.json", "paper_numbers.json", data)
     for f in SWEEP_TABLES:
@@ -76,4 +89,11 @@ def main(data=DATA):  # pragma: no cover  # the workstation folders; copy and pi
 
 
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    ap = argparse.ArgumentParser(description="copy the sweep (and, without --refit-sweep, biology check) tables into paper/figure_data")
+    ap.add_argument("--refit-sweep", help="a sweep analysis folder: copy only its sweep tables (copy_run_tables)")
+    ap.add_argument("--data", default=str(DATA), help="destination folder (default paper/figure_data)")
+    a = ap.parse_args()
+    if a.refit_sweep:
+        copy_run_tables(Path(a.refit_sweep), Path(a.data))
+    else:
+        main(Path(a.data))

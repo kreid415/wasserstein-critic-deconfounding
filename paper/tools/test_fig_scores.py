@@ -51,14 +51,14 @@ def test_fig_scores_points_match_inputs_and_text(tmp_path, monkeypatch):  # test
         if c == 1:
             assert r.S_minus_conditioned_scvi == pytest.approx(row.best_S_minus_plain_scvi, abs=1e-12)
     a = p[(p.panel == "a") & p.method.isin(PEN)].S_minus_conditioned_scvi
-    assert (int((a > 0).sum()), int((a < 0).sum()), round(a.median(), 3)) == (33, 3, 0.015)
+    assert (int((a > 0).sum()), int((a < 0).sum()), round(a.median(), 3)) == (35, 1, 0.017)  # refit (a); original run (33, 3, 0.015)
     pa = p[p.panel == "a"]
     wins = {m: int((pa[pa.method == m].S_minus_conditioned_scvi > 0).sum()) for m in pa.method.unique() if m not in PEN + ["conditioned scVI"]}
-    assert wins == {"scvi-tools adversary": 3, "Harmony, 10 dims (tuned)": 2, "Harmony, 50 PCs (default)": 3,
-                    "Scanorama, 10 dims (tuned)": 1, "Scanorama, 100 dims (default)": 1, "sysVI, 10 dims (tuned)": 2,
+    assert wins == {"scvi-tools adversary": 3, "Harmony, 10 dims (tuned)": 2, "Harmony, 50 PCs (default)": 4,
+                    "Scanorama, 10 dims (tuned)": 0, "Scanorama, 100 dims (default)": 1, "sysVI, 10 dims (tuned)": 2,
                     "PCA, 10 dims": 0, "PCA, 50 dims": 1}
     b = p[(p.panel == "b") & p.method.isin(PEN)]
-    assert int((b.S_minus_conditioned_scvi > 0).sum()) == 7
+    assert int((b.S_minus_conditioned_scvi > 0).sum()) == 6  # refit (a); original run: Harmony 50 PCs 3, Scanorama tuned 1, panel b 7
     ref = p[p.method == "conditioned scVI"].S_minus_conditioned_scvi
     assert len(ref) == 12 and (ref == 0).all()
     assert "plain" not in " ".join(p.method) and "unconditioned scVI" in set(p.method)   # names on the figure

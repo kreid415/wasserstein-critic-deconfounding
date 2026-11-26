@@ -4,6 +4,7 @@ Style = the `figure-style` skill's apply_figure_style(frame='open', sizes=(8, 7,
 the scripts run from the repository alone. Inputs are read only from paper/figure_data/.
 """
 import json
+import os
 from pathlib import Path
 
 import matplotlib as mpl
@@ -14,8 +15,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]          # .../paper
-DATA = ROOT / "figure_data"
-OUT = ROOT / "figures"
+DATA = Path(os.environ.get("WCD_FIGURE_DATA", ROOT / "figure_data"))   # the refit mock-ups set these two (refit_mockups.py)
+OUT = Path(os.environ.get("WCD_FIGURE_OUT", ROOT / "figures"))
 WIDTH_IN = 17.4 / 2.54                              # double-column width used by the mock figures
 
 ARMS = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
@@ -74,7 +75,7 @@ def check_and_save(fig, stem, exts=("png", "pdf")):
            if ba.overlaps(bb)]
     bad += [(t.get_text(), "spine") for t, bt in texts for ax in fig.axes for s in ax.spines.values()
             if s.get_visible() and bt.overlaps(s.get_window_extent(r)) and t.axes is not ax]
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     no_stamp = {"svg": {"Date": None}, "pdf": {"CreationDate": None}}   # no creation time: the files are byte-reproducible
     for e in exts:
         fig.savefig(OUT / f"{stem}.{e}", dpi=300, **({"metadata": no_stamp[e]} if e in no_stamp else {}))

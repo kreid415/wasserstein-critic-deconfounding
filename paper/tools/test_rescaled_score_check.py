@@ -15,7 +15,7 @@ def test_unscaled_matches_figure3_and_counts(tmp_path):
     r = pd.read_csv(tmp_path / "rescaled_score_check.csv")
     assert len(r) == 90
     pen = r[r.method.isin(rsc.PENALTIES)]
-    assert (pen.S_gap > 0).sum() == 33 and (pen.S_scaled_gap > 0).sum() == 20
+    assert (pen.S_gap > 0).sum() == 35 and (pen.S_scaled_gap > 0).sum() == 21  # refit (a); original run 33, 20
     s = r.S_scaled
     assert s.between(0, 1).all()
 
@@ -39,3 +39,12 @@ def test_fails_loudly_on_bad_input(tmp_path, edit, msg):
     m.to_csv(d / "metric_scores.csv", index=False)
     with pytest.raises(ValueError, match=msg):
         rsc.main(str(d), str(tmp_path / "out"))
+
+
+def test_rule_b_counts_and_unknown_rule(tmp_path):  # test-reason: rule (b) of the refit mock-ups; catches a rule that keeps the isolated-label metrics or an unknown rule name
+    rsc.main(FD, str(tmp_path), "no_isolated")
+    r = pd.read_csv(tmp_path / "rescaled_score_check.csv")
+    pen = r[r.method.isin(rsc.PENALTIES)]
+    assert (pen.S_gap > 0).sum() == 36 and (pen.S_scaled_gap > 0).sum() == 22   # refit (b)
+    with pytest.raises(ValueError, match="rule must be"):
+        rsc.main(FD, str(tmp_path), "strict")

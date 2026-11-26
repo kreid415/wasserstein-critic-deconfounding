@@ -38,3 +38,18 @@ def test_copy_checks_the_source_and_rewrites_only_its_manifest_line(tmp_path):  
     with pytest.raises(SystemExit, match="differs from its line"):
         cst.copy(src, "tables/t.csv", "t.csv", data)
     assert (data / "t.csv").read_text() == "new\n" and (data / "MANIFEST.sha256").read_text() == before   # nothing written
+
+
+def test_copy_run_tables_copies_and_pins_only_the_sweep_tables(tmp_path):  # test-reason: refit mode of copy_sweep_tables.py; catches a table missing from the copy, a copy that skips the run's own checksum, and a manifest line that is not written
+    run, data = tmp_path / "run", tmp_path / "fd"
+    (run / "tables").mkdir(parents=True)
+    names = [f"tables/{f}.csv" for f in cst.SWEEP_TABLES + ["best_of_k", "best_of_k_real_mean", "label_transfer"]] + ["paper_numbers.json"]
+    for n in names:
+        (run / n).write_text(n + "\n")
+    (run / "MANIFEST.sha256").write_text("".join(f"{hashlib.sha256((run / n).read_bytes()).hexdigest()}  {n}\n" for n in names))
+    cst.copy_run_tables(run, data)
+    assert (data / "curves.csv").read_text() == "tables/curves.csv\n" and (data / "label_transfer_nearest_any_crossing.csv").is_file()
+    assert len((data / "MANIFEST.sha256").read_text().splitlines()) == len(names)
+    (run / "tables/curves.csv").write_text("edited\n")
+    with pytest.raises(SystemExit, match="differs from its line"):
+        cst.copy_run_tables(run, tmp_path / "fd2")

@@ -6,7 +6,8 @@ the tuned strength is the strength > 0 with the highest mean selection score
   tuned_gain_seed_noise.csv       gain of each tuned penalty over conditioned scVI, with SE
   tuned_pairwise_penalty_gaps.csv tuned penalty minus tuned penalty, with SE
 SE of a difference = sqrt(sd_a^2/n_a + sd_b^2/n_b) over seeds.
-Usage: python seed_noise_tuned.py [figure_data_dir] [out_dir]
+Usage: python seed_noise_tuned.py [figure_data_dir] [out_dir] [available|no_isolated]
+The biology score is the mean of the metrics that exist (rule available, default) or the same without the two isolated-label metrics (no_isolated).
 """
 import itertools
 import os
@@ -18,14 +19,19 @@ import pandas as pd
 BATCH = ["ASW_label/batch", "PCR_batch", "graph_conn", "kBET", "iLISI"]
 BIO = ["NMI_cluster/label", "ARI_cluster/label", "ASW_label", "cell_cycle_conservation", "isolated_label_F1",
        "isolated_label_silhouette", "cLISI", "trajectory"]
+ISOLATED = ["isolated_label_F1", "isolated_label_silhouette"]
+RULES = ("available", "no_isolated")  # biology = mean of the metrics that exist (NaN skipped) | the same without ISOLATED
 TASKS = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
 PENALTIES = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
 
 
-def main(fd, out):
+def main(fd, out, rule="available"):
+    if rule not in RULES:
+        raise ValueError(f"rule must be one of {RULES}, not {rule!r}")
+    bio = [b for b in BIO if rule == "available" or b not in ISOLATED]
     m = pd.read_csv(os.path.join(fd, "metric_scores.csv"))
     m = m[(m.experiment == "A1") & (m.cond == 1) & m.task.isin(TASKS)].copy()
-    m["S"] = 0.4 * m[BATCH].mean(axis=1) + 0.6 * m[BIO].mean(axis=1)
+    m["S"] = 0.4 * m[BATCH].mean(axis=1) + 0.6 * m[bio].mean(axis=1)
     s = m.groupby(["task", "arm", "lam"]).S.agg(["mean", "std", "count"]).reset_index()
     gain, pair = [], []
     for t in TASKS:
@@ -57,4 +63,5 @@ def main(fd, out):
 
 
 if __name__ == "__main__":  # pragma: no cover  # command-line entry; main() is tested
-    main(sys.argv[1] if len(sys.argv) > 1 else "paper/figure_data", sys.argv[2] if len(sys.argv) > 2 else "paper/figure_data")
+    main(sys.argv[1] if len(sys.argv) > 1 else "paper/figure_data", sys.argv[2] if len(sys.argv) > 2 else "paper/figure_data",
+         sys.argv[3] if len(sys.argv) > 3 else "available")

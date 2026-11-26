@@ -69,7 +69,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sweep", default=SWEEP)
     ap.add_argument("--only", choices=["sensitivity", "metrics"])
+    ap.add_argument("--data", default=str(DATA), help="destination folder (default paper/figure_data)")
     a = ap.parse_args()
+    DATA = Path(a.data)
     if a.only in (None, "sensitivity"):
         df, h = sensitivity(a.sweep)
         df.to_csv(DATA / "sensitivity_ranks.csv", index=False)

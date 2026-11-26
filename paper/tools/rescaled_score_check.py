@@ -7,7 +7,8 @@ setting; Harmony with 50 principal components and Scanorama with 100 dimensions 
 Each metric (seed mean) is min-max scaled across these 15 methods within the task, and the selection score
 0.4 x batch + 0.6 x biology is recomputed. Tuned settings are not re-chosen on the scaled score.
 Writes rescaled_score_check.csv (per task and method) and rescaled_score_check_summary.csv (per method).
-Usage: python rescaled_score_check.py [figure_data_dir] [out_dir]
+Usage: python rescaled_score_check.py [figure_data_dir] [out_dir] [available|no_isolated]
+The biology score is the mean of the metrics that exist (rule available, default) or the same without the two isolated-label metrics (no_isolated).
 """
 import os
 import sys
@@ -17,6 +18,8 @@ import pandas as pd
 BATCH = ["ASW_label/batch", "PCR_batch", "graph_conn", "kBET", "iLISI"]
 BIO = ["NMI_cluster/label", "ARI_cluster/label", "ASW_label", "cell_cycle_conservation", "isolated_label_F1",
        "isolated_label_silhouette", "cLISI", "trajectory"]
+ISOLATED = ["isolated_label_F1", "isolated_label_silhouette"]
+RULES = ("available", "no_isolated")  # biology = mean of the metrics that exist (NaN skipped) | the same without ISOLATED
 TASKS = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
 PENALTIES = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
 TOOLS_FIXED = {"scvi-tools adversary": "scvi_adv|0|10", "Harmony, 50 PCs (default)": "harmony|2|50",
@@ -24,8 +27,8 @@ TOOLS_FIXED = {"scvi-tools adversary": "scvi_adv|0|10", "Harmony, 50 PCs (defaul
 TOOLS_TUNED = {"Harmony, 10 dims (tuned)": "harmony", "Scanorama, 10 dims (tuned)": "scanorama", "sysVI, 10 dims (tuned)": "sysvi"}
 
 
-def selection(df):
-    return 0.4 * df[BATCH].mean(axis=1) + 0.6 * df[BIO].mean(axis=1)
+def selection(df, bio=BIO):
+    return 0.4 * df[BATCH].mean(axis=1) + 0.6 * df[bio].mean(axis=1)
 
 
 def pick(g, task):
@@ -46,23 +49,26 @@ def pick(g, task):
     return pd.DataFrame(out).T
 
 
-def main(fd, out):
+def main(fd, out, rule="available"):
+    if rule not in RULES:
+        raise ValueError(f"rule must be one of {RULES}, not {rule!r}")
+    bio = [b for b in BIO if rule == "available" or b not in ISOLATED]
     m = pd.read_csv(os.path.join(fd, "metric_scores.csv"))
     tools = ~m.arm.isin(PENALTIES + ["none"])
     m = m[m.task.isin(TASKS) & ((m.cond == 1) | tools)].copy()
-    g = m.groupby(["task", "arm", "setting"])[BATCH + BIO].mean().reset_index()
-    g["S"] = selection(g)
+    g = m.groupby(["task", "arm", "setting"])[BATCH + bio].mean().reset_index()
+    g["S"] = selection(g, bio)
     g["lam"] = g.setting.str.split("|").str[1].astype(float)
     g["dims"] = g.setting.str.split("|").str[2]
     rows = []
     for t in TASKS:
         p = pick(g, t)
-        x = p[BATCH + BIO].astype(float)
+        x = p[BATCH + bio].astype(float)
         rng = x.max() - x.min()
         xs = (x - x.min()) / rng.where(rng > 0)
         if xs[BATCH].isna().any().any():
             raise ValueError(f"{t}: a batch metric is constant or missing across methods")
-        p["S_scaled"] = 0.4 * xs[BATCH].mean(axis=1) + 0.6 * xs[BIO].mean(axis=1)
+        p["S_scaled"] = 0.4 * xs[BATCH].mean(axis=1) + 0.6 * xs[bio].mean(axis=1)
         p["task"] = t
         rows.append(p)
     r = pd.concat(rows).rename_axis("method").reset_index()
@@ -83,4 +89,5 @@ def main(fd, out):
 
 
 if __name__ == "__main__":  # pragma: no cover  # command-line entry; main() is tested
-    main(sys.argv[1] if len(sys.argv) > 1 else "paper/figure_data", sys.argv[2] if len(sys.argv) > 2 else "paper/figure_data")
+    main(sys.argv[1] if len(sys.argv) > 1 else "paper/figure_data", sys.argv[2] if len(sys.argv) > 2 else "paper/figure_data",
+         sys.argv[3] if len(sys.argv) > 3 else "available")
