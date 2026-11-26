@@ -3,7 +3,7 @@
 Usage, from the repository root:  python paper/tools/check_ledger.py [--data-root D] [ledger.csv ...]
 (default ledgers: paper/pass7_numbers.csv, pass9 to pass16, the supplement ledgers supp-methods, supp-analysis and
 supp-records, then pass17 and later passes, then manuscript_numbers.csv for paper/manuscript/main.tex, then pass40_numbers.csv; a later ledger may
-retire an earlier row with `supersedes`).
+retire an earlier row with `supersedes`). A row may also be listed in paper/pass46_retired.csv to retire its specific (ledger, id) pair.
 
 Source pointers: a relative path resolves from the repository root; an absolute path must lie under the data root
 (DATA_ROOT below, re-rooted at --data-root); git:<rev>:<path> reads a committed file with `git show`; a directory resolves but
@@ -36,7 +36,9 @@ LEDGERS = [f"paper/pass{n}_numbers.csv" for n in (7, 9, 10, 11, 12, 13, 14, 15, 
                                                                                   "paper/pass34_numbers.csv", "paper/pass35_numbers.csv",
                                                                                   "paper/pass36_numbers.csv", "paper/manuscript_numbers.csv",
                                                                                   "paper/pass40_numbers.csv", "paper/pass41_numbers.csv", "paper/pass43_numbers.csv", "paper/pass44_numbers.csv",
-                                                                                  "paper/pass45_numbers.csv"]
+                                                                                  "paper/pass45_numbers.csv", "paper/pass46_numbers.csv"]
+RETIREMENTS = "paper/pass46_retired.csv"
+RETIREMENT_KINDS = {"replaced", "not-live", "removed", "known-stale"}
 WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen".split())}
 TERM = re.compile(r"^(\|?)([\w.]+)\|?\s*(==|!=|<=|>=|<|>| in )\s*(.*)$")
 
@@ -187,7 +189,7 @@ def superseded_ids(ledgers, root):
     return ids
 
 
-def check_pass12(rows, root, data_root, superseded=()):
+def check_pass12(rows, root, data_root, superseded=(), retired=()):
     values, errors = {}, []
     for r in rows:
         try:
@@ -208,11 +210,12 @@ def check_pass12(rows, root, data_root, superseded=()):
                 if r["written"] not in anchor:
                     raise LedgerError(f"written value not inside its anchor: {anchor[:60]!r}")
         except (LedgerError, KeyError, ValueError, TypeError, NameError, SyntaxError) as e:
-            errors.append(f"{r['id']}: {e}")
+            if r["id"] not in retired:
+                errors.append(f"{r['id']}: {e}")
     return len(rows), 0, errors
 
 
-def check_keyed(rows, root, data_root, path_col, key_col, val_col):
+def check_keyed(rows, root, data_root, path_col, key_col, val_col, retired=()):
     checked, path_only, errors = 0, 0, []
     for i, r in enumerate(rows, 2):
         src, key = r[path_col], (r[key_col] if key_col else None)
@@ -234,21 +237,74 @@ def check_keyed(rows, root, data_root, path_col, key_col, val_col):
             else:
                 path_only += 1
         except (LedgerError, ValueError) as e:
-            errors.append(f"line {i}: {e}")
+            if r.get("id") not in retired:
+                errors.append(f"line {i}: {e}")
     return checked, path_only, errors
 
 
-def check_ledger(path, root=ROOT, data_root=DATA_ROOT, superseded=()):
+def check_ledger(path, root=ROOT, data_root=DATA_ROOT, superseded=(), retired=()):
     """(values re-read, rows checked for the path only, list of errors) for one ledger file."""
     rows = list(csv.DictReader(open(Path(root) / path, newline="")))
     cols = set(rows[0]) if rows else set()
     if "selector" in cols:
-        return check_pass12(rows, Path(root), data_root, superseded)
+        return check_pass12(rows, Path(root), data_root, superseded, retired)
     if "source_file" in cols:
-        return check_keyed(rows, Path(root), data_root, "source_file", "source_key_or_row", "source_value")
+        return check_keyed(rows, Path(root), data_root, "source_file", "source_key_or_row", "source_value", retired)
     if "source" in cols:
-        return check_keyed(rows, Path(root), data_root, "source", None, "value")
+        return check_keyed(rows, Path(root), data_root, "source", None, "value", retired)
     raise LedgerError(f"{path}: unknown ledger format {sorted(cols)}")
+
+
+def load_retirements(path, ledgers, root):
+    """Return valid pair retirements and row errors; a missing file preserves prior behaviour."""
+    path = Path(root) / path
+    if not path.exists():
+        return {}, [], False
+    required = {"ledger", "id", "kind", "replaced_by", "reason"}
+    with path.open(newline="") as f:
+        reader = csv.DictReader(f)
+        if not required.issubset(reader.fieldnames or ()):
+            return {}, [f"retirement file needs columns {', '.join(sorted(required))}"], True
+        entries = list(reader)
+
+    try:
+        with (Path(root) / "paper/pass46_numbers.csv").open(newline="") as f:
+            pass46_ids = {r["id"] for r in csv.DictReader(f)}
+    except (OSError, KeyError):
+        pass46_ids = set()
+    ids_by_ledger = {}
+    for ledger in set(ledgers):
+        try:
+            with (Path(root) / ledger).open(newline="") as f:
+                ids_by_ledger[ledger] = {r["id"] for r in csv.DictReader(f) if "id" in r}
+        except (OSError, KeyError):
+            ids_by_ledger[ledger] = set()
+
+    valid, errors, seen = {}, [], set()
+    for line, r in enumerate(entries, 2):
+        pair = (r.get("ledger", ""), r.get("id", ""))
+        kind = r.get("kind", "")
+        replacement = r.get("replaced_by", "").strip()
+        reason = r.get("reason", "").strip()
+        row_errors = []
+        if pair in seen:
+            row_errors.append(f"line {line}: duplicate retirement {pair[0]} / {pair[1]}")
+        seen.add(pair)
+        if pair[0] not in ids_by_ledger or pair[1] not in ids_by_ledger[pair[0]]:
+            row_errors.append(f"line {line}: no row {pair[1]!r} in ledger {pair[0]!r}")
+        if kind not in RETIREMENT_KINDS:
+            row_errors.append(f"line {line}: unknown retirement kind {kind!r}")
+        if not reason:
+            row_errors.append(f"line {line}: empty retirement reason")
+        if kind == "replaced" and replacement not in pass46_ids:
+            row_errors.append(f"line {line}: replaced_by must name a row in paper/pass46_numbers.csv")
+        elif kind in RETIREMENT_KINDS - {"replaced"} and replacement:
+            row_errors.append(f"line {line}: replaced_by must be empty for kind {kind!r}")
+        if row_errors:
+            errors.extend(row_errors)
+        else:
+            valid[pair] = {"kind": kind, "reason": reason}
+    return valid, errors, True
 
 
 def main(argv=None):
@@ -257,13 +313,28 @@ def main(argv=None):
     ap.add_argument("--data-root", default=DATA_ROOT)
     ap.add_argument("--root", default=str(ROOT), help="repository root (default: this checkout)")
     a = ap.parse_args(argv)
+    ledgers = list(a.ledgers)
+    if a.ledgers == LEDGERS and not (Path(a.root) / "paper/pass46_numbers.csv").exists():
+        ledgers.remove("paper/pass46_numbers.csv")  # older trees predate the optional Pass 46 ledger
+    retired, retirement_errors, has_retirement_file = load_retirements(RETIREMENTS, list(dict.fromkeys(LEDGERS + ledgers)), a.root)
     bad = 0
-    for i, led in enumerate(a.ledgers):  # a row is retired only by a later ledger, so a value may move more than once
-        n, p, errs = check_ledger(led, a.root, a.data_root, superseded_ids(a.ledgers[i + 1:], a.root))
+    for e in retirement_errors:
+        print("  FAIL retirement", e)
+    bad += len(retirement_errors)
+    for i, led in enumerate(ledgers):  # a row is retired only by a later ledger, so a value may move more than once
+        retired_ids = {id for (ledger, id) in retired if ledger == led}
+        later = [name for name in ledgers[i + 1:] if (Path(a.root) / name).is_file()]
+        n, p, errs = check_ledger(led, a.root, a.data_root, superseded_ids(later, a.root), retired_ids)
         print(f"{led}: {n} values re-read, {p} pointers checked for the path only, {len(errs)} failures")
         for e in errs:
             print("  FAIL", e)
         bad += len(errs)
+    if has_retirement_file:
+        counts = {kind: sum(item["kind"] == kind for item in retired.values()) for kind in sorted(RETIREMENT_KINDS)}
+        print("retired rows:", ", ".join(f"{kind}={count}" for kind, count in counts.items()))
+        for (ledger, id), item in retired.items():
+            if item["kind"] == "known-stale":
+                print(f"KNOWN-STALE {ledger} {id}: {item['reason']}")
     print("ledger check:", "FAIL" if bad else "OK")
     return 1 if bad else 0
 

@@ -1,0 +1,696 @@
+ledger,id,kind,replaced_by,reason
+paper/pass17_numbers.csv,P17N10a,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0015,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0016,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0017,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0018,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0019,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0020,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0021,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0022,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0023,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0024,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0025,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0026,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0027,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0028,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0029,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0030,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0031,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0032,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0033,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0034,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0035,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0036,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0037,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0038,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0039,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0040,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0041,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0042,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0043,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0044,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0045,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0046,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0047,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0048,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0049,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0050,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0051,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0052,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0053,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0054,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0055,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0056,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0057,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0058,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0059,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0060,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0061,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0062,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0063,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0064,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0065,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0066,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0067,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0068,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0069,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0070,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0071,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0072,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0073,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0074,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0075,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0076,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0077,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0078,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0079,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0080,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0081,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0082,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0083,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0084,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0085,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0086,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0087,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0088,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0089,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0090,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0091,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0092,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0093,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0094,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0095,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0096,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0097,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0098,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0099,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0100,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0101,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0102,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0103,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0104,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0105,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0106,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0107,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0108,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0109,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0110,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0111,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0112,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0113,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0114,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0115,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0116,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0117,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0118,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0119,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0120,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0121,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0122,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0123,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0124,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0125,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0126,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0127,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0128,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0129,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0130,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0131,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0132,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0133,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0134,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0135,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0136,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0137,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0138,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0139,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0140,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0141,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0142,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0143,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0144,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0145,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0146,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0147,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0148,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0149,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0150,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0151,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0152,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0153,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0154,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0155,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0156,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0157,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0158,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0159,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0160,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0161,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0162,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0163,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0164,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0165,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0166,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0167,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0168,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0169,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass24_numbers.csv,P24B0170,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_001,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_002,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_003,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_004,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_005,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_006,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_007,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_008,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_009,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_010,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_011,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_012,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_013,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_014,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_015,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_016,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_017,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_018,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_019,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_020,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_021,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_022,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_023,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_024,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_025,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_026,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_027,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_028,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_029,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_030,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_031,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_032,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_033,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_034,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_035,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_036,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_037,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_038,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_039,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_040,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_041,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_042,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_043,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_044,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_045,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_046,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_047,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_048,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_049,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_050,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_051,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_052,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_053,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_054,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_055,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_056,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_057,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_058,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_059,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_060,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_061,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_062,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_063,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_064,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_065,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_066,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_067,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_068,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_069,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_070,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_071,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_072,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_073,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_074,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_075,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_076,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_077,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_078,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_079,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_080,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/pass45_numbers.csv,P45_081,known-stale,,replication Note 10 / Tables S10-S11 are marked \todo as stale: run at the original tuned strengths; 32 of 48 RNA tuned strengths moved in the count-only refit
+paper/supp-analysis_numbers.csv,SA4_44,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA4_57,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_02,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_03,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_04,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_05,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_07,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_10,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_12,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_13,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA6_14,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA7_30,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/supp-analysis_numbers.csv,SA7_37,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass23_numbers.csv,P23N01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23N02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23N03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23N04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23N07,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23N08,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C06,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C07,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C08,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C09,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23C10,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K05,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K06,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K07,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K10,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K11,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K12,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K13,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K14,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K15,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K19,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K20,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K21,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K22,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K24,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K25,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K26,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K27,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K28,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23K29,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23R08,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23F01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23F02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass23_numbers.csv,P23B15,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23C01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23C02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23C03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23C04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23C06,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K05,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K06,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K19,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K20,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K21,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K07,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K10,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K11,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K12,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K13,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K14,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24_P23K15,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N02,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N06,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N07,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N08,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N09,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N10,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N11,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N12,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24N14,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass24_numbers.csv,P24S01,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24S03,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24S04,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24S10,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24S12,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1012,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1014,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1016,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1020,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1022,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1024,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1026,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1030,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24B1034,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C011,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C012,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C013,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C014,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C015,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C016,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass24_numbers.csv,P24C018,not-live,,This claim is only in the superseded outline or a pass changelog.
+paper/pass30_numbers.csv,SA5_14,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,SA5_15,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,SA6_12,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,SA6_14,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0194,replaced,P46_001,The live text still states this claim with its refreshed value.
+paper/pass30_numbers.csv,P30-0218,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0229,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0239,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0250,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0251,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0252,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0253,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0255,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0258,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0260,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0290,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0296,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass30_numbers.csv,P30-0641,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass33_numbers.csv,P33-M01,replaced,P46_002,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M02,replaced,P46_003,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M03,replaced,P46_004,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M04,replaced,P46_005,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M05,replaced,P46_006,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M06,replaced,P46_007,The live text still states this claim with its refreshed value.
+paper/pass33_numbers.csv,P33-M07,replaced,P46_008,The live text still states this claim with its refreshed value.
+paper/pass34_numbers.csv,P34_B01,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass34_numbers.csv,P34_B02,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass34_numbers.csv,P34_B04,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass34_numbers.csv,P34_N03,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass34_numbers.csv,P34_N05,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_01,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_02,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_03,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_04,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_04a,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_04b,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_05,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass36_numbers.csv,P36_06,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0037,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0038,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0039,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0040,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0043,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0044,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0049,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0050,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0051,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0052,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0061,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0063,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0064,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0065,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0066,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0067,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0068,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0098,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0099,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0100,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0101,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0103,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0108,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0109,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0110,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0111,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0112,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0113,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0114,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0115,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0116,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0122,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0123,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0127,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0128,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0129,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0130,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0131,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0132,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0133,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0142,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0144,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0145,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0151,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0153,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0253,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0254,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0255,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0257,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0258,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0259,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0260,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0261,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/manuscript_numbers.csv,MS-0263,removed,,This claim no longer appears in the live manuscript or supplement.
+paper/pass41_numbers.csv,P41_001,replaced,P46_009,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_002,replaced,P46_010,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_003,replaced,P46_011,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_004,replaced,P46_012,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_005,replaced,P46_013,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_006,replaced,P46_014,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_007,replaced,P46_015,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_037,replaced,P46_016,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_039,replaced,P46_017,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_040,replaced,P46_018,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_041,replaced,P46_019,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_042,replaced,P46_020,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_043,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_044,replaced,P46_021,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_045,replaced,P46_022,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_047,replaced,P46_023,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_048,replaced,P46_024,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_050,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_051,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_052,replaced,P46_025,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_055,replaced,P46_026,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_056,replaced,P46_027,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_058,replaced,P46_028,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_059,replaced,P46_029,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_060,replaced,P46_030,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_061,replaced,P46_031,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_062,replaced,P46_032,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_063,replaced,P46_033,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_064,replaced,P46_034,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_065,replaced,P46_035,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_066,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_069,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_072,replaced,P46_036,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_076,replaced,P46_037,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_081,replaced,P46_038,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_083,replaced,P46_039,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_084,replaced,P46_040,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_085,replaced,P46_041,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_086,replaced,P46_042,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_087,replaced,P46_043,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_088,replaced,P46_044,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_093,replaced,P46_045,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_094,replaced,P46_046,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_095,replaced,P46_047,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_096,replaced,P46_048,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_097,replaced,P46_049,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_098,replaced,P46_050,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_099,replaced,P46_051,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_100,removed,,The old claim is no longer printed in the live manuscript.
+paper/pass41_numbers.csv,P41_101,replaced,P46_052,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_103,replaced,P46_053,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_104,replaced,P46_054,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_105,replaced,P46_055,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_106,replaced,P46_056,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_107,replaced,P46_057,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_108,replaced,P46_058,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_109,replaced,P46_059,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_110,replaced,P46_060,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_111,replaced,P46_061,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_112,replaced,P46_062,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_001,replaced,P46_063,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_002,replaced,P46_064,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_003,replaced,P46_065,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_004,replaced,P46_066,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_005,replaced,P46_067,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_006,replaced,P46_068,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_007,replaced,P46_069,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_008,replaced,P46_070,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_009,replaced,P46_071,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_010,replaced,P46_072,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_011,replaced,P46_073,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_012,replaced,P46_074,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_013,replaced,P46_075,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_014,replaced,P46_076,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_015,replaced,P46_077,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_016,replaced,P46_078,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_017,replaced,P46_079,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_018,replaced,P46_080,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_019,replaced,P46_081,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_020,replaced,P46_082,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_021,replaced,P46_083,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_022,replaced,P46_084,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_023,replaced,P46_085,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_024,replaced,P46_086,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_025,replaced,P46_087,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_026,replaced,P46_088,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_027,replaced,P46_089,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_028,replaced,P46_090,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_029,replaced,P46_091,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_030,replaced,P46_092,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_031,replaced,P46_093,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_032,replaced,P46_094,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_033,replaced,P46_095,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_034,replaced,P46_096,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_035,replaced,P46_097,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_036,replaced,P46_098,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_037,replaced,P46_099,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_038,replaced,P46_100,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_039,replaced,P46_101,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_040,replaced,P46_102,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_041,replaced,P46_103,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_042,replaced,P46_104,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_043,replaced,P46_105,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_044,replaced,P46_106,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_045,replaced,P46_107,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_046,replaced,P46_108,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_047,replaced,P46_109,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_048,replaced,P46_110,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_049,replaced,P46_111,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_050,replaced,P46_112,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_051,replaced,P46_113,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_052,replaced,P46_114,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_053,replaced,P46_115,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_054,replaced,P46_116,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_055,replaced,P46_117,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_056,replaced,P46_118,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_057,replaced,P46_119,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_058,replaced,P46_120,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_059,replaced,P46_121,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_060,replaced,P46_122,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_061,replaced,P46_123,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_062,replaced,P46_124,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_063,replaced,P46_125,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_064,replaced,P46_126,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_065,replaced,P46_127,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_066,replaced,P46_128,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_067,replaced,P46_129,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_068,replaced,P46_130,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_069,replaced,P46_131,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_070,replaced,P46_132,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_071,replaced,P46_133,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S5_072,replaced,P46_134,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_073,replaced,P46_135,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_074,replaced,P46_136,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_075,replaced,P46_137,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_076,replaced,P46_138,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_077,replaced,P46_139,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_078,replaced,P46_140,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_079,replaced,P46_141,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_080,replaced,P46_142,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_081,replaced,P46_143,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_082,replaced,P46_144,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_083,replaced,P46_145,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_084,replaced,P46_146,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_085,replaced,P46_147,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_086,replaced,P46_148,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_087,replaced,P46_149,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_088,replaced,P46_150,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_089,replaced,P46_151,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_090,replaced,P46_152,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_091,replaced,P46_153,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_092,replaced,P46_154,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_093,replaced,P46_155,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_094,replaced,P46_156,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_095,replaced,P46_157,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_096,replaced,P46_158,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_097,replaced,P46_159,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_098,replaced,P46_160,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_099,replaced,P46_161,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_100,replaced,P46_162,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_101,replaced,P46_163,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_102,replaced,P46_164,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_103,replaced,P46_165,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_104,replaced,P46_166,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_105,replaced,P46_167,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_106,replaced,P46_168,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_107,replaced,P46_169,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_108,replaced,P46_170,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_109,replaced,P46_171,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_110,replaced,P46_172,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_111,replaced,P46_173,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_112,replaced,P46_174,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_113,replaced,P46_175,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_114,replaced,P46_176,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_115,replaced,P46_177,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_116,replaced,P46_178,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_117,replaced,P46_179,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_118,replaced,P46_180,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_119,replaced,P46_181,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_120,replaced,P46_182,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_121,replaced,P46_183,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_122,replaced,P46_184,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_123,replaced,P46_185,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_124,replaced,P46_186,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_125,replaced,P46_187,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_126,replaced,P46_188,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_127,replaced,P46_189,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_128,replaced,P46_190,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_129,replaced,P46_191,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_130,replaced,P46_192,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_131,replaced,P46_193,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_132,replaced,P46_194,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_133,replaced,P46_195,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_134,replaced,P46_196,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_135,replaced,P46_197,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_136,replaced,P46_198,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_137,replaced,P46_199,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_138,replaced,P46_200,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_139,replaced,P46_201,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_140,replaced,P46_202,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_141,replaced,P46_203,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_142,replaced,P46_204,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_143,replaced,P46_205,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_144,replaced,P46_206,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_145,replaced,P46_207,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_146,replaced,P46_208,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_147,replaced,P46_209,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_148,replaced,P46_210,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_149,replaced,P46_211,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S7_150,replaced,P46_212,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_151,replaced,P46_213,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_152,replaced,P46_214,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_153,replaced,P46_215,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_154,replaced,P46_216,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_155,replaced,P46_217,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_156,replaced,P46_218,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_157,replaced,P46_219,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_158,replaced,P46_220,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_159,replaced,P46_221,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_160,replaced,P46_222,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_161,replaced,P46_223,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_162,replaced,P46_224,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_163,replaced,P46_225,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_164,replaced,P46_226,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_165,replaced,P46_227,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_166,replaced,P46_228,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_167,replaced,P46_229,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_168,replaced,P46_230,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_169,replaced,P46_231,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_170,replaced,P46_232,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_171,replaced,P46_233,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_172,replaced,P46_234,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_173,replaced,P46_235,The live text still states this claim with its refreshed value.
+paper/pass43_numbers.csv,P43_S8_174,replaced,P46_236,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_001,replaced,P46_237,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_002,replaced,P46_238,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_003,replaced,P46_239,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_004,replaced,P46_240,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_005,replaced,P46_241,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_006,replaced,P46_242,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_007,replaced,P46_243,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_008,replaced,P46_244,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_009,replaced,P46_245,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_010,replaced,P46_246,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_011,replaced,P46_247,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_012,replaced,P46_248,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_017,replaced,P46_249,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_018,replaced,P46_250,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_019,replaced,P46_251,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_020,replaced,P46_252,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_021,replaced,P46_253,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_022,replaced,P46_254,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_027,replaced,P46_255,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_028,replaced,P46_256,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_029,replaced,P46_257,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_030,replaced,P46_258,The live text still states this claim with its refreshed value.
+paper/pass44_numbers.csv,P44_031,replaced,P46_259,The live text still states this claim with its refreshed value.
+paper/pass45_numbers.csv,P45_124,replaced,P46_260,The live text still states this claim with its refreshed value.
