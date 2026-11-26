@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S14}%
+\caption{Batch and biology scores on ATAC peak and gene-activity matrices at the strengths tuned on gene activity (Supplementary Note 12).}\label{tab:s14}
+\begin{tabular}{llrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Peaks} & \multicolumn{2}{c}{Gene activity} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Task & Method & Strength & Batch & Biology & Batch & Biology \\
+\midrule
+ATAC small & Conditioned scVI & 0 & 0.636 & 0.776 & 0.694 & 0.666 \\
+ATAC small & JS discriminator & 100 & 0.860 & 0.563 & 0.902 & 0.571 \\
+ATAC small & Reference critic & 10 & 0.753 & 0.712 & 0.882 & 0.549 \\
+ATAC small & Pooled critic & 10 & 0.756 & 0.746 & 0.889 & 0.555 \\
+ATAC small & Barycenter critic & 3 & 0.668 & 0.773 & 0.773 & 0.623 \\
+ATAC small & MMD & 10 & 0.646 & 0.772 & 0.728 & 0.635 \\
+ATAC small & Sinkhorn & 0.3 & 0.640 & 0.778 & 0.703 & 0.669 \\
+ATAC large & Conditioned scVI & 0 & 0.521 & 0.781 & 0.589 & 0.534 \\
+ATAC large & JS discriminator & 0.3 & 0.560 & 0.769 & 0.683 & 0.515 \\
+ATAC large & Reference critic & 1 & 0.599 & 0.771 & 0.735 & 0.521 \\
+ATAC large & Pooled critic & 1 & 0.592 & 0.776 & 0.714 & 0.525 \\
+ATAC large & Barycenter critic & 1 & 0.553 & 0.776 & 0.639 & 0.559 \\
+ATAC large & MMD & 1,000 & 0.669 & 0.762 & 0.701 & 0.546 \\
+ATAC large & Sinkhorn & 100 & 0.631 & 0.778 & 0.683 & 0.529 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Scores are means over three seeds with the batch-conditioned decoder.
+The biology score averages the metrics defined on the task (rule (a)).
+\end{table}

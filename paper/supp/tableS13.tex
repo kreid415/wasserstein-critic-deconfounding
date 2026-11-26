@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S13}%
+\caption{Count-only subsets and training epochs on the four real RNA tasks (Supplementary Note 12).}\label{tab:s13}
+\begin{tabular}{lcccc}
+\toprule
+Task & Cells kept of total & Batches kept of total & Original epochs & Refit epochs \\
+\midrule
+Pancreas & 14,890 of 16,382 & 8 of 9 & 400 & 400 \\
+Lung & 9,701 of 32,472 & 4 of 16 & 246 & 400 \\
+Immune & 32,484 of 33,506 & 9 of 10 & 239 & 246 \\
+Human--mouse immune & 96,839 of 97,861 & 22 of 23 & 82 & 83 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Lung's biology score averages five metrics because the two isolated-label metrics are undefined on the retained cells.
+\end{table}

@@ -1,0 +1,13 @@
+\medskip\noindent\textbf{Supplementary Note 12. Count-only refit and ATAC peak-matrix check.}\par\smallskip
+\begingroup\small\setlength{\parskip}{3pt}
+For the count-only refit, we removed RNA batches whose counts layer contained values such as transcripts per million or normalised expression unless counts could be restored or repaired.
+Supplementary Tables S1, S2 and S4 describe the tasks as distributed, the original training settings and the original fits, respectively.
+Supplementary Table S13 gives the retained cells and batches and the training epochs before and after the refit.
+
+For the two ATAC tasks, we repeated the fits on peak matrices, using each penalty's tuned gene-activity strength and one grid step on either side, with three seeds per strength.
+The peak-matrix check comprised 170 fits in total.
+Supplementary Table S14 gives mean batch and biology scores for conditioned scVI and each penalty at its tuned strength on both matrices.
+The selection score was above conditioned scVI in 11 of 12 penalty cases on peaks and 11 of 12 on gene activity.
+The batch score was lower on peaks in all 14 task and method comparisons.
+The scores are from \texttt{paper/figure\_data/cp\_peaks\_vs\_gene\_activity.csv}.
+\par\endgroup

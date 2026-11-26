@@ -6,20 +6,20 @@
 \toprule
 Method & Unscaled & Min--max scaled \\
 \midrule
-JS discriminator & 5 & 3 \\
-reference critic & 6 & 4 \\
-pooled critic & 6 & 3 \\
-barycenter critic & 5 & 3 \\
-MMD & 5 & 3 \\
-Sinkhorn & 6 & 4 \\
+JS discriminator & 6 & 2 \\
+reference critic & 6 & 2 \\
+pooled critic & 6 & 4 \\
+barycenter critic & 6 & 4 \\
+MMD & 5 & 4 \\
+Sinkhorn & 6 & 5 \\
 scvi-tools adversary & 3 & 3 \\
 Harmony, 10 dims (tuned) & 2 & 1 \\
-Harmony, 50 PCs (default) & 3 & 1 \\
-Scanorama, 10 dims (tuned) & 1 & 1 \\
-Scanorama, 100 dims (default) & 1 & 1 \\
+Harmony, 50 PCs (default) & 4 & 3 \\
+Scanorama, 10 dims (tuned) & 0 & 2 \\
+Scanorama, 100 dims (default) & 1 & 2 \\
 sysVI, 10 dims (tuned) & 2 & 2 \\
 PCA, 10 dims & 0 & 0 \\
-PCA, 50 dims & 1 & 0 \\
+PCA, 50 dims & 1 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}

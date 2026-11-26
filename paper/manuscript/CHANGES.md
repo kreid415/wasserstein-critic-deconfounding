@@ -720,3 +720,11 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 ## Pass 45: replication across training seeds and simulated tasks
 - Supplementary Note 10 reports agreement at the replicated strengths and the change in score at tuned strengths (Tables S10 and S11). Supplementary Note 11 reports the simulated tasks separately at tuned strengths (Table S12).
 - Updated the manuscript and supplement cross-references, the replication fit counts, the number ledger and the rebuild commands. Tables S10 to S12 now print differences that round to zero without a sign.
+
+## Pass 46 (2026-11-26): count-only refit
+
+- Updated the four RNA tasks, tuned comparisons, seed checks and scaling results. The Limitations give the sensitivity to dropping isolated-label metrics.
+- Supplementary Note 12 and Tables S13 and S14 describe the RNA subsets, training epochs and ATAC peak-matrix check.
+- Marked the original-strength replication in Limitations, Note 10 and Tables S10 and S11 with \todo. The existing marks on critic targets and scANVI in Figure 3 remain.
+- Lead review: the warm-up sentence of the Limitations now says three shorter tasks (immune, human-mouse immune and large ATAC run for fewer than 400 epochs after the refit; lung now runs 400). Open, not caused by the refit: the Additional file description and the supplement title still list Supplementary Figure S2, while paper/supp/figures.tex includes only S1a and S1b.
+- Both PDFs compiled. The build check failed only on 24 overfull boxes in the three marked main-text paragraphs. Other main-document warnings concerned underfull boxes, duplicate PDF destinations for figures and Table 1, and missing BibTeX fields for cuturi2013sinkhorn, goodfellow2014generative, gulrajani2017improved and scibmetrics.
