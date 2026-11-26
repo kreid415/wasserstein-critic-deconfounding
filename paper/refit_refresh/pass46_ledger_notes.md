@@ -7,3 +7,7 @@
 - The unmodified checkout at `a4ebd57` has 461 failures before this change. Rechecking its live text from `2c113a2` gives the stated 457; the four extra failures are the anchor-only rows `P41_067`, `P41_068`, `P41_070` and `P41_071` after the repeated sentence was removed.
 - Known-stale rows are the rows in Note 10 and Tables S10-S11, plus rows whose ledger note identifies the same replication material. Each uses the required stale reason.
 - Text conflicts: none found. Unclassified rows: none.
+
+## Unledgered rule (b) numbers
+- The Limitations phrase “no task” maps to the empty `unc_scvi_above_tasks` list in `paper/refit_refresh/text_numbers_b.json` (count 0), but the checker requires `written` to occur literally in the paragraph; it cannot match numeric `0` to “no”.
+- The prior tuned strengths 10 (MMD) and 0.3 (Sinkhorn) are not recorded by the rule (b) sources; `paper/figure_data_ruleb/table1_tuned.csv` records only the new strengths 300 and 100. Rule (a) sources are prohibited for these rows.
