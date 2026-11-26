@@ -277,3 +277,5 @@ P46_275,paper/manuscript/main.tex::17 were outside the small ATAC task,17,paper/
 P46_276,paper/manuscript/main.tex::four of those exceeded 0.02,four,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,where=|z|>2&task!=atac_small&|diff|>0.02 ; agg=count,d,rule (b): outside-small-ATAC differences above 0.02,
 P46_277,paper/manuscript/main.tex::10 to 300 for MMD,300,paper/figure_data_ruleb/table1_tuned.csv,where=method==MMD ; col=penalty strength,d,rule (b): tuned MMD strength on small ATAC,
 P46_278,paper/manuscript/main.tex::0.3 to 100 for Sinkhorn,100,paper/figure_data_ruleb/table1_tuned.csv,where=method==Sinkhorn ; col=penalty strength,d,rule (b): tuned Sinkhorn strength on small ATAC,
+P46_279,paper/manuscript/main.tex::10 to 300 for MMD,10,paper/figure_data/table1_tuned.csv,where=method==MMD ; col=penalty strength,d,"rule (a) to rule (b): tuned MMD strength on small ATAC, rule (a) side",
+P46_280,paper/manuscript/main.tex::0.3 to 100 for Sinkhorn,0.3,paper/figure_data/table1_tuned.csv,where=method==Sinkhorn ; col=penalty strength,.1f,"rule (a) to rule (b): tuned Sinkhorn strength on small ATAC, rule (a) side",

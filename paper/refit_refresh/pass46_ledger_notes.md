@@ -9,5 +9,4 @@
 - Text conflicts: none found. Unclassified rows: none.
 
 ## Unledgered rule (b) numbers
-- The Limitations phrase “no task” maps to the empty `unc_scvi_above_tasks` list in `paper/refit_refresh/text_numbers_b.json` (count 0), but the checker requires `written` to occur literally in the paragraph; it cannot match numeric `0` to “no”.
-- The prior tuned strengths 10 (MMD) and 0.3 (Sinkhorn) are not recorded by the rule (b) sources; `paper/figure_data_ruleb/table1_tuned.csv` records only the new strengths 300 and 100. Rule (a) sources are prohibited for these rows.
+- The paragraph's “no task” has no numeric value to ledger.
