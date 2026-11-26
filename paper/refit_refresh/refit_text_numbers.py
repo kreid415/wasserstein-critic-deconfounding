@@ -115,6 +115,20 @@ def scaling_by_task(rescaled_csv):
     rc=pd.read_csv(rescaled_csv); x=rc[rc.method.isin(PEN)]
     return {t:{"penalties_above_unscaled":int((d.S_gap>0).sum()),"penalties_above_scaled":int((d.S_scaled_gap>0).sum())} for t,d in x.groupby("task")}
 
+
+def note6(path, rule="a"):
+    """Supplementary Note 6: lowest biology score over fitted strengths, per task and decoder."""
+    a=agg(prep(pd.read_csv(path),rule)); rows=[]
+    for task in REAL:
+        for cond in (1,0):
+            d=a[(a.task==task)&(a.cond==cond)&(a.n_latent==10)&(a.arm.isin(PEN))&(a.lam>0)]
+            mins=d.groupby("arm").C.min()
+            rows.append({"task":task,"cond":cond,"lowest_penalty":mins.idxmin(),"lowest_biology":float(mins.min()),"barycenter_lowest_biology":float(mins["barycenter"])})
+    b=a[(a.task=="lung")&(a.cond==1)&(a.arm=="barycenter")&(a.n_latent==10)].sort_values("lam").iloc[-1]; r0=ref(a,"lung",1)
+    return {"pairs":rows,"barycenter_lowest_in_pairs":sum(r["lowest_penalty"]=="barycenter" for r in rows),
+            "barycenter_lowest_range":[min(r["barycenter_lowest_biology"] for r in rows),max(r["barycenter_lowest_biology"] for r in rows)],
+            "lung_conditioned_barycenter_strongest":{"lam":float(b.lam),"B":float(b.B),"C":float(b.C),"scvi_B":float(r0.B),"scvi_C":float(r0.C)}}
+
 def _clean(o):
     if isinstance(o,dict): return {str(k):_clean(v) for k,v in o.items()}
     if isinstance(o,(list,tuple)): return [_clean(v) for v in o]
@@ -130,4 +144,6 @@ if __name__=="__main__":
         E=compute(fd/"metric_scores.csv",rule)
         for k in ("G","U","P","TT"): E.pop(k)
         E["strong_seed_drop"]=strong_seed_drop(fd/"metric_scores.csv",rule)
+        E["note6"]=note6(fd/"metric_scores.csv",rule)
+        E["scaling_by_task"]=scaling_by_task(fd/("rescaled_score_check.csv" if rule=="a" else "../figure_data_ruleb/rescaled_score_check.csv"))
         (out/f"text_numbers_{rule}.json").write_text(json.dumps(_clean(E),indent=1,sort_keys=True)+"\n")

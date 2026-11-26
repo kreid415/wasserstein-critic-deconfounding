@@ -46,6 +46,106 @@
    "mmd"
   ]
  ],
+ "note6": {
+  "barycenter_lowest_in_pairs": 11,
+  "barycenter_lowest_range": [
+   0.28709,
+   0.56857
+  ],
+  "lung_conditioned_barycenter_strongest": {
+   "B": 0.47699,
+   "C": 0.37963,
+   "lam": 3000.0,
+   "scvi_B": 0.76367,
+   "scvi_C": 0.68119
+  },
+  "pairs": [
+   {
+    "barycenter_lowest_biology": 0.43326,
+    "cond": 1,
+    "lowest_biology": 0.43326,
+    "lowest_penalty": "barycenter",
+    "task": "pancreas"
+   },
+   {
+    "barycenter_lowest_biology": 0.43784,
+    "cond": 0,
+    "lowest_biology": 0.43784,
+    "lowest_penalty": "barycenter",
+    "task": "pancreas"
+   },
+   {
+    "barycenter_lowest_biology": 0.37963,
+    "cond": 1,
+    "lowest_biology": 0.37963,
+    "lowest_penalty": "barycenter",
+    "task": "lung"
+   },
+   {
+    "barycenter_lowest_biology": 0.43288,
+    "cond": 0,
+    "lowest_biology": 0.43288,
+    "lowest_penalty": "barycenter",
+    "task": "lung"
+   },
+   {
+    "barycenter_lowest_biology": 0.49746,
+    "cond": 1,
+    "lowest_biology": 0.49746,
+    "lowest_penalty": "barycenter",
+    "task": "immune"
+   },
+   {
+    "barycenter_lowest_biology": 0.56857,
+    "cond": 0,
+    "lowest_biology": 0.54884,
+    "lowest_penalty": "pooled",
+    "task": "immune"
+   },
+   {
+    "barycenter_lowest_biology": 0.35035,
+    "cond": 1,
+    "lowest_biology": 0.35035,
+    "lowest_penalty": "barycenter",
+    "task": "atac_small"
+   },
+   {
+    "barycenter_lowest_biology": 0.3344,
+    "cond": 0,
+    "lowest_biology": 0.3344,
+    "lowest_penalty": "barycenter",
+    "task": "atac_small"
+   },
+   {
+    "barycenter_lowest_biology": 0.29484,
+    "cond": 1,
+    "lowest_biology": 0.29484,
+    "lowest_penalty": "barycenter",
+    "task": "atac_large"
+   },
+   {
+    "barycenter_lowest_biology": 0.28709,
+    "cond": 0,
+    "lowest_biology": 0.28709,
+    "lowest_penalty": "barycenter",
+    "task": "atac_large"
+   },
+   {
+    "barycenter_lowest_biology": 0.36443,
+    "cond": 1,
+    "lowest_biology": 0.36443,
+    "lowest_penalty": "barycenter",
+    "task": "immune_hum_mou"
+   },
+   {
+    "barycenter_lowest_biology": 0.44086,
+    "cond": 0,
+    "lowest_biology": 0.44086,
+    "lowest_penalty": "barycenter",
+    "task": "immune_hum_mou"
+   }
+  ]
+ },
  "pairs_beyond": 14,
  "pairs_beyond_by_task": {
   "atac_small": 6,
@@ -61,6 +161,32 @@
   "pooled": 6,
   "reference": 6,
   "sinkhorn": 6
+ },
+ "scaling_by_task": {
+  "atac_large": {
+   "penalties_above_scaled": 4,
+   "penalties_above_unscaled": 6
+  },
+  "atac_small": {
+   "penalties_above_scaled": 1,
+   "penalties_above_unscaled": 5
+  },
+  "immune": {
+   "penalties_above_scaled": 6,
+   "penalties_above_unscaled": 6
+  },
+  "immune_hum_mou": {
+   "penalties_above_scaled": 2,
+   "penalties_above_unscaled": 6
+  },
+  "lung": {
+   "penalties_above_scaled": 3,
+   "penalties_above_unscaled": 6
+  },
+  "pancreas": {
+   "penalties_above_scaled": 5,
+   "penalties_above_unscaled": 6
+  }
  },
  "small_atac_beyond": [
   [
