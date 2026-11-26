@@ -1,0 +1,354 @@
+{
+ "best_pen_pancreas_gain": 0.0268,
+ "beyond_other_tasks_abs": [
+  0.0026,
+  0.0031,
+  0.0051,
+  0.0051,
+  0.0067,
+  0.0068,
+  0.0074,
+  0.0099
+ ],
+ "loss_gt05": [
+  [
+   "atac_small",
+   "discriminator",
+   100.0
+  ],
+  [
+   "atac_small",
+   "reference",
+   10.0
+  ],
+  [
+   "atac_small",
+   "pooled",
+   10.0
+  ]
+ ],
+ "max_gain": 0.05179,
+ "med_dB": 0.04528,
+ "med_dC": -0.00465,
+ "med_gain": 0.01745,
+ "med_se": 0.0065,
+ "med_se_diff": 0.00501,
+ "min_gain": -0.00467,
+ "n_above": 35,
+ "n_beyond_lt_0.01": 8,
+ "n_dB_pos": 36,
+ "n_dC_within02": 22,
+ "n_gt2se": 24,
+ "n_lt2se": 0,
+ "not_above": [
+  [
+   "atac_small",
+   "mmd"
+  ]
+ ],
+ "pairs_beyond": 14,
+ "pairs_beyond_by_task": {
+  "atac_small": 6,
+  "immune": 3,
+  "lung": 2,
+  "pancreas": 3
+ },
+ "pairs_within": 76,
+ "pen_tasks_above": {
+  "barycenter": 6,
+  "discriminator": 6,
+  "mmd": 5,
+  "pooled": 6,
+  "reference": 6,
+  "sinkhorn": 6
+ },
+ "small_atac_beyond": [
+  [
+   "discriminator",
+   "reference",
+   0.0212
+  ],
+  [
+   "discriminator",
+   "pooled",
+   0.0149
+  ],
+  [
+   "discriminator",
+   "barycenter",
+   0.0206
+  ],
+  [
+   "discriminator",
+   "mmd",
+   0.0311
+  ],
+  [
+   "discriminator",
+   "sinkhorn",
+   0.0206
+  ],
+  [
+   "pooled",
+   "mmd",
+   0.0162
+  ]
+ ],
+ "strong_least_tasks": {
+  "discriminator": 1,
+  "pooled": 3,
+  "reference": 2
+ },
+ "strong_med_batch": {
+  "barycenter": 0.038,
+  "discriminator": 0.103,
+  "mmd": 0.054,
+  "pooled": 0.101,
+  "reference": 0.085,
+  "sinkhorn": 0.045
+ },
+ "strong_med_bio": {
+  "discriminator": -0.123,
+  "pooled": -0.066,
+  "reference": -0.074
+ },
+ "strong_reach": {
+  "atac_large": [],
+  "atac_small": [],
+  "immune": [],
+  "immune_hum_mou": [],
+  "lung": [],
+  "pancreas": []
+ },
+ "strong_seed_drop": {
+  "drop_seed_100": {
+   "median_biology_change": {
+    "discriminator": -0.157,
+    "pooled": -0.074,
+    "reference": -0.08
+   },
+   "readings_with_different_strength": [
+    [
+     "atac_small",
+     "pooled",
+     10.0,
+     30.0
+    ],
+    [
+     "immune_hum_mou",
+     "reference",
+     10.0,
+     30.0
+    ]
+   ],
+   "tasks_least_biology_lost": {
+    "discriminator": 1,
+    "pooled": 2,
+    "reference": 3
+   }
+  },
+  "drop_seed_101": {
+   "median_biology_change": {
+    "discriminator": -0.108,
+    "pooled": -0.085,
+    "reference": -0.059
+   },
+   "readings_with_different_strength": [
+    [
+     "pancreas",
+     "discriminator",
+     30.0,
+     10.0
+    ],
+    [
+     "pancreas",
+     "pooled",
+     30.0,
+     10.0
+    ],
+    [
+     "atac_small",
+     "discriminator",
+     30.0,
+     100.0
+    ],
+    [
+     "atac_large",
+     "pooled",
+     3.0,
+     10.0
+    ],
+    [
+     "immune_hum_mou",
+     "reference",
+     10.0,
+     3.0
+    ]
+   ],
+   "tasks_least_biology_lost": {
+    "discriminator": 2,
+    "pooled": 1,
+    "reference": 3
+   }
+  },
+  "drop_seed_102": {
+   "median_biology_change": {
+    "discriminator": -0.104,
+    "pooled": -0.07,
+    "reference": -0.077
+   },
+   "readings_with_different_strength": [
+    [
+     "atac_small",
+     "discriminator",
+     30.0,
+     100.0
+    ]
+   ],
+   "tasks_least_biology_lost": {
+    "discriminator": 1,
+    "pooled": 3,
+    "reference": 2
+   }
+  }
+ },
+ "sysvi_pancreas_gain": 0.05959,
+ "task_med_dB": {
+  "atac_large": 0.103,
+  "atac_small": 0.134,
+  "immune": 0.023,
+  "immune_hum_mou": 0.016,
+  "lung": 0.052,
+  "pancreas": 0.053
+ },
+ "task_med_dC": {
+  "atac_large": -0.007,
+  "atac_small": -0.069,
+  "immune": 0.042,
+  "immune_hum_mou": -0.006,
+  "lung": -0.009,
+  "pancreas": -0.0
+ },
+ "task_med_gain": {
+  "atac_large": 0.04,
+  "atac_small": 0.006,
+  "immune": 0.035,
+  "immune_hum_mou": 0.005,
+  "lung": 0.016,
+  "pancreas": 0.02
+ },
+ "tasks_all_above": [
+  "atac_large",
+  "immune",
+  "immune_hum_mou",
+  "lung",
+  "pancreas"
+ ],
+ "tool_above_tasks": {
+  "Harmony 10": [
+   "pancreas",
+   "atac_large"
+  ],
+  "Harmony 50": [
+   "pancreas",
+   "lung",
+   "immune",
+   "atac_large"
+  ],
+  "PCA 10": [],
+  "PCA 50": [
+   "atac_large"
+  ],
+  "Scanorama 10": [],
+  "Scanorama 100": [
+   "immune"
+  ],
+  "scANVI": [
+   "pancreas",
+   "lung",
+   "immune",
+   "atac_small",
+   "atac_large",
+   "immune_hum_mou"
+  ],
+  "scvi-tools adversary": [
+   "lung",
+   "immune",
+   "atac_large"
+  ],
+  "sysVI 10": [
+   "pancreas",
+   "immune"
+  ]
+ },
+ "tool_med_dB": {
+  "Harmony 10": 0.019,
+  "Harmony 50": 0.01,
+  "PCA 10": -0.195,
+  "PCA 50": -0.159,
+  "Scanorama 10": -0.122,
+  "Scanorama 100": -0.074,
+  "scANVI": -0.008,
+  "scvi-tools adversary": 0.018,
+  "sysVI 10": -0.008
+ },
+ "tool_med_dC": {
+  "Harmony 10": -0.019,
+  "Harmony 50": -0.014,
+  "PCA 10": -0.034,
+  "PCA 50": -0.01,
+  "Scanorama 10": -0.009,
+  "Scanorama 100": 0.016,
+  "scANVI": 0.1,
+  "scvi-tools adversary": -0.006,
+  "sysVI 10": -0.031
+ },
+ "tool_tasks_above": {
+  "Harmony 10": 2,
+  "Harmony 50": 4,
+  "PCA 10": 0,
+  "PCA 50": 1,
+  "Scanorama 10": 0,
+  "Scanorama 100": 1,
+  "scANVI": 6,
+  "scvi-tools adversary": 3,
+  "sysVI 10": 2
+ },
+ "unc_above": [
+  [
+   "atac_large",
+   "discriminator",
+   0.03749
+  ],
+  [
+   "atac_large",
+   "reference",
+   0.05122
+  ],
+  [
+   "atac_large",
+   "pooled",
+   0.0607
+  ],
+  [
+   "atac_large",
+   "barycenter",
+   0.03925
+  ],
+  [
+   "atac_large",
+   "mmd",
+   0.05551
+  ],
+  [
+   "atac_large",
+   "sinkhorn",
+   0.04205
+  ]
+ ],
+ "unc_med": -0.02076,
+ "unc_n_above": 6,
+ "unc_scvi_above_tasks": [
+  "atac_large"
+ ]
+}

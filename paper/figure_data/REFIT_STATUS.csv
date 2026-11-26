@@ -1,0 +1,63 @@
+file,status,note
+MANIFEST.sha256,refreshed from refit (a),
+README.md,not changed,describes the original run; see the section 'Count-only refit (2026-11-26)' added at the end
+baseline_points.csv,refreshed from refit (a),
+before_scanorama_l80/,unchanged,record of the copies before Pass 35; nothing reads it for the figures
+best_of_k.csv,refreshed from refit (a),
+best_of_k_real_mean.csv,refreshed from refit (a),
+biology_check_first_crossing/,NOT refreshed,needs the direct biology check on the refit latents; none was run (original run's check kept)
+biology_check_nearest_any_crossing/,NOT refreshed,"earlier reading of the original run, kept as record"
+collapse_common_range.csv,refreshed from refit (a),
+collapse_common_range.json,refreshed from refit (a),
+curves.csv,refreshed from refit (a),
+fig2_tuned_points.csv,not changed,rebuilt from refit tables; identical (ATAC small keeps its original fits under rule (a))
+fig4_points.csv,refreshed from refit (a),
+fig5_reach_check.csv,refreshed from refit (a),
+fig5_strong_points.csv,refreshed from refit (a),
+figS3_values.csv,not changed,NOT refreshed: needs the per-cell-type label transfer on the refit latents (label_transfer_types.csv)
+figS7_points.csv,refreshed from refit (a),
+figS9_points.csv,not changed,NOT refreshed: supplement figure S9 script reads paper_numbers.json b* keys; not rerun
+figS9_reading.csv,not changed,NOT refreshed: b*-based supplement figure; not rerun
+fig_scores_points.csv,refreshed from refit (a),
+first_crossing_strength.csv,refreshed from refit (a),
+label_transfer.csv,refreshed from refit (a),
+label_transfer_curve.csv,refreshed from refit (a),
+label_transfer_nearest_any_crossing.csv,refreshed from refit (a),
+label_transfer_types.csv,not changed,NOT refreshed: prep_label_transfer_types.py needs saved latents of the first-crossing rows; not run on the refit latents
+low_signal_pairs.csv,refreshed from refit (a),
+metric_scores.csv,refreshed from refit (a),
+paper_numbers.json,refreshed from refit (a),
+pareto_frontier.csv,not changed,NOT refreshed: see pareto_frontier.json
+pareto_frontier.json,not changed,NOT refreshed: pareto_frontier.py stops on its own check (a hypervolume drop is not positive in the refit); csv files restored to original so the three stay consistent
+pareto_frontier_median.csv,not changed,NOT refreshed: see pareto_frontier.json
+placement_components.json,refreshed from refit (a),
+placement_summary.csv,not changed,NOT refreshed: output of experiments/sweep_checks/check_sweep_placement.py (removed analysis); no refit run
+ranking_pairs.csv,refreshed from refit (a),
+replication_cells.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_headroom.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_mean_ranks.json,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_metric_scores.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_numbers.json,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_pairs.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_readings.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+replication_scvi.csv,not changed,NOT refreshed: replication fits are the five original new-seed fits of the original run; not refitted
+res2_seed_noise.json,refreshed from refit (a),
+res3_curve_numbers.json,refreshed from refit (a),
+res5_biology.json,not changed,NOT refreshed: needs the direct biology check on the refit latents; none was run
+res5_biology_all_settings.json,not changed,NOT refreshed: needs the direct biology check on the refit latents
+res5_biology_tuned.json,not changed,NOT refreshed: needs the direct biology check on the refit latents (feeds the downstream-biology numbers)
+res5_label_transfer.json,refreshed from refit (a),
+res5_label_transfer_nearest_any_crossing.json,not changed,NOT refreshed: earlier-reading record (original run)
+rescaled_score_check.csv,refreshed from refit (a),
+rescaled_score_check_summary.csv,refreshed from refit (a),
+scaling_check_ranks.csv,not changed,NOT refreshed: figS5.py (supplement) not rerun
+secondary.csv,refreshed from refit (a),
+sensitivity_ranks.csv,refreshed from refit (a),
+simulation_tuned.csv,not changed,"unchanged by design: simulated tasks sim1, sim2 are not refitted"
+single_methods.csv,refreshed from refit (a),
+supp_methods/,unchanged,supplement-methods tables; not rerun
+table1_collapse.csv,not changed,"NOT refreshed: make_table1.py stops on its own check (immune, conditioned decoder is no longer low-signal, so the dagger of the old collapse table has no column); paper/table1.tex also left as it was"
+table1_tuned.csv,not changed,"rebuilt from refit tables; identical (ATAC small keeps its original fits under rule (a)); rule (b) differs, see figure_data_ruleb"
+transfer_strength.csv,refreshed from refit (a),
+tuned_gain_seed_noise.csv,refreshed from refit (a),
+tuned_pairwise_penalty_gaps.csv,refreshed from refit (a),
