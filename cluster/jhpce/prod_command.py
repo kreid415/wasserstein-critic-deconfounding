@@ -42,6 +42,15 @@ JOBS = {
                 tasks="atac_small_peaks immune immune_hum_mou lung pancreas", manifest="manifests/count_refit.tsv"),
     "cpL": dict(stage="count_refit", tags="cluster/jhpce/tags/count_refit_cpL.tags", experiments="CP",
                 tasks="atac_large_peaks", manifest="manifests/count_refit.tsv"),
+    # tuned-strength replication on new seeds 0-4 (user approval 2026-11-28): quick test + three jobs with disjoint tags
+    "crrT": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/T.tags", experiments="CR X1",
+                tasks="atac_large immune_hum_mou", manifest="experiments/count_refit_replication/manifest_new.tsv"),
+    "crr1": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/R1.tags", experiments="CR",
+                tasks="immune immune_hum_mou lung pancreas", manifest="experiments/count_refit_replication/manifest_new.tsv"),
+    "crr2": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/R2.tags", experiments="CR",
+                tasks="immune immune_hum_mou lung pancreas", manifest="experiments/count_refit_replication/manifest_new.tsv"),
+    "crr3": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/R3.tags", experiments="X1",
+                tasks="atac_large sim2", manifest="experiments/count_refit_replication/manifest_new.tsv"),
 }
 WALL_RE = re.compile(r"^(\d+-)?\d{1,2}:\d{2}:\d{2}$")
 
