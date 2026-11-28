@@ -3,4 +3,4 @@
 # Usage (repo root): bash experiments/count_refit_replication/build.sh [OUT_DIR]     (OUT_DIR defaults to this folder)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-python "$HERE/build_manifest.py" "${1:-$HERE}"
+"${PYTHON:-/home/kendall/.claude-science/conda/envs/scvi-api/bin/python}" "$HERE/build_manifest.py" "${1:-$HERE}"
