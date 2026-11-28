@@ -1,0 +1,30 @@
+{
+ "analysed_n": 3481,
+ "analysed_degenerate": 5,
+ "analysed_degenerate_tags": [
+  "A1_sim2_sinkhorn_l10000_c1_s100_65094f07",
+  "A1_sim2_sinkhorn_l1000_c1_s101_42895924",
+  "A1_sim2_sinkhorn_l30000_c1_s100_ec1785aa",
+  "A1_sim2_sinkhorn_l30000_c1_s101_05f715da",
+  "A1_sim2_sinkhorn_l3000_c1_s100_103464da"
+ ],
+ "analysed_refit_CR_n": 1745,
+ "analysed_refit_CR_degenerate": 0,
+ "analysed_degenerate_max_distinct": 20,
+ "analysed_degenerate_min_distinct": 4,
+ "pilot_n": 132,
+ "pilot_degenerate": 8,
+ "pilot_degenerate_tags": [
+  "A3Z_pancreas_sinkhorn_l10000_c1_s100_b800a037",
+  "A3Z_pancreas_sinkhorn_l10000_c1_s101_c2d78143",
+  "A3Z_pancreas_sinkhorn_l10000_c1_s102_e79fe3bb",
+  "A3Z_pancreas_sinkhorn_l30000_c1_s100_01d47bc7",
+  "A3Z_pancreas_sinkhorn_l30000_c1_s101_8bf30790",
+  "A3Z_pancreas_sinkhorn_l30000_c1_s102_0f265cdf",
+  "A3Z_pancreas_sinkhorn_l3000_c1_s101_bb570f39",
+  "A3Z_pancreas_sinkhorn_l3000_c1_s102_cfafa080"
+ ],
+ "pilot_degenerate_max_distinct": 6,
+ "pilot_degenerate_min_distinct": 1,
+ "threshold": "degenerate = fewer distinct latent rows than 1% of cells"
+}

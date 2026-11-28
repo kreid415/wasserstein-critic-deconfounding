@@ -1,0 +1,19 @@
+{
+ "inputs": {
+  "metric_scores_sha256": "8dd606bcd9e8f65ede4ac769a51c6f7555113c1ad320e831e49ed05f6ab2e007",
+  "curves_sha256": "0afa7d587cd6f6900798e55bba0c244661496740af628437071c51f38f1270fa",
+  "manifest_sha256": "7c961828bbcec7055c911368b3e87892d1842d6519401770b8eb20deabad4a3d",
+  "held_out_scores_sha256": "b8c1e2ff577385cefc9cb36bf492f3484bd468c164e66f58d72b4d666b085923"
+ },
+ "n_scores_files": 131,
+ "n_pilot_rows_in_scored": 132,
+ "n_pilot_rows_in_failed": 131,
+ "held_out": {
+  "tag": "A3Z_pancreas_sinkhorn_l10000_c1_s102_e79fe3bb",
+  "B": 0.5485620789919874,
+  "C_available": 0.30913188361136607,
+  "n_bio_metrics": 6,
+  "collapsed_by_rule": true,
+  "C_a1": 0.6080213841894316
+ }
+}
