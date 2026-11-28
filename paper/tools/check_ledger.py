@@ -36,7 +36,7 @@ LEDGERS = [f"paper/pass{n}_numbers.csv" for n in (7, 9, 10, 11, 12, 13, 14, 15, 
                                                                                   "paper/pass34_numbers.csv", "paper/pass35_numbers.csv",
                                                                                   "paper/pass36_numbers.csv", "paper/manuscript_numbers.csv",
                                                                                   "paper/pass40_numbers.csv", "paper/pass41_numbers.csv", "paper/pass43_numbers.csv", "paper/pass44_numbers.csv",
-                                                                                  "paper/pass45_numbers.csv", "paper/pass46_numbers.csv"]
+                                                                                  "paper/pass45_numbers.csv", "paper/pass46_numbers.csv", "paper/pass47_numbers.csv"]
 RETIREMENTS = "paper/pass46_retired.csv"
 RETIREMENT_KINDS = {"replaced", "not-live", "removed", "known-stale"}
 WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen".split())}

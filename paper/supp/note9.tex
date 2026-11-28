@@ -4,7 +4,7 @@ Training in the original run used scvi-tools 1.4.2, PyTorch 2.13.0 with builds 2
 
 Scoring used scib 1.1.7, R 4.5.2, kBET 0.99.6 and rpy2 3.6.7. Python was 3.11.15, scanpy 1.11.5 and scikit-learn 1.9.0. Fitting and analysis used anndata 0.12.19, numpy 2.4.6, scipy 1.17.1, pandas 2.3.3, numba 0.67.0 and pynndescent 0.6.0. Scoring used anndata 0.11.4, numpy 1.26.4, scipy 1.14.1, pandas 1.5.3, numba 0.66.0 and pynndescent 0.5.13. CPU tools also used anndata 0.11.4 and numpy 1.26.4. Some tasks were scored on two computers, with the random seed of the local inverse Simpson's index fixed. Their scores were combined only after 5 latents gave identical values in all 19 metric columns on both computers, so agreement was shown on those latents only.
 
-The original sweep comprised 3,033 fits. Input pilots added 108 posterior-sample and 180 standardised-input fits. Baselines supplied all 448 planned fits. Replication comprised 855 planned fits and 40 extension fits, giving 895 fits. No fit failed, and scaling analyses required no new fits. Supplementary Table S4 gives task-level coverage.
+The original sweep comprised 3,033 fits. Input pilots added 108 posterior-sample and 180 standardised-input fits. A later standardised-latent pilot added 132 fits (Supplementary Note~2). Baselines supplied all 448 planned fits. Replication comprised 855 planned fits and 40 extension fits, giving 895 fits. No fit failed, and scaling analyses required no new fits. Supplementary Table S4 gives task-level coverage.
 
 The count-only refit comprised 1,915 fits, with 1,745 on the four RNA tasks and 170 on ATAC peak matrices. All 1,915 were scored.
 \par\endgroup

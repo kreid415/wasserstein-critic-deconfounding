@@ -5,6 +5,10 @@ Source: `paper/outline_clean.tex` (the outline with every tracked change accepte
 `paper/supp/tableS10.tex` (Table S10 moved out of the outline), `paper/manuscript/check_conversion.py` (number listing and
 conversion checks). `paper/outline.tex`, `paper/outline_clean.tex` and every other existing file are unchanged.
 
+## Pass 47 (2026-11-28)
+
+Supplementary Notes 2 and 9 describe the standardised-latent pilot and its fit count. Note 3 defines a degenerate embedding and reports the check across all analysed latents. Methods points to Note 3. The Pass 47 number ledger covers these additions, Note 12 and Tables S13 and S14.
+
 ## Pass 44 (2026-11-18): scaling check at tuned strengths; best-of-grid sentences removed
 
 - Supplementary Note 5 rewritten: min-max scaling of each metric across the 15 methods of Figure 3a at tuned settings (new Supplementary Table S9; paper/tools/rescaled_score_check.py with tests; data paper/figure_data/rescaled_score_check*.csv). Replaces the b*-based ranking figure (old Supplementary Figure S2, files figS5.png/pdf removed).
