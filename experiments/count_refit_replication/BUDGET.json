@@ -1,0 +1,18 @@
+{
+ "plan": "count-refit-replication",
+ "approved": "2026-11-28 user card answer 'Approve plan and budget (Recommended)': tuned-strength replication on new seeds 0-4, conditioned decoder, 240 new fits (JHPCE jobs crr1-crr3 + quick test crrT; workstation W1), 30 GPU-h, 500 CPU-h, max 3 GPUs/100 CPUs, 128 GB, 24 h, 400 jobs, expires 2026-12-12 (plan artifact 222fb5bb v8cc1f422)",
+ "expires": "2026-12-12",
+ "limits": {
+  "max_cpus_held": 100,
+  "max_gpus_held": 3,
+  "cpu_hours": 500,
+  "gpu_hours": 30,
+  "max_job_mem_gb": 128,
+  "max_job_time_h": 24,
+  "max_jobs": 400
+ },
+ "warn_fraction": 0.8,
+ "max_fail_fraction": 0.2,
+ "timeout_expected": false,
+ "time_floor_h": 4
+}
