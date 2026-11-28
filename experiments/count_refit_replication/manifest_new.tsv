@@ -1,0 +1,241 @@
+tag	experiment	task	counts	arm	lam	n_critic	adv_input	zstd	cond	decoder	n_latent	n_layers	n_hidden	likelihood	batch_size	max_epochs	train_size	seed	reference	extra
+CR_pancreas_none_l0_c1_s0_16848e3f	CR	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_none_l0_c1_s1_7cdfb03e	CR	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_none_l0_c1_s2_289462cb	CR	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_none_l0_c1_s3_dc6cdaf0	CR	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_none_l0_c1_s4_b3320272	CR	pancreas	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_pancreas_discriminator_l3_c1_s0_ea2a95f1	CR	pancreas	valid	discriminator	3	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_discriminator_l3_c1_s1_b5b6124f	CR	pancreas	valid	discriminator	3	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_discriminator_l3_c1_s2_95d75f2f	CR	pancreas	valid	discriminator	3	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_discriminator_l3_c1_s3_75fd1ae0	CR	pancreas	valid	discriminator	3	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_discriminator_l3_c1_s4_4784eb3b	CR	pancreas	valid	discriminator	3	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_pancreas_reference_l10_c1_s0_121c3303	CR	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_reference_l10_c1_s1_68b65350	CR	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_reference_l10_c1_s2_7b4026dd	CR	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_reference_l10_c1_s3_3a7c06a0	CR	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_reference_l10_c1_s4_053bbcbd	CR	pancreas	valid	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_pancreas_pooled_l3_c1_s0_3bbc8c65	CR	pancreas	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_pooled_l3_c1_s1_a02f4f15	CR	pancreas	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_pooled_l3_c1_s2_7b692257	CR	pancreas	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_pooled_l3_c1_s3_9ea5d506	CR	pancreas	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_pooled_l3_c1_s4_e4f49acc	CR	pancreas	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_pancreas_barycenter_l10_c1_s0_4e3ab6e9	CR	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	"{""bary_iter"": 10}"
+CR_pancreas_barycenter_l10_c1_s1_a7089e35	CR	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	"{""bary_iter"": 10}"
+CR_pancreas_barycenter_l10_c1_s2_3c5a73a4	CR	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	"{""bary_iter"": 10}"
+CR_pancreas_barycenter_l10_c1_s3_cd059863	CR	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	"{""bary_iter"": 10}"
+CR_pancreas_barycenter_l10_c1_s4_f252d7bf	CR	pancreas	valid	barycenter	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	"{""bary_iter"": 10}"
+CR_pancreas_mmd_l100_c1_s0_36760a5a	CR	pancreas	valid	mmd	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_mmd_l100_c1_s1_4ba6e51d	CR	pancreas	valid	mmd	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_mmd_l100_c1_s2_023bd241	CR	pancreas	valid	mmd	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_mmd_l100_c1_s3_3cfa348e	CR	pancreas	valid	mmd	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_mmd_l100_c1_s4_751e411d	CR	pancreas	valid	mmd	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_pancreas_sinkhorn_l100_c1_s0_9c05e59b	CR	pancreas	valid	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_pancreas_sinkhorn_l100_c1_s1_0f23e742	CR	pancreas	valid	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_pancreas_sinkhorn_l100_c1_s2_aa76d58b	CR	pancreas	valid	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_pancreas_sinkhorn_l100_c1_s3_7f9422b8	CR	pancreas	valid	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_pancreas_sinkhorn_l100_c1_s4_fa03a1c2	CR	pancreas	valid	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_none_l0_c1_s0_97512bab	CR	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_none_l0_c1_s1_751ef799	CR	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_none_l0_c1_s2_e72e022e	CR	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_none_l0_c1_s3_e7d8ffd2	CR	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_none_l0_c1_s4_6a053907	CR	lung	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_discriminator_l1_c1_s0_63de46b1	CR	lung	valid	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_discriminator_l1_c1_s1_c1b68f2c	CR	lung	valid	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_discriminator_l1_c1_s2_10ad795f	CR	lung	valid	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_discriminator_l1_c1_s3_f6d4222d	CR	lung	valid	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_discriminator_l1_c1_s4_c084fbc7	CR	lung	valid	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_reference_l1_c1_s0_3d5520cc	CR	lung	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_reference_l1_c1_s1_c6034db7	CR	lung	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_reference_l1_c1_s2_c0b7965d	CR	lung	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_reference_l1_c1_s3_b9f5a913	CR	lung	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_reference_l1_c1_s4_eb50008a	CR	lung	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_pooled_l3_c1_s0_8df8ae58	CR	lung	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_pooled_l3_c1_s1_4e78a9c2	CR	lung	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_pooled_l3_c1_s2_25af5014	CR	lung	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_pooled_l3_c1_s3_6d35b4a1	CR	lung	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_pooled_l3_c1_s4_74de5bf1	CR	lung	valid	pooled	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_barycenter_l3_c1_s0_050e3ee3	CR	lung	valid	barycenter	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	"{""bary_iter"": 10}"
+CR_lung_barycenter_l3_c1_s1_5c838eb5	CR	lung	valid	barycenter	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	"{""bary_iter"": 10}"
+CR_lung_barycenter_l3_c1_s2_138aa7a7	CR	lung	valid	barycenter	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	"{""bary_iter"": 10}"
+CR_lung_barycenter_l3_c1_s3_497bb264	CR	lung	valid	barycenter	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	"{""bary_iter"": 10}"
+CR_lung_barycenter_l3_c1_s4_54b132d7	CR	lung	valid	barycenter	3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	"{""bary_iter"": 10}"
+CR_lung_mmd_l30_c1_s0_9cabcb2e	CR	lung	valid	mmd	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_mmd_l30_c1_s1_b5e69f64	CR	lung	valid	mmd	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_mmd_l30_c1_s2_1437c2f8	CR	lung	valid	mmd	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_mmd_l30_c1_s3_8b00b3dc	CR	lung	valid	mmd	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_mmd_l30_c1_s4_333325e8	CR	lung	valid	mmd	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_lung_sinkhorn_l30_c1_s0_6a28a3b9	CR	lung	valid	sinkhorn	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+CR_lung_sinkhorn_l30_c1_s1_a03f7b7c	CR	lung	valid	sinkhorn	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+CR_lung_sinkhorn_l30_c1_s2_07cca205	CR	lung	valid	sinkhorn	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+CR_lung_sinkhorn_l30_c1_s3_3cf3178b	CR	lung	valid	sinkhorn	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+CR_lung_sinkhorn_l30_c1_s4_b3f52fbd	CR	lung	valid	sinkhorn	30	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+CR_immune_none_l0_c1_s0_1ee18296	CR	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_none_l0_c1_s1_2addaf36	CR	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_none_l0_c1_s2_5bdfcfe2	CR	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_none_l0_c1_s3_aa89f00d	CR	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_none_l0_c1_s4_b273bffc	CR	immune	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_discriminator_l0.3_c1_s0_ee6259ad	CR	immune	valid	discriminator	0.3	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_discriminator_l0.3_c1_s1_47d4c114	CR	immune	valid	discriminator	0.3	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_discriminator_l0.3_c1_s2_034d52cd	CR	immune	valid	discriminator	0.3	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_discriminator_l0.3_c1_s3_2996ef3c	CR	immune	valid	discriminator	0.3	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_discriminator_l0.3_c1_s4_020e444a	CR	immune	valid	discriminator	0.3	1	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_reference_l1_c1_s0_169da284	CR	immune	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_reference_l1_c1_s1_1d0cb5c1	CR	immune	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_reference_l1_c1_s2_a8f9c033	CR	immune	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_reference_l1_c1_s3_ef4b3199	CR	immune	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_reference_l1_c1_s4_115b7f77	CR	immune	valid	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_pooled_l0.3_c1_s0_80cd2a55	CR	immune	valid	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_pooled_l0.3_c1_s1_bdfa7d90	CR	immune	valid	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_pooled_l0.3_c1_s2_def64154	CR	immune	valid	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_pooled_l0.3_c1_s3_7996edbc	CR	immune	valid	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_pooled_l0.3_c1_s4_dcb1082c	CR	immune	valid	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_barycenter_l100_c1_s0_5207a546	CR	immune	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	"{""bary_iter"": 10}"
+CR_immune_barycenter_l100_c1_s1_fca6e45f	CR	immune	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	"{""bary_iter"": 10}"
+CR_immune_barycenter_l100_c1_s2_253b81ab	CR	immune	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	"{""bary_iter"": 10}"
+CR_immune_barycenter_l100_c1_s3_9ca274f0	CR	immune	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	"{""bary_iter"": 10}"
+CR_immune_barycenter_l100_c1_s4_c1c2a98e	CR	immune	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	"{""bary_iter"": 10}"
+CR_immune_mmd_l300_c1_s0_38912ae9	CR	immune	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_mmd_l300_c1_s1_3814f3ac	CR	immune	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_mmd_l300_c1_s2_d6e0e5ca	CR	immune	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_mmd_l300_c1_s3_536c4f8c	CR	immune	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_mmd_l300_c1_s4_b98c3ca3	CR	immune	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_sinkhorn_l3_c1_s0_29a0f59e	CR	immune	valid	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	0	auto	{}
+CR_immune_sinkhorn_l3_c1_s1_71813a8f	CR	immune	valid	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	1	auto	{}
+CR_immune_sinkhorn_l3_c1_s2_0ea00c51	CR	immune	valid	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	2	auto	{}
+CR_immune_sinkhorn_l3_c1_s3_9c13fd9a	CR	immune	valid	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	3	auto	{}
+CR_immune_sinkhorn_l3_c1_s4_f8e43219	CR	immune	valid	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	246	0.9	4	auto	{}
+CR_immune_hum_mou_none_l0_c1_s0_e405f760	CR	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_none_l0_c1_s1_433ed848	CR	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_none_l0_c1_s2_6a20cd64	CR	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_none_l0_c1_s3_09df2ce1	CR	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_none_l0_c1_s4_d87149f8	CR	immune_hum_mou	valid	none	0	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+CR_immune_hum_mou_discriminator_l0.1_c1_s0_fb0d2998	CR	immune_hum_mou	valid	discriminator	0.1	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_discriminator_l0.1_c1_s1_3cb67ff9	CR	immune_hum_mou	valid	discriminator	0.1	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_discriminator_l0.1_c1_s2_895605e1	CR	immune_hum_mou	valid	discriminator	0.1	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_discriminator_l0.1_c1_s3_25dccfcc	CR	immune_hum_mou	valid	discriminator	0.1	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_discriminator_l0.1_c1_s4_50cdeb2d	CR	immune_hum_mou	valid	discriminator	0.1	1	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+CR_immune_hum_mou_reference_l0.3_c1_s0_23dbf730	CR	immune_hum_mou	valid	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_reference_l0.3_c1_s1_4ccf3b44	CR	immune_hum_mou	valid	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_reference_l0.3_c1_s2_aeae2d49	CR	immune_hum_mou	valid	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_reference_l0.3_c1_s3_507ad95f	CR	immune_hum_mou	valid	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_reference_l0.3_c1_s4_f7f93c5e	CR	immune_hum_mou	valid	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+CR_immune_hum_mou_pooled_l0.1_c1_s0_1af8747e	CR	immune_hum_mou	valid	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_pooled_l0.1_c1_s1_990b91b9	CR	immune_hum_mou	valid	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_pooled_l0.1_c1_s2_a2f3ae2e	CR	immune_hum_mou	valid	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_pooled_l0.1_c1_s3_31626ffb	CR	immune_hum_mou	valid	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_pooled_l0.1_c1_s4_24070453	CR	immune_hum_mou	valid	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+CR_immune_hum_mou_barycenter_l100_c1_s0_cde7672d	CR	immune_hum_mou	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	"{""bary_iter"": 10}"
+CR_immune_hum_mou_barycenter_l100_c1_s1_3e510ce0	CR	immune_hum_mou	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	"{""bary_iter"": 10}"
+CR_immune_hum_mou_barycenter_l100_c1_s2_38635a06	CR	immune_hum_mou	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	"{""bary_iter"": 10}"
+CR_immune_hum_mou_barycenter_l100_c1_s3_7a7c575d	CR	immune_hum_mou	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	"{""bary_iter"": 10}"
+CR_immune_hum_mou_barycenter_l100_c1_s4_9fcaed8e	CR	immune_hum_mou	valid	barycenter	100	5	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	"{""bary_iter"": 10}"
+CR_immune_hum_mou_mmd_l300_c1_s0_812acb17	CR	immune_hum_mou	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_mmd_l300_c1_s1_4d694b31	CR	immune_hum_mou	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_mmd_l300_c1_s2_8b26c973	CR	immune_hum_mou	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_mmd_l300_c1_s3_7af7ec8f	CR	immune_hum_mou	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_mmd_l300_c1_s4_be288048	CR	immune_hum_mou	valid	mmd	300	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+CR_immune_hum_mou_sinkhorn_l1_c1_s0_feaba07b	CR	immune_hum_mou	valid	sinkhorn	1	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	0	auto	{}
+CR_immune_hum_mou_sinkhorn_l1_c1_s1_c238c089	CR	immune_hum_mou	valid	sinkhorn	1	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	1	auto	{}
+CR_immune_hum_mou_sinkhorn_l1_c1_s2_c63c03d5	CR	immune_hum_mou	valid	sinkhorn	1	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	2	auto	{}
+CR_immune_hum_mou_sinkhorn_l1_c1_s3_daacd45b	CR	immune_hum_mou	valid	sinkhorn	1	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	3	auto	{}
+CR_immune_hum_mou_sinkhorn_l1_c1_s4_e9bc46df	CR	immune_hum_mou	valid	sinkhorn	1	0	mean	0	1	SCVI	10	1	128	zinb	128	83	0.9	4	auto	{}
+X1_atac_large_reference_l1_c1_s0_e1120c76	X1	atac_large	scib	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	0	auto	{}
+X1_atac_large_reference_l1_c1_s1_eaccaf45	X1	atac_large	scib	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	1	auto	{}
+X1_atac_large_reference_l1_c1_s2_c5db627c	X1	atac_large	scib	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	2	auto	{}
+X1_atac_large_reference_l1_c1_s3_cb85794c	X1	atac_large	scib	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	3	auto	{}
+X1_atac_large_reference_l1_c1_s4_5ddd6e30	X1	atac_large	scib	reference	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	4	auto	{}
+X1_atac_large_pooled_l1_c1_s0_c14dcab1	X1	atac_large	scib	pooled	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	0	auto	{}
+X1_atac_large_pooled_l1_c1_s1_55c20dcb	X1	atac_large	scib	pooled	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	1	auto	{}
+X1_atac_large_pooled_l1_c1_s2_c126c5b4	X1	atac_large	scib	pooled	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	2	auto	{}
+X1_atac_large_pooled_l1_c1_s3_30c5eec8	X1	atac_large	scib	pooled	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	3	auto	{}
+X1_atac_large_pooled_l1_c1_s4_6bd4f938	X1	atac_large	scib	pooled	1	5	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	4	auto	{}
+X1_atac_large_mmd_lg5_c1_s0_4c673399	X1	atac_large	scib	mmd	1000	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	0	auto	{}
+X1_atac_large_mmd_lg5_c1_s1_555b5374	X1	atac_large	scib	mmd	1000	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	1	auto	{}
+X1_atac_large_mmd_lg5_c1_s2_b6e978f8	X1	atac_large	scib	mmd	1000	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	2	auto	{}
+X1_atac_large_mmd_lg5_c1_s3_2bd9fe08	X1	atac_large	scib	mmd	1000	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	3	auto	{}
+X1_atac_large_mmd_lg5_c1_s4_75996247	X1	atac_large	scib	mmd	1000	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	4	auto	{}
+X1_atac_large_sinkhorn_lg4_c1_s0_68fbdf9e	X1	atac_large	scib	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	0	auto	{}
+X1_atac_large_sinkhorn_lg4_c1_s1_9a69360c	X1	atac_large	scib	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	1	auto	{}
+X1_atac_large_sinkhorn_lg4_c1_s2_6cb73be4	X1	atac_large	scib	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	2	auto	{}
+X1_atac_large_sinkhorn_lg4_c1_s3_abf7c1e1	X1	atac_large	scib	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	3	auto	{}
+X1_atac_large_sinkhorn_lg4_c1_s4_f78e5acf	X1	atac_large	scib	sinkhorn	100	0	mean	0	1	SCVI	10	1	128	zinb	128	94	0.9	4	auto	{}
+X1_atac_small_discriminator_l100_c1_s0_800bd0dc	X1	atac_small	scib	discriminator	100	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_atac_small_discriminator_l100_c1_s1_05cabc0c	X1	atac_small	scib	discriminator	100	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_atac_small_discriminator_l100_c1_s2_de062487	X1	atac_small	scib	discriminator	100	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_atac_small_discriminator_l100_c1_s3_53f9869a	X1	atac_small	scib	discriminator	100	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_atac_small_discriminator_l100_c1_s4_8544bf61	X1	atac_small	scib	discriminator	100	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_atac_small_reference_lg4_c1_s0_17665ba7	X1	atac_small	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_atac_small_reference_lg4_c1_s1_b66af733	X1	atac_small	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_atac_small_reference_lg4_c1_s2_05e92427	X1	atac_small	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_atac_small_reference_lg4_c1_s3_0d668471	X1	atac_small	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_atac_small_reference_lg4_c1_s4_2a6b5cb5	X1	atac_small	scib	reference	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_atac_small_pooled_lg4_c1_s0_7d375ea5	X1	atac_small	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_atac_small_pooled_lg4_c1_s1_a379675d	X1	atac_small	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_atac_small_pooled_lg4_c1_s2_2a8abda5	X1	atac_small	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_atac_small_pooled_lg4_c1_s3_ef4b12ae	X1	atac_small	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_atac_small_pooled_lg4_c1_s4_d82a1ddb	X1	atac_small	scib	pooled	10	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_atac_small_sinkhorn_lg1_c1_s0_170e21a8	X1	atac_small	scib	sinkhorn	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_atac_small_sinkhorn_lg1_c1_s1_bbeceaf6	X1	atac_small	scib	sinkhorn	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_atac_small_sinkhorn_lg1_c1_s2_1c3a1317	X1	atac_small	scib	sinkhorn	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_atac_small_sinkhorn_lg1_c1_s3_998cdd4c	X1	atac_small	scib	sinkhorn	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_atac_small_sinkhorn_lg1_c1_s4_5742c32b	X1	atac_small	scib	sinkhorn	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim1_discriminator_lg3_c1_s0_f1472a91	X1	sim1	scib	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim1_discriminator_lg3_c1_s1_1b2cf587	X1	sim1	scib	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim1_discriminator_lg3_c1_s2_1c05d634	X1	sim1	scib	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim1_discriminator_lg3_c1_s3_c3ec5065	X1	sim1	scib	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim1_discriminator_lg3_c1_s4_fcb74109	X1	sim1	scib	discriminator	1	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim1_reference_lg2_c1_s0_1a9de4e2	X1	sim1	scib	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim1_reference_lg2_c1_s1_ff354324	X1	sim1	scib	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim1_reference_lg2_c1_s2_5c147e0b	X1	sim1	scib	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim1_reference_lg2_c1_s3_b6850d48	X1	sim1	scib	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim1_reference_lg2_c1_s4_143852e1	X1	sim1	scib	reference	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim1_pooled_lg2_c1_s0_6e13312e	X1	sim1	scib	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim1_pooled_lg2_c1_s1_759ddaed	X1	sim1	scib	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim1_pooled_lg2_c1_s2_4de1a529	X1	sim1	scib	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim1_pooled_lg2_c1_s3_a02bf4c7	X1	sim1	scib	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim1_pooled_lg2_c1_s4_63b9b438	X1	sim1	scib	pooled	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim1_barycenter_lg2_c1_s0_c41c7433	X1	sim1	scib	barycenter	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	"{""bary_iter"": 10}"
+X1_sim1_barycenter_lg2_c1_s1_222bd8fb	X1	sim1	scib	barycenter	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	"{""bary_iter"": 10}"
+X1_sim1_barycenter_lg2_c1_s2_c5d93d95	X1	sim1	scib	barycenter	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	"{""bary_iter"": 10}"
+X1_sim1_barycenter_lg2_c1_s3_67396992	X1	sim1	scib	barycenter	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	"{""bary_iter"": 10}"
+X1_sim1_barycenter_lg2_c1_s4_2e717fc9	X1	sim1	scib	barycenter	0.3	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	"{""bary_iter"": 10}"
+X1_sim1_mmd_lg1_c1_s0_d2271e66	X1	sim1	scib	mmd	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim1_mmd_lg1_c1_s1_bf1d5a41	X1	sim1	scib	mmd	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim1_mmd_lg1_c1_s2_86f71102	X1	sim1	scib	mmd	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim1_mmd_lg1_c1_s3_26c50bb9	X1	sim1	scib	mmd	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim1_mmd_lg1_c1_s4_e25ec596	X1	sim1	scib	mmd	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim1_sinkhorn_lg2_c1_s0_def943a7	X1	sim1	scib	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim1_sinkhorn_lg2_c1_s1_3bcfd5ee	X1	sim1	scib	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim1_sinkhorn_lg2_c1_s2_1da22920	X1	sim1	scib	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim1_sinkhorn_lg2_c1_s3_d9a9fa1c	X1	sim1	scib	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim1_sinkhorn_lg2_c1_s4_4c22e128	X1	sim1	scib	sinkhorn	3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim2_discriminator_l3000_c1_s0_0cbc8d6a	X1	sim2	scib	discriminator	3000	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim2_discriminator_l3000_c1_s1_0066e762	X1	sim2	scib	discriminator	3000	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim2_discriminator_l3000_c1_s2_a6a9cdad	X1	sim2	scib	discriminator	3000	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim2_discriminator_l3000_c1_s3_e66827f4	X1	sim2	scib	discriminator	3000	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim2_discriminator_l3000_c1_s4_2d06ca4d	X1	sim2	scib	discriminator	3000	1	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim2_reference_lg1_c1_s0_d073c44d	X1	sim2	scib	reference	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim2_reference_lg1_c1_s1_6310b06b	X1	sim2	scib	reference	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim2_reference_lg1_c1_s2_1030d138	X1	sim2	scib	reference	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim2_reference_lg1_c1_s3_00da647a	X1	sim2	scib	reference	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim2_reference_lg1_c1_s4_bd9e1826	X1	sim2	scib	reference	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim2_pooled_lg1_c1_s0_a29051b3	X1	sim2	scib	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim2_pooled_lg1_c1_s1_39bb17eb	X1	sim2	scib	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim2_pooled_lg1_c1_s2_e4c80a01	X1	sim2	scib	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim2_pooled_lg1_c1_s3_b3e5fe2f	X1	sim2	scib	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim2_pooled_lg1_c1_s4_d1b182d5	X1	sim2	scib	pooled	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim2_barycenter_lg1_c1_s0_437e2b65	X1	sim2	scib	barycenter	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	"{""bary_iter"": 10}"
+X1_sim2_barycenter_lg1_c1_s1_1ee2646b	X1	sim2	scib	barycenter	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	"{""bary_iter"": 10}"
+X1_sim2_barycenter_lg1_c1_s2_5e524519	X1	sim2	scib	barycenter	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	"{""bary_iter"": 10}"
+X1_sim2_barycenter_lg1_c1_s3_6a108766	X1	sim2	scib	barycenter	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	"{""bary_iter"": 10}"
+X1_sim2_barycenter_lg1_c1_s4_240d7ccc	X1	sim2	scib	barycenter	0.1	5	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	"{""bary_iter"": 10}"
+X1_sim2_mmd_l0.3_c1_s0_ef14a23d	X1	sim2	scib	mmd	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim2_mmd_l0.3_c1_s1_7cba8b07	X1	sim2	scib	mmd	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim2_mmd_l0.3_c1_s2_6986a547	X1	sim2	scib	mmd	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim2_mmd_l0.3_c1_s3_3878b7f8	X1	sim2	scib	mmd	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim2_mmd_l0.3_c1_s4_ee757891	X1	sim2	scib	mmd	0.3	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
+X1_sim2_sinkhorn_l0.1_c1_s0_3f2c8df1	X1	sim2	scib	sinkhorn	0.1	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	0	auto	{}
+X1_sim2_sinkhorn_l0.1_c1_s1_29c3f934	X1	sim2	scib	sinkhorn	0.1	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	1	auto	{}
+X1_sim2_sinkhorn_l0.1_c1_s2_53370ea9	X1	sim2	scib	sinkhorn	0.1	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	2	auto	{}
+X1_sim2_sinkhorn_l0.1_c1_s3_fa6a5c3c	X1	sim2	scib	sinkhorn	0.1	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	3	auto	{}
+X1_sim2_sinkhorn_l0.1_c1_s4_2c16a9ee	X1	sim2	scib	sinkhorn	0.1	0	mean	0	1	SCVI	10	1	128	zinb	128	400	0.9	4	auto	{}
