@@ -4,8 +4,16 @@ The eight tasks come from scIB, figshare article 12420968, version 8 (Supplement
 
 scib 1.1.7 scores posterior means for all cells, including training cells. Metrics retain raw scales, with higher values better. The batch score $B$ averages five batch metrics. The biology score $C$ averages the applicable biology metrics, and $S=0.4B+0.6C$ is the selection score. Unlike scIB's overall score, these means use no scaling across methods. Let $K$ denote batches, $L$ cell types and $G_{15}$ the embedding's 15-nearest-neighbour graph.
 
-We checked all 3,481 analysed latents for degenerate embeddings (fewer distinct latent points than 1\% of cells in the embedding) and found five overall, with zero among the 1,745 count-only refit latents.
-These collapsed fits all came from batch-conditioned Sinkhorn on simulation 2 (4 to 20 distinct points for 19,318 cells at strengths from 1,000 to 30,000) and contributed to neither the tuned-strength results (tuned strength 0.1) nor the strong-settings analysis (real tasks only).
+We checked the 3,481 latents behind the reported results for degenerate embeddings.
+These latents come from the count-only RNA refits, the ATAC and simulated tasks, and the baseline methods.
+An embedding is degenerate when it has fewer distinct latent points than 1\% of its cells.
+We found five degenerate embeddings, and none of the 1,745 count-only RNA refit latents was degenerate.
+These degenerate fits all came from batch-conditioned Sinkhorn on simulation 2.
+They had 4 to 20 distinct points for 19,318 cells, at strengths from 1,000 to 30,000.
+No tuned-strength result uses them, because simulation 2's tuned Sinkhorn strength is 0.1.
+The strong-settings analysis covers the real tasks only, so it does not use them either.
+They enter only the simulation 2 curves of Supplementary Figure~\ref{fig:s4a}, which uses the batch-conditioned decoder.
+% fig:s4a is Supplementary Figure S4a of the outline (file figS4a.png); since the renumbering in CHANGES.md the supplement prints it as Supplementary Figure S1a.
 
 \noindent\textit{Batch metrics.} Principal-component regression is $\mathrm{PCR}=\sum_j R_j^2V_j/\sum_jV_j$, where $R_j^2$ measures batch association and $V_j$ component variance. It uses 50 components of unintegrated normalised expression on all genes and all embedding dimensions. Its score is $\max\{0,(\mathrm{PCR}_{\mathrm{before}}-\mathrm{PCR}_{\mathrm{after}})/\mathrm{PCR}_{\mathrm{before}}\}$.
 

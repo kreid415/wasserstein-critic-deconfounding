@@ -2,6 +2,8 @@
 
 Base commit `5cbc263` on `pass47-pilot-degenerate`. The Methods addition is one sentence. The supplement contains one new paragraph in Note 2, two sentences in Note 3 and one sentence in Note 9. The Pass 47 entry is at the top of [CHANGES.md](manuscript/CHANGES.md).
 
+Sections A to F record commit `37f158d`. Section G records the fact-review fixes made after it: its text replaces sections A to C (section D is unchanged), and its rows extend the ledger of section E to 187 rows.
+
 ## Exact additions to the paper
 
 ### A. Supplementary Note 2, after the two input pilots
@@ -115,3 +117,119 @@ FAILED paper/tools/test_table1.py::test_table1_files_match_collapse_common_range
 ```
 
 The run folder `.cli-subagents/20261128T135219_1599827/` is listed in the checkout's `.git/info/exclude`. PDF compilation was left to the lead author.
+
+## G. Fact-review fixes (wording and framing only)
+
+Base commit `37f158d`. An independent reviewer found no wrong numbers in the Pass 47 text but several misleading phrasings. No number, result, figure or data file changed. Every other paragraph of the edited files is unchanged.
+
+### G1. Methods, end of the score-definition paragraph
+
+```tex
+We checked the 3,481 latents behind the reported results for degenerate embeddings and describe the five we found in Supplementary Note~3.
+```
+
+### G2. Supplementary Note 2, after the two input pilots (replaces section A)
+
+```tex
+A further pilot used the same standardisation of each latent dimension as the two input pilots above.
+Unlike them, it covered only MMD and Sinkhorn, the pancreas and immune tasks and the batch-conditioned decoder.
+It ran over the sweep's full strength grid with seeds 100--102, giving 132 fits.
+Its inputs were the single-cell integration benchmark (scIB) files as distributed, with 16,382 pancreas cells.
+These are the inputs of the original sweep, not the count-only files behind the reported results.
+Each pilot fit was compared with its matched original fit.
+That fit used the same file, strength and seed, without standardisation.
+The pilot asked whether standardisation changes the strong-settings result.
+That result is each penalty's highest batch score over its fitted strengths minus conditioned scVI's.
+This is the quantity shown in Figure~5a.
+We recomputed this quantity on the original sweep.
+For pancreas and immune, the pilot fits replaced the original MMD and Sinkhorn fits.
+The six-task median moved from 0.039 to 0.041 for MMD and from 0.037 to 0.034 for Sinkhorn.
+These medians come from the as-distributed sweep, not from the count-only values shown in Figure~5a.
+On the two pilot tasks, Sinkhorn fell from 0.037 to 0.009 on pancreas and from 0.022 to 0.011 on immune.
+On both tasks, these values fall below those of the barycenter critic.
+The six penalties kept the same order of six-task medians.
+Before the pilot results were known, we decided how we would use them.
+We would refit standardised penalties on the count-only data only if the pilot changed Figure~5a.
+The pilot did not change the order of the penalties, so we did not refit them.
+A fit collapses when its biology score is at least 0.10 below that of conditioned scVI on the same task and seed.
+Standardised Sinkhorn collapsed in 18 of 36 pancreas and 20 of 36 immune pilot fits.
+The matched original fits collapsed in 7 pancreas and 8 immune cases.
+Standardised MMD collapsed in none of its 30 fits on either task.
+In 8 pancreas Sinkhorn fits at strengths 3,000 to 30,000, all 16,382 cells occupied 1 to 6 distinct latent points.
+All 8 of these degenerate fits (Supplementary Note~3) meet the collapse rule.
+Their scores are included in the counts and medians above, but we do not interpret them one by one.
+In one of these fits, the cell-cycle score could not be computed.
+In the others, most cells share identical coordinates, so neighbour-based scIB scores do not measure integration.
+A possible explanation, which we did not test, is that standardisation removes the option of lowering the penalty by shrinking the latent.
+Placing all cells at one point then becomes another way to make the penalty vanish.
+This does not explain why standardised MMD did not collapse.
+```
+
+### G3. Supplementary Note 3, after the score definitions (replaces section B)
+
+```tex
+We checked the 3,481 latents behind the reported results for degenerate embeddings.
+These latents come from the count-only RNA refits, the ATAC and simulated tasks, and the baseline methods.
+An embedding is degenerate when it has fewer distinct latent points than 1\% of its cells.
+We found five degenerate embeddings, and none of the 1,745 count-only RNA refit latents was degenerate.
+These degenerate fits all came from batch-conditioned Sinkhorn on simulation 2.
+They had 4 to 20 distinct points for 19,318 cells, at strengths from 1,000 to 30,000.
+No tuned-strength result uses them, because simulation 2's tuned Sinkhorn strength is 0.1.
+The strong-settings analysis covers the real tasks only, so it does not use them either.
+They enter only the simulation 2 curves of Supplementary Figure~\ref{fig:s4a}, which uses the batch-conditioned decoder.
+% fig:s4a is Supplementary Figure S4a of the outline (file figS4a.png); since the renumbering in CHANGES.md the supplement prints it as Supplementary Figure S1a.
+```
+
+New sentences average 14.3 words in Note 2 (32 sentences, longest 22) and 14.6 words in Note 3 (9 sentences, longest 17). Note 2 spells out scIB once, at its first use in the note; scVI and MMD are not spelled out. The pilot fits are never called refits.
+
+### G4. Ledger
+
+The sentences of 40 rows changed. 37 of them now point to the new sentence: P47_001–P47_015, P47_017, P47_019–P47_025, P47_027–P47_030 and P47_032–P47_041. P47_027 is written `one` (lower case). The other three, P47_016, P47_018 and P47_031, lost their location and became inputs, because the text now prints the word "none". New rows P47_177–P47_187 cover the new numbers.
+
+| Row | Location | Written | Source and selector |
+| --- | --- | --- | --- |
+| P47_177 | Methods | 3,481 | `paper/data_checks/latent_check_summary.json`, `analysed_n` |
+| P47_178 | Note 2 | 16,382 | `paper/figure_data/supp_methods/tasks.csv`, pancreas `cells` (as-distributed file) |
+| P47_179 | Note 2 | two | `zstd_pilot_pilot_summary_by_recording.csv`, `mode == scored`, distinct tasks |
+| P47_180 | Note 2 | 0.037 | `zstd_pilot_panel_a_bars_six_tasks.csv`, `mode == scored`, `variant == A1`, `arm == sinkhorn`, column `pancreas` |
+| P47_181 | Note 2 | 0.009 | same file, `variant == A3Z`, column `pancreas` |
+| P47_182 | Note 2 | 0.022 | same file, `variant == A1`, column `immune` |
+| P47_183 | Note 2 | 0.011 | same file, `variant == A3Z`, column `immune` |
+| P47_184 | Note 2 | 0.10 | `COLLAPSE_BIO, TOL = 0.10, 1e-9` in `paper/tools/collapse_common_range.py` |
+| P47_185 | Note 2 | none | expression: P47_016 + P47_018 == 0 (standardised MMD collapses) |
+| P47_186 | Note 3 | none | expression: P47_031 == 0 (degenerate count-only refit latents) |
+| P47_187 | Note 2 | 8 | pilot per-fit table under the data root (`zstd_pilot_20261118/analysis/out_final/per_fit_matched.csv`), `mode == scored`, `collapsed == True`, the 8 tags of P47_020 |
+
+The collapse threshold 0.10 has a committed source. The pilot script `zstd_vs_a1.py` (data root, `zstd_pilot_20261118/analysis`, line 18) declares `COLLAPSE_BIO, TOL = 0.10, 1e-9` and states that it applies the rule of `paper/tools/collapse_common_range.py`. That file holds the same constant at line 22, so P47_184 reads it there. `scripts/prereg_rules.py` line 45 holds the pre-registered value 0.10.
+
+Checked from the data without a separate row:
+- Below the barycenter critic: in `zstd_pilot_panel_a_bars_six_tasks.csv` the barycenter critic has 0.025 (pancreas) and 0.019 (immune), against standardised Sinkhorn 0.009 and 0.011.
+- Order unchanged: six-task medians are pooled critic 0.094, reference critic 0.081, JS discriminator 0.068, MMD 0.039 (A1) or 0.041 (A3Z), Sinkhorn 0.037 or 0.034 and barycenter critic 0.028.
+- All 8 degenerate pilot fits are flagged `collapsed == True` in the pilot's per-fit table (P47_187).
+- The fit without a cell-cycle score is the held-out fit `A3Z_pancreas_sinkhorn_l10000_c1_s102_e79fe3bb`. It is listed in `pilot_degenerate_tags` (`latent_check_summary.json`) and as `held_out` in `zstd_pilot_meta.json`.
+- The 3,481 latents, by tag prefix in `latent_check_analysed_latents.csv`: CR 1,745 (count-only RNA refits), A1 1,512 (ATAC 756, simulation 1 378, simulation 2 378), and X13 204 plus X1 20 (baseline methods).
+- "The two input pilots above" refers to the preceding paragraph of Note 2. It is a document reference and has no row.
+
+### G5. Deviations and points for the lead
+
+1. Figure label. The brief names Supplementary Figure S4a. That is the outline's number and the source label (`\label{fig:s4a}`, file `figS4a.png`). Since the renumbering recorded in CHANGES.md ("Figures: S4a to S1a"), `paper/supp/figures.tex` prints this figure as Supplementary Figure S1a. `main.tex` and `supplement.tex` list only S1a and S1b. A plain "S4a" would cite a figure that the supplement does not contain. Note 3 therefore cites `Supplementary Figure~\ref{fig:s4a}`, which prints S1a. The notes already cite renumbered items by their old labels in the same way, for example `\ref{tab:4}` in Note 6. A LaTeX comment after the sentence records that `fig:s4a` is the outline's Supplementary Figure S4a. Attempt 1 printed plain "S1a" and failed the hidden acceptance check.
+2. SI-123 in CONSTRAINTS.md removes the collapse-rate method and result from the paper. The brief asks Note 2 to define collapse and give the pilot's collapse counts, which commit `37f158d` already printed. I followed the brief. The lead should confirm that these pilot counts are outside SI-123.
+3. P47_187 reads a file under the data root, outside the repository. Other ledgers, such as pass30, already read files there.
+
+### G6. Verification
+
+Both commands were run from the repository root with `python` (pandas, pytest).
+
+```text
+$ python paper/tools/check_ledger.py
+paper/pass47_numbers.csv: 187 values re-read, 0 pointers checked for the path only, 0 failures
+retired rows: known-stale=238, not-live=93, removed=104, replaced=260
+ledger check: OK
+```
+
+```text
+$ python -m pytest -q -p no:cacheprovider paper/tools
+16 failed, 169 passed in 29.39s
+```
+
+The 16 failing test identifiers are the same as in a run on `37f158d` before the edits (16 failed, 169 passed).

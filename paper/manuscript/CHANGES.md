@@ -9,6 +9,8 @@ conversion checks). `paper/outline.tex`, `paper/outline_clean.tex` and every oth
 
 Supplementary Notes 2 and 9 describe the standardised-latent pilot and its fit count. Note 3 defines a degenerate embedding and reports the check across all analysed latents. Methods points to Note 3. The Pass 47 number ledger covers these additions, Note 12 and Tables S13 and S14.
 
+Pass 47 fixes (fact review, wording only, no number changed): Note 2's pilot paragraph now says how the pilot differs from the input pilots, that its inputs and medians come from the as-distributed sweep rather than Figure 5a's count-only values, the per-task Sinkhorn values, the decision rule, a collapse definition, the degenerate fits and an untested explanation; Note 3 and Methods name the 3,481 latents behind the reported results, Note 3 says "degenerate" instead of "collapsed" and where the five fits appear; ledger rows re-anchored and P47_177 to P47_187 added (paper/pass47_detail.md, section G).
+
 ## Pass 44 (2026-11-18): scaling check at tuned strengths; best-of-grid sentences removed
 
 - Supplementary Note 5 rewritten: min-max scaling of each metric across the 15 methods of Figure 3a at tuned settings (new Supplementary Table S9; paper/tools/rescaled_score_check.py with tests; data paper/figure_data/rescaled_score_check*.csv). Replaces the b*-based ranking figure (old Supplementary Figure S2, files figS5.png/pdf removed).

@@ -6,19 +6,38 @@ The discriminator uses the same optimiser settings and one adversary update per 
 
 Two input pilots compared posterior samples with posterior means for the discriminator and reference and pooled critics, and standardised with unstandardised means for those methods, MMD and Sinkhorn. Standardisation used each dimension's minibatch mean and standard deviation. Both pilots used the immune and small chromatin-accessibility tasks, both decoders and seeds 100--102. Neither alternative met the criteria set before the pilots, so posterior means without standardisation were retained.
 
-A further pilot repeated 132 pancreas and immune fits to check the strong-settings result for maximum mean discrepancy (MMD) and Sinkhorn.
-We kept the original as-distributed files, batch-conditioned decoder, strengths and seeds (100--102).
-Before each penalty, we standardised latent dimensions using their minibatch means and standard deviations.
-Figure~5a gives each penalty's highest batch score across fitted strengths minus that of conditioned scVI (single-cell variational inference).
-Across six real tasks, medians changed from 0.039 to 0.041 (MMD) and from 0.037 to 0.034 (Sinkhorn).
-The six penalties kept their order, so count-only refits omitted standardisation.
-Sinkhorn collapsed in 18 of 36 pancreas and 20 of 36 immune refits, against 7 and 8 without standardisation.
-Standardised MMD had 0 collapses in 30 fits per task.
-In 8 pancreas Sinkhorn fits (strengths 3,000 to 30,000), all 16,382 cells occupied 1 to 6 distinct latent points.
-Standardisation undoes shrinkage, so lowering the penalty requires making all cells coincide, where it vanishes.
-One fit had an undefined cell-cycle score.
-In the others, single-cell integration benchmark (scIB) scores reflect tie-breaking among identical points.
-We count these fits as collapsed and do not interpret their scores.
+A further pilot used the same standardisation of each latent dimension as the two input pilots above.
+Unlike them, it covered only MMD and Sinkhorn, the pancreas and immune tasks and the batch-conditioned decoder.
+It ran over the sweep's full strength grid with seeds 100--102, giving 132 fits.
+Its inputs were the single-cell integration benchmark (scIB) files as distributed, with 16,382 pancreas cells.
+These are the inputs of the original sweep, not the count-only files behind the reported results.
+Each pilot fit was compared with its matched original fit.
+That fit used the same file, strength and seed, without standardisation.
+The pilot asked whether standardisation changes the strong-settings result.
+That result is each penalty's highest batch score over its fitted strengths minus conditioned scVI's.
+This is the quantity shown in Figure~5a.
+We recomputed this quantity on the original sweep.
+For pancreas and immune, the pilot fits replaced the original MMD and Sinkhorn fits.
+The six-task median moved from 0.039 to 0.041 for MMD and from 0.037 to 0.034 for Sinkhorn.
+These medians come from the as-distributed sweep, not from the count-only values shown in Figure~5a.
+On the two pilot tasks, Sinkhorn fell from 0.037 to 0.009 on pancreas and from 0.022 to 0.011 on immune.
+On both tasks, these values fall below those of the barycenter critic.
+The six penalties kept the same order of six-task medians.
+Before the pilot results were known, we decided how we would use them.
+We would refit standardised penalties on the count-only data only if the pilot changed Figure~5a.
+The pilot did not change the order of the penalties, so we did not refit them.
+A fit collapses when its biology score is at least 0.10 below that of conditioned scVI on the same task and seed.
+Standardised Sinkhorn collapsed in 18 of 36 pancreas and 20 of 36 immune pilot fits.
+The matched original fits collapsed in 7 pancreas and 8 immune cases.
+Standardised MMD collapsed in none of its 30 fits on either task.
+In 8 pancreas Sinkhorn fits at strengths 3,000 to 30,000, all 16,382 cells occupied 1 to 6 distinct latent points.
+All 8 of these degenerate fits (Supplementary Note~3) meet the collapse rule.
+Their scores are included in the counts and medians above, but we do not interpret them one by one.
+In one of these fits, the cell-cycle score could not be computed.
+In the others, most cells share identical coordinates, so neighbour-based scIB scores do not measure integration.
+A possible explanation, which we did not test, is that standardisation removes the option of lowering the penalty by shrinking the latent.
+Placing all cells at one point then becomes another way to make the penalty vanish.
+This does not explain why standardised MMD did not collapse.
 
 Training lasts $\min(400,\mathrm{round}(20000\times400/n))$ epochs for $n$ cells, without early stopping. The KL weight rises over 400 epochs, reaching $(E-1)/400$ in the last of $E$ epochs. Shorter tasks therefore finish before warm-up ends. The penalty remains at full strength throughout. A fit fails if any computed or back-propagated loss term, or any posterior-mean latent value, becomes non-finite.
 
