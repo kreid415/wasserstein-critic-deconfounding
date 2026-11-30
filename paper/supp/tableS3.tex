@@ -2,7 +2,7 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S3}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}r>{\raggedright\arraybackslash}p{0.09\textwidth}lrr>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
-\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Default-size settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: none. Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 7).}\label{tab:s4}\\
+\caption{Baseline settings on all eight tasks (Supplementary Note 7). Grid lists parameter values at the primary embedding size (Dims), and Default size lists the fixed settings excluded from selection. Planned and Scored count fits across tasks and seeds. Missing: none. Neural baselines share the task settings in Supplementary Table S2, and all tools use the same training features.}\label{tab:s4}\\
 \toprule Tool & Knob & Grid & Dims & Default size & Seeds & Planned & Scored & Input & Version \\
 \midrule
 scvi-tools adversary & none (weight $1-\beta$) & -- & 10 & -- & 0--4 & 40 & 40 & counts; batch-conditioned decoder & scvi-tools 1.4.2 \\

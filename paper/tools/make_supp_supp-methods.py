@@ -358,7 +358,7 @@ def table_s1(tasks):
                        for r in tasks.itertuples() if r.nonint_batches)
     return "\n".join([
         HEAD, OPEN % "S1", r"\setlength{\tabcolsep}{3pt}", r"\begin{longtable}{@{}" + P(0.11) + P(0.08) + "r" + P(0.11) + "r" + P(0.08) + "l" + P(0.27) + "@{}}",
-        r"\caption{Integration tasks from scIB, figshare article 12420968, version 8. Batches gives the batch variable and its size; simulation 2 uses sub-batches nested within the stated parent batches. Features are selected RNA genes or all gene-activity features. Non-integer gives batches with non-integer counts, retained as distributed (Supplementary Note 3). Family identifies related tasks, which cannot choose settings for one another. Shared cells are matched by batch and barcode, ignoring the suffix after the first hyphen.}\label{tab:s1}\\",
+        r"\caption{Integration tasks as distributed by scIB (figshare article 12420968, version 8). Batches identifies the grouping variable and number of batches, including the sub-batches within parent batches in simulation 2. Features gives the number of selected RNA genes or all gene-activity features, and Non-integer gives the number of batches with non-integer counts. Family groups related tasks, and shared cells match by batch and barcode after removal of the suffix following the first hyphen (Supplementary Note 3).}\label{tab:s1}\\",
         r"\toprule Task & Kind & Cells & Batches & Cell types & Features & Non-integer & Family; shared batches \\",
         r"\midrule", r"\multicolumn{8}{@{}l}{\textbf{Part A: task contents}} \\", r"\midrule", *body, r"\bottomrule",
         r"\end{longtable}", "}", ""])
@@ -427,7 +427,7 @@ def table_s2(tasks, manifest, settings):
     return "\n".join([
         HEAD, OPEN % "S2", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.2) + P(0.76) + "@{}}",
-        r"\caption{Training settings shared across methods (Part A), that differ by method (Part B), determined by task (Part C) and used for seeds (Part D). Conditioned and unconditioned scVI, the penalties and the scvi-tools adversary share the backbone settings. Supplementary Notes 1 and 2 give losses and training procedures; Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\",
+        r"\caption{Training settings for the original fits. Part A gives model settings shared by conditioned and unconditioned scVI, the six penalties and the scvi-tools adversary. Parts B and C give settings by method and task, and Part D lists seeds and fit counts by experiment (Supplementary Notes 1 and 2 and Supplementary Table S3).}\label{tab:s2}\\",
         r"\toprule", r"\multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\", r"\midrule",
         *[f"{k} & {v} \\\\" for k, v in shared], r"\bottomrule", r"\end{longtable}",
         r"\begin{longtable}{@{}" + P(0.13) + P(0.09) + P(0.35) + P(0.09) + P(0.28) + "@{}}",
@@ -476,7 +476,7 @@ def table_s4(manifest, settings, coverage):
     return "\n".join([
         HEAD, OPEN % "S3", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.11) + P(0.1) + P(0.1) + "r" + P(0.09) + "lrr" + P(0.15) + P(0.08) + "@{}}",
-        r"\caption{Baseline settings on all eight tasks. Grid gives the varied parameter at the primary embedding size, Dims. Default-size settings use each tool's default embedding size and do not enter selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2; other tools use the same training features (Supplementary Note 7).}\label{tab:s4}\\",
+        r"\caption{Baseline settings on all eight tasks (Supplementary Note 7). Grid lists parameter values at the primary embedding size (Dims), and Default size lists the fixed settings excluded from selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2, and all tools use the same training features.}\label{tab:s4}\\",
         r"\toprule Tool & Knob & Grid & Dims & Default size & Seeds & Planned & Scored & Input & Version \\", r"\midrule",
         *body, r"\midrule", f"All & & & & & & {planned} & {scored} & & \\\\", r"\bottomrule", r"\end{longtable}", "}",
         ""])
@@ -519,7 +519,7 @@ def table_s5(manifest, coverage):
     return "\n".join([
         HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.12) + P(0.1) + num * len(TASKS) + "r@{}}",
-        r"\caption{Fits by method, decoder and task, including every sweep strength. All sweep fits were scored and none failed. Baseline entries give scored fits, with planned counts where different. A dash denotes no decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage; Supplementary Table~S10 gives replication results.}\label{tab:s5}\\",
+        r"\caption{Fit counts by method, decoder and task across all original sweep strengths. Baseline entries count scored fits and include planned counts where these differ. A dash denotes a method without a decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage; Supplementary Table~S10 gives replication results.}\label{tab:s5}\\",
         r"\toprule Method & Decoder & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & All \\", r"\midrule",
         *body, r"\bottomrule", r"\end{longtable}", "}", ""])
 
