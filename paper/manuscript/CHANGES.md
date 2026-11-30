@@ -745,6 +745,7 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Revised the five figure legends and the Table 1 caption. The reason three penalties do not reach the shared level stays with the result.
 - Replaced bold Discussion headings with topic sentences. Kept the evidence on label use, metric sensitivity and the limits of the original-strength replication.
 - Updated the abbreviation list and the number ledger. Pass 48 supplies 88 replacement anchors and retires three duplicate numerical statements.
+- Pass 48c: figures moved back directly under their subsection headings, as the first author asked in Pass 38
 
 ### Fact-review fixes (Pass 48b)
 

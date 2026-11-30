@@ -50,6 +50,14 @@ We fitted each penalty on eight tasks from the single-cell integration benchmark
 
 \subsection{Study design and model}
 
+\begin{figure}[H]
+\centering
+% drawn by fig1.py in the figure scripts folder
+\includegraphics[width=\textwidth]{figures/fig1.png}
+\caption{The scVI model and its six alignment penalties. At the top, the encoder maps counts $x$ to a 10-dimensional latent code $z$ from which the decoder reconstructs the counts. The dashed arrow supplies the batch label $s$ to conditioned scVI. In the middle, colours identify batches and shapes identify cell types before and after alignment. The training loss adds the weighted penalty to the scVI loss (Equation~\ref{eq:scvi}), with strength 0 giving scVI without a penalty. Below, the dashed boundary represents the JS discriminator's batch classifier. Arrows point towards the targets of the Wasserstein critics, with a circle around the reference batch, a dashed oval around the pooled batches and a diamond for the barycenter. Shaded rings represent kernel similarities for MMD, and arrows between cells represent the entropy-regularised transport plan for Sinkhorn.}
+\label{fig:1}
+\end{figure}
+
 We added each penalty to the same scVI model so that we could compare alignment objectives with the architecture and other training settings held fixed (Figure 1). Conditioned scVI, unconditioned scVI and their penalised versions all use the scVI model from scvi-tools \citep{lopez2018deep,gayoso2022python}. For cell $i$ in minibatch $\mathcal{B}$, the encoder takes the counts $x_{ig}$ for genes $g$ and gives a normal posterior distribution $q(z_i\mid x_i)$ over the latent code $z_i\in\mathbb{R}^d$, with $d=10$. The decoder maps the code to a zero-inflated negative binomial (ZINB) distribution of each gene's counts. The encoder and decoder minimise the scVI loss
 \begin{equation}
 \mathcal{L}_{\mathrm{scVI}}=\frac1{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\Big[-\mathbb{E}_{q}\sum_{g}\log p_{\mathrm{ZINB}}(x_{ig}\mid\mu_{ig},\theta_g,\pi_{ig})+\beta_e\,\mathrm{KL}\big(q(z_i\mid x_i)\,\|\,\mathcal{N}(0,I_d)\big)\Big].
@@ -58,14 +66,6 @@ We added each penalty to the same scVI model so that we could compare alignment 
 The reconstruction term is the expected negative log-likelihood of the observed counts under the decoder's distribution $p_{\mathrm{ZINB}}$, with mean $\mu_{ig}$, dispersion $\theta_g$ and dropout probability $\pi_{ig}$. We obtain the mean by multiplying the cell's total count by the decoder output for that gene, which depends on $z_i$ and, for conditioned scVI, the batch label. This term favours codes that retain the information needed to reconstruct counts.
 
 The second term keeps the posterior close to the standard normal prior $\mathcal{N}(0,I_d)$, where $I_d$ is the $d\times d$ identity matrix. It measures the Kullback--Leibler (KL) divergence from the prior, with a weight $\beta_e$ that rises linearly with training epoch $e$ up to 1 (Supplementary Note 1).
-
-\begin{figure}[H]
-\centering
-% drawn by fig1.py in the figure scripts folder
-\includegraphics[width=\textwidth]{figures/fig1.png}
-\caption{The scVI model and its six alignment penalties. At the top, the encoder maps counts $x$ to a 10-dimensional latent code $z$ from which the decoder reconstructs the counts. The dashed arrow supplies the batch label $s$ to conditioned scVI. In the middle, colours identify batches and shapes identify cell types before and after alignment. The training loss adds the weighted penalty to the scVI loss (Equation~\ref{eq:scvi}), with strength 0 giving scVI without a penalty. Below, the dashed boundary represents the JS discriminator's batch classifier. Arrows point towards the targets of the Wasserstein critics, with a circle around the reference batch, a dashed oval around the pooled batches and a diamond for the barycenter. Shaded rings represent kernel similarities for MMD, and arrows between cells represent the entropy-regularised transport plan for Sinkhorn.}
-\label{fig:1}
-\end{figure}
 
 We used two decoder settings to distinguish the effect of the penalty from that of the batch label. Conditioned scVI receives the label in the decoder, as in the usual implementation, so the model already accounts for batch when we add a penalty. In unconditioned scVI, neither the encoder nor the decoder receives the label, so any batch correction depends on the penalty. We trained each adversary with its method's usual settings. Supplementary Note 2 and Supplementary Table S2 give the training settings for all models. Additional file 1 contains all supplementary notes, tables and figures.
 
@@ -152,8 +152,6 @@ The comparison included conditioned scVI, unconditioned scVI and six other metho
 
 \subsection{Choosing the penalty strength}
 
-Because the penalties measure discrepancies in different units, the same strength can give different degrees of correction. We therefore tuned strength separately for each penalty on each task and with each decoder. We fitted a grid of strengths spaced at half-decade intervals, using three training seeds per strength (Supplementary Notes 4 and 9 and Supplementary Table S4). The tuned strength is the positive fitted strength with the highest selection score averaged over seeds (Figure~\ref{fig:2} and Table~\ref{tab:tuned}). We used the same fits for selection and evaluation, so the reported score is the best observed on the grid (Limitations).
-
 \begin{figure}[H]
 \centering
 % drawn by fig2_methods.py in the figure scripts folder
@@ -181,6 +179,8 @@ MMD & 10 & 0.728 & 0.635 & 0.672 \\
 \end{tabular}
 \end{table}
 
+Because the penalties measure discrepancies in different units, the same strength can give different degrees of correction. We therefore tuned strength separately for each penalty on each task and with each decoder. We fitted a grid of strengths spaced at half-decade intervals, using three training seeds per strength (Supplementary Notes 4 and 9 and Supplementary Table S4). The tuned strength is the positive fitted strength with the highest selection score averaged over seeds (Figure~\ref{fig:2} and Table~\ref{tab:tuned}). We used the same fits for selection and evaluation, so the reported score is the best observed on the grid (Limitations).
+
 \subsection{Seed noise}
 
 We used variation across training seeds to judge whether a gain over conditioned scVI or a difference between penalties exceeded seed noise. The gain on a task is the mean selection score of a tuned penalty minus that of conditioned scVI. Its standard error (SE) is $\sqrt{s_a^2/3+s_b^2/3}$, where $s_a$ and $s_b$ are the standard deviations of the two scores over the three seeds. We used the same formula to compare two tuned penalties and treated a gain or difference within 2 SE of zero as within seed noise.
@@ -193,8 +193,6 @@ Claude (Anthropic), through the Claude Science and Claude Code applications, and
 
 \subsection{Conditioned scVI is a strong default}
 
-To assess conditioned scVI as a default, we compared each method's selection score with that of conditioned scVI on the same real task (Figure~\ref{fig:scores}a). We maximised the selection score on each task for Harmony, Scanorama and sysVI at 10 dimensions, as for the penalties, and used fixed settings for the other comparisons (Supplementary Notes 7 and 8).
-
 \begin{figure}[H]
 \centering
 % drawn by fig_scores.py in the figure scripts folder
@@ -202,6 +200,8 @@ To assess conditioned scVI as a default, we compared each method's selection sco
 \caption{Selection scores relative to conditioned scVI on the six real tasks. The selection score is $0.4\times$ batch score $+\ 0.6\times$ biology score. Coloured dots show the difference in selection score for each tuned penalty added to conditioned scVI \textbf{(a)} or unconditioned scVI \textbf{(c)}. Tasks run horizontally in order of median gain in (a). The grey line marks zero, the grey diamond the highest score relative to conditioned scVI among eight tool settings, and the cross in (c) unconditioned scVI. Horizontal bars count tasks scoring above conditioned scVI with the conditioned \textbf{(b)} and unconditioned \textbf{(d)} decoders. Colours identify penalties, grey identifies tools, and black in (d) denotes unconditioned scVI. Panels (b) and (d) both show the scvi-tools adversary, the best task-specific settings of Harmony, Scanorama and sysVI at 10 dimensions, and PCA with 10 and 50 dimensions. They also show Harmony at its default 50 principal components and Scanorama at its default 100 dimensions.}
 \label{fig:scores}
 \end{figure}
+
+To assess conditioned scVI as a default, we compared each method's selection score with that of conditioned scVI on the same real task (Figure~\ref{fig:scores}a). We maximised the selection score on each task for Harmony, Scanorama and sysVI at 10 dimensions, as for the penalties, and used fixed settings for the other comparisons (Supplementary Notes 7 and 8).
 
 Harmony at its default size scored above conditioned scVI on four tasks (pancreas, lung, immune and the large ATAC task, Figure~\ref{fig:scores}b). The scvi-tools adversary did so on three tasks, and Harmony at 10 dimensions and sysVI each did so on two. Scanorama at its default size and PCA with 50 dimensions each scored above conditioned scVI on one task, whereas neither did so at 10 dimensions.
 
@@ -221,8 +221,6 @@ Of the 14 differences beyond seed noise, six occurred on the small ATAC task, in
 
 \subsection{The gain is extra batch removal at little cost to biology}
 
-We examined the batch and biology scores separately to see which accounted for the gain in selection score (Figure~\ref{fig:placement}). At their tuned strengths the penalties improved the batch score over conditioned scVI in all 36 comparisons, with a median increase of 0.045. The median change in biology score was $-0.005$, and the change lay within 0.02 of zero in 22 of the 36 comparisons.
-
 \begin{figure}[H]
 \centering
 % drawn by fig4.py in the figure scripts folder
@@ -230,6 +228,8 @@ We examined the batch and biology scores separately to see which accounted for t
 \caption{Batch and biology scores with the conditioned decoder. \textbf{(a)} Median changes in batch score (horizontal axis) and biology score (vertical axis) over the six real tasks. Grey lines mark zero change from conditioned scVI on each axis. \textbf{(b--g)} Scores on individual tasks, in the order of Figure~\ref{fig:scores}. In all panels the star marks conditioned scVI, and coloured circles mark penalties at their tuned strengths. Grey symbols identify the scvi-tools adversary, Harmony at its default 50 principal components, Scanorama at its default 100 dimensions, sysVI at its best task-specific setting at 10 dimensions, and PCA with 50 dimensions.}
 \label{fig:placement}
 \end{figure}
+
+We examined the batch and biology scores separately to see which accounted for the gain in selection score (Figure~\ref{fig:placement}). At their tuned strengths the penalties improved the batch score over conditioned scVI in all 36 comparisons, with a median increase of 0.045. The median change in biology score was $-0.005$, and the change lay within 0.02 of zero in 22 of the 36 comparisons.
 
 On the immune task the penalties raised both scores, with a median change in biology score of $+0.042$. The small ATAC task had both the largest median increase in batch score (0.134) and the largest median decrease in biology score ($-0.069$). Only three losses exceeded 0.05, all on the small ATAC task, for the reference critic, pooled critic and JS discriminator at their tuned strengths (Table~\ref{tab:tuned}).
 
@@ -241,8 +241,6 @@ To test whether a penalty could replace the batch label, we compared models with
 
 \subsection{Strong batch removal is reached by three penalties, at different costs in biology}
 
-Users may need stronger batch removal than they obtain by tuning on the selection score. We therefore compared each penalty's highest batch score across fitted strengths with the score of conditioned scVI on the same task (Figure~\ref{fig:strong}a). Median gains were 0.103 for the JS discriminator, 0.101 for the pooled critic and 0.085 for the reference critic. They were 0.054 for MMD, 0.045 for Sinkhorn and 0.038 for the barycenter critic. Only the JS discriminator and the pooled and reference critics therefore reached strong batch removal.
-
 \begin{figure}[H]
 \centering
 % drawn by fig5_strong.py in the figure scripts folder
@@ -250,6 +248,8 @@ Users may need stronger batch removal than they obtain by tuning on the selectio
 \caption{Batch removal and retention of biology at strong settings with the conditioned decoder. Coloured bars identify penalties and show medians over the six real tasks. Each dot represents one task. The horizontal axis in (a) and the top line in (b) mark zero difference from conditioned scVI. \textbf{(a)} Highest batch score across fitted strengths minus the batch score of conditioned scVI. \textbf{(b)} Biology score relative to conditioned scVI for the three penalties that reach the shared level. The shared level on each task is the lowest of the three maximum batch scores. Dots show the difference at the fitted strength with the highest biology score among those whose batch score reaches that level.}
 \label{fig:strong}
 \end{figure}
+
+Users may need stronger batch removal than they obtain by tuning on the selection score. We therefore compared each penalty's highest batch score across fitted strengths with the score of conditioned scVI on the same task (Figure~\ref{fig:strong}a). Median gains were 0.103 for the JS discriminator, 0.101 for the pooled critic and 0.085 for the reference critic. They were 0.054 for MMD, 0.045 for Sinkhorn and 0.038 for the barycenter critic. Only the JS discriminator and the pooled and reference critics therefore reached strong batch removal.
 
 To compare biology at matched batch removal, we defined a shared level for these three penalties. On each task we took the lowest of their maximum batch scores. MMD, Sinkhorn and the barycenter critic did not reach this shared level on any of the six tasks. For each qualifying penalty we took the highest biology score among fitted strengths whose batch score reached or exceeded the shared level, without interpolating between strengths. Relative to conditioned scVI, the median changes were $-0.066$ for the pooled critic, $-0.074$ for the reference critic and $-0.123$ for the JS discriminator. The pooled critic lost the least biology on three of the six tasks (Figure~\ref{fig:strong}b).
 
