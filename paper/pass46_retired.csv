@@ -694,3 +694,6 @@ paper/pass44_numbers.csv,P44_029,replaced,P46_257,The live text still states thi
 paper/pass44_numbers.csv,P44_030,replaced,P46_258,The live text still states this claim with its refreshed value.
 paper/pass44_numbers.csv,P44_031,replaced,P46_259,The live text still states this claim with its refreshed value.
 paper/pass45_numbers.csv,P45_124,replaced,P46_260,The live text still states this claim with its refreshed value.
+paper/pass41_numbers.csv,P41_092,removed,,Pass 48: repeated sentence removed; value still printed in Choosing the penalty strength (Table 1)
+paper/pass46_numbers.csv,P46_016,removed,,Pass 48: repeated sentence removed; value still printed in Conditioned scVI is a strong default (selection-score figure)
+paper/pass46_numbers.csv,P46_027,removed,,"Pass 48: repeated sentence removed; value still printed in Adding a penalty gives a small, consistent gain"

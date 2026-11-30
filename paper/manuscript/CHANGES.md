@@ -735,3 +735,13 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Lead review: the warm-up sentence of the Limitations now says three shorter tasks (immune, human-mouse immune and large ATAC run for fewer than 400 epochs after the refit; lung now runs 400). Open, not caused by the refit: the Additional file description and the supplement title still list Supplementary Figure S2, while paper/supp/figures.tex includes only S1a and S1b.
 - Removed the repeated five-or-six task sentence, and corrected the Additional file description and supplement title to list only Supplementary Figures S1a and S1b.
 - Both PDFs compiled. The build check failed only on 24 overfull boxes in the three marked main-text paragraphs. Other main-document warnings concerned underfull boxes, duplicate PDF destinations for figures and Table 1, and missing BibTeX fields for cuturi2013sinkhorn, goodfellow2014generative, gulrajani2017improved and scibmetrics.
+
+## Pass 48: main-text publication polish
+
+- Opened the abstract with the batch-correction problem and defined conditioned and unconditioned scVI before reporting their scores.
+- Revised the Background account of adversarial deconfounding and explained the reference, pooled and barycenter targets in the authors' comparison.
+- Introduced the scVI loss before Figure 1 and connected the Methods definitions to the choices they govern, including strength selection and the treatment of seed noise.
+- Reorganised Results around the comparison on each task. Consolidated repeated readings of tool scores, tuned strengths and uncertainty.
+- Revised the five figure legends and the Table 1 caption. The reason three penalties do not reach the shared level stays with the result.
+- Replaced bold Discussion headings with topic sentences. Kept the evidence on label use, metric sensitivity and the limits of the original-strength replication.
+- Updated the abbreviation list and the number ledger. Pass 48 supplies 88 replacement anchors and retires three duplicate numerical statements.
