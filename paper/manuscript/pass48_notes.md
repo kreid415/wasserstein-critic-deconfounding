@@ -58,3 +58,38 @@ The ledger check ended with `ledger check: OK`. Pytest returned 169 passes and t
 The cached offline build produced a 36-page main PDF with all five images and an 18-page supplement with both images. The build returned failure for 20 overfull boxes, eight at line 208 and twelve at line 278, all in the two retained author notes. The baseline had 24 across three notes. Neither document had an undefined reference or citation.
 
 A separate source comparison verified the protected LaTeX blocks, tabular body, figure commands, heading order, float placement by subsection, labels and reference targets. Every protected numeric value remains in the text, including signs, and the revised sections introduce no protected numeric values.
+
+## Pass 48b
+
+Line numbers refer to the revised `paper/manuscript/main.tex`.
+
+| Finding ID | What changed | Line |
+| --- | --- | --- |
+| F01 | The small, consistent gain is in selection score. Extra batch removal explains the gain. | 294 |
+| F02 | The six penalties belong to four penalty families. | 294 |
+| F03 | Methods defines the selection score as the weighted mean used both to choose settings and to compare methods, with a direct pointer to Supplementary Note 3. | 149 |
+| F04 | The comparison of maximum batch scores identifies the three penalties that reached strong removal before the text defines their shared level. | 244, 254 |
+| F05 | Discussion reports which penalties reached strong removal. Conclusions names the choices available to users who need it. | 264, 296 |
+| F06 | The abstract and Conclusions say that omitting one seed or changing the biology metrics reversed the order of the pooled and reference critics. | 19, 296 |
+| F07 | The sentence preceding the scIB-E finding identifies the comparable result in this study, the extra batch removal from adding penalties. | 266 |
+| F08 | The Background introduces alignment targets across adversarial methods and identifies iMAP, iDLC and IMAAE as using critic networks. | 35 |
+| F09 | Both the result and Figure 5b select the highest biology score among fitted strengths whose batch score reaches the threshold. | 250, 254 |
+| F10 | The restriction of larger differences to small ATAC applies to the main biology score. | 262 |
+| F11 | Methods describes the targets as choices modelled on published approaches and identifies the designs that the reference and pooled critics represent. | 105, 107, 109 |
+| F12 | The authors used curated labels to choose the reference batch. | 286 |
+| F13 | The Drop-seq restriction points to Data and tasks. The absence of isolated cell types points to Scores and comparison methods. | 290 |
+| F14 | The pointer to Supplementary Note 2 and Table S2 now covers training settings for all models. | 70 |
+| F15 | Table 1 specifies that every score, including the conditioned scVI score, is a mean over three seeds. | 167 |
+| F16 | Figure 5 locates zero at the horizontal axis in (a) and the top line in (b). | 250 |
+| F17 | Each omitted seed has an explicit denominator of 18 task and penalty combinations. | 256 |
+| F18 | Methods scopes the label-use claim to the comparison methods and explains why further training with labels precludes a like-for-like comparison of scANVI with the penalties. | 151 |
+| F19 | Both summaries identify the usual small gain in selection score and attribute it to additional batch removal at little cost to biology. | 47, 260 |
+| F20 | Discussion restores the practical importance of deciding whether to add a penalty and how strongly to apply it. | 270 |
+| F21 | Kept the ABC expansion in the Background and glossary. The lead confirmed that Danino and colleagues use it in their abstract. | 37, 300 |
+| F22 | Methods identifies the existing scvi-tools scVI model shared by the conditioned, unconditioned and penalised versions. | 53 |
+| F23 | The embedding check covers the embeddings behind the reported results. | 149 |
+| F24 | The Figure 3 caption identifies (b) and (d) as the panels showing the comparison tools. | 202 |
+| L1 | Restored number words for small running counts, including the task counts after rescaling. Kept the approved numerical comparison “8 of 9” for pancreas under the explicit number-preservation rule. Updated 21 existing Pass 48 ledger anchors. | 141, 206, 214, 220, 254, 256, 280 |
+| L2 | Attached Supplementary Note 10 directly to the statement that analysis choices followed inspection of sweep scores. | 278 |
+
+The ledger passed. Pytest had 169 passes and the same 16 failing tests as at the start of Pass 48b. The conversion check retained its two baseline failures and counted 6,550 main-text words and 645 legend words. The abstract check counted 305 words. Both PDFs compiled offline with every figure embedded and all references and citations resolved. The build check reported 20 overfull boxes, all in the two paragraphs containing author notes at lines 208 and 278.

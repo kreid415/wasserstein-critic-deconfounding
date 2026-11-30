@@ -745,3 +745,11 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Revised the five figure legends and the Table 1 caption. The reason three penalties do not reach the shared level stays with the result.
 - Replaced bold Discussion headings with topic sentences. Kept the evidence on label use, metric sensitivity and the limits of the original-strength replication.
 - Updated the abbreviation list and the number ledger. Pass 48 supplies 88 replacement anchors and retires three duplicate numerical statements.
+
+### Fact-review fixes (Pass 48b)
+
+- Restored the selection score as the outcome for tuning and comparing methods. Distinguished its gain from the increase in batch score and identified the four penalty families.
+- Explained how the batch-score gains identify three penalties for strong removal, how fitted strengths qualify for the biology comparison and when the two critics reverse order.
+- Clarified the published target designs, the shared scvi-tools model, the scope of the training settings and embedding checks, and how scANVI and reference selection use labels.
+- Qualified the small ATAC finding by biology score, connected the batch-removal result to scIB-E and restored the practical implication for choosing penalty strength.
+- Corrected the Table 1 and figure captions, restored small counts in words, and updated the number anchors and pointers to Methods and Supplementary Notes 3 and 10.
