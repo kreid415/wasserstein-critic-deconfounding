@@ -763,3 +763,12 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Revised Tables S1–S9 and S12–S14 and both figure captions. Moved explanations of task families and shared baseline fits into the notes. Restored grid, decoder and tuning details needed to read individual tables.
 - Removed working paths and an obsolete figure-number comment. Corrected pointers to the conditioned comparison, simulation batch scores and empty metric panels.
 - Re-anchored the printed values and marked one historical ledger input as a dependency. The review record identifies the open reference-batch question and the two image legends awaiting the figure editor.
+
+## Pass 50: main text cut to the Nature Methods limit
+
+- Cut the main text (Background, Results, Discussion with Limitations, Conclusions) from 3,610 to 2,981 words as counted by paper/tools/nm_main_words.py; Methods, abstract, figures, Table 1, headings and the two author notes are unchanged.
+- Background: tightened the literature paragraphs, merged the two closing paragraphs into one "In this work" paragraph that keeps the reference, pooled and barycenter targets, and shortened its preview of the findings to one sentence.
+- Results: wording only. Removed the sentence that restated per-penalty task counts already given in words and in Figure 3, and shortened the seed-omission paragraph without dropping any value.
+- Discussion: removed repeats of Results findings (Harmony and scANVI counts, the sysVI study's merging of cell types already described in the Background, the omitted penalty families of scIB-E), and split long sentences.
+- Limitations: replaced the Scanorama and Harmony counts after rescaling with a pointer to Supplementary Note 5, which prints them; kept the sentence that analysis choices followed the sweep scores (Supplementary Note 10) and every rule (b) value.
+- Conclusions: removed the repeated pooled-versus-reference reversal (still in Results and Discussion) and the scANVI result (still in Results). Number ledger: 16 values re-anchored in paper/pass50_numbers.csv and 11 rows whose value is no longer printed retired in paper/pass46_retired.csv (details in pass50_notes.md).
