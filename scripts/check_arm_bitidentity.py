@@ -98,6 +98,7 @@ def export_base(base, dest):
     files = subprocess.run(["git", "-C", ROOT, "ls-tree", "-r", "--name-only", base, "src/wcd_vae/wcd"],
                            check=True, capture_output=True, text=True).stdout.split()
     files.append("scripts/scvi_adversarial_plan.py")
+    files.append("scripts/fit_outcome.py")
     for f in files:
         blob = subprocess.run(["git", "-C", ROOT, "show", f"{base}:{f}"], check=True, capture_output=True).stdout
         p = os.path.join(dest, f)

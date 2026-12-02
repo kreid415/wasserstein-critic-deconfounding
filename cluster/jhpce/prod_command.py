@@ -51,6 +51,15 @@ JOBS = {
                 tasks="immune immune_hum_mou lung pancreas", manifest="experiments/count_refit_replication/manifest_new.tsv"),
     "crr3": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/R3.tags", experiments="X1",
                 tasks="atac_large sim2", manifest="experiments/count_refit_replication/manifest_new.tsv"),
+    # minimax JS discriminator arm (discriminator_minimax; scripts/build_minimax_manifest.py): quick test + three jobs
+    "mmT": dict(stage="minimax_arm_test", tags="cluster/jhpce/tags/minimax_test_mmT.tags", experiments="CR",
+                tasks="pancreas", manifest="manifests/count_refit_minimax.tsv"),
+    "mm1": dict(stage="minimax_arm", tags="cluster/jhpce/tags/minimax_mm1.tags", experiments="CP CR",
+                tasks="atac_small_peaks immune immune_hum_mou lung", manifest="manifests/count_refit_minimax.tsv"),
+    "mm2": dict(stage="minimax_arm", tags="cluster/jhpce/tags/minimax_mm2.tags", experiments="CR",
+                tasks="immune immune_hum_mou pancreas", manifest="manifests/count_refit_minimax.tsv"),
+    "mmL": dict(stage="minimax_arm", tags="cluster/jhpce/tags/minimax_mmL.tags", experiments="CP",
+                tasks="atac_large_peaks", manifest="manifests/count_refit_minimax.tsv"),
 }
 WALL_RE = re.compile(r"^(\d+-)?\d{1,2}:\d{2}:\d{2}$")
 

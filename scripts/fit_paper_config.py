@@ -37,7 +37,7 @@ REQUIRED = ["tag", "experiment", "task", "counts", "arm", "lam", "n_critic", "ad
             "train_size", "seed", "reference", "extra"]
 ADVERSARIAL = {"discriminator", "discriminator_sn", "reference", "reference_fixed", "pooled", "pooled_sn",
                "barycenter", "barycenter_sn", "reference_sn", "mmd", "mmd_ref", "sinkhorn",
-               "discriminator_r1", "discriminator_ref"}
+               "discriminator_r1", "discriminator_ref", "discriminator_minimax"}
 CPU_BASELINES = ("harmony", "scanorama", "pca")   # X13 CPU rows: scripts/run_cpu_baselines.py (SI-34..SI-36)
 # every key of a row's `extra` must be consumed here; anything else is refused (fail-loud R4)
 EXTRA_KEYS = {"subsample", "adv_width", "adv_lr", "bary_iter", "bary_warm_iter",

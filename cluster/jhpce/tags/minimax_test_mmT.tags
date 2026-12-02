@@ -1,0 +1,5 @@
+# minimax arm quick test run mmT: 4 rows of manifests/count_refit_minimax.tsv (pancreas, seed 100, lowest and highest lam of each cond)
+CR_pancreas_discriminator_minimax_l3000_c0_s100_494bf6b2
+CR_pancreas_discriminator_minimax_l0.01_c0_s100_f07a8906
+CR_pancreas_discriminator_minimax_l0.1_c1_s100_f79e3114
+CR_pancreas_discriminator_minimax_l3000_c1_s100_e6dfe7c8

@@ -22,6 +22,8 @@ SWAPPABLE adversary on the latent of any scvi module (SCVI / LinearSCVI). Arms:
                     (Mescheder et al. 2018 Eq. 9; X6; docs/SPECS_missing_arms.md section 1, SI-22)
     discriminator_ref reference-anchored JS: binary heads 'batch k vs reference', class-balanced
                     cross-entropy, non-saturating label-flipped generator loss (X7; section 2, SI-23)
+    discriminator_minimax  as discriminator, but the encoder MAXIMISES the classifier's cross-entropy on the true
+                    batch (adv_term = -CE, unbounded; the minimax form of scCRAFT, scDREAMER, Cell BLAST, CPA)
 
 Options (docs/SPECS_missing_arms.md; each off unless given):
     sampler='stratified'  per-batch stratified training minibatches (X8; section 3, SI-24)
@@ -55,7 +57,7 @@ from fit_outcome import NonFiniteLossError   # scripts/fit_outcome.py; scripts/ 
 
 _CRITIC_FORMULATIONS = ("reference", "reference_fixed", "pooled", "barycenter")
 _CRITIC_FREE = ("mmd", "sinkhorn", "mmd_ref")
-_JS_ARMS = ("discriminator", "discriminator_ref")
+_JS_ARMS = ("discriminator", "discriminator_ref", "discriminator_minimax")
 _ARMS = ("none", "scvi_adv") + _JS_ARMS + _CRITIC_FORMULATIONS + _CRITIC_FREE
 _IW_ARMS = ("discriminator", "reference", "pooled", "mmd")   # X3 arms with importance weights (SI-25)
 _SAMPLERS = (None, "stratified")
@@ -423,7 +425,10 @@ class WassersteinAdversarialTrainingPlan(AdversarialTrainingPlan):
         elif self.adversary_base == "discriminator_ref":
             _, adv_term = self._dl.reference_js_losses(self._wcd_head(z_adv, None), batch_index, self.reference_batch)
         else:
-            if w is None:
+            if self.adversary_base == "discriminator_minimax":
+                # minimax form: the encoder maximises the classifier's cross-entropy on the true batch (unbounded)
+                adv_term = -F.cross_entropy(self._wcd_head(z_adv, None), batch_index)
+            elif w is None:
                 adv_term = self._fool_loss(z_adv, batch_index)
             else:
                 adv_term = self._dl.fool_loss(self._wcd_head(z_adv, None), batch_index, w)
