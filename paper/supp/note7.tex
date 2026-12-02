@@ -8,5 +8,5 @@ Harmony runs on 10 principal components of normalised training features using ha
 
 We tuned Harmony, Scanorama and sysVI by the highest selection score on each task over their grids at 10 dimensions (Supplementary Note 6). Supplementary Table S8 compares conditioned scVI with fixed default-size settings excluded from tuning. These were Harmony at $\theta=2$ on 50 components, Scanorama with 20 neighbours at 100 dimensions and PCA with 50 components. Both scANVI and PCA have one primary setting, and the scvi-tools adversary has one fixed setting.
 
-All 448 planned baseline fits were scored without failures. On the large ATAC task, Scanorama's gene-expression correction with 80 neighbours exceeded a 32-bit index limit. This step does not feed the embedding, so we used Scanorama's embedding-only call, which reproduced two other saved Scanorama embeddings bit for bit.
+All 448 planned baseline fits were scored without failures. On the large ATAC task, Scanorama's gene-expression correction with 80 neighbours exceeded a 32-bit index limit, so we used Scanorama's embedding-only call. The correction step does not feed the embedding, and the same call reproduced two other saved Scanorama embeddings bit for bit.
 \par\endgroup

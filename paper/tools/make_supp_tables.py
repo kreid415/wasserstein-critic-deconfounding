@@ -97,13 +97,13 @@ def tabular(cond):
 
 CAP_COND = (r"Selection scores with the batch-conditioned decoder (Supplementary Table S5 gives the unconditioned comparison). "
             r"For scVI and the six penalties, scores are three-seed means of $0.4B+0.6C$, where B and C are batch and biology scores. "
-            r"Each penalty uses the strength with the highest mean selection score on that task. Harmony, Scanorama and sysVI use their best settings at 10 dimensions. "
-            r"The remaining rows include label-trained scANVI and PCA at their primary settings and the scvi-tools adversary at its fixed setting (Supplementary Notes 6 and 7). "
+            r"Each penalty uses the strength with the highest mean selection score per task. Harmony, Scanorama and sysVI use the setting with the highest mean selection score on their own grids at 10 dimensions. "
+            r"Label-trained scANVI and PCA use their primary settings and the scvi-tools adversary its fixed setting (Supplementary Notes 6 and 7). "
             r"The last column counts real tasks on which each method scores above conditioned scVI.")
-CAP_UNCOND = (r"Selection scores with the unconditioned decoder, corresponding to the conditioned comparison in Supplementary Table~\ref{tab:4}. "
+CAP_UNCOND = (r"Selection scores with the unconditioned decoder (conditioned comparison in Supplementary Table~\ref{tab:4}). "
               r"For scVI and the six penalties, scores are three-seed means of $0.4B+0.6C$, where B and C are batch and biology scores. "
-              r"Each penalty uses the strength with the highest mean selection score on that task (Supplementary Notes 6 and 7). "
-              r"The scANVI, sysVI, Harmony, Scanorama and PCA rows repeat Supplementary Table~\ref{tab:4}. The last column counts real tasks on which each method scores above unconditioned scVI.")
+              r"Each penalty uses the strength with the highest mean selection score per task (Supplementary Note 6). "
+              r"The scANVI, sysVI, Harmony, Scanorama and PCA rows repeat Supplementary Table~\ref{tab:4}. There is no scvi-tools adversary row (Supplementary Note 7). The last column counts real tasks on which each method scores above unconditioned scVI.")
 
 
 def make_table(cond):
@@ -144,10 +144,10 @@ def make_s8():
     return above
 
 
-CAP_SIM = (r"Scores by decoder on the simulated tasks (Supplementary Note 11). B and C are batch and biology scores, S is the selection score $0.4B+0.6C$, "
-           r"and Gain is S minus the score for scVI with the same decoder. Scores for scVI and the penalties are means over three seeds. "
+CAP_SIM = (r"Scores by decoder on the simulated tasks (Supplementary Note 11). B and C denote batch and biology scores, S the selection score $0.4B+0.6C$, "
+           r"and Gain the difference in S from scVI with the same decoder. Scores for scVI and the penalties average three seeds. "
            r"Strength gives the setting with the highest mean selection score per task for each penalty and for Harmony, Scanorama and sysVI at 10 dimensions. "
-           r"For the tools it gives the diversity penalty, neighbour count and cycle-consistency weight, respectively. The scANVI rows use cell-type labels and the scvi-tools adversary row uses the batch-conditioned decoder.")
+           r"For the tools it gives the diversity penalty, neighbour count and cycle-consistency weight, respectively. The scANVI rows use cell-type labels. The scvi-tools adversary appears in Part A only (Supplementary Note 7).")
 
 
 def make_s12():

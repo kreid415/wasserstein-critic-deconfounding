@@ -358,7 +358,7 @@ def table_s1(tasks):
                        for r in tasks.itertuples() if r.nonint_batches)
     return "\n".join([
         HEAD, OPEN % "S1", r"\setlength{\tabcolsep}{3pt}", r"\begin{longtable}{@{}" + P(0.11) + P(0.08) + "r" + P(0.11) + "r" + P(0.08) + "l" + P(0.27) + "@{}}",
-        r"\caption{Integration tasks as distributed by scIB (figshare article 12420968, version 8). Batches identifies the grouping variable and number of batches, including the sub-batches within parent batches in simulation 2. Features gives the number of selected RNA genes or all gene-activity features, and Non-integer gives the number of batches with non-integer counts. Family groups related tasks, and shared cells match by batch and barcode after removal of the suffix following the first hyphen (Supplementary Note 3).}\label{tab:s1}\\",
+        r"\caption{Integration tasks from scIB (figshare article 12420968, version 8). Batches gives the variable and batch count, including sub-batches nested within parent batches in simulation 2. Features counts selected RNA genes or all gene-activity features. Non-integer counts batches with non-integer values, which the original fits retained as distributed (Supplementary Notes 3 and 12). Family groups related tasks (Supplementary Note 3). Shared cells match by batch and barcode after dropping the suffix following the first hyphen.}\label{tab:s1}\\",
         r"\toprule Task & Kind & Cells & Batches & Cell types & Features & Non-integer & Family; shared batches \\",
         r"\midrule", r"\multicolumn{8}{@{}l}{\textbf{Part A: task contents}} \\", r"\midrule", *body, r"\bottomrule",
         r"\end{longtable}", "}", ""])
@@ -427,7 +427,7 @@ def table_s2(tasks, manifest, settings):
     return "\n".join([
         HEAD, OPEN % "S2", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.2) + P(0.76) + "@{}}",
-        r"\caption{Training settings for the original fits. Part A gives model settings shared by conditioned and unconditioned scVI, the six penalties and the scvi-tools adversary. Parts B and C give settings by method and task, and Part D lists seeds and fit counts by experiment (Supplementary Notes 1 and 2 and Supplementary Table S3).}\label{tab:s2}\\",
+        r"\caption{Original training settings. Part A covers backbone settings shared by conditioned and unconditioned scVI, the penalties and the scvi-tools adversary, and Parts B and C give method and task settings. Part D lists seeds and available fit counts for the sweep, input pilots and baselines. Supplementary Notes 1 and 2 give losses and training procedures, and Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\",
         r"\toprule", r"\multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\", r"\midrule",
         *[f"{k} & {v} \\\\" for k, v in shared], r"\bottomrule", r"\end{longtable}",
         r"\begin{longtable}{@{}" + P(0.13) + P(0.09) + P(0.35) + P(0.09) + P(0.28) + "@{}}",
@@ -476,7 +476,7 @@ def table_s4(manifest, settings, coverage):
     return "\n".join([
         HEAD, OPEN % "S3", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.11) + P(0.1) + P(0.1) + "r" + P(0.09) + "lrr" + P(0.15) + P(0.08) + "@{}}",
-        r"\caption{Baseline settings on all eight tasks (Supplementary Note 7). Grid lists parameter values at the primary embedding size (Dims), and Default size lists the fixed settings excluded from selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share the task settings in Supplementary Table S2, and all tools use the same training features.}\label{tab:s4}\\",
+        r"\caption{Baseline settings on all eight tasks (Supplementary Note 7). Grid lists settings at the primary embedding size (Dims). Default-size settings are fixed and excluded from selection. Planned and Scored count fits across tasks and seeds. Missing: " + (missing or "none") + r". Neural baselines share task settings (Supplementary Table S2). All tools use the penalties' training features (genes or gene-activity features). Input gives the values each tool reads.}\label{tab:s4}\\",
         r"\toprule Tool & Knob & Grid & Dims & Default size & Seeds & Planned & Scored & Input & Version \\", r"\midrule",
         *body, r"\midrule", f"All & & & & & & {planned} & {scored} & & \\\\", r"\bottomrule", r"\end{longtable}", "}",
         ""])

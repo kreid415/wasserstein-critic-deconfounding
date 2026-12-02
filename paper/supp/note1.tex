@@ -13,14 +13,14 @@ with the zero-inflated negative binomial (ZINB) likelihood
 p_{\mathrm{ZINB}}(x\mid\mu,\theta,\pi)=\pi\,\mathbf{1}[x=0]+(1-\pi)\,\frac{\Gamma(x+\theta)}{\Gamma(\theta)\,x!}\Big(\frac{\theta}{\theta+\mu}\Big)^{\theta}\Big(\frac{\mu}{\theta+\mu}\Big)^{x},\qquad \mu_{ig}=\ell_i\,\rho_g(z_i,s_i),\quad \ell_i=\textstyle\sum_{g'}x_{ig'},
 \label{eq:s1-zinb}
 \end{equation}
-where $\ell_i$ is observed library size, $\rho$ the decoder's gene softmax, $\theta_g$ gene dispersion and $\pi_{ig}$ dropout probability. In conditioned scVI the decoder receives the one-hot batch label, whereas in unconditioned scVI neither network receives it. The Kullback--Leibler (KL) weight is $\beta_e=e/400$ for epochs $e<400$, then $1$, while the penalty acts at full strength from the first step. Adversaries train on detached posterior means, and the alignment loss supplies the encoder gradients.
+where $\ell_i$ is observed library size, $\rho$ the decoder's gene softmax, $\theta_g$ gene dispersion and $\pi_{ig}$ dropout probability. The batch-conditioned decoder receives the one-hot batch label, whereas with the unconditioned decoder neither network receives it. The Kullback--Leibler (KL) weight is $\beta_e=e/400$ for epochs $e<400$, then $1$, while the penalty acts at full strength from the first step. Adversaries train on detached posterior means, and the alignment loss supplies the encoder gradients.
 
-\noindent\textit{Discriminator.} The Jensen--Shannon (JS) discriminator uses a batch classifier $h:\mathbb{R}^d\to\mathbb{R}^K$ with two hidden layers of 128 units. It takes one update per encoder step using cross-entropy (CE),
+\noindent\textit{Discriminator.} The Jensen--Shannon (JS) discriminator uses a batch classifier $h:\mathbb{R}^d\to\mathbb{R}^K$ with two hidden layers of 128 units. One classifier update per encoder step uses cross-entropy (CE),
 \begin{equation}
 \min_h\;\mathcal{L}_D=\frac1{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\mathcal{L}_{\mathrm{CE}}\big(h(u_i),s_i\big),\qquad \mathcal{L}_{\mathrm{CE}}(h(u),s)=-\log\mathrm{softmax}(h(u))_s ,
 \label{eq:s1-disc}
 \end{equation}
-while the encoder minimises the scvi-tools fool loss, the cross-entropy against a uniform distribution over the other $K-1$ batches,
+while the encoder minimises the scvi-tools fool loss, cross-entropy against a uniform target over the other $K-1$ batches,
 \begin{equation}
 \mathcal{A}_{\mathrm{JS}}=-\frac1{|\mathcal{B}|}\sum_{i\in\mathcal{B}}\frac1{K-1}\sum_{k\neq s_i}\log\mathrm{softmax}\big(h(u_i)\big)_k .
 \label{eq:s1-fool}
@@ -47,11 +47,11 @@ where the gradient penalty has weight $\lambda_{\mathrm{GP}}=10$, $\varepsilon_i
 \mathcal{A}_{W}=\frac1{|\mathcal{H}|}\sum_{k\in\mathcal{H}}\hat W_k ,
 \label{eq:s1-aw}
 \end{equation}
-with gradients through the reference and pooled target cells and fixed barycenter support. None of the critics uses spectral normalisation.
+with gradients through the reference and pooled target cells and fixed barycenter support. No network uses spectral normalisation.
 
-We choose the reference batch by maximising cell-type entropy $-\sum_c p_{r,c}\log p_{r,c}$, which favours even cell-type representation, and take the larger batch in a tie. In the original sweep the reference batch contained every type in five tasks, but only 10 of 17 in lung, 14 of 19 in human--mouse immune and 3 of 4 in simulation 2.
+The reference batch maximises cell-type entropy $-\sum_c p_{r,c}\log p_{r,c}$, a label-based choice favouring even representation. Ties favour the larger batch. In the data as distributed (the original sweep), the reference batch contained every type in five tasks. It contained only 10 of 17 in lung, 14 of 19 in human--mouse immune and 3 of 4 in simulation 2.
 
-\noindent\textit{Maximum mean discrepancy.} We compare each batch with the others using the biased squared estimator of maximum mean discrepancy (MMD),
+\noindent\textit{Maximum mean discrepancy.} We compare each batch with the others by maximum mean discrepancy (MMD). Its biased squared estimator is
 \begin{equation}
 \mathcal{A}_{\mathrm{MMD}}=\frac1{|K_{\mathcal{B}}|}\sum_{k\in K_{\mathcal{B}}}\widehat{\mathrm{MMD}}^2(\hat P_k,\hat P_{-k}),\qquad
 \widehat{\mathrm{MMD}}^2=\frac1{n_k^2}\sum_{i,j\in\mathcal{B}_k}\kappa(u_i,u_j)+\frac1{n_{-k}^2}\sum_{i,j\in\mathcal{B}_{-k}}\kappa(u_i,u_j)-\frac2{n_kn_{-k}}\sum_{i\in\mathcal{B}_k}\sum_{j\in\mathcal{B}_{-k}}\kappa(u_i,u_j),

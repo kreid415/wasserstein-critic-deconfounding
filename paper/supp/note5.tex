@@ -1,8 +1,8 @@
 \medskip\noindent\textbf{Supplementary Note 5. Sensitivity of the comparison to metric scaling.}\par\smallskip
 \begingroup\small\setlength{\parskip}{3pt}
-The main-text selection score averages unscaled metrics, as scib-metrics does by default, whereas the scIB benchmark first rescales each metric across methods on each task using its minimum and maximum. We applied scIB's rule across the 15 methods in the conditioned comparison of Figure 3 within each real task. We then recomputed selection scores, keeping penalties at their tuned strengths and tools at their Figure 3 settings.
+The main-text selection score averages unscaled metrics, the scib-metrics default. The scIB benchmark first rescales each metric using its minimum and maximum across methods on each task. We applied scIB's rule within each real task across the 15 methods in the conditioned comparison of Figure 3. We recomputed selection scores at the tuned penalty strengths and Figure 3 tool settings, so no setting was re-chosen on the scaled score.
 
-Scaling reduced the number of comparisons in which a penalty scored above conditioned scVI from 35 to 21 of the 36 task and penalty cases (Supplementary Table S9). All six penalties still scored above conditioned scVI on immune, five on pancreas and four on the large ATAC task. Three did so on lung, two on the human--mouse immune task and one on the small ATAC task.
+After scaling, penalties scored above conditioned scVI in 21 of the 36 task and penalty comparisons, down from 35 without scaling (Supplementary Table S9). All six penalties still scored above conditioned scVI on immune, five on pancreas and four on the large ATAC task. Three did so on lung, two on the human--mouse immune task and one on the small ATAC task.
 
 Scanorama scored above conditioned scVI on more tasks after scaling, rising from zero to two at 10 dimensions and from one to two at its default size. For Harmony the counts fell from two to one at 10 dimensions and from four to three at its default size, while counts for the other tools stayed the same. We use scaled scores only for this check since they depend on which methods enter the comparison.
 \par\endgroup

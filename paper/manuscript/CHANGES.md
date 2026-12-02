@@ -754,3 +754,12 @@ Branch `redraft-text`. Supplement sources only; `main.tex` changes are pointer n
 - Clarified the published target designs, the shared scvi-tools model, the scope of the training settings and embedding checks, and how scANVI and reference selection use labels.
 - Qualified the small ATAC finding by biology score, connected the batch-removal result to scIB-E and restored the practical implication for choosing penalty strength.
 - Corrected the Table 1 and figure captions, restored small counts in words, and updated the number anchors and pointers to Methods and Supplementary Notes 3 and 10.
+
+## Pass 49: supplement publication polish
+
+- Revised Supplementary Notes 1–9, 11 and 12 to connect the model definitions, training decisions and score comparisons. Matched model, decoder and metric names to the main text.
+- Rewrote the standardised-latent pilot in three paragraphs covering the matched original fits, the decision about count-only refits and the treatment of collapsed or degenerate fits.
+- Clarified which embeddings enter the reported results, which methods enter the scaling check and how the ATAC peak-matrix check relates to the gene-activity scores.
+- Revised Tables S1–S9 and S12–S14 and both figure captions. Moved explanations of task families and shared baseline fits into the notes. Restored grid, decoder and tuning details needed to read individual tables.
+- Removed working paths and an obsolete figure-number comment. Corrected pointers to the conditioned comparison, simulation batch scores and empty metric panels.
+- Re-anchored the printed values and marked one historical ledger input as a dependency. The review record identifies the open reference-batch question and the two image legends awaiting the figure editor.
