@@ -1,0 +1,18 @@
+{
+ "plan": "minimax-arm",
+ "approved": "2026-12-02 user card answer 'Approve test and budget (Recommended)': minimax JS discriminator arm, quick test mmT (4 pancreas fits, 1 L40S, 6 CPU, 64 GB, 4 h) then full run mm1/mm2/mmL (285 fits) + scoring; 18 GPU-h, 400 CPU-h, max 3 GPUs, expires 2026-12-16 (details artifact minimax_launch_details.md v0acd5879)",
+ "expires": "2026-12-16",
+ "limits": {
+  "max_cpus_held": 100,
+  "max_gpus_held": 3,
+  "cpu_hours": 400,
+  "gpu_hours": 18,
+  "max_job_mem_gb": 192,
+  "max_job_time_h": 24,
+  "max_jobs": 400
+ },
+ "warn_fraction": 0.8,
+ "max_fail_fraction": 0.2,
+ "timeout_expected": false,
+ "time_floor_h": 4
+}
