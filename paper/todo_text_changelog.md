@@ -70,3 +70,4 @@ prescribes (Supplementary Note 2, Supplementary Note 10, Supplementary Tables S1
 | 8 | Supplementary Note 2, paragraph 1 | "Each network" -> "The encoder and decoder each" |
 | 9 | Results, "The choice of penalty makes little difference at tuned strengths" | removed `(Table~\ref{tab:tuned})` after "93 of 120 comparisons" |
 | 10 | `make_supp_tables.py`, Table S8; `tableS15.tex` | Duplicate label: Table S15's label renamed to tab:s15time; Table S8 keeps tab:s15 (a standing test reads it). |
+| 11 | `make_supp_tables.py`; Tables S5, S7, S8 | Tables S5, S7, S8 fitted to the text width (short task headers; adjustbox where needed). |

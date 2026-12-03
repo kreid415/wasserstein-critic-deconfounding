@@ -28,6 +28,8 @@ TASKS = REAL + SIMS                                   # the columns of Tables S5
 TASK_LABEL = {"pancreas": "Pancreas", "lung": "Lung", "immune": "Immune", "atac_small": "ATAC small",
               "atac_large": "ATAC large", "immune_hum_mou": "Human--mouse immune", "sim1": "Simulation 1",
               "sim2": "Simulation 2"}
+SHORT_LABEL = {**TASK_LABEL, "immune_hum_mou": "Hum.--mouse imm.", "sim1": "Sim.~1", "sim2": "Sim.~2"}  # Tables S5, S7, S8 (as in Table S15)
+ABOVE = {1: r"\shortstack{Above\\cond.\ scVI}", 0: r"\shortstack{Above\\uncond.\ scVI}"}  # last-column header of Tables S5, S7, S8
 TOOLS = [("harmony", "Harmony"), ("scanorama", "Scanorama"), ("sysvi", "sysVI")]
 REF = {1: "Conditioned scVI", 0: "Unconditioned scVI"}
 
@@ -86,7 +88,7 @@ ORDER = ([REF[1], REF[0], "scvi-tools adversary"] + [PEN_LABEL[p] for p in PEN] 
 def tabular(cond):
     cells, cnt = tuned_cells(cond)
     out = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}l" + "c" * len(TASKS) + r"c@{}}", r"\toprule",
-           "Method & " + " & ".join(TASK_LABEL[t] for t in TASKS) + f" & Above {REF[cond][0].lower()}{REF[cond][1:]}" + r" \\", r"\midrule"]
+           "Method & " + " & ".join(SHORT_LABEL[t] for t in TASKS) + f" & {ABOVE[cond]}" + r" \\", r"\midrule"]
     for m in (x for x in ORDER if x in cells):
         if m in ("Harmony", "scANVI (labels)", PEN_LABEL["discriminator"]):
             out.append(r"\midrule")
@@ -139,7 +141,7 @@ def make_s8():
            r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S8}%",
            rf"\caption{{{cap}}}\label{{tab:s15}}", r"\setlength{\tabcolsep}{3pt}",
            r"\begin{tabular}{@{}l" + "c" * len(TASKS) + r"c@{}}", r"\toprule",
-           "Setting & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & Above conditioned scVI \\", r"\midrule", *rows,
+           "Setting & " + " & ".join(SHORT_LABEL[t] for t in TASKS) + f" & {ABOVE[1]}" + r" \\", r"\midrule", *rows,
            r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (OUT / "tableS8.tex").write_text("\n".join(tex) + "\n")
     return above
