@@ -1,0 +1,35 @@
+{
+ "pancreas": [
+  18,
+  "00:30:00"
+ ],
+ "lung": [
+  3,
+  "00:30:00"
+ ],
+ "immune": [
+  14,
+  "01:00:00"
+ ],
+ "immune_hum_mou": [
+  40,
+  "02:30:00"
+ ],
+ "atac_large": [
+  64,
+  "02:30:00"
+ ],
+ "sim2": [
+  44,
+  "00:30:00"
+ ],
+ "sim1": [
+  44,
+  "00:30:00"
+ ],
+ "atac_small": [
+  24,
+  "00:30:00"
+ ],
+ "_note": "Score sizes for the tuned-strength replication (2026-12-03). RNA tasks: copied from experiments/count_refit/score_sizes.json (count-only files). atac_large and sim2: JHPCE sacct of the earlier replication score arrays (wcdscore-repl-atac_large, 101 tasks: MaxRSS max 54.8 GB, elapsed max 4,077 s; wcdscore-ext-sim2 / wcdscore-repl-sim2, 9 tasks: MaxRSS max 37.4 GB, elapsed max 737 s); rule GB = peak x 1.15 rounded up, wall = 2 x longest, 30 min floor, rounded up to 15 min. sim1 and atac_small are PROVISIONAL (not measured on JHPCE): sim1 takes sim2's size (sim1 has 12,097 cells, sim2 19,318); atac_small (gene activity) takes the measured size of atac_small_peaks (20.37 GiB -> 24 GB). Replace them by sacct values after the first batch."
+}

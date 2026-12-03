@@ -8,6 +8,7 @@
 #             use a new RUN only to score the same latents again. Lists, sbatch files and logs of this batch go to
 #             $CR/STAGE/plan_<BATCH>/ (BATCH defaults to the date and time), so a later batch never overwrites the list of a
 #             running array.
+#   SCORE_SIZES (env, optional) sizes file relative to the archive root; default experiments/count_refit/score_sizes.json
 #   TAGFILE   optional list of tags (one per line); default = every latent in the stage that has no valid score file yet is
 #             planned (score_array.sh skips a valid file, so listing it again is harmless)
 # Prints "<sbatch file> <slurm array id>" per task family; add every id to the budget ledger (SCORING.md step 4).
@@ -22,7 +23,7 @@ if [ -n "$TAGFILE" ]; then cp "$TAGFILE" "$OUT/tags_$RUN.txt"; else ls "$LAT" | 
 echo "latents planned: $(wc -l < "$OUT/tags_$RUN.txt")"
 $PY "$R/cluster/jhpce/score_plan.py" --manifest "$R/$MANIFEST" --tags "$OUT/tags_$RUN.txt" --latents-dir "$LAT" \
   --prepped-dir $WCD/prepped_scib --out-dir "$OUT" --run "../$RUN" --cpus "${SCORE_CPUS:-30}" \
-  --sizes "$R/experiments/count_refit/score_sizes.json" --scorer-repo $WCD/scorer_10a1ca5 \
+  --sizes "$R/${SCORE_SIZES:-experiments/count_refit/score_sizes.json}" --scorer-repo $WCD/scorer_10a1ca5 \
   --fixed-seed-lib $WCD/lisi_fix/fixed_random_device.so --constraint znver2
 # sbatch inside a batch job inherits SLURM_* / SBATCH_* variables: drop them so each array keeps its own request
 for v in $(env | grep -o '^SLURM_[A-Za-z0-9_]*' || true) $(env | grep -o '^SBATCH_[A-Za-z0-9_]*' || true); do unset "$v"; done
