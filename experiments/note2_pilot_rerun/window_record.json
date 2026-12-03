@@ -1,0 +1,2018 @@
+{
+ "cells": {
+  "immune|0|barycenter": {
+   "arm": "barycenter",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.0008621446346462891,
+   "flags": [],
+   "hi": 30.0,
+   "lo": 3.0,
+   "matched": 10.0,
+   "matched_B": 0.535868309751551,
+   "pilots": [],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|0|discriminator": {
+   "arm": "discriminator",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.00647438122282884,
+   "flags": [],
+   "hi": 0.3,
+   "lo": 0.03,
+   "matched": 0.1,
+   "matched_B": 0.5414805463397335,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|0|mmd": {
+   "arm": "mmd",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.014718690602403495,
+   "flags": [],
+   "hi": 100.0,
+   "lo": 10.0,
+   "matched": 30.0,
+   "matched_B": 0.5497248557193082,
+   "pilots": [
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|0|pooled": {
+   "arm": "pooled",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.01007161231992304,
+   "flags": [],
+   "hi": 3.0,
+   "lo": 0.3,
+   "matched": 1.0,
+   "matched_B": 0.5249345527969816,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|0|reference": {
+   "arm": "reference",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.017478169392549092,
+   "flags": [
+    "provisional_hi: hi = 10000 is an extension fit (N2E), not yet scored; rerun rule R4 after it is scored"
+   ],
+   "hi": 10000.0,
+   "lo": 1000.0,
+   "matched": 3000.0,
+   "matched_B": 0.5524843345094538,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": true,
+   "task": "immune"
+  },
+  "immune|0|sinkhorn": {
+   "arm": "sinkhorn",
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "cond": 0,
+   "distance": 0.0035489147622983497,
+   "flags": [],
+   "hi": 100.0,
+   "lo": 10.0,
+   "matched": 30.0,
+   "matched_B": 0.5314572503546063,
+   "pilots": [
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|barycenter": {
+   "arm": "barycenter",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.004861898435719825,
+   "flags": [],
+   "hi": 1.0,
+   "lo": 0.1,
+   "matched": 0.3,
+   "matched_B": 0.6567220540505295,
+   "pilots": [],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|discriminator": {
+   "arm": "discriminator",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.002838958642132794,
+   "flags": [],
+   "hi": 300.0,
+   "lo": 30.0,
+   "matched": 100.0,
+   "matched_B": 0.6587449938441166,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|mmd": {
+   "arm": "mmd",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.0005028461329142919,
+   "flags": [],
+   "hi": 30.0,
+   "lo": 3.0,
+   "matched": 10.0,
+   "matched_B": 0.6610811063533351,
+   "pilots": [
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|pooled": {
+   "arm": "pooled",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.004141669894295763,
+   "flags": [],
+   "hi": 1.0,
+   "lo": 0.1,
+   "matched": 0.3,
+   "matched_B": 0.6657256223805451,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|reference": {
+   "arm": "reference",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.0019800724793026525,
+   "flags": [],
+   "hi": 0.3,
+   "lo": 0.03,
+   "matched": 0.1,
+   "matched_B": 0.6596038800069467,
+   "pilots": [
+    "N2S",
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  },
+  "immune|1|sinkhorn": {
+   "arm": "sinkhorn",
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "cond": 1,
+   "distance": 0.0005360779819989503,
+   "flags": [],
+   "hi": 10.0,
+   "lo": 1.0,
+   "matched": 3.0,
+   "matched_B": 0.6610478745042504,
+   "pilots": [
+    "N2Z"
+   ],
+   "provisional": false,
+   "task": "immune"
+  }
+ },
+ "constants": {
+  "A1_BASE_GRID": [
+   0.1,
+   0.3,
+   1,
+   3,
+   10,
+   30,
+   100,
+   300,
+   1000,
+   3000
+  ],
+  "BASE_ARM": {
+   "barycenter": "barycenter",
+   "barycenter_sn": "barycenter",
+   "discriminator": "discriminator",
+   "discriminator_r1": "discriminator",
+   "discriminator_ref": "discriminator",
+   "discriminator_sn": "discriminator",
+   "mmd": "mmd",
+   "mmd_ref": "mmd",
+   "pooled": "pooled",
+   "pooled_sn": "pooled",
+   "reference": "reference",
+   "reference_fixed": "reference",
+   "reference_sn": "reference",
+   "sinkhorn": "sinkhorn"
+  },
+  "BATCH_METRICS": [
+   "PCR_batch",
+   "ASW_label/batch",
+   "iLISI",
+   "graph_conn",
+   "kBET"
+  ],
+  "BIO_METRICS": [
+   "NMI_cluster/label",
+   "ARI_cluster/label",
+   "ASW_label",
+   "isolated_label_F1",
+   "isolated_label_silhouette",
+   "cLISI",
+   "cell_cycle_conservation",
+   "trajectory"
+  ],
+  "COLLAPSE_BIO": 0.1,
+  "DELTA_MIN": 0.01,
+  "FAMILIES": {
+   "js": [
+    "discriminator"
+   ],
+   "mmd": [
+    "mmd"
+   ],
+   "sinkhorn": [
+    "sinkhorn"
+   ],
+   "w1": [
+    "reference",
+    "pooled",
+    "barycenter"
+   ]
+  },
+  "K_NOISE": 3.0,
+  "N_GRID": 6,
+  "Q_BSTAR": 0.5,
+  "R1_EXT_POINTS": 2,
+  "R1_MAX_ROUNDS": 2,
+  "R4_EXT_POINTS": 1,
+  "R4_MAX_ROUNDS": 2,
+  "ROPE": 0.01,
+  "TIE_TOL": 1e-09
+ },
+ "data_dir": "/home/kendall/experiment_data/wasserstein-critic-deconfounding",
+ "extension_code": "N2E",
+ "extensions": [
+  {
+   "arm": "reference",
+   "cond": 0,
+   "edge_lam": 3000.0,
+   "experiment": "N2E",
+   "kind": "extension",
+   "lam": 10000.0,
+   "rows": 3,
+   "task": "immune"
+  }
+ ],
+ "inputs": {
+  "failures": {
+   "path": "count_refit/failures.csv",
+   "sha256": "9038f2c764669216d74baf93306d48d377cd97f9bb53d845791911f7e8eabf83"
+  },
+  "manifest": {
+   "path": "manifests/count_refit.tsv",
+   "sha256": "8a5f9c48e57c85065f7573149d3590e7f11b0405d38f5b706a492f223e176104"
+  },
+  "r1_record": {
+   "path": "docs/prereg/r1_record.json",
+   "sha256": "0862f41e63aa045ae395b859fdcc6715070a9e9c632c2448a5f2f40bfa4a804f"
+  },
+  "scores": [
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c1_s100_3092b154.csv",
+    "sha256": "ed04a371f2bc995907c7b1d6bd636cfcf8daedfc8e273d92e99ecefe4e633e8e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c1_s100_5440282f.csv",
+    "sha256": "37f94307b031a1cce937c8f175a72e9d80bb74e7d1b41a1753b9f59e3c2bda47"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c1_s100_e271af0f.csv",
+    "sha256": "1c42911ecf49e943f6dc62d0aafd8e24e81545e5893e3ab4a4500effbefa698d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c1_s100_f65a4b0f.csv",
+    "sha256": "3ef963b1e23549804f9c4dd47d2f75b32a57d2520ffcb6a3d65a2c89f5ae269b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c1_s100_d8eddb24.csv",
+    "sha256": "ee9672d27f238782591259da231eab04775a65a338b3025b5abba6b655fe4802"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c1_s100_83a372db.csv",
+    "sha256": "4329150b0eaeaee9a192fbd073b38bebd0f1d16e128ae88805fcce638a534633"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c1_s100_637dc6b3.csv",
+    "sha256": "d58acdf77cf10071c5de51730b3a890d88d371cce20cd24dac5c872c2b2a2305"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c1_s100_8f5b4b3a.csv",
+    "sha256": "a8105657ff0752357f5d45794801c0cdbc44a43fe93f2561b99e2d6010efc9fa"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c1_s100_ba66eed5.csv",
+    "sha256": "cdf3307e4970323b78dec869351c54c2bdb2c73bd9f3185f93f4c5c8f4528aa7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c1_s100_ead19954.csv",
+    "sha256": "9732b8efe427dfbb817eba706ceeea3d9e50b812f44696e22f87931ea14ffcd1"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c1_s100_d3209b82.csv",
+    "sha256": "b0c50c89086343fc35ba8711eca6218245b8dfdbc99c246cd314f3a536c26fe4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c1_s100_4d8479c6.csv",
+    "sha256": "38b3f7ad06dee5d157d3aa4fa0ef24dc76ebd254bbc28c1986b59d4a6c1ae6c4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c1_s100_04d3b647.csv",
+    "sha256": "fd4def4e1426a1143723b410c69d4b48857e39c58ea630650e6d3b9368c2d83d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c1_s100_4beeea7d.csv",
+    "sha256": "8c049c46851c432c3b765d7408ad82bb2fc7ab0ab95444e1af6b3b028a454789"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c1_s100_085259e5.csv",
+    "sha256": "e8ac1dc523ae8a1bfa1f6393ca7c9599e8229a0f2d2cb49552419d0675d948a0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c1_s100_cf5afada.csv",
+    "sha256": "a7677d3ff7d1dcb92c83e44fa202f37c6787511c979ba1bff965d337e4311edb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c1_s100_23fe693e.csv",
+    "sha256": "d5f101d328320c9efab412b5db67f9092cc36498ec6cc88e1f6c5300e310957b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c1_s100_dc094ed9.csv",
+    "sha256": "6a19eaaf859f76196be060b5a620fc55779199e74650c4c71537b0cc3778b454"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c1_s100_c994d7b5.csv",
+    "sha256": "acca162313e544eaf039d29895b0f34496a46f278995a1069ce41dca04275a74"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c1_s100_e9c68636.csv",
+    "sha256": "db7f0a3e4ea495da5faf8b94ee0a986603f6f50d8a8d546f04cfd004705cd5f2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c1_s100_51ed0bf9.csv",
+    "sha256": "a94bee77df620ef468ee2b207d18144fdc237d7ce481d8fc3d565faed88d5960"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c1_s100_814f9bd5.csv",
+    "sha256": "961772a25f8b1d2743b0c76c0f51e0fc755846892f40650b67549e77b8a314b8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c1_s100_32fd294a.csv",
+    "sha256": "5cf817aca2653f6018d7bdb89e3a7233c31ba9c35b855782826b59eebf74967b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c1_s100_fcce1b2d.csv",
+    "sha256": "6e086ef13000c50a6b355b1bb9e02917d9cfe4b331e9123b8e4ee35329e6201f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c1_s100_0ac38804.csv",
+    "sha256": "7e93e7e2307cf5e852c0b8a555456a1743012d5205c686b47c6f124b54b9a923"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c1_s100_f738ad6f.csv",
+    "sha256": "78b84159e9e3e55104f7bb03a98dea965360f11543a702e4fe25e441c3856f4d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c1_s100_a84d0c18.csv",
+    "sha256": "48ce063848fb7e80fbf8b05d355a7f3a69bfb9656662d54d99c08da23ab52937"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c1_s100_5ff52959.csv",
+    "sha256": "181a0b46741527ccef1dcf191654d151c7824a7a79804918a9b05ca5d9ed382a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c1_s100_bc3dd4b3.csv",
+    "sha256": "6a3b81e7ca9e176cdf431444c265b5e4299ae7efe1e187d6ff1e1b61fe03d65a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c1_s100_39203ab2.csv",
+    "sha256": "3ac45e886e0604a99f39da93b8fe07e4c516fbd9eb980fd3a96a6587244f79af"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c1_s100_96d8ca67.csv",
+    "sha256": "f4e1074864bf3c0e61093539d38f3da6308767c5a8fe938c318deca9ac703db0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c1_s100_ecbda449.csv",
+    "sha256": "46c159bee988f1da722324de21a1dec5e762f8ba447ae665cd95b4106303d5ec"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c1_s100_4b965f2b.csv",
+    "sha256": "c5a38653875543ee0a4143cad77fe079e4d43d7a20af4daaa0095e4db80bdde3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c1_s100_567d3b3b.csv",
+    "sha256": "81b5dd6d84385e8ca2b1f7da76dd63855be267bdbbf12e29b22aa660633398b0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c1_s100_a00be7bd.csv",
+    "sha256": "7a169ab5ea41d6325b672609db3fd6c91c387294ca55c98dcb1dc6b02f8cd614"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c1_s100_29631f2c.csv",
+    "sha256": "d786d8a97e848dadd9d69e479ce2c9fca61ff5a656ae2b50d4cf793d0c3eed94"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c1_s100_c1a2a8d3.csv",
+    "sha256": "c546db807803e96c85a9b1e360b8dd0ec524e17a99e20b97dd5fb8289bb15d89"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c1_s100_9355c240.csv",
+    "sha256": "75e0c5ac53a27fd0428036a31113b6c68511f828f75c7ed1aae6fd30140b9f50"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c1_s100_5fc5abaf.csv",
+    "sha256": "8609e6a359693b1223e5f4999e9b404542b2cda9b6355ebe36304b1f05ec99f8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c1_s100_becd150d.csv",
+    "sha256": "06a51a61b643c100990739582fd81ac9cf76eae198a9cc3e25335238aae8ba3a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c1_s100_e59f4c65.csv",
+    "sha256": "a9ac4a3b29d03b6d5a7392b43ea63d68723a2ad5c275a85d03d80823fcec1121"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c1_s100_ae2a1fd3.csv",
+    "sha256": "3493184041718a33c0b521134eaa80dae77df1c356b7b8c4816953f500b7fa49"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c1_s100_2299067a.csv",
+    "sha256": "efa532ea6878062c9b6a7e151715930ccc7fad9022183468394d514fcb340944"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c1_s100_93e12b33.csv",
+    "sha256": "af88ea3325f8de3b31b6fd34c315583233f8c708e0388d4e1305c6b267d049b3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c1_s100_4bb5a040.csv",
+    "sha256": "221ddb0d868fc0fe377dceb3a86d6c243221ff47a04fb46a4fa2c80832afd12c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c1_s100_5467bb82.csv",
+    "sha256": "b9fd843d0744c2f998dc8c9120c1fb11c7e8008098351de54f884031c314caa7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c1_s100_bf7c3430.csv",
+    "sha256": "6f0d9a736baa80b2a08f73950984b32b64c6ccaf587c67e4fc2ecc97abc7d74d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c1_s100_0af8863c.csv",
+    "sha256": "d313a0888c9415d0b7d3534762c348928cc97c23298f5228eaebd31232ad8ad9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c1_s100_0c67def3.csv",
+    "sha256": "72eb6d45b4c2caa1ddb93a6baccac76981a700ed766ab80f303179ffb4a56277"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c1_s100_5714fdc0.csv",
+    "sha256": "edf0f59e6ae59f90e27851088a43323e26e5d431f31d29ff2ffc2a33454ab3df"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c1_s100_678185dc.csv",
+    "sha256": "ab080d3b26381a732870da7d87b492754717db61cf72c118cb3553f66df9e4ad"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c1_s100_983e11db.csv",
+    "sha256": "182a6d85eb4e9d373aa2a25c1c602ffbb192fb1d144d222ebf28f72de98e116b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c1_s100_640fe554.csv",
+    "sha256": "e87cf40e2c2b302e7444b4ddf9a447e7bbfbeec980bcabf03798f3754cba8276"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c1_s100_b6fbb2b6.csv",
+    "sha256": "80547b260454bed9b96e522119d71061d198b7d27a37d227ff7439a9750ec171"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c1_s100_2c31f7a4.csv",
+    "sha256": "62668129b2884e21ca1ae74b5020159650b595dac0198a3cee43db2675a7660a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c1_s100_4bf3bda3.csv",
+    "sha256": "e79220fc0a3e63744bd1e46bf499fef95a5ed7010744253ab7b256d97de86db8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c1_s100_e5b7979b.csv",
+    "sha256": "76a18ad96140b60a3ea0b30b367cc7646404b1e4dd5f5bafda4f7f75f521f2d0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c1_s100_ec287a4d.csv",
+    "sha256": "0c18954255421d8a58914d979b04efb1c2812a73ccc942fc701d4df839eed097"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c1_s100_0d4dfbcf.csv",
+    "sha256": "423844595e6d0907e22c270005342a19a65cb19a0a3554543307ffa9643b4dad"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c1_s100_1bec200d.csv",
+    "sha256": "55edc5086597c8d5afe56b6bc66dcbe6f4aae0b393e16d9d38003748ad83c363"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c1_s100_20b59de5.csv",
+    "sha256": "dd38424f97eecf9a3c3216b9dddf5a93ecf8fa085b9d9a17f60762ccd393115f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c0_s100_79da8b5e.csv",
+    "sha256": "e7db9a6a55f5a3b3b5a0448432a20b6fda8b507a378390b0835f0c23b87980f7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c0_s100_8c343040.csv",
+    "sha256": "20042abfe5bb55a2c76d8b9b5e239cb7cbfa4e948f75cbefa26524f36a93c380"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c0_s100_e9f8dc28.csv",
+    "sha256": "8a1edddbdfe92fe0914f4b1f4504f14770da6b7b7f543e6cdd92d8d06247b3bf"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c0_s100_fcf73eae.csv",
+    "sha256": "ea1522eb35cfe999df45cbbbabed90e5fe90d302d95695eae08a1f749f1df5e5"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c0_s100_e2fd057d.csv",
+    "sha256": "72e55b493b36388f5cdf392e3bd74f74f2ddec5577c19ab6ed7d69e9c89a5fb4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c0_s100_6d85a1ea.csv",
+    "sha256": "8cce8024cacef881843b8501c4731f593de424b99c8640f6f8189520b49a599e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c0_s100_823a7555.csv",
+    "sha256": "0462c5feb0e5f00313526261a84ff2b415374ce659c7026885271ce84dd34574"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c0_s100_fc10565e.csv",
+    "sha256": "a40082aff7c81e66b6f0e88bdd45ff7e909f66a929ff822b2f65ab5112126a71"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c0_s100_8f06b5d8.csv",
+    "sha256": "b91850328d4ba246301948dbbf3f5b2208af52e5e5fa78e7c31a8bf44bf45031"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c0_s100_1ec8fb4b.csv",
+    "sha256": "6d6f3ef7545050c19e000d4e5d3c7f02489d6178a97ca048bb9709d884eda5a9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c0_s100_3e31e5d5.csv",
+    "sha256": "22faa74cb6afab1b0a42d184270141e3660299cfa491c5a9b69998f32de6e29a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c0_s100_97974eb0.csv",
+    "sha256": "26450aafd12889c8d5a8d0b17457a415959fa2a7fff5d197d2a78b596dfb0d5c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c0_s100_716457ed.csv",
+    "sha256": "8feb3151d625fe446e106bb7ff80268816613714c5a8a496dd570558ada3a5db"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c0_s100_6ca0b9a7.csv",
+    "sha256": "0a96b2b583f5c1c960352eb4d91c38a55ee96623631dedca82775c1f3c4dc4f9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c0_s100_7b327c64.csv",
+    "sha256": "fa877cc0a0ef9be442f1f564fa482bf36b1510c50183e1cee733b3a9b3dca587"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c0_s100_ace12940.csv",
+    "sha256": "cbccb5c4d94f87831963cf87bd75707272427b18405f56349a2bdc20f7c302a9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c0_s100_0a17f9e8.csv",
+    "sha256": "79ab93fcb758d9424eb0ecce46f7e7c14eb15cfb3edff3181821414ce86c312e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c0_s100_0367d391.csv",
+    "sha256": "62b7e4c38daeedfbfbdfd5c24f3bfa3cb212d29e9d5cecbe56ccd7037ac7595c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c0_s100_5ec85449.csv",
+    "sha256": "b0f542a07fca78ab0b14c4c841aed41ed56fcca3279c2985f85a53f7cbdcd4e0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c0_s100_cf7154c1.csv",
+    "sha256": "1d1eaab57ce36910a54226a7ab805a6f8e691f505063b7df040e3c29b198110b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c0_s100_4b3ad01c.csv",
+    "sha256": "cac84e86e7dafe8a636ccc5aecbdf3c5fa0f6af92751b22321fab0826a0bd524"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c0_s100_f17c3f21.csv",
+    "sha256": "53111ec944059c3146d17cdf475943953d8981fa954e08df0787a40a85bcf63d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c0_s100_176f60b6.csv",
+    "sha256": "8395f77e0ddbfe2f0ea1767280425031c8f96ac2af3e244f0143aef71e22861d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c0_s100_88bb6c0c.csv",
+    "sha256": "84e88f7a144bd38a885b3518dad01204ded6c27fa487cd59e4acd76088f08040"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c0_s100_78d619d2.csv",
+    "sha256": "bdb9b9f5392c06dcbb273ff7e8a296f57c87443ea2eb30131f44d8b321c6a04c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c0_s100_f20d6323.csv",
+    "sha256": "74280d5827e7a00e75b3041b069a9e18c84b22b3df0535e352ae6e3a2d1165c9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c0_s100_a8631eb2.csv",
+    "sha256": "555252e7b9ed02c998f547e772487cb9804982e297cfb61779aa7465351c5a0a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c0_s100_acfa7acc.csv",
+    "sha256": "7531e475e287eb757775552fb31c80b653153c10e044894f0bb677281145c763"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c0_s100_efb54f48.csv",
+    "sha256": "d486e05bc24afa9c5682550096d5bf51fa26e6a4a7bd4f680d463e236aa06940"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c0_s100_9a4ced43.csv",
+    "sha256": "ac6b36c40e188095d02964ad332366ac1393f2ada8cb0b04cd7f19f7c8fcbb9b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c0_s100_7addf6a0.csv",
+    "sha256": "6385cc9db93cee8c94c04659f87108938e5b3770103b47dabf8b8c0394982ade"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c0_s100_5b44110b.csv",
+    "sha256": "75fb94d608942deca639a9c76e5f096a595816f27be1954d3f933033a5e861c8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c0_s100_c075128b.csv",
+    "sha256": "59aee324a9c383035cc0ed0736d1118a94dcf4f6bb5690dbfb7c22892c364759"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c0_s100_c224f1d9.csv",
+    "sha256": "b2003ef9b9f31e94a3ce34bee8f5d087bf6649801a6063f489322654b4b662e9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c0_s100_27fb98ed.csv",
+    "sha256": "253e6f4ff9da40bb1e23f5e39c2b5e9799d49d150ebe17c187a932c23802d0a9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c0_s100_0cfeccc5.csv",
+    "sha256": "451bcb56bf94a01da5ae8cfe03f1587c33cbbd53e6005ff2c2fa1eb8bb20fa96"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c0_s100_b8bde174.csv",
+    "sha256": "8eb755d677d590d2cca45b1b6c24a69cb0f99bd3529e193325c9ba4651e137e1"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c0_s100_8b2fc242.csv",
+    "sha256": "5297ec1285388c3b1d2cb8caf4e5b63b896fa721139164857ee22f6ed9e15516"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c0_s100_6232656a.csv",
+    "sha256": "c6cd6ff3cb83d342cbe4dba2cca1456a05afbd6cbe7fa33469fdcb2c3d7a312c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c0_s100_44f96ac1.csv",
+    "sha256": "44d49c14f489009597792b167bf0d9a185d2fb99d9e30353c9575655f1de26bd"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c0_s100_33d3f8c8.csv",
+    "sha256": "89e4e005192f3f0ad23cdb5b88d37641b3567708f1981847bf84960f87bed68c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c0_s100_277b80a4.csv",
+    "sha256": "1de214a7f02db853cb387f4c006bcb5fafddf4264cea4cda0cddc3b1f6626599"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c0_s100_2a35f86e.csv",
+    "sha256": "89d1adcabc09f4f6239f0c9271bb5c32f6f8be0e77f4690101d9d9eaeea5422e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c0_s100_842d8aca.csv",
+    "sha256": "42c374cd544dbac73200067ad0c4381bfa76cd5ef8ae5c5697b56404a8ad22bd"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c0_s100_8b6c69dc.csv",
+    "sha256": "7f0910f19789355231cb7c5e9944db62ac9049959c65c8d30809724ee6456731"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c0_s100_34293aaa.csv",
+    "sha256": "7d7eb5889890ea647f6232044c5377d225237d81657b3262e3c370ae2c48ef82"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c0_s100_7c7ea0c5.csv",
+    "sha256": "1f3c8e3f4d7a72cd5967f08e3f81e68643cc5a1700358f77b9ff6885e240fa87"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c0_s100_f1260b9f.csv",
+    "sha256": "7ae923734edac951028b2a5d960eb74b8c72aaf6f4480e190897527d7ef59255"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c0_s100_541bd4ca.csv",
+    "sha256": "a3831250eb8ceb9fb2f284b63cbb4c1172766597de7defbe8134cedd3f80de23"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c0_s100_f3807aa8.csv",
+    "sha256": "d510721f3ed32ab652b5e2e7086c1435596c4843203b81181b8b97d99115204d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c0_s100_e9fb7125.csv",
+    "sha256": "2a124601ad70d8a600a9a6bc1c83a69439a88682ef916124b8d333a4e1f24c22"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c0_s100_9c1e2265.csv",
+    "sha256": "e05af1a9850d6d045b67ea2b26f196efc04db93557b38ab68194c995c07a3e8a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c0_s100_d9bd037c.csv",
+    "sha256": "8fc56264217ee66c9e042e74c94f8ca2688b18e75f1767263fcd7b3eb2347091"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c0_s100_e7e5cfd3.csv",
+    "sha256": "e1ccd3166448b70498959704f0690c71fd3a740c1b27be37fedbc417ea468c61"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c0_s100_3ba3038a.csv",
+    "sha256": "12a6ef8d07eceb667b0263a7f023eec37cbac868d3dd4ed2c100341e32e8f126"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c0_s100_ba8b7060.csv",
+    "sha256": "ca5901a0b67dcdb00a8d69ac0c94d25737b70fe10b47b893fca629ea51ed7a05"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c0_s100_8deb53b6.csv",
+    "sha256": "5b356cd099b41c5aaa8382263290e2cdd2b6747b8d11578861f629cc6faa9528"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c0_s100_e5669c53.csv",
+    "sha256": "11f7f3695c400d3f9bb54e4718cdec4df1e521df47dc2006e5ddbf6207a61ba9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c0_s100_b940877c.csv",
+    "sha256": "46477fe43e4196aa7742f737f64133f341555dbdf00462706718cb6f8dc45857"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c0_s100_c8609537.csv",
+    "sha256": "0eb4a06266bba8c55d708ca4ee878ec8ea12b533243a9443dc8d2975bf25310d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c0_s100_ec2e8b0c.csv",
+    "sha256": "4e573b2bc1b2d8e55ea76d28bca0eb5e900b239b64d3a39d873566cf1de21d7f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c1_s101_66fa966a.csv",
+    "sha256": "b7b161c3b5653fd855d0c474afa46543323fb1774263aaba9400210a06c09fa7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c1_s101_f66194b8.csv",
+    "sha256": "156c3163bab8dd88da42e8dfa8f85702654cecef055f7e28aff4212c1a7c4b0f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c1_s101_df142896.csv",
+    "sha256": "f61db071a3cea50d35d2cffd87c806ac24c5e277ba179e83e5faaf248f3d8868"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c1_s101_b1c44d32.csv",
+    "sha256": "b14a9a484d7f3a3258aba93f850c92e8f5d9276b80ea6f47926fb66ce30486f9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c1_s101_73d3676f.csv",
+    "sha256": "367a592d267bec0a3d4a6a4a7ba9a23898866bd3d96188d1a3bf3bdb685e7f3e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c1_s101_9ee907c1.csv",
+    "sha256": "5dd51cfac8d9d77157ec34810e7e5c9b3498d5bf1b3f36551cef81ac9218e6b9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c1_s101_cdf4d905.csv",
+    "sha256": "f6539b732d3635aa6a9fa9066d59bfc282bc20c4d650c2514ecc43908c718f06"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c1_s101_57fa3100.csv",
+    "sha256": "0cb1c3872ae9079b7ea9ec6fe7d13570e9756e17b61da2434d20a7a0033e04e5"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c1_s101_b6d1b3e6.csv",
+    "sha256": "970c27a2d3a0745480f516559f769c572505e28b21c92114dde84bb258a4e210"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c1_s101_6331a480.csv",
+    "sha256": "6946b47f7ee140f3bdbfecf5af51f592c9c3517436fbca078b986204472695a2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c1_s101_98b3ae89.csv",
+    "sha256": "294cf21c7d5f4308c5189acfc506238aac78b8e6b3fbc1896a72263cb881130a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c1_s101_038f2d03.csv",
+    "sha256": "390da25475a967f9823f89dfb3e5ec7b2dd2ffc1142610a8c8f0caeea2a6a624"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c1_s101_a2897ded.csv",
+    "sha256": "de52ca5638d0092df75c5b0dcc34eb9d701f7a08283bbc5180503bf23cfd6b23"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c1_s101_b348e574.csv",
+    "sha256": "7a1786016eef1538640c4b6b6961d655e691891d491d2d9917ac0dcb3e610418"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c1_s101_72c2d80d.csv",
+    "sha256": "eab7bf70eab9a39bc2d8fdfc8827eae6b83ff796a472cba044e654bb663a98de"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c1_s101_774fbc35.csv",
+    "sha256": "a0501b9be24f1fbf4d36a869b4a65f3507f0b0d48c3ab499172874125600ecaf"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c1_s101_311718a3.csv",
+    "sha256": "6f35a9b76a34375a32d885f997bba2e03e7aee7e8263a3d002dcdff763b34132"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c1_s101_4a4fe062.csv",
+    "sha256": "c8055b94a497f78aa053e19e6360f1540bd511b1ded280cebdec373c24f71820"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c1_s101_f9f88925.csv",
+    "sha256": "93e084fa379289e67cafb205ea029fc479182cc97091c75adcb6349919cda85a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c1_s101_031c6c27.csv",
+    "sha256": "8a4c74235699f02c744ebc4b9b42d793b409f0e4197616d906bbb447f4f9e10d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c1_s101_65b82c88.csv",
+    "sha256": "bc2e88f1bb888c8bdb3babd1875b4bfc7c4294a4aba575692ae2bc34832f6f3a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c1_s101_22a3451d.csv",
+    "sha256": "06e31675e2ad99d89fff7103642dee1f4350ba2fbc834cbfa526b748a0836804"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c1_s101_3337bf8d.csv",
+    "sha256": "fbefcf114d639b6ab0e4f2d759ddff0f08d9032457b381e1d965124f396f5a86"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c1_s101_127b8b15.csv",
+    "sha256": "8163c2c3d68a418940d8287a453f652610965056bbca83cbe863a944b0340c31"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c1_s101_d67ad7d0.csv",
+    "sha256": "e0c18a1d1f38db8d88b94ec250b2579a9d7526b25fda95f2d5464908ebcf6ad7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c1_s101_359890bf.csv",
+    "sha256": "90b53e957793c8f5a3f9ffd100018fe1353abaa455af5b6a02c829547b4c917e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c1_s101_7506fbc6.csv",
+    "sha256": "2469319dad92f3b94a8c15d84e78daade56b46560f4c20786925393a9b25b89a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c1_s101_495c154b.csv",
+    "sha256": "671c48d2f865e7d215929c223a90df12d056beff7a9a23e0eb2f942a17ed3ee4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c1_s101_9f26f8b1.csv",
+    "sha256": "6292d10ee0d6cab8aff4a66f3cc1382a80570c43ad0d5fec8a3632e607de8b0c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c1_s101_97b1bb91.csv",
+    "sha256": "d2ec1cb1024a553561a414637212b3b5b4ef34612096e32919df885be1816614"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c1_s101_858a7bc1.csv",
+    "sha256": "6c6c155ee1e9d16ccfad7035b8c16cb307d1e392a3e24683c8390a589d51aaae"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c1_s101_b17c315a.csv",
+    "sha256": "995c824d9d8079051e43c993a0ce9044d030da42c77836e6c6d566db1ebb9703"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c1_s101_9780224f.csv",
+    "sha256": "24f62af6ff58d0679ef9fbeb19e5e6c6d9d6e2883f6317ed5dee4eecef4f9eeb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c1_s101_ac6b89e4.csv",
+    "sha256": "44c164e5cc72e1f87af835399c4cc3a0b9453069fe059fe12afb0a23fe329834"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c1_s101_4f3a2340.csv",
+    "sha256": "72894618bf62107cbcfab02ab23f25618d349f75932435d12939d0bab61d0dd9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c1_s101_4357659f.csv",
+    "sha256": "a60cd9cde1ffc9773991b55376d0b6c3c1aeb220914d944c161b780776fea247"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c1_s101_fa7b10bf.csv",
+    "sha256": "ea0e671f0665cd567e94da8e0f32acae7c848671f01905cffee5ec0a13751478"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c1_s101_437d35de.csv",
+    "sha256": "1e98c0aa7cd62d47b42fc624ab7ab265eeef5cebbff9a760e05fd8b3e3899faa"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c1_s101_5f470a50.csv",
+    "sha256": "be072b1ba93fd11fdb97ccd86f29773b87925b00f0b31d17573e963081901470"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c1_s101_fb38e9cd.csv",
+    "sha256": "e6323cc1563405f10851740ca5d4c2041a49490790d31952e2d0ad66403d2798"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c1_s101_b2b2b27f.csv",
+    "sha256": "9d8b895049fb07c0cddd801e7df0597e63772fd93d837a2c311acf1133065463"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c1_s101_3e684131.csv",
+    "sha256": "496698e4d1c877bb48438172873c50b27d49791764c7de3976034f16f8cf507a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c1_s101_403ffe70.csv",
+    "sha256": "21a8b3a9a83701bf40ebebc76fb7656f30b918c636379ddb895e8dcee774a9a2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c1_s101_a7806f05.csv",
+    "sha256": "d175ade81a4294f1284f9a7e174855314fb00e67eef72b4003db4a47909b588f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c1_s101_fc792b80.csv",
+    "sha256": "66a754cd119af700455eb963a6697ae7457c3767b655b815f0c67581ea5ad895"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c1_s101_094f4f40.csv",
+    "sha256": "2daa1c6ba3705227609f18f18f06a255f18ab563aabf5e2fadbb314a1b98ec73"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c1_s101_b4504456.csv",
+    "sha256": "e7028343bb5cbd652d00ce508d5f085bd47688fec7392568c9483bffc21c618c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c1_s101_123945fd.csv",
+    "sha256": "bf543c6ae6759b4879f258ab52218d3b5680972284295387217c74bdc365f582"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c1_s101_62e10e05.csv",
+    "sha256": "b8afa5ba7243299bade9f6fc89e10b733e32d71d6bef3d884879cdfd64ada1ba"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c1_s101_6bf80e81.csv",
+    "sha256": "32a2c554d6e4102b98ceb985809ce5cc809de468dc7c4ca542a2b4bc0553a63d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c1_s101_8fd6cd56.csv",
+    "sha256": "08b0a1cb8c37ce810c1de018737b6d5acf71746069a7c7ecfae4212b70986742"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c1_s101_86ceb00c.csv",
+    "sha256": "815473839ce5f43daca603933790f6f2749c8c11b39169183f0ac5efa492fef4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c1_s101_cdbf58cd.csv",
+    "sha256": "e4dbc524d0d330c42b06f62ca98a1c6ebdeabf92205ce2ca4dd82ceb89378fe8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c1_s101_2b2ef5eb.csv",
+    "sha256": "20badcd9ff1be8256ddc17df0701968b50e3211a5603a476ad163aa820861253"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c1_s101_a75695b7.csv",
+    "sha256": "c32b12b409ec82dbebe730d11ffb9a629d816533b41abf82f41d192e35113b20"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c1_s101_5077d95d.csv",
+    "sha256": "744fa6f8f892f01e7726e124ba1c8a0acf17736ae26f11db9f55564063bbeb63"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c1_s101_eef7a629.csv",
+    "sha256": "b2ea2d859c38cb3db89c5701164ce20042b560c84b5df30b87f8c3535832106e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c1_s101_e9fc0e82.csv",
+    "sha256": "42e37a3764def7599c0d3489176baa47538087323da7274bf2ac8674a650ee81"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c1_s101_5638e038.csv",
+    "sha256": "61f9880da9bbf63685d3bb536645f62394e38792d01998474bd2f5e5d326a586"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c1_s101_7a7e46f6.csv",
+    "sha256": "fb333f55358e352e12fcf38420122a61807fb5b3afd6011f386be0a1fbb64cd2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c1_s101_1ee4aa96.csv",
+    "sha256": "2b495c61fae204734dd82a0d1db6ed50dd03a65d6accf42cd14e95b241e854e7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c0_s101_fdc9a2e7.csv",
+    "sha256": "e4a6acc183bd27438f8613f32cd95c6efc5c31b65db82ca9f8f0a925b1ca9501"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c0_s101_437ee020.csv",
+    "sha256": "3ee32ecd1479eae7de94015ca53271bac45a130a08bbbf8c5828bd9f8e5868f2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c0_s101_86e47a2f.csv",
+    "sha256": "c4f03810b7d837a31620bb19a0fe1fd2c96abc0ae6a8f341049d8b633b04115d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c0_s101_b7302f54.csv",
+    "sha256": "91ba5cf5350433290338a91644749bb95476c7bb04ec55d927f5776d91901739"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c0_s101_0f179fba.csv",
+    "sha256": "53a05a98253dbb6d0694f600ad7db16e1b1415f8b9d80a09a4317f8726a049df"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c0_s101_0d5e0c8f.csv",
+    "sha256": "b24ea124a15b24874b7ede6c9434d7dc54c21b3e775cedc6cebe8087637a5c8c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c0_s101_16020249.csv",
+    "sha256": "f74ef12a9d8e993d6165b4083e506098053dc3f1eb77d554918966d897f5e8fa"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c0_s101_9ca03392.csv",
+    "sha256": "11c15e60adc8f8e523518f25bbdc2c62f0de72269bbacced8250870a4aaece56"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c0_s101_432a0b10.csv",
+    "sha256": "37678cc58aeb5e281b6205895f7970d361ef6ddfde16f02746fff024895e990d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c0_s101_0deac278.csv",
+    "sha256": "5b9f6be7835be7085a335cdbbf87a53dbffd5e485d584017a9b826a03468461e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c0_s101_258a4318.csv",
+    "sha256": "8a6ebbe8062de36450d66f9dd4726aff5e895800cdbcba5fdab91ad2be784ec9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c0_s101_38a0e6f5.csv",
+    "sha256": "57616efd75e1cfdbbcf716cf2eb67bef5e1c69e359126c0985f2205d2bda8a34"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c0_s101_1de0372c.csv",
+    "sha256": "df83d01a203a8695312322cc455fbaada39c1594c05ea9952de63e1757402e06"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c0_s101_6f103a84.csv",
+    "sha256": "06f7278cbb07a9f9545b093ae45d6cc00445146f0e0f46ddebf843eb41357545"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c0_s101_ddd53d5b.csv",
+    "sha256": "ffaca06e5bd39272230b417b5e6db15a0a59942889797e087d2a45a4f60b958f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c0_s101_e4beea6f.csv",
+    "sha256": "b21a471b3b44413151a7bacaf8b67173ced8ce090ab0acbdd703dca05d091a87"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c0_s101_ed8d112f.csv",
+    "sha256": "81f86014ab367646678f659bdcffa170e508c7481611433cb06c02637b2f8b6f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c0_s101_4b7f0732.csv",
+    "sha256": "612811be241af8ede11b2964c86616d82643d555a91eec1f7ddc9246f7587113"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c0_s101_5d649029.csv",
+    "sha256": "c54350f0d275b72a32d60b2d14ce9e7442f3f6732017b3b2264de70baea88995"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c0_s101_e7af3c94.csv",
+    "sha256": "6a61faafd53e7855c9c253a2456819caad5c2bbc98ca34c9dd26ccc3b4079ab8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c0_s101_b8f72d4b.csv",
+    "sha256": "780f1293e00467070711b55ce314ee74cf5f8c7fe41ea764880b4f519082a3df"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c0_s101_04dfa1c5.csv",
+    "sha256": "8ef85da3514ac800dbcec90803843f63c766e142f181152993a4aa0874c3dc7d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c0_s101_2d638219.csv",
+    "sha256": "ff282f54e3c3c937a9195416912e0991d002f900a78b9d0cdd32125bf8d12aca"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c0_s101_31257464.csv",
+    "sha256": "9d8837f056c623a6edb4563c1fb9056ecd69edb5294a541dc797f7ddf6b9e404"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c0_s101_60fc772a.csv",
+    "sha256": "ba864d58ba11a76e36c81d27bb1d2697f093346c825fc011edff3ec3ed3d5a9f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c0_s101_4667a0b8.csv",
+    "sha256": "4bd0ebaa06cf8237931fec5d105d004065b94bb87d57ac6776c103a497db675d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c0_s101_9eb7bc6f.csv",
+    "sha256": "9836a59fe7eb3b78c58ecce758783194551e53b79fe146e739341aa94218034e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c0_s101_10f741d7.csv",
+    "sha256": "0b4c27f0c0734d97ae611831ba6d38b9d6c4276b8762d29ef907e3636cac7bbf"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c0_s101_ee4dc19d.csv",
+    "sha256": "8074cafca1add1c8f24238056f3409b309f5b8d83a7b90232770c0abeb1edc54"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c0_s101_de7fa612.csv",
+    "sha256": "8cd64a9e975220283b5261ad7de403eec7a0ca80dd6f2ed3eccfe58281764130"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c0_s101_16bfad53.csv",
+    "sha256": "869745ab870cc3285d66cfbf68d454ff2b3ec74c1c5bc399fb78bcf7f530a96e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c0_s101_8803e002.csv",
+    "sha256": "74ad6b17cda934cef6c1fce0b2a0bf738536a9384d6c7516e803e1115b984936"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c0_s101_7fffbeb4.csv",
+    "sha256": "56fcfa312f5ed43cb8566aa4749679adfb41459b4f4f93ff9d62be81bf936608"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c0_s101_6fd4b8de.csv",
+    "sha256": "3e63404282d5f87be962c4c150703cb1073431f08ac7c0cbf4262a5bc636f68e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c0_s101_35625264.csv",
+    "sha256": "d879ba3811fe58bf432ea8bdfe479b486ec5d90decb086e9ab5a061719d540e6"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c0_s101_fc906ce7.csv",
+    "sha256": "fb6a92445b567d23945998f533343e3e8352b6397da52560263a6ded1369b361"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c0_s101_7829ed6d.csv",
+    "sha256": "70fc808eab038d335cbf7874367701d4de25772877bfdd743fe28e9d614e380e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c0_s101_16fbd678.csv",
+    "sha256": "4fa3e5b1f84d821d4cbb7badb34bb92b816dccb94b65d07cb43bf94e30599edf"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c0_s101_20532a62.csv",
+    "sha256": "7d0591b0a2cf1120e46523f3864643578fe61b4ff98e6d7325918cc282fd462a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c0_s101_ff7aeba7.csv",
+    "sha256": "340aa3820e51fafa618b933cc9f77e681b70f990d59ef3a299e9d9472abd4bec"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c0_s101_ce93e3ea.csv",
+    "sha256": "0e12becb2ea0e28d4e541b255f3cfccf1f0cd8e6bde2d5bbfa16268ada525634"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c0_s101_9d1884b9.csv",
+    "sha256": "a4a1fc100009ea3e5b798257d98f13d0ea0243b8972e7a6a04e996de1162b3e2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c0_s101_c2dc4b49.csv",
+    "sha256": "534a4de987bd6065c3f32efbb027d0df884287fcd6824c7b05e083fc4bcbf473"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c0_s101_1bcec38f.csv",
+    "sha256": "592c7d4c9c8e9a1b2ece80db8f719a71342bbc966edff80cc2f005951b64a009"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c0_s101_a643e9cf.csv",
+    "sha256": "0e5d6e97f6c1c2a0d8fc2ed7b0bb9bd0cb9ff726561a1a27f06281fa86492cc5"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c0_s101_88fb9804.csv",
+    "sha256": "7dbfabe4864ff7692a83a192cda35b9a09c3dda7142a8038a62b5f73480d4b0d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c0_s101_444b9737.csv",
+    "sha256": "0f1e33173e7d892f702c40391b22b4c69221e9114d151a1abb6ffb35e7fa561a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c0_s101_a5180fd8.csv",
+    "sha256": "19f518b9aded13c3ac9f8aed4ddf32e3a5c55a630f3d52921ac85d8d5aa77d82"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c0_s101_5809fdc9.csv",
+    "sha256": "5edf96aed814a103279640b1754c8db7f5db901ee2039ea9c1f244fe33a87091"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c0_s101_5c1e2cd6.csv",
+    "sha256": "55e9b9c0e6da1d6be471ee3d0125cf9e4da8fadcc8dc6b1d7fdee583085e289b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c0_s101_719c0d89.csv",
+    "sha256": "53b607ffbfe81c8c8bebf18cec9fec4502273d9902d5aa1dde0367c4a264ed23"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c0_s101_b1948099.csv",
+    "sha256": "d9c65c65be921668b3e9a041f627b66ff36393bc5228aafd6555d4890668dd71"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c0_s101_6ab420df.csv",
+    "sha256": "99c3d385564ac08cdc863a65b8079e3bd4f6ff64669d1f4fb122baf8d6165cec"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c0_s101_bafafe0c.csv",
+    "sha256": "ac1b8fb1115e5d837ae11a92a74b019ef5747a9e4f51a4920c6880ec7bbc69b8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c0_s101_7f44e3f9.csv",
+    "sha256": "4731b9bffc07e58d04df23b8bc55191c459d0cb6739ece2ee289fe1b4ebae88b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c0_s101_b3560643.csv",
+    "sha256": "5f34d09d51731c751235509bdac1e21ab4a779065308792c2a1fa59deee0b263"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c0_s101_123d2f76.csv",
+    "sha256": "ee4424e210b116478b21cdc6a3447385686af11d6f8660fc2d18a6ed4f719258"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c0_s101_b35767ed.csv",
+    "sha256": "1ccf606b197c820a1ac12de91f81de1933ad937c2d1af569bfcaf44634f1b33d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c0_s101_216eee0f.csv",
+    "sha256": "2127c3e6d979993d147e05961d180ae4d459096b78d1a4ac79782bc2542ec8fe"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c0_s101_60b3348a.csv",
+    "sha256": "c1ffddddcbda0a5b268a8e4c856d5541c02f83f0bfa621f51eed808dc58cba49"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c0_s101_0142f5bd.csv",
+    "sha256": "39be9195c315a39b4709cf5258f0e5b5c4aa95121cbec59b4977fde12ddc1452"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c1_s102_ae385dc8.csv",
+    "sha256": "4d37fe26212b90ed27e91eae7f145f22d4ede0488c1811fafaf11449377eb572"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c1_s102_651a41ec.csv",
+    "sha256": "074a1b2028ea6ae2d738f33a404ca2419e91d4d6a6c2c665413ed0b65fc9cc1c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c1_s102_997a22f4.csv",
+    "sha256": "226716a1de9398eb285dcc4d461df4d6538b0ae3b8d4cb21ffd4e3d4144854c8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c1_s102_27cab276.csv",
+    "sha256": "ee87c65f08ed24b6a4bf2793ba496311227abbd829b484e5821d3c0b6f92bed7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c1_s102_ab1770d5.csv",
+    "sha256": "847df9279ce6b135a58d0454793a381df30a42dfb754cf068644f12543cada08"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c1_s102_36bb2954.csv",
+    "sha256": "3a2989e8430456787245afc5482ea0c71e02d0aed7daf4d6f07c919c68662992"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c1_s102_b87a18bf.csv",
+    "sha256": "7f165e32d4e2cd787c0d75339bdee3cbe6a3efc13262ee9d7572741e66577c50"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c1_s102_0e65c706.csv",
+    "sha256": "79ff0bb62ea1f518d1bc34f96eb69b2e47ad4ad4e7ccc3fb81381bd7da771069"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c1_s102_0b7859e6.csv",
+    "sha256": "47c274fc72513b75337a3155eadc509f1b3418dc57abb2db773d2879eb5fe759"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c1_s102_44b174e2.csv",
+    "sha256": "aa5011568ff6029cae23a16224b71dc987648e0820622f63487c283caefecf17"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c1_s102_321e7789.csv",
+    "sha256": "ad207497f773b290910f27a8ad766652d8b07d6cddd32232ac2b932d5299051c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c1_s102_7f01cb92.csv",
+    "sha256": "9b852d155e3ba1e23835d23e5efe00c9dae457eff515df02e020df2ef75924c4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c1_s102_ea602b51.csv",
+    "sha256": "53d3f3d3eaadafc6937f4da81212cb9241018f3282cea99a309a3bce13c547ab"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c1_s102_5e86171e.csv",
+    "sha256": "27d9d9dce7e1fdc66a480a27581106db912e73219c6b6b317df7fe1d1ca5c0e7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c1_s102_5ecf860d.csv",
+    "sha256": "e5ba3f129f54053ab450c32b8c40ca361a3a8241280fbd33e1e3dd7387c1da12"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c1_s102_530819fa.csv",
+    "sha256": "76d12c048c5f9b7093cb205dea20b7fb6d463c8d7846f025d60743f5ac6610e0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c1_s102_32926694.csv",
+    "sha256": "9e2c54fa3d2a828810c42b63d53aed715a286979dc9f97247daec5250869e2d1"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c1_s102_adf19699.csv",
+    "sha256": "d312193e193538a9de3d61120fab48e53245b593119f2c7cf71a53099e8155d0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c1_s102_f882e11e.csv",
+    "sha256": "a49b5bf9dd26eb10aa59ea7d0d5a39b1d3b76a11cf8a6646c0a47d265bc55bc8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c1_s102_0d1c1ad2.csv",
+    "sha256": "1d69f4ee24d4a51cd0b3a8f574a82b3a40853a024de5d3f180ff969703df84b2"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c1_s102_3b3e8006.csv",
+    "sha256": "df75103fe5154bed5486ff80812556c39ce4c755c69f618733edb50905c7477e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c1_s102_74b6b61c.csv",
+    "sha256": "a5ea2365af3714a37062988f31aa7af1168b63a4f3eadcf99fbdbc3d97edf76e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c1_s102_210f12fb.csv",
+    "sha256": "0fd5999d2025367690bab6ae52f8e2bed0fc7f5194774baaa28e5878e80e8046"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c1_s102_9bcb5298.csv",
+    "sha256": "07261e89d98f5079c4576aeb9a20dbcde5ffc1adff6f27c3733acca050562b4c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c1_s102_3b5bac31.csv",
+    "sha256": "dafd15fa70f4f7b54aaf827db156922d69640b8124a5d00070e6d9a7b417d28e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c1_s102_ba1375cd.csv",
+    "sha256": "54175cfd773c66bef1d6882d50aa3f469b3e0831856791c2eff5f2c65e34d400"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c1_s102_f8cd16ac.csv",
+    "sha256": "dfea72d287d480285c9c4872d83829b212f5b4201ffeaa5d4b5617b7d7837402"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c1_s102_98630a60.csv",
+    "sha256": "56f09f21e731b66f2b976bebc664c45e3b1e1ee9f6eb4bf54c2404df675afb44"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c1_s102_d534e139.csv",
+    "sha256": "dc2fc8a128e5b68b4c6f5410c784211b1aadea37da42e2fee5a505b66f896dc0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c1_s102_c8c727fd.csv",
+    "sha256": "4c0dd2c3efdaee7baef2868328dac64f457e8c08e1ca3021b9b15076a53b61f0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c1_s102_2e8e5e53.csv",
+    "sha256": "92486d8030abe667e4dca575577440ba27af395a6b0d2fe95319e7a4945e8061"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c1_s102_528300d7.csv",
+    "sha256": "7282a3605a4eeed1cccbd340a723efeb0e703e304920b767881c4fd849712434"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c1_s102_065539e4.csv",
+    "sha256": "9e3f0471b01b49d1172155d2c5190364c544ae905e0c33fb9b97f4bcbd17e04f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c1_s102_fbe7744a.csv",
+    "sha256": "7bbe4f9dc096439bcd2d5e92dc7a14fe613bef931eef62f7082e78a6bfdcfdae"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c1_s102_19d36f55.csv",
+    "sha256": "78fa3965687f1dba702e6c13aceb745a8143963c0a80c93447497ce7a8a1fe03"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c1_s102_779c9adf.csv",
+    "sha256": "f9febd4dcd821457e1d3d88320de6e8175c31c9a23c10f8471f184d06293fe7b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c1_s102_b622e74d.csv",
+    "sha256": "ad75517844118a1c1401c66d1b3f6bf79b830d176c5bbe45ba9a8e25ee323a00"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c1_s102_8769b0ee.csv",
+    "sha256": "9333c6e99ce8190230bb9da8dc7d99fcf51a997afd74915cefc5f83d97974d3d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c1_s102_9545284c.csv",
+    "sha256": "0c7e79c7a56619e00ae26973d5c036345e81818f168dd0139fdf93fc759990d4"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c1_s102_b8681764.csv",
+    "sha256": "140931714fb6edc08a908a64d4fce699a65fe064758ade9e63c786ca87009cda"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c1_s102_fc85ac48.csv",
+    "sha256": "f5bbeed571223cb66344bb0ab653755f21242b2b8b5c9a08754d2e9ee94de678"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c1_s102_c97d5a11.csv",
+    "sha256": "cc4da575170bfd567ceab74f5eb9809660099257d54eccecc9a615d52b3d5915"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c1_s102_3eb6e93c.csv",
+    "sha256": "3c9250cad9f49010a289037c07549967fe618bed797d2be5a665feefb83143cb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c1_s102_cf8392b1.csv",
+    "sha256": "023385f26f70476c780ac4098e39aa213c369f5f4515dd9d87bb82c567fd07b8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c1_s102_a5b352c0.csv",
+    "sha256": "6e754d53bfeac891cd0664f2c156b2555d29d5609bfa1549de0939e414e273da"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c1_s102_f2bc573d.csv",
+    "sha256": "d835e833e25b88f844657e025779094f1c34e4cd18d92b27416b2efc026280d1"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c1_s102_23e0cf7c.csv",
+    "sha256": "1a580352252de943b93612cb1fa000f6e32361bd0f326d61f08006eaad625abe"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c1_s102_46e40474.csv",
+    "sha256": "f0091b9c88667536aec58affd987b44742cff513eb1d6c4adcda096c0cd5e762"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c1_s102_b6356b06.csv",
+    "sha256": "c985bd1893b3f99ee18d752c927b2f6716b8a278337d006e2ed5f51f3f1b0b0d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c1_s102_465ff45e.csv",
+    "sha256": "d775a0a18e0584e3f870fc831ee9ad3388458c06ad29f3d1cc99c545fee12283"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c1_s102_eee3cdd3.csv",
+    "sha256": "79602db842af05cefa69c1bca9706ba2ec4a5a9d44c315d3d503c7764cec9a10"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c1_s102_018b57be.csv",
+    "sha256": "86f5e89aa64d9047ef717d08c03b64f91a1cbe63344db98b425418a89005ed95"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c1_s102_e21fae0e.csv",
+    "sha256": "5f968a5cc74d32caa48db43ecf37d6b6fce6b59d74caf885fd15ddcc3825e775"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c1_s102_596eeb6f.csv",
+    "sha256": "e92c0d77d9a73cfdce321def60085d43ed96c218c5b1e5fda1988851c9d7ba0c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c1_s102_e7e8e0db.csv",
+    "sha256": "69bfcd2cd3facf1e038f8ed267098a58c350a4fe81b6566f0d51ecec5ad5370c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c1_s102_bc215c26.csv",
+    "sha256": "abc44d88478e7631bfba8db3740ed158eb009fa0aeca50d48696a51e8df0ab04"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c1_s102_701ddc07.csv",
+    "sha256": "b68c22e63e4e747eeed44d461ca9bfdb8fb662585fd4deb0325032bd5331e7a0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c1_s102_316f38f8.csv",
+    "sha256": "6c0fabc3070e5ff15a774b107f5d373c03ed35702d137984b1e08159b255cf26"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c1_s102_e5e5a783.csv",
+    "sha256": "9bd5b5a3bbc41a0506a665da6268f3a8d25dc26697d67ab995c9431d9273d14f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c1_s102_45c45a27.csv",
+    "sha256": "e7d0dd9d2e4ab953b5429322bf2824b8ca4e9d7a9369aa3e71bb0cd6aa962d2e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c1_s102_b31f5196.csv",
+    "sha256": "ca7540e70aa31cc87cce95db22ae6de99c2df361a8a2955c8c21e8a2dde76a5d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_none_l0_c0_s102_38fead06.csv",
+    "sha256": "9a724557d75c8280bf9bb8b47ac7ad9181e30e9eb594c159f7d37c4498d51a7c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.1_c0_s102_1e377c4a.csv",
+    "sha256": "3e6bac64c2bfc68017fd2276d69e4638cfd1dbcfd417d54f64339f90e74f39d8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.3_c0_s102_0b0f376c.csv",
+    "sha256": "52bcc17bc19fece9bc1b30f92397aa0a6e8445d990fbfbde247aab5cf68fc963"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1_c0_s102_5daa73bd.csv",
+    "sha256": "c61409ad46db0c9066a90f490797a53a4390cee2e01c46292c6898483ea0c854"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3_c0_s102_d1db6c54.csv",
+    "sha256": "6638c7b89784a3f7c7b8e47d6caa2ced9d5a4e39851a3bc69726506bed828d4a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l10_c0_s102_60af674d.csv",
+    "sha256": "5856b9c43081bdd662bbd95f7de5e60b2587d491bf01aa7f2992129d870f5186"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l30_c0_s102_d6f799b5.csv",
+    "sha256": "28e99ad1e7375619b7a0bc28ed38cba9d1e492bbeb31c6ceaf0445d7f7e6e563"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l100_c0_s102_743012ae.csv",
+    "sha256": "cd6c7b2026635f0e642f4ec6a13a2d5dba791c32b89236f2dc658770d7e115ac"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l300_c0_s102_11a56ade.csv",
+    "sha256": "92179c4ca12396c79201f24868e6ac8d8a1ffd9610314b2bac3c3a530c7eb580"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l1000_c0_s102_3e4662b5.csv",
+    "sha256": "08caa91b08d95dac484e977966e03998d8b13fa3560120dd67317a2a1b04b520"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l3000_c0_s102_e092d839.csv",
+    "sha256": "b4a0b858e1203ecb0eec7f7f121242a37cb9877ae58ea847f25d36cfe6a1c0f7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.1_c0_s102_2429719b.csv",
+    "sha256": "eaae195e4f7f405bb300e88956c32bc4e55387c5cf1b2f48aa80ccd742d565fb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.3_c0_s102_d7a462dc.csv",
+    "sha256": "226e3362a6b951c75d3e8ad676f3d00be42d8a860fed8c9c7f37c8ba46114efb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1_c0_s102_d946f5c6.csv",
+    "sha256": "4bff6f36b6564133f8a55417292d376454746a624451f996075991b1709e6f24"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3_c0_s102_8619bb86.csv",
+    "sha256": "90cc3f24741cdd7ff662f8c3cf8def3eb9726bb41954d837b36fa270375a67b8"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l10_c0_s102_b7acf257.csv",
+    "sha256": "aa40f731b1884aa63c8a04f5f9e0987834b5533a112a1a5673e50a10d255e224"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l30_c0_s102_1628dbc9.csv",
+    "sha256": "7f925bcc014034c9b537f1f43c4cfb235ae07635825ce90ef2d5133a428e6c05"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l100_c0_s102_a13282af.csv",
+    "sha256": "ecfb7d90e8a83b027502243df3a6b0930369cd61de2151918069d5484ed59b88"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l300_c0_s102_a109ac0c.csv",
+    "sha256": "d9cc7b6ab70b7a02af158f3a174a33086a0a134b8d4d8335d01c1ad8f1b41e08"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l1000_c0_s102_de1f1b7f.csv",
+    "sha256": "711126f0f398c5d88d3a7f6382344f655c8748de2100023ceaa2dbb5ab719f88"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l3000_c0_s102_04a61857.csv",
+    "sha256": "0b23bb0197778b402748452dccaa1cc198e189164d27db3e1d73e4a7fe3cf694"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.1_c0_s102_6c94bf64.csv",
+    "sha256": "0189b83e0ac287dad843bd6ce3e6269c6adc031c0935cf3d9903b22977ad43be"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.3_c0_s102_ae1e0529.csv",
+    "sha256": "0670a78e903bcdc4226378efbd9e7a8d4dccda3022f7d3c61c1b815751de0dab"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1_c0_s102_93ef21b9.csv",
+    "sha256": "39e5a913cf2ae23bd784583a987fe9ed292a81a304baf7537aa7f4eb46ccf726"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3_c0_s102_9e81c46b.csv",
+    "sha256": "a5cace27bf0dc42ab9a9204741c819df65ecf1113c2ce1fe3367e55a423e74fd"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l10_c0_s102_b98ca2e6.csv",
+    "sha256": "eba36d5af2a7ff38f2bd12478c53ce75fa447dccc323ea80f2f2d496d3d0f8b3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l30_c0_s102_3365ec62.csv",
+    "sha256": "9a9272bf534e7d74d37649bbd16f5d2793bdf0cff78b20021a97d64c9c86a8a0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l100_c0_s102_2fbe6b1d.csv",
+    "sha256": "8fd4c951f203680a082352b7a1529d4f9d1423f78790f0f2f108af5009e67f8f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l300_c0_s102_eb227a35.csv",
+    "sha256": "068c84f6a8a728f83669ad60e77ce0a090791af7b30ad635dccbb0e0a9a457d3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l1000_c0_s102_e188656b.csv",
+    "sha256": "cb9d373fd5302a0791f9a144f0f73d5ec18c6eb6c7ae54b66046582d0882d335"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l3000_c0_s102_56eaf9c2.csv",
+    "sha256": "585d78f62d31d1d8583c4490ae31e9de90bf3eb631162a95a39d1a37b6f08231"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.1_c0_s102_5d4bbcd1.csv",
+    "sha256": "28d3054a29830b1fd3ae1bcb238d0c9c171d63b621409230a8caaebde51b6e83"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l0.3_c0_s102_aacd7736.csv",
+    "sha256": "fb2bd91040169fd30131653b60ccb5f1061bc2311e624e94844d4bb7bfe4a5b3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1_c0_s102_80e54b6f.csv",
+    "sha256": "f5c195cefc13a66a6ba0a0da82cbe7e3024c6ef51a2abf02cae076d4f339279e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3_c0_s102_4eb26b8f.csv",
+    "sha256": "d52a87cbe7bcb5ff141d17cf3b815922f01d64424fdbe6031f3c5a88ce5f07d1"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l10_c0_s102_d0a81e0c.csv",
+    "sha256": "82acf0f3bc42484d19beec8e19efb71c6c634b426a1a7cc96d80045f6257521f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l30_c0_s102_ae4306a1.csv",
+    "sha256": "23f56ec4635fb8ddff9c67fe7a99926f4a23ba2befe53d2094f9781bafc1a8c0"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l100_c0_s102_8faea9f2.csv",
+    "sha256": "2a7eedaf36c70c891a4690c2bbb846240b88e391dea208143bf821112506b448"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l300_c0_s102_4c210fc9.csv",
+    "sha256": "5ff04f0e9f0cac8f967652c6d402adb7161e5839ee8c19031d0cac24eae614f3"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l1000_c0_s102_cb82bb99.csv",
+    "sha256": "f7d6c7002157ccfb1840f4312f95f5b339478d17ece100cd9abbd43dc9c15c2e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_barycenter_l3000_c0_s102_5138dea1.csv",
+    "sha256": "34d39faf9344f030ddc7195805130d95078078faf40716fa7b2919f32bcb531f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.1_c0_s102_567fb33d.csv",
+    "sha256": "02fc5c0cb02c04a03c7df25ac2c94980c921ba66c057e98bae991f2b7c1d05e7"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l0.3_c0_s102_b399d74e.csv",
+    "sha256": "a96ebe9bc7b07c351fc0eb1f37ab2f1b767a17590e8a02068d18d4df1af9fbbc"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1_c0_s102_7aadd56c.csv",
+    "sha256": "f1408329d5836c3904e45343bf3ce86a5e976e42acdf3c812a3d3e9605435d6e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3_c0_s102_2ead6c48.csv",
+    "sha256": "e6ac9c379ff2afe0884adc3b99db5ea6a15cc3eae87873e5e9e85787c8322d8b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l10_c0_s102_c74edcd7.csv",
+    "sha256": "7b5800e1ddfefa480f19ee5c2e3de97ba112981288ff58c2e645c0921da0dc85"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l30_c0_s102_999900a5.csv",
+    "sha256": "108d95559d5c1d0c4d56ccfc55f72fd7c9051b63d7841212364fd970e61d1477"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l100_c0_s102_5a9e71f9.csv",
+    "sha256": "6ade92a3b762cfd32fa2f1b26ed342a6e2462ac2cb98713b4b958878ea80c345"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l300_c0_s102_5f4f642b.csv",
+    "sha256": "a861ee058e876e693b5322a11d41b37577e29dc0f430731b69b8a490670b2eef"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l1000_c0_s102_254852ba.csv",
+    "sha256": "0bf63c38478f2dee6e10659d42af794c72c98706babe6c9938be375fb4fcbf95"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_mmd_l3000_c0_s102_8ff46080.csv",
+    "sha256": "c45d4a64c1324f3e5ef310fde3d869daa4ff6326a19ab73bc939f930d1b5d297"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.1_c0_s102_9159585a.csv",
+    "sha256": "13164c1f1daf936cb571e6eff0e878bce08258f7fc61a89d24fa76c00826581d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l0.3_c0_s102_5f83d8a3.csv",
+    "sha256": "0c3ba90614b3038d5776cef1ad7a5e88c53aab8607cc01566e38d3c0912fa811"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1_c0_s102_29924f60.csv",
+    "sha256": "b29b21cb038f277ed908d73cc25582e35f5a616b53661873ad4c2f4dafeaa25a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3_c0_s102_ed3b4d63.csv",
+    "sha256": "69f0413bfd493f780ecc2f7967fa406ae5e5b329c12f1e257ee693bf5925ea55"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10_c0_s102_72c1b2b3.csv",
+    "sha256": "9f6d913529ffbecfc7bb26aa8690577d99838f64938fe4ff5f5d4206b3f2accb"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30_c0_s102_98a152a7.csv",
+    "sha256": "3c428c0db1ec570001b639fa62cd47460578649f8e2f00daa1a086f5fcbcb8ee"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l100_c0_s102_343e703f.csv",
+    "sha256": "1b3091687d972688be63b1e6673542baeab62696f392882d0f1de5a4fd664fdf"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l300_c0_s102_c68a8ce1.csv",
+    "sha256": "a2f2194386680982813d5bf9bde4a623b3b57307dedb06fe94eee4dc823ed731"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l1000_c0_s102_d518c4ce.csv",
+    "sha256": "294aab4fa2f78c844b79e18e79b7ce5f81a5806f998a3233172cb8ab9c6e689b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l3000_c0_s102_90429ba1.csv",
+    "sha256": "ceec4b550ece9deeda7e0eecac03c571c051f637e8e895568a09ac78d5fb264e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c0_s100_c739e066.csv",
+    "sha256": "9cd34260e961b309c3a274c60a4ebd9ff4cc874eed111de953f3c0741ad80c0a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c0_s101_b68be920.csv",
+    "sha256": "a002e4db1929d721d9d99dc6da2060ea3f2b96400bbd5be1129936d06f1ccd00"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c0_s102_71c3c76a.csv",
+    "sha256": "0aaa99241f2d9e66b69ba1f602faea5c678736189e43727418a76735aaaaac30"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.01_c0_s100_53199a58.csv",
+    "sha256": "56d8db422e31bc9e4437667a7e849b168039d9a2a82c254e3e78fcf91e0ce95a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.01_c0_s101_ea4dea65.csv",
+    "sha256": "ae156fbf84268ba6209e96cfa02199e98b962a1a20b6f96b2928715eafad74b6"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.01_c0_s102_2c9e3107.csv",
+    "sha256": "222f16b3f860cbec717e4c7e10cf25c884c875784345ef25a79a5eddbf4b4cac"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10000_c1_s100_aa5c30d7.csv",
+    "sha256": "940bb9e5e49c4b1ee6528d36b8af015cf50f36db4baaa9c6fb0a8eefc50f2756"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10000_c1_s101_238af10f.csv",
+    "sha256": "4516f9b8b4b771dbf866aa6b13eff5da695a0706c58cf25bfbf6536dfd1465b9"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l10000_c1_s102_97ab9171.csv",
+    "sha256": "28cdb2893d8c12b9b7c7a39b56051dfd99852c1b81025fb00536a72ed2a3f16c"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30000_c1_s100_c94f8373.csv",
+    "sha256": "0b500febeb803478b157b666d6664d1e30ae06a4f198ee8098b97cb2b0b85183"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30000_c1_s101_52472e86.csv",
+    "sha256": "ce8eaabe9ac1da9cebb9d988e2d110b926615b2abfbdde8a3f9f5222f1f1c34e"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_sinkhorn_l30000_c1_s102_56baf887.csv",
+    "sha256": "3ee53d4f39e6efc1820cacd98aabad0847123c0077b33888cb6b7707157ed98b"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c1_s100_7532b805.csv",
+    "sha256": "de958e7a0514af1fd6922b0335c5fc1db6f7fd165c24cbf014763e62a1cb694a"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c1_s101_0ccca73b.csv",
+    "sha256": "913684fa7ef24fb6a60c0abc0fdaf77fbff84e844049fcf12706f7fd676b3afd"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_discriminator_l0.03_c1_s102_4c22dec0.csv",
+    "sha256": "359e92cfbf210843ec76f121d812a0ec558ec6c8c0e3eb91de8143e2af752730"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.03_c1_s100_5d75c3fd.csv",
+    "sha256": "8d6acb89afe3e7489c867823960bd8c9f90a8486ca782e36876469a5e3d73621"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.03_c1_s101_e405028b.csv",
+    "sha256": "20297b1faecfc1e59e94fe315a2c844aa974e72740e3eb02d36927cf6e18731f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_reference_l0.03_c1_s102_a5fef0dc.csv",
+    "sha256": "52acf91b21d6d6b173bf14497a97663f241ceecd40125f03b82930c42167bf0d"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.03_c1_s100_d5e65c75.csv",
+    "sha256": "ccad99db28f30ca79b7615e3a36ee9ae3390eed6d12f7aa18bc364eb47a4e24f"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.03_c1_s101_51b3a0b8.csv",
+    "sha256": "3342628c32bd1b53b1e73fc7a8199cc8a0a92d4e9855241ca02b92b956774266"
+   },
+   {
+    "path": "count_refit/scores/CR_immune_pooled_l0.03_c1_s102_9c1486ab.csv",
+    "sha256": "1953e0e00daba915b3bd117340bfb01fa446f66e13e648129989b6f2a5e0eb78"
+   }
+  ]
+ },
+ "r1_base_grid": {
+  "js|0": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "js|1": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "mmd|0": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "mmd|1": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "sinkhorn|0": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0,
+   10000.0,
+   30000.0
+  ],
+  "sinkhorn|1": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "w1|0": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "w1|1": [
+   0.1,
+   0.3,
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0,
+   1000.0,
+   3000.0
+  ]
+ },
+ "r1_base_grid_choice": "docs/prereg/r1_record.json: the committed R1 record's a1_grid per (family, decoder) is the base grid; the count-only sweep copies the original A1 rows, so its extra strengths are the original rule extensions",
+ "rule": "R4",
+ "seeds": [
+  "100",
+  "101",
+  "102"
+ ],
+ "stage": "a1 rule applied to the count-only sweep (experiment CR relabelled A1 in memory)",
+ "status": "extend",
+ "targets": {
+  "immune|0": {
+   "M": {
+    "barycenter": 0.6060907651285524,
+    "discriminator": 0.6547713142821318,
+    "mmd": 0.6160940528907188,
+    "pooled": 0.733009670151993,
+    "reference": 0.6944809349233604,
+    "sinkhorn": 0.6249863423106435
+   },
+   "b0": 0.46392156510525684,
+   "b_common": 0.6060907651285524,
+   "bstar": 0.5350061651169047,
+   "bstar_low_signal": false
+  },
+  "immune|1": {
+   "M": {
+    "barycenter": 0.6759277688115306,
+    "discriminator": 0.7129738439809872,
+    "mmd": 0.6956467021930252,
+    "pooled": 0.7375637053625516,
+    "reference": 0.7245722727471318,
+    "sinkhorn": 0.6813948693464421
+   },
+   "b0": 0.6472401361609681,
+   "b_common": 0.6759277688115306,
+   "bstar": 0.6615839524862493,
+   "bstar_low_signal": false
+  }
+ },
+ "task": "immune"
+}

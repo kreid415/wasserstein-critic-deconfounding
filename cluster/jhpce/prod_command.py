@@ -51,7 +51,14 @@ JOBS = {
                 tasks="immune immune_hum_mou lung pancreas", manifest="experiments/count_refit_replication/manifest_new.tsv"),
     "crr3": dict(stage="count_refit_replication", tags="experiments/count_refit_replication/tags/R3.tags", experiments="X1",
                 tasks="atac_large sim2", manifest="experiments/count_refit_replication/manifest_new.tsv"),
+    # Supplementary Note 2 pilots refitted on count-only data (user approval 2026-12-03): quick test + four jobs with disjoint
+    # tags (experiments/note2_pilot_rerun/README.md); experiments and tasks must equal what the tags span (prod_helpers inputs)
+    "n2pT": dict(stage="note2_pilot_rerun", tags="experiments/note2_pilot_rerun/tags/T.tags", experiments="N2S N2Z N2L N2E",
+                 tasks="immune pancreas", manifest="experiments/note2_pilot_rerun/manifest.tsv"),
+    **{f"n2p{i}": dict(stage="note2_pilot_rerun", tags=f"experiments/note2_pilot_rerun/tags/P{i}.tags", experiments="N2S N2Z N2L",
+                       tasks="immune pancreas", manifest="experiments/note2_pilot_rerun/manifest.tsv") for i in range(1, 5)},
 }
+EXCLUDE_NODE = "compute-172"    # stalled the R3 replication job for 15.9 h on 2026-11-28
 WALL_RE = re.compile(r"^(\d+-)?\d{1,2}:\d{2}:\d{2}$")
 
 
@@ -106,6 +113,7 @@ def main():
         "#SBATCH --partition=gpu",
         "#SBATCH --account=jhpce",
         "#SBATCH --gres=gpu:l40s:1",
+        f"#SBATCH --exclude={EXCLUDE_NODE}",
         f"#SBATCH --cpus-per-task={a.cpus}",
         f"#SBATCH --mem={a.mem}",
         f"#SBATCH --time={a.walltime}",
