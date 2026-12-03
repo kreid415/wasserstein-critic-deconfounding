@@ -1,0 +1,6 @@
+tag,status,detail,experiment,task,arm,lam,cond,seed,epoch,step,host,recorded_at
+A1_sim2_sinkhorn_l10000_c1_s100_65094f07,degenerate,7 distinct latent rows for 19318 cells (< 1%); excluded,,,,,,,,,,
+A1_sim2_sinkhorn_l1000_c1_s101_42895924,degenerate,20 distinct latent rows for 19318 cells (< 1%); excluded,,,,,,,,,,
+A1_sim2_sinkhorn_l30000_c1_s100_ec1785aa,degenerate,6 distinct latent rows for 19318 cells (< 1%); excluded,,,,,,,,,,
+A1_sim2_sinkhorn_l30000_c1_s101_05f715da,degenerate,4 distinct latent rows for 19318 cells (< 1%); excluded,,,,,,,,,,
+A1_sim2_sinkhorn_l3000_c1_s100_103464da,degenerate,14 distinct latent rows for 19318 cells (< 1%); excluded,,,,,,,,,,

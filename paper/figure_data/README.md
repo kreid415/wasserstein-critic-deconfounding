@@ -162,3 +162,17 @@ The b*-based derived tables (collapse_common_range, first_crossing_strength, lab
 placement_components, sensitivity_ranks) were rebuilt from rule (a) only. Files that could not be refreshed, and why, are in
 `REFIT_STATUS.csv`; the main text of the redraft does not read the b*-based files. `paper/figures/` is NOT rebuilt on this branch: the
 mock-ups are written by `refit_mockups.py` to a folder of your choice (the committed copies are in `paper/refit_refresh/mockups/`).
+
+## To-do pass, data inputs (2026-12-02; branch todo-pass)
+
+Every analysis covers all eight tasks; the five degenerate embeddings (fewer distinct latent rows than 1% of cells; Supplementary
+Note 3; listed in `degenerate_embeddings.csv`, all Sinkhorn with the conditioned decoder on sim2) are excluded, and seed means use
+the remaining seeds. The sweep analysis was rerun with them excluded (analysis code: branch todo-pass-sweep, commit 06c10c8,
+`experiments/todo_degenerate_exclusion/run_one.sh`; runs D/sweep_analysis_todo_a_20261202 (main biology score) and
+D/sweep_analysis_todo_b_20261202 (isolated-label metrics omitted)).
+
+| File | Written by |
+|---|---|
+| metric_scores.csv (3,476 fits used) | `python paper/figure_scripts/prep_supp_figure_data.py --sweep $D/sweep_analysis_todo_a_20261202 --only metrics` |
+| degenerate_embeddings.csv | copy of $D/sweep_analysis_todo_a_20261202/inputs/failures.csv (status degenerate) |
+| fit_times.csv (wall-clock fit time of the 3,476 fits used, from each latent file's fit record) | `python paper/tools/fit_times_extract.py $D/sweep_analysis_todo_a_20261202/inputs/latents.tsv $D/sweep_analysis_todo_a_20261202/inputs/manifest.tsv paper/figure_data/fit_times.csv` |

@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "figure_data"
 SWEEP = "/home/kendall/experiment_data/wasserstein-critic-deconfounding/sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105
-N_SCORED = 3481   # 3,033 sweep fits and 448 baseline fits
+N_SCORED = 3481   # 3,033 sweep fits and 448 baseline fits; a run with excluded (degenerate) embeddings records fewer in inputs.json
 PEN = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
 VARIANTS = {"primary": None, "per_run": "per_run", "no_trajectory": "no_trajectory", "drop_failed": "drop_failed"}
 
@@ -54,13 +54,14 @@ def metrics(sweep):
     """All scored fits of the sweep analysis with their individual metrics (same files, same tags as the analysis)."""
     sw = Path(sweep) / "inputs"
     files = [ln.strip() for ln in open(sw / "scores_list.txt") if ln.strip()]
-    assert len(files) == N_SCORED and len(set(files)) == N_SCORED, len(files)
+    n = json.load(open(sw / "inputs.json")).get("n_score_files", N_SCORED)
+    assert len(files) == n and len(set(files)) == n and n == N_SCORED - len(json.load(open(sw / "inputs.json")).get("degenerate_excluded", [])), len(files)
     sc = pd.concat([pd.read_csv(f, usecols=lambda c: c in ["tag", "latent_sha256"] + BATCH + BIO) for f in files], ignore_index=True)
-    assert sc.tag.is_unique and len(sc) == N_SCORED
+    assert sc.tag.is_unique and len(sc) == n
     man = pd.read_csv(sw / "manifest.tsv", sep="\t", comment="#")
     keep = man[["tag", "experiment", "task", "arm", "lam", "n_latent", "cond", "seed"]]
     out = keep.merge(sc, on="tag", how="inner", validate="one_to_one")
-    assert len(out) == N_SCORED, len(out)
+    assert len(out) == n, len(out)
     out["setting"] = out.arm + "|" + out.lam.map(lambda v: f"{v:g}") + "|" + out.n_latent.astype(str)
     return out, sha(sw / "scores_list.txt")
 
