@@ -6,7 +6,7 @@
   "max_cpus_held": 100,
   "max_gpus_held": 3,
   "cpu_hours": 500,
-  "gpu_hours": 30,
+  "gpu_hours": 40,
   "max_job_mem_gb": 128,
   "max_job_time_h": 24,
   "max_jobs": 400
@@ -14,5 +14,6 @@
  "warn_fraction": 0.8,
  "max_fail_fraction": 0.2,
  "timeout_expected": false,
- "time_floor_h": 4
+ "time_floor_h": 4,
+ "approved_raise": "2026-12-03 user card answer 'Raise to 40 GPU-hours (Recommended)': gpu_hours 30 -> 40 for job R3 (atac_large+sim2, 50 fits) after the first R3 job stalled 15.9 h on compute-172; other limits unchanged"
 }
