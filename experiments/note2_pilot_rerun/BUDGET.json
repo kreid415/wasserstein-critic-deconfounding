@@ -1,0 +1,18 @@
+{
+ "plan": "note2-pilot-rerun-count-only",
+ "approved": "2026-12-03 user card answer 'Approve plan and budget (Recommended)': rerun both Supplementary Note 2 pilots on count-only data, 276 fits (immune input pilots 144; standardized-latent pilot pancreas+immune 132), seeds 100-102, JHPCE L40S, 43 GPU-h / 600 CPU-h, max 3 GPUs, expires 2026-12-31 (plan artifact 5fe59bdf v28c32ec7)",
+ "expires": "2026-12-31",
+ "limits": {
+  "max_cpus_held": 60,
+  "max_gpus_held": 3,
+  "cpu_hours": 600,
+  "gpu_hours": 43,
+  "max_job_mem_gb": 48,
+  "max_job_time_h": 16,
+  "max_jobs": 400
+ },
+ "warn_fraction": 0.8,
+ "max_fail_fraction": 0.2,
+ "timeout_expected": false,
+ "time_floor_h": 4
+}
