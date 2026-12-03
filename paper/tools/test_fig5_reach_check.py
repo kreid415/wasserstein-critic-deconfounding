@@ -29,7 +29,9 @@ def test_rule_on_made_up_curves():
     for t in m.TASKS:
         for a in m.ARMS:
             hi = 0.9 if a in m.STRONG else 0.6
-            rows += [dict(task=t, cond=1, arm=a, lam=0.0, B=0.5, C=0.7, n_fail=0), dict(task=t, cond=1, arm=a, lam=1.0, B=hi, C=0.6 if a == "pooled" else 0.5, n_fail=0)]
+            rows += [dict(task=t, cond=1, arm=a, lam=0.0, B=0.5, C=0.7, n_fail=0),   # n_fail > 0 (seed means of the remaining seeds) is accepted
+                     dict(task=t, cond=1, arm=a, lam=1.0, B=hi, C=0.6 if a == "pooled" else 0.5, n_fail=2 if a == "mmd" else 0)]
     d = m.compute(pd.DataFrame(rows))
+    assert len(d) == 8 * 6 and set(d.task) == set(m.TASKS)   # eight tasks
     assert d[d.arm.isin(["mmd", "sinkhorn", "barycenter"])].reaches.sum() == 0
     assert set(d[d.least_loss == 1].arm) == {"pooled"}

@@ -6,7 +6,8 @@ WCD_FIGURE_DATA and WCD_FIGURE_OUT pointing at that run's folder, then the three
 Figure 1 (schematic) reads no data and is not rebuilt. Table 1 (table1_tuned.csv, written by fig2_methods.py) is compared in
 table1_tuned_compare.csv. Nothing in paper/figures is overwritten.
 Usage (repository root): python paper/figure_scripts/refit_mockups.py ORIG_DATA A_DATA B_DATA OUT_DIR
-  ORIG_DATA, A_DATA, B_DATA: folders holding curves.csv, transfer_strength.csv, single_methods.csv (derived csv files are written there)
+  ORIG_DATA, A_DATA, B_DATA: folders holding curves.csv, transfer_strength.csv, single_methods.csv and, since the to-do pass (fig_scores.py and
+    fig4.py read the fits), metric_scores.csv and training_time.csv (derived csv files are written there)
   OUT_DIR: receives <run>/figN.png for each run, fig*_orig_a_b.png (side by side) and table1_tuned_compare.csv
 """
 import os

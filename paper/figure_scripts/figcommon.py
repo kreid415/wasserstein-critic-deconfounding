@@ -5,6 +5,7 @@ the scripts run from the repository alone. Inputs are read only from paper/figur
 """
 import json
 import os
+import sys
 from pathlib import Path
 
 import matplotlib as mpl
@@ -17,16 +18,17 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]          # .../paper
 DATA = Path(os.environ.get("WCD_FIGURE_DATA", ROOT / "figure_data"))   # the refit mock-ups set these two (refit_mockups.py)
 OUT = Path(os.environ.get("WCD_FIGURE_OUT", ROOT / "figures"))
+sys.path.insert(0, str(ROOT / "tools"))             # todo_selection.py: the selection logic shared with paper/tools
 WIDTH_IN = 17.4 / 2.54                              # double-column width used by the mock figures
 
+from todo_selection import PEN_LABEL as ARM_LABEL   # noqa: E402  (one set of penalty names for the figures and the tables)
 ARMS = ["discriminator", "reference", "pooled", "barycenter", "mmd", "sinkhorn"]
-ARM_LABEL = {"discriminator": "JS discriminator", "reference": "reference critic", "pooled": "pooled critic",
-             "barycenter": "barycenter critic", "mmd": "MMD", "sinkhorn": "Sinkhorn"}
 ARM_COLOR = {"discriminator": "#D55E00", "reference": "#0072B2", "pooled": "#56B4E9",
              "barycenter": "#009E73", "mmd": "#CC79A7", "sinkhorn": "#E69F00"}
 REAL_TASKS = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
+ALL_TASKS = ["atac_large", "immune", "pancreas", "lung", "atac_small", "immune_hum_mou", "sim1", "sim2"]   # eight tasks, order of Figures 4 and 6
 TASK_LABEL = {"pancreas": "pancreas", "lung": "lung", "immune": "immune", "atac_small": "ATAC small",
-              "atac_large": "ATAC large", "immune_hum_mou": "human-mouse immune"}
+              "atac_large": "ATAC large", "immune_hum_mou": "human-mouse immune", "sim1": "simulation 1", "sim2": "simulation 2"}
 # paper_numbers.json: cond1 = batch-conditioned decoder, cond0 = unconditioned decoder (checked in load_pn)
 COND_LABEL = {1: "batch-conditioned decoder", 0: "unconditioned decoder"}
 COND_ORDER = [1, 0]

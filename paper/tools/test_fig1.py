@@ -26,6 +26,7 @@ def test_fig1_is_the_schematic_on_a_full_width_canvas(tmp_path, monkeypatch):  #
     ax = fig.axes[0]
     texts = [t for t in ax.texts if t.get_text().strip()]
     assert {t.get_text() for t in texts}.isdisjoint({"a", "b"}) and "read-out" not in " ".join(t.get_text() for t in texts)   # no panel letters
+    assert "latent vector $z$" in {t.get_text() for t in texts} and not any("latent code" in t.get_text() for t in texts)   # option B wording
     assert min(t.get_fontsize() for t in texts) >= 6                    # every label at least 6 pt
     boxes = [t.get_window_extent() for t in texts] + [p.get_window_extent() for p in ax.patches]
     canvas = fig.bbox

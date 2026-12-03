@@ -6,7 +6,7 @@ Inputs (paper/figure_data, checksums in MANIFEST.sha256):
                                               tuned strength is the fitted strength with the highest selection score on that task,
                                               over the 10-dimension grid for Harmony, Scanorama and sysVI), one row per method
   single_methods.csv                          Table S8: selection score of the three default-size settings
-  fig_scores_points.csv                       cross-check: the tuned scores equal the scores plotted in Figure 3 (check_fig_scores)
+  fig_scores_points.csv                       cross-check: the tuned scores minus conditioned scVI's equal the differences plotted in Figure 6 (check_fig_scores)
 Outputs: paper/supp/tableS5.tex (unconditioned decoder), tableS7.tex (batch-conditioned decoder), tableS8.tex, tableS12.tex,
          paper/figure_data/simulation_tuned.csv (simulation scores from transfer_strength.csv and single_methods.csv).
 Run from the repository root: python paper/tools/make_supp_tables.py
@@ -182,21 +182,23 @@ def make_s12():
 
 
 def check_fig_scores():
-    """The tuned scores of the tables must equal the scores plotted in Figure 3 (fig_scores_points.csv). Returns the number compared."""
+    """The tuned scores of the tables (minus conditioned scVI's) must equal the differences plotted in Figure 6 (fig_scores_points.csv, column d;
+    the table cells are rounded to three decimals). Returns the number compared."""
     fp = read("fig_scores_points.csv")
     names = {PEN_LABEL[p]: PEN_LABEL[p].replace("Reference", "reference").replace("Pooled", "pooled").replace("Barycenter", "barycenter")
              for p in PEN}
     names.update({"Harmony": "Harmony, 10 dims (tuned)", "Scanorama": "Scanorama, 10 dims (tuned)", "sysVI": "sysVI, 10 dims (tuned)"})
+    ref = {t: float(tuned_cells(1)[0][REF[1]][t]) for t in REAL}
     n = 0
-    for cond, panel in ((1, "a"), (0, "b")):
+    for cond in (1, 0):
         cells, _ = tuned_cells(cond)
-        g = fp[fp.panel == panel]
+        g = fp[fp.decoder == f"{DEC_LABEL[cond]} decoder"]
         for label, fig_name in names.items():
             for t in REAL:
-                v = g[(g.method == fig_name) & (g.task == t)].S
+                v = g[(g.method == fig_name) & (g.task == t)].d
                 if len(v) != 1:
-                    continue  # a tool row that Figure 3 draws for one decoder only
-                assert abs(float(cells[label][t]) - v.iloc[0]) < 5e-4, (cond, label, t, cells[label][t], v.iloc[0])
+                    continue  # a tool row that Figure 6 draws for one decoder only
+                assert abs(float(cells[label][t]) - ref[t] - v.iloc[0]) < 1.01e-3, (cond, label, t, cells[label][t], v.iloc[0])
                 n += 1
     assert n >= 60, n
     return n

@@ -23,17 +23,41 @@ def run_script(stem, tmp_path, monkeypatch):
     return fig, sorted(read), real_read_csv
 
 
-def test_fig4_is_the_median_panel_and_per_task_panels(tmp_path, monkeypatch):  # test-reason: runs fig4.py, which no other test runs; catches a lost task panel, a missing median panel a, scANVI coming back, a name other than conditioned scVI / JS discriminator, or a median that is not the median of the task points
+def test_fig4_is_the_median_panel_and_the_training_time_panel(tmp_path, monkeypatch):  # test-reason: runs fig4.py, which no other test runs; catches a lost panel, scANVI coming back into panel a, a name other than conditioned scVI / JS discriminator, a median that is not the median of the task points, and a training-time dot or bar that is not a ratio of training_time.csv
     fig, read, real_read_csv = run_script("fig4", tmp_path, monkeypatch)
-    assert read == ["single_methods.csv", "transfer_strength.csv"]
-    assert len(fig.axes) == len(figcommon.REAL_TASKS) + 1
+    assert read == ["metric_scores.csv", "training_time.csv"]
+    assert len(fig.axes) == 2
     pts = real_read_csv(figcommon.DATA / "fig4_points.csv")
-    assert not pts.method.str.contains("scANVI").any() and pts.groupby("method").size().eq(6).all()
-    assert pts.method.nunique() == 1 + 6 + 8
-    med = pts.groupby("method")[["dB", "dC"]].median()
+    assert list(pts.columns) == ["method", "task", "B", "C", "dB", "dC"] and set(pts.task) == set(figcommon.ALL_TASKS)
+    assert not pts.method.str.contains("scANVI").any() and pts.groupby("method").size().eq(8).all()
+    assert pts.method.nunique() == 1 + 6 + 5 and "conditioned scVI" in set(pts.method) and "JS discriminator" in set(pts.method)
+    assert not pts.method.str.startswith("plain").any() and (pts[pts.method == "conditioned scVI"][["dB", "dC"]] == 0).all().all()
+    med = pts[pts.method != "conditioned scVI"].groupby("method")[["dB", "dC"]].median()
     drawn = {tuple(round(v, 12) for v in l.get_xydata()[0]) for l in fig.axes[0].lines if len(l.get_xydata()) == 1}
-    assert "conditioned scVI" in set(pts.method) and "JS discriminator" in set(pts.method) and not pts.method.str.startswith("plain").any()
-    assert drawn <= {(round(r.dB, 12), round(r.dC, 12)) for r in med.itertuples()} and len(drawn) == 12   # 12 of the 15 methods are drawn
+    assert drawn == {(0.0, 0.0)} | {(round(r.dB, 12), round(r.dC, 12)) for r in med.itertuples()}   # the star and the 11 medians
+    tt = real_read_csv(figcommon.DATA / "training_time.csv")
+    dots = [l for l in fig.axes[1].lines if l.get_marker() == "o"]
+    bars = [l for l in fig.axes[1].lines if l.get_marker() == "|"]
+    assert len(dots) == len(bars) == 9 and all(len(l.get_xdata()) == 8 for l in dots)
+    assert sorted(round(x, 12) for l in dots for x in l.get_xdata()) == sorted(round(x, 12) for x in tt[tt.method != "none"].ratio)
+    assert sorted(round(float(l.get_xdata()[0]), 12) for l in bars) == sorted(round(x, 12) for x in tt[tt.method != "none"].groupby("method").ratio.median())
+
+
+def test_figS_value_grids_print_every_value_of_fig4_points_without_label_overlap(tmp_path, monkeypatch):  # test-reason: runs figS_value_grids.py, which no other test runs; catches a printed value that is not the table's value to three decimals, a grid with a missing cell, a colour scale that is clipped at another value or differs between the grids, and overlapping task labels (the overlap check of the figure scripts skips tick labels)
+    fig, read, real_read_csv = run_script("figS_value_grids", tmp_path, monkeypatch)
+    assert read == ["fig4_points.csv"] and len(fig.axes) == 2
+    pts = real_read_csv(figcommon.DATA / "fig4_points.csv")
+    pts = pts[pts.method != "conditioned scVI"]
+    fig.canvas.draw()
+    for ax, col in zip(fig.axes, ("dB", "dC")):
+        grid = pts.pivot(index="method", columns="task", values=col).loc[pts.method.unique(), figcommon.ALL_TASKS]
+        want = ["0.000" if abs(v) < 0.0005 else f"{v:+.3f}".replace("-", "−") for v in grid.to_numpy().ravel()]
+        assert [t.get_text() for t in ax.texts] == want and len(want) == 11 * 8
+        assert [t.get_text() for t in ax.get_xticklabels()] == [figcommon.TASK_LABEL[t] for t in figcommon.ALL_TASKS]
+        boxes = [t.get_window_extent() for t in ax.get_xticklabels()]
+        assert not any(a.overlaps(b) for i, a in enumerate(boxes) for b in boxes[i + 1:])
+        im = ax.images[0]
+        assert im.norm.vmin == -0.1 and im.norm.vmax == 0.1 and im.norm.vcenter == 0 and abs(im.get_array()).max() <= 0.1
 
 
 def test_figS7_is_biology_at_bstar_with_seed_error_bars(tmp_path, monkeypatch):  # test-reason: runs figS7.py, which no other test runs; Pass 40 kept only the b* dots and added leave-one-seed-out bars; catches the strongest-setting dots coming back or a bar that is not plus and minus loso_se

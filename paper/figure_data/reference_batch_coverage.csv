@@ -1,0 +1,9 @@
+task,n_cells,n_batches,n_types,reference,ref_types,missing_types
+pancreas,14890,8,14,inDrop1,14,
+lung,9701,4,11,B2,11,
+immune,32484,9,16,Oetjen_A,16,
+atac_small,11270,3,7,Cusanovich et al. - WholeBrainA_62216,7,
+atac_large,84813,11,7,Cusanovich et al. - WholeBrainA_62816,7,
+immune_hum_mou,96839,22,19,Oetjen_A,14,Basophils;Eosinophil progenitor cell;Lymphocyte progenitors;Neutrophils;T cells
+sim1,12097,6,7,Batch5,7,
+sim2,19318,16,4,Batch4Sub2,3,Group1

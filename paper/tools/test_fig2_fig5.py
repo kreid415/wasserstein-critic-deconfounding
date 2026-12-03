@@ -37,11 +37,13 @@ def edit_curves(fn):
 
 
 def test_fig5_points_are_reach_and_cost_recomputed_from_curves(tmp_path, monkeypatch):  # test-reason: the points file must be rebuilt byte for byte and equal an independent recomputation of the reach (a) and the cost at the shared strong level (b)
-    data, fig = run("fig5_strong.py", ["curves.csv"], tmp_path, monkeypatch)
+    def failed_seeds(cv):    # rows with n_fail > 0 are seed means of the remaining seeds: used, with the same values
+        return cv.assign(n_fail=cv.n_fail.where(~((cv.task == "sim2") & (cv.arm == "sinkhorn") & (cv.lam > 0)), 1))
+    data, fig = run("fig5_strong.py", ["curves.csv"], tmp_path, monkeypatch, edit_curves(failed_seeds))
     assert (data / "fig5_strong_points.csv").read_bytes() == (PAPER / "figure_data/fig5_strong_points.csv").read_bytes()
     assert all((tmp_path / f"fig5_strong.{e}").stat().st_size > 0 for e in ("png", "pdf")) and len(fig.axes) == 2
     p = pd.read_csv(data / "fig5_strong_points.csv", float_precision="round_trip")
-    assert p.groupby("panel").size().to_dict() == {"a": 36, "b": 18} and p.value.notna().all()
+    assert p.groupby("panel").size().to_dict() == {"a": 48, "b": 24} and p.value.notna().all()   # eight tasks
     cv = pd.read_csv(PAPER / "figure_data/curves.csv", float_precision="round_trip")
     cv = cv[cv.cond == 1]
     for r in p.itertuples():

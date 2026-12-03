@@ -1,0 +1,695 @@
+name,value,source,selector
+tuned_gain.n_comparisons,48,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_comparisons over the penalty-task rows"
+tuned_gain.n_positive,47,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_positive over the penalty-task rows"
+tuned_gain.median,0.01564426505713057,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median over the penalty-task rows"
+tuned_gain.min,-0.004673695636635999,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); min over the penalty-task rows"
+tuned_gain.max,0.05179285948987844,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); max over the penalty-task rows"
+tuned_gain.median_se,0.006503014385938097,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median_se over the penalty-task rows"
+tuned_gain.n_above_2se,27,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_above_2se over the penalty-task rows"
+tuned_gain.n_below_minus_2se,0,paper/figure_data/tuned_gain_seed_noise.csv,"eight tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_below_minus_2se over the penalty-task rows"
+tuned_gain.task_median.pancreas,0.020111553827407647,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on pancreas
+tuned_lam.pancreas.discriminator,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on pancreas
+tuned_lam.pancreas.reference,10.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on pancreas
+tuned_lam.pancreas.pooled,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on pancreas
+tuned_lam.pancreas.barycenter,10.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on pancreas
+tuned_lam.pancreas.mmd,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on pancreas
+tuned_lam.pancreas.sinkhorn,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on pancreas
+tuned_gain.task_median.lung,0.01564426505713057,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on lung
+tuned_lam.lung.discriminator,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on lung
+tuned_lam.lung.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on lung
+tuned_lam.lung.pooled,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on lung
+tuned_lam.lung.barycenter,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on lung
+tuned_lam.lung.mmd,30.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on lung
+tuned_lam.lung.sinkhorn,30.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on lung
+tuned_gain.task_median.immune,0.03488833638093192,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on immune
+tuned_lam.immune.discriminator,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on immune
+tuned_lam.immune.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on immune
+tuned_lam.immune.pooled,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on immune
+tuned_lam.immune.barycenter,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on immune
+tuned_lam.immune.mmd,300.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on immune
+tuned_lam.immune.sinkhorn,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on immune
+tuned_gain.task_median.atac_small,0.005817607100847388,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on atac_small
+tuned_lam.atac_small.discriminator,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on atac_small
+tuned_lam.atac_small.reference,10.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on atac_small
+tuned_lam.atac_small.pooled,10.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on atac_small
+tuned_lam.atac_small.barycenter,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on atac_small
+tuned_lam.atac_small.mmd,10.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on atac_small
+tuned_lam.atac_small.sinkhorn,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on atac_small
+tuned_gain.task_median.atac_large,0.039671529070543166,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on atac_large
+tuned_lam.atac_large.discriminator,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on atac_large
+tuned_lam.atac_large.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on atac_large
+tuned_lam.atac_large.pooled,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on atac_large
+tuned_lam.atac_large.barycenter,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on atac_large
+tuned_lam.atac_large.mmd,1000.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on atac_large
+tuned_lam.atac_large.sinkhorn,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on atac_large
+tuned_gain.task_median.immune_hum_mou,0.00481164687727853,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on immune_hum_mou
+tuned_lam.immune_hum_mou.discriminator,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on immune_hum_mou
+tuned_lam.immune_hum_mou.reference,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on immune_hum_mou
+tuned_lam.immune_hum_mou.pooled,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on immune_hum_mou
+tuned_lam.immune_hum_mou.barycenter,100.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on immune_hum_mou
+tuned_lam.immune_hum_mou.mmd,300.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on immune_hum_mou
+tuned_lam.immune_hum_mou.sinkhorn,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on immune_hum_mou
+tuned_gain.task_median.sim1,0.0053927420347295585,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on sim1
+tuned_lam.sim1.discriminator,1.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on sim1
+tuned_lam.sim1.reference,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on sim1
+tuned_lam.sim1.pooled,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on sim1
+tuned_lam.sim1.barycenter,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on sim1
+tuned_lam.sim1.mmd,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on sim1
+tuned_lam.sim1.sinkhorn,3.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on sim1
+tuned_gain.task_median.sim2,0.007071012688402989,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; median gain over the six penalties on sim2
+tuned_lam.sim2.discriminator,3000.0,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of discriminator on sim2
+tuned_lam.sim2.reference,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of reference on sim2
+tuned_lam.sim2.pooled,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of pooled on sim2
+tuned_lam.sim2.barycenter,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of barycenter on sim2
+tuned_lam.sim2.mmd,0.3,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of mmd on sim2
+tuned_lam.sim2.sinkhorn,0.1,paper/figure_data/tuned_gain_seed_noise.csv,eight tasks; tuned strength of sinkhorn on sim2
+pairs.n_comparisons,120,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_comparisons"
+pairs.n_within_2se,93,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_within_2se"
+pairs.n_beyond_2se,27,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_2se"
+pairs.median_se,0.004618234293287798,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; median_se"
+pairs.n_beyond_atac_small,6,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small"
+pairs.n_beyond_atac_small_js_above,5,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small_js_above"
+pairs.atac_small_js_above_min_diff,0.014863218952140267,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_min_diff"
+pairs.atac_small_js_above_max_diff,0.03110178879960457,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_max_diff"
+pairs.n_beyond_outside_atac_small,21,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small"
+pairs.n_beyond_outside_atac_small_below_0.01,15,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_below_0.01"
+pairs.n_beyond_outside_atac_small_above_0.02,0,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"eight tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_above_0.02"
+conditioning.n_tasks_uncond_scvi_above,1,paper/figure_data/metric_scores.csv,eight tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_tasks_uncond_scvi_above
+conditioning.n_uncond_penalty_above_cond_scvi,7,paper/figure_data/metric_scores.csv,eight tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_uncond_penalty_above_cond_scvi
+conditioning.median_uncond_penalty_minus_cond_scvi,-0.024105036452805872,paper/figure_data/metric_scores.csv,eight tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_uncond_penalty_minus_cond_scvi
+conditioning.n_cond_above_uncond_same_penalty,42,paper/figure_data/metric_scores.csv,eight tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_cond_above_uncond_same_penalty
+conditioning.median_cond_minus_uncond_same_penalty,0.038393554240344296,paper/figure_data/metric_scores.csv,eight tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_cond_minus_uncond_same_penalty
+fig4.n_batch_up,44,paper/figure_data/fig4_points.csv,"eight tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_batch_up over the penalty-task rows"
+fig4.median_batch_change,0.035870040331090536,paper/figure_data/fig4_points.csv,"eight tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_batch_change over the penalty-task rows"
+fig4.median_biology_change,-4.103216341411198e-05,paper/figure_data/fig4_points.csv,"eight tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_biology_change over the penalty-task rows"
+fig4.n_biology_within_0.02,30,paper/figure_data/fig4_points.csv,"eight tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_within_0.02 over the penalty-task rows"
+fig4.n_biology_loss_above_0.05,3,paper/figure_data/fig4_points.csv,"eight tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_loss_above_0.05 over the penalty-task rows"
+fig4.task_median_batch.pancreas,0.052933130249563365,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on pancreas
+fig4.task_median_biology.pancreas,-0.0003584676036306744,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on pancreas
+fig4.task_median_batch.lung,0.05203772574509913,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on lung
+fig4.task_median_biology.lung,-0.008500450522739178,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on lung
+fig4.task_median_batch.immune,0.022782695393683494,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on immune
+fig4.task_median_biology.immune,0.04155436815549979,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on immune
+fig4.task_median_batch.atac_small,0.13362991101328492,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on atac_small
+fig4.task_median_biology.atac_small,-0.06882521332537267,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on atac_small
+fig4.task_median_batch.atac_large,0.10271501230174646,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on atac_large
+fig4.task_median_biology.atac_large,-0.006895954836280749,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on atac_large
+fig4.task_median_batch.immune_hum_mou,0.016469694349664832,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on immune_hum_mou
+fig4.task_median_biology.immune_hum_mou,-0.0058418919456165175,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on immune_hum_mou
+fig4.task_median_batch.sim1,0.014327118660064031,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on sim1
+fig4.task_median_biology.sim1,1.416210915644589e-05,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on sim1
+fig4.task_median_batch.sim2,-0.0006372951700386875,paper/figure_data/fig4_points.csv,eight tasks; median dB over the six penalties on sim2
+fig4.task_median_biology.sim2,0.02467005675663947,paper/figure_data/fig4_points.csv,eight tasks; median dC over the six penalties on sim2
+fig4.tool_median_batch.scvi_adv,0.017992400876368997,paper/figure_data/fig4_points.csv,eight tasks; median over tasks of the tool's dB (scvi-tools adversary)
+fig4.tool_median_biology.scvi_adv,-0.006350662794590789,paper/figure_data/fig4_points.csv,eight tasks; median over tasks of the tool's dC (scvi-tools adversary)
+fig4.tool_median_batch.harmony50,-0.0008868151219882381,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dB (Harmony, 50 PCs)"
+fig4.tool_median_biology.harmony50,-0.014068698049970463,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dC (Harmony, 50 PCs)"
+fig4.tool_median_batch.scanorama100,-0.09471712943741784,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dB (Scanorama, 100 dims)"
+fig4.tool_median_biology.scanorama100,0.015522575863357646,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dC (Scanorama, 100 dims)"
+fig4.tool_median_batch.sysvi10,-0.019365676986552616,paper/figure_data/fig4_points.csv,eight tasks; median over tasks of the tool's dB (sysVI)
+fig4.tool_median_biology.sysvi10,0.01012294428976529,paper/figure_data/fig4_points.csv,eight tasks; median over tasks of the tool's dC (sysVI)
+fig4.tool_median_batch.pca50,-0.22052007188202002,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dB (PCA, 50 dims)"
+fig4.tool_median_biology.pca50,-0.010495383862745788,paper/figure_data/fig4_points.csv,"eight tasks; median over tasks of the tool's dC (PCA, 50 dims)"
+scores.n_tasks_above_cond_scvi.scvi_adv,4,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, scvi-tools adversary) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.harmony50,4,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, Harmony, 50 PCs (default)) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.harmony10,3,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, Harmony, 10 dims (tuned)) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.scanorama100,1,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, Scanorama, 100 dims (default)) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.scanorama10,0,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, Scanorama, 10 dims (tuned)) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.sysvi10,4,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, sysVI, 10 dims (tuned)) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.pca50,1,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, PCA, 50 dims) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.pca10,0,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, PCA, 10 dims) - S(conditioned scVI) > 0"
+scores.n_tasks_above_cond_scvi.scanvi,8,paper/figure_data/fig_scores_points.csv,"eight tasks; tasks with S(tool, scANVI) - S(conditioned scVI) > 0"
+strong.median_max_batch_gain.discriminator,0.10284697688763761,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the discriminator curve incl. strength 0) - conditioned scVI's batch score
+strong.median_max_batch_gain.reference,0.07895714148717331,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the reference curve incl. strength 0) - conditioned scVI's batch score
+strong.median_max_batch_gain.pooled,0.0946211750308587,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the pooled curve incl. strength 0) - conditioned scVI's batch score
+strong.median_max_batch_gain.barycenter,0.029111036115114064,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the barycenter curve incl. strength 0) - conditioned scVI's batch score
+strong.median_max_batch_gain.mmd,0.04790614702475804,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the mmd curve incl. strength 0) - conditioned scVI's batch score
+strong.median_max_batch_gain.sinkhorn,0.03935087747884558,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of (highest batch score on the sinkhorn curve incl. strength 0) - conditioned scVI's batch score
+strong.median_cost.pooled,-0.06574630926811187,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of the biology kept by pooled at the shared batch level minus conditioned scVI's
+strong.n_least_loss.pooled,4,paper/figure_data/fig5_reach_check.csv,eight tasks; tasks on which pooled has the highest cost of the three
+strong.median_cost.reference,-0.08527683261950003,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of the biology kept by reference at the shared batch level minus conditioned scVI's
+strong.n_least_loss.reference,2,paper/figure_data/fig5_reach_check.csv,eight tasks; tasks on which reference has the highest cost of the three
+strong.median_cost.discriminator,-0.12342317673388153,paper/figure_data/fig5_strong_points.csv,eight tasks; median over tasks of the biology kept by discriminator at the shared batch level minus conditioned scVI's
+strong.n_least_loss.discriminator,2,paper/figure_data/fig5_reach_check.csv,eight tasks; tasks on which discriminator has the highest cost of the three
+strong.n_weak_reaching_level,1,paper/figure_data/fig5_reach_check.csv,"eight tasks; (task, penalty) pairs among mmd, sinkhorn and barycenter whose highest batch score reaches the shared level"
+loso.n_combinations,24,paper/figure_data/strong_seed_omitted.csv,eight tasks; tasks x 3 strong penalties
+loso.s100.n_changed,3,paper/figure_data/strong_seed_omitted.csv,eight tasks; combinations whose chosen strength differs from the all-seeds choice with seed 100 omitted
+loso.s100.median_cost.pooled,-0.0743832768475467,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of pooled with seed 100 omitted
+loso.s100.median_cost.reference,-0.09318626635873173,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of reference with seed 100 omitted
+loso.s100.median_cost.discriminator,-0.13735663287159544,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of discriminator with seed 100 omitted
+loso.s101.n_changed,7,paper/figure_data/strong_seed_omitted.csv,eight tasks; combinations whose chosen strength differs from the all-seeds choice with seed 101 omitted
+loso.s101.median_cost.pooled,-0.08512697501785349,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of pooled with seed 101 omitted
+loso.s101.median_cost.reference,-0.06630402115569717,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of reference with seed 101 omitted
+loso.s101.median_cost.discriminator,-0.10819423789928112,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of discriminator with seed 101 omitted
+loso.s102.n_changed,3,paper/figure_data/strong_seed_omitted.csv,eight tasks; combinations whose chosen strength differs from the all-seeds choice with seed 102 omitted
+loso.s102.median_cost.pooled,-0.07024634707471888,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of pooled with seed 102 omitted
+loso.s102.median_cost.reference,-0.08247570504637042,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of reference with seed 102 omitted
+loso.s102.median_cost.discriminator,-0.10388272798278081,paper/figure_data/strong_seed_omitted.csv,eight tasks; median over tasks of the cost of discriminator with seed 102 omitted
+rescaled.n_penalty_above_unscaled,47,paper/figure_data/rescaled_score_check.csv,eight tasks; penalty-task comparisons with S_gap > 0
+rescaled.n_penalty_above_scaled,33,paper/figure_data/rescaled_score_check.csv,eight tasks; penalty-task comparisons with S_scaled_gap > 0
+rescaled.n_tasks_above_unscaled.discriminator,8,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for discriminator
+rescaled.n_tasks_above_scaled.discriminator,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for discriminator
+rescaled.n_tasks_above_unscaled.reference,8,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for reference
+rescaled.n_tasks_above_scaled.reference,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for reference
+rescaled.n_tasks_above_unscaled.pooled,8,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for pooled
+rescaled.n_tasks_above_scaled.pooled,6,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for pooled
+rescaled.n_tasks_above_unscaled.barycenter,8,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for barycenter
+rescaled.n_tasks_above_scaled.barycenter,6,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for barycenter
+rescaled.n_tasks_above_unscaled.mmd,7,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for mmd
+rescaled.n_tasks_above_scaled.mmd,6,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for mmd
+rescaled.n_tasks_above_unscaled.sinkhorn,8,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for sinkhorn
+rescaled.n_tasks_above_scaled.sinkhorn,7,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for sinkhorn
+rescaled.n_tasks_above_unscaled.scvi_adv,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for scvi_adv
+rescaled.n_tasks_above_scaled.scvi_adv,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for scvi_adv
+rescaled.n_tasks_above_unscaled.harmony50,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for harmony50
+rescaled.n_tasks_above_scaled.harmony50,3,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for harmony50
+rescaled.n_tasks_above_unscaled.harmony10,3,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for harmony10
+rescaled.n_tasks_above_scaled.harmony10,3,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for harmony10
+rescaled.n_tasks_above_unscaled.scanorama100,1,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for scanorama100
+rescaled.n_tasks_above_scaled.scanorama100,2,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for scanorama100
+rescaled.n_tasks_above_unscaled.scanorama10,0,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for scanorama10
+rescaled.n_tasks_above_scaled.scanorama10,3,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for scanorama10
+rescaled.n_tasks_above_unscaled.sysvi10,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for sysvi10
+rescaled.n_tasks_above_scaled.sysvi10,4,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for sysvi10
+rescaled.n_tasks_above_unscaled.pca50,1,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for pca50
+rescaled.n_tasks_above_scaled.pca50,1,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for pca50
+rescaled.n_tasks_above_unscaled.pca10,0,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_gap > 0 for pca10
+rescaled.n_tasks_above_scaled.pca10,0,paper/figure_data/rescaled_score_check.csv,eight tasks; tasks with S_scaled_gap > 0 for pca10
+six.tuned_gain.n_comparisons,36,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_comparisons over the penalty-task rows"
+six.tuned_gain.n_positive,35,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_positive over the penalty-task rows"
+six.tuned_gain.median,0.01744523963753447,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median over the penalty-task rows"
+six.tuned_gain.min,-0.004673695636635999,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); min over the penalty-task rows"
+six.tuned_gain.max,0.05179285948987844,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); max over the penalty-task rows"
+six.tuned_gain.median_se,0.006503014385938097,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median_se over the penalty-task rows"
+six.tuned_gain.n_above_2se,24,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_above_2se over the penalty-task rows"
+six.tuned_gain.n_below_minus_2se,0,paper/figure_data/tuned_gain_seed_noise.csv,"the six non-simulated tasks; gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_below_minus_2se over the penalty-task rows"
+six.tuned_gain.task_median.pancreas,0.020111553827407647,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on pancreas
+six.tuned_lam.pancreas.discriminator,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on pancreas
+six.tuned_lam.pancreas.reference,10.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on pancreas
+six.tuned_lam.pancreas.pooled,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on pancreas
+six.tuned_lam.pancreas.barycenter,10.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on pancreas
+six.tuned_lam.pancreas.mmd,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on pancreas
+six.tuned_lam.pancreas.sinkhorn,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on pancreas
+six.tuned_gain.task_median.lung,0.01564426505713057,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on lung
+six.tuned_lam.lung.discriminator,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on lung
+six.tuned_lam.lung.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on lung
+six.tuned_lam.lung.pooled,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on lung
+six.tuned_lam.lung.barycenter,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on lung
+six.tuned_lam.lung.mmd,30.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on lung
+six.tuned_lam.lung.sinkhorn,30.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on lung
+six.tuned_gain.task_median.immune,0.03488833638093192,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on immune
+six.tuned_lam.immune.discriminator,0.3,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on immune
+six.tuned_lam.immune.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on immune
+six.tuned_lam.immune.pooled,0.3,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on immune
+six.tuned_lam.immune.barycenter,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on immune
+six.tuned_lam.immune.mmd,300.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on immune
+six.tuned_lam.immune.sinkhorn,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on immune
+six.tuned_gain.task_median.atac_small,0.005817607100847388,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on atac_small
+six.tuned_lam.atac_small.discriminator,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on atac_small
+six.tuned_lam.atac_small.reference,10.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on atac_small
+six.tuned_lam.atac_small.pooled,10.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on atac_small
+six.tuned_lam.atac_small.barycenter,3.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on atac_small
+six.tuned_lam.atac_small.mmd,10.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on atac_small
+six.tuned_lam.atac_small.sinkhorn,0.3,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on atac_small
+six.tuned_gain.task_median.atac_large,0.039671529070543166,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on atac_large
+six.tuned_lam.atac_large.discriminator,0.3,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on atac_large
+six.tuned_lam.atac_large.reference,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on atac_large
+six.tuned_lam.atac_large.pooled,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on atac_large
+six.tuned_lam.atac_large.barycenter,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on atac_large
+six.tuned_lam.atac_large.mmd,1000.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on atac_large
+six.tuned_lam.atac_large.sinkhorn,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on atac_large
+six.tuned_gain.task_median.immune_hum_mou,0.00481164687727853,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; median gain over the six penalties on immune_hum_mou
+six.tuned_lam.immune_hum_mou.discriminator,0.1,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of discriminator on immune_hum_mou
+six.tuned_lam.immune_hum_mou.reference,0.3,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of reference on immune_hum_mou
+six.tuned_lam.immune_hum_mou.pooled,0.1,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of pooled on immune_hum_mou
+six.tuned_lam.immune_hum_mou.barycenter,100.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of barycenter on immune_hum_mou
+six.tuned_lam.immune_hum_mou.mmd,300.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of mmd on immune_hum_mou
+six.tuned_lam.immune_hum_mou.sinkhorn,1.0,paper/figure_data/tuned_gain_seed_noise.csv,the six non-simulated tasks; tuned strength of sinkhorn on immune_hum_mou
+six.pairs.n_comparisons,90,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_comparisons"
+six.pairs.n_within_2se,76,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_within_2se"
+six.pairs.n_beyond_2se,14,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_2se"
+six.pairs.median_se,0.0050088456607893595,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; median_se"
+six.pairs.n_beyond_atac_small,6,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small"
+six.pairs.n_beyond_atac_small_js_above,5,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small_js_above"
+six.pairs.atac_small_js_above_min_diff,0.014863218952140267,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_min_diff"
+six.pairs.atac_small_js_above_max_diff,0.03110178879960457,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_max_diff"
+six.pairs.n_beyond_outside_atac_small,8,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small"
+six.pairs.n_beyond_outside_atac_small_below_0.01,8,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_below_0.01"
+six.pairs.n_beyond_outside_atac_small_above_0.02,0,paper/figure_data/tuned_pairwise_penalty_gaps.csv,"the six non-simulated tasks; 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_above_0.02"
+six.conditioning.n_tasks_uncond_scvi_above,1,paper/figure_data/metric_scores.csv,the six non-simulated tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_tasks_uncond_scvi_above
+six.conditioning.n_uncond_penalty_above_cond_scvi,6,paper/figure_data/metric_scores.csv,the six non-simulated tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_uncond_penalty_above_cond_scvi
+six.conditioning.median_uncond_penalty_minus_cond_scvi,-0.0207621919158002,paper/figure_data/metric_scores.csv,the six non-simulated tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_uncond_penalty_minus_cond_scvi
+six.conditioning.n_cond_above_uncond_same_penalty,30,paper/figure_data/metric_scores.csv,the six non-simulated tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_cond_above_uncond_same_penalty
+six.conditioning.median_cond_minus_uncond_same_penalty,0.03564086615507994,paper/figure_data/metric_scores.csv,the six non-simulated tasks; seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_cond_minus_uncond_same_penalty
+six.fig4.n_batch_up,36,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_batch_up over the penalty-task rows"
+six.fig4.median_batch_change,0.04527815542555097,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_batch_change over the penalty-task rows"
+six.fig4.median_biology_change,-0.004645198241544302,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_biology_change over the penalty-task rows"
+six.fig4.n_biology_within_0.02,22,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_within_0.02 over the penalty-task rows"
+six.fig4.n_biology_loss_above_0.05,3,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_loss_above_0.05 over the penalty-task rows"
+six.fig4.task_median_batch.pancreas,0.052933130249563365,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on pancreas
+six.fig4.task_median_biology.pancreas,-0.0003584676036306744,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on pancreas
+six.fig4.task_median_batch.lung,0.05203772574509913,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on lung
+six.fig4.task_median_biology.lung,-0.008500450522739178,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on lung
+six.fig4.task_median_batch.immune,0.022782695393683494,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on immune
+six.fig4.task_median_biology.immune,0.04155436815549979,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on immune
+six.fig4.task_median_batch.atac_small,0.13362991101328492,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on atac_small
+six.fig4.task_median_biology.atac_small,-0.06882521332537267,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on atac_small
+six.fig4.task_median_batch.atac_large,0.10271501230174646,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on atac_large
+six.fig4.task_median_biology.atac_large,-0.006895954836280749,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on atac_large
+six.fig4.task_median_batch.immune_hum_mou,0.016469694349664832,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dB over the six penalties on immune_hum_mou
+six.fig4.task_median_biology.immune_hum_mou,-0.0058418919456165175,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median dC over the six penalties on immune_hum_mou
+six.fig4.tool_median_batch.scvi_adv,0.017992400876368997,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median over tasks of the tool's dB (scvi-tools adversary)
+six.fig4.tool_median_biology.scvi_adv,-0.006350662794590789,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median over tasks of the tool's dC (scvi-tools adversary)
+six.fig4.tool_median_batch.harmony50,0.00968163439305042,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dB (Harmony, 50 PCs)"
+six.fig4.tool_median_biology.harmony50,-0.014068698049970463,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dC (Harmony, 50 PCs)"
+six.fig4.tool_median_batch.scanorama100,-0.07414447120095607,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dB (Scanorama, 100 dims)"
+six.fig4.tool_median_biology.scanorama100,0.015522575863357646,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dC (Scanorama, 100 dims)"
+six.fig4.tool_median_batch.sysvi10,-0.008319217811249668,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median over tasks of the tool's dB (sysVI)
+six.fig4.tool_median_biology.sysvi10,-0.030783039353368902,paper/figure_data/fig4_points.csv,the six non-simulated tasks; median over tasks of the tool's dC (sysVI)
+six.fig4.tool_median_batch.pca50,-0.1586599357398011,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dB (PCA, 50 dims)"
+six.fig4.tool_median_biology.pca50,-0.010495383862745788,paper/figure_data/fig4_points.csv,"the six non-simulated tasks; median over tasks of the tool's dC (PCA, 50 dims)"
+six.scores.n_tasks_above_cond_scvi.scvi_adv,3,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, scvi-tools adversary) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.harmony50,4,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, Harmony, 50 PCs (default)) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.harmony10,2,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, Harmony, 10 dims (tuned)) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.scanorama100,1,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, Scanorama, 100 dims (default)) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.scanorama10,0,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, Scanorama, 10 dims (tuned)) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.sysvi10,2,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, sysVI, 10 dims (tuned)) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.pca50,1,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, PCA, 50 dims) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.pca10,0,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, PCA, 10 dims) - S(conditioned scVI) > 0"
+six.scores.n_tasks_above_cond_scvi.scanvi,6,paper/figure_data/fig_scores_points.csv,"the six non-simulated tasks; tasks with S(tool, scANVI) - S(conditioned scVI) > 0"
+six.strong.median_max_batch_gain.discriminator,0.10284697688763761,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the discriminator curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_max_batch_gain.reference,0.08534979655906144,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the reference curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_max_batch_gain.pooled,0.10052369832983066,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the pooled curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_max_batch_gain.barycenter,0.03813599010074592,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the barycenter curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_max_batch_gain.mmd,0.0541698288923142,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the mmd curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_max_batch_gain.sinkhorn,0.04467285920597158,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of (highest batch score on the sinkhorn curve incl. strength 0) - conditioned scVI's batch score
+six.strong.median_cost.pooled,-0.06574630926811187,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of the biology kept by pooled at the shared batch level minus conditioned scVI's
+six.strong.n_least_loss.pooled,3,paper/figure_data/fig5_reach_check.csv,the six non-simulated tasks; tasks on which pooled has the highest cost of the three
+six.strong.median_cost.reference,-0.07438819308420055,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of the biology kept by reference at the shared batch level minus conditioned scVI's
+six.strong.n_least_loss.reference,2,paper/figure_data/fig5_reach_check.csv,the six non-simulated tasks; tasks on which reference has the highest cost of the three
+six.strong.median_cost.discriminator,-0.12342317673388153,paper/figure_data/fig5_strong_points.csv,the six non-simulated tasks; median over tasks of the biology kept by discriminator at the shared batch level minus conditioned scVI's
+six.strong.n_least_loss.discriminator,1,paper/figure_data/fig5_reach_check.csv,the six non-simulated tasks; tasks on which discriminator has the highest cost of the three
+six.strong.n_weak_reaching_level,0,paper/figure_data/fig5_reach_check.csv,"the six non-simulated tasks; (task, penalty) pairs among mmd, sinkhorn and barycenter whose highest batch score reaches the shared level"
+six.loso.n_combinations,18,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; tasks x 3 strong penalties
+six.loso.s100.n_changed,2,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; combinations whose chosen strength differs from the all-seeds choice with seed 100 omitted
+six.loso.s100.median_cost.pooled,-0.0743832768475467,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of pooled with seed 100 omitted
+six.loso.s100.median_cost.reference,-0.07986732049633355,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of reference with seed 100 omitted
+six.loso.s100.median_cost.discriminator,-0.15678578309056443,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of discriminator with seed 100 omitted
+six.loso.s101.n_changed,5,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; combinations whose chosen strength differs from the all-seeds choice with seed 101 omitted
+six.loso.s101.median_cost.pooled,-0.08512697501785349,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of pooled with seed 101 omitted
+six.loso.s101.median_cost.reference,-0.05890537434997567,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of reference with seed 101 omitted
+six.loso.s101.median_cost.discriminator,-0.10819423789928112,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of discriminator with seed 101 omitted
+six.loso.s102.n_changed,1,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; combinations whose chosen strength differs from the all-seeds choice with seed 102 omitted
+six.loso.s102.median_cost.pooled,-0.07024634707471888,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of pooled with seed 102 omitted
+six.loso.s102.median_cost.reference,-0.07699323760057086,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of reference with seed 102 omitted
+six.loso.s102.median_cost.discriminator,-0.10388272798278081,paper/figure_data/strong_seed_omitted.csv,the six non-simulated tasks; median over tasks of the cost of discriminator with seed 102 omitted
+six.rescaled.n_penalty_above_unscaled,35,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; penalty-task comparisons with S_gap > 0
+six.rescaled.n_penalty_above_scaled,21,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; penalty-task comparisons with S_scaled_gap > 0
+six.rescaled.n_tasks_above_unscaled.discriminator,6,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for discriminator
+six.rescaled.n_tasks_above_scaled.discriminator,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for discriminator
+six.rescaled.n_tasks_above_unscaled.reference,6,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for reference
+six.rescaled.n_tasks_above_scaled.reference,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for reference
+six.rescaled.n_tasks_above_unscaled.pooled,6,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for pooled
+six.rescaled.n_tasks_above_scaled.pooled,4,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for pooled
+six.rescaled.n_tasks_above_unscaled.barycenter,6,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for barycenter
+six.rescaled.n_tasks_above_scaled.barycenter,4,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for barycenter
+six.rescaled.n_tasks_above_unscaled.mmd,5,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for mmd
+six.rescaled.n_tasks_above_scaled.mmd,4,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for mmd
+six.rescaled.n_tasks_above_unscaled.sinkhorn,6,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for sinkhorn
+six.rescaled.n_tasks_above_scaled.sinkhorn,5,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for sinkhorn
+six.rescaled.n_tasks_above_unscaled.scvi_adv,3,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for scvi_adv
+six.rescaled.n_tasks_above_scaled.scvi_adv,3,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for scvi_adv
+six.rescaled.n_tasks_above_unscaled.harmony50,4,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for harmony50
+six.rescaled.n_tasks_above_scaled.harmony50,3,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for harmony50
+six.rescaled.n_tasks_above_unscaled.harmony10,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for harmony10
+six.rescaled.n_tasks_above_scaled.harmony10,1,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for harmony10
+six.rescaled.n_tasks_above_unscaled.scanorama100,1,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for scanorama100
+six.rescaled.n_tasks_above_scaled.scanorama100,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for scanorama100
+six.rescaled.n_tasks_above_unscaled.scanorama10,0,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for scanorama10
+six.rescaled.n_tasks_above_scaled.scanorama10,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for scanorama10
+six.rescaled.n_tasks_above_unscaled.sysvi10,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for sysvi10
+six.rescaled.n_tasks_above_scaled.sysvi10,2,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for sysvi10
+six.rescaled.n_tasks_above_unscaled.pca50,1,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for pca50
+six.rescaled.n_tasks_above_scaled.pca50,1,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for pca50
+six.rescaled.n_tasks_above_unscaled.pca10,0,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_gap > 0 for pca10
+six.rescaled.n_tasks_above_scaled.pca10,0,paper/figure_data/rescaled_score_check.csv,the six non-simulated tasks; tasks with S_scaled_gap > 0 for pca10
+isolated_omitted.tuned_gain.n_comparisons,48,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_comparisons over the penalty-task rows"
+isolated_omitted.tuned_gain.n_positive,47,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_positive over the penalty-task rows"
+isolated_omitted.tuned_gain.median,0.017192655292212478,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median over the penalty-task rows"
+isolated_omitted.tuned_gain.min,-0.004375917707558297,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); min over the penalty-task rows"
+isolated_omitted.tuned_gain.max,0.08874791189625797,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); max over the penalty-task rows"
+isolated_omitted.tuned_gain.median_se,0.006584597485133255,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); median_se over the penalty-task rows"
+isolated_omitted.tuned_gain.n_above_2se,31,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_above_2se over the penalty-task rows"
+isolated_omitted.tuned_gain.n_below_minus_2se,0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); gain = S(tuned penalty) - S(conditioned scVI), tuned = strength > 0 with the highest seed-mean S; se = sqrt(sd_a^2/n_a + sd_b^2/n_b); n_below_minus_2se over the penalty-task rows"
+isolated_omitted.tuned_gain.task_median.pancreas,0.01859784204912246,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on pancreas"
+isolated_omitted.tuned_lam.pancreas.discriminator,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on pancreas"
+isolated_omitted.tuned_lam.pancreas.reference,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on pancreas"
+isolated_omitted.tuned_lam.pancreas.pooled,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on pancreas"
+isolated_omitted.tuned_lam.pancreas.barycenter,30.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on pancreas"
+isolated_omitted.tuned_lam.pancreas.mmd,100.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on pancreas"
+isolated_omitted.tuned_lam.pancreas.sinkhorn,100.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on pancreas"
+isolated_omitted.tuned_gain.task_median.lung,0.01564426505713057,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on lung"
+isolated_omitted.tuned_lam.lung.discriminator,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on lung"
+isolated_omitted.tuned_lam.lung.reference,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on lung"
+isolated_omitted.tuned_lam.lung.pooled,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on lung"
+isolated_omitted.tuned_lam.lung.barycenter,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on lung"
+isolated_omitted.tuned_lam.lung.mmd,30.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on lung"
+isolated_omitted.tuned_lam.lung.sinkhorn,30.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on lung"
+isolated_omitted.tuned_gain.task_median.immune,0.044163021181466366,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on immune"
+isolated_omitted.tuned_lam.immune.discriminator,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on immune"
+isolated_omitted.tuned_lam.immune.reference,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on immune"
+isolated_omitted.tuned_lam.immune.pooled,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on immune"
+isolated_omitted.tuned_lam.immune.barycenter,100.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on immune"
+isolated_omitted.tuned_lam.immune.mmd,300.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on immune"
+isolated_omitted.tuned_lam.immune.sinkhorn,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on immune"
+isolated_omitted.tuned_gain.task_median.atac_small,0.02638743452800013,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on atac_small"
+isolated_omitted.tuned_lam.atac_small.discriminator,100.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on atac_small"
+isolated_omitted.tuned_lam.atac_small.reference,10.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on atac_small"
+isolated_omitted.tuned_lam.atac_small.pooled,10.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on atac_small"
+isolated_omitted.tuned_lam.atac_small.barycenter,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on atac_small"
+isolated_omitted.tuned_lam.atac_small.mmd,300.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on atac_small"
+isolated_omitted.tuned_lam.atac_small.sinkhorn,100.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on atac_small"
+isolated_omitted.tuned_gain.task_median.atac_large,0.06570265904461836,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on atac_large"
+isolated_omitted.tuned_lam.atac_large.discriminator,10.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on atac_large"
+isolated_omitted.tuned_lam.atac_large.reference,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on atac_large"
+isolated_omitted.tuned_lam.atac_large.pooled,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on atac_large"
+isolated_omitted.tuned_lam.atac_large.barycenter,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on atac_large"
+isolated_omitted.tuned_lam.atac_large.mmd,1000.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on atac_large"
+isolated_omitted.tuned_lam.atac_large.sinkhorn,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on atac_large"
+isolated_omitted.tuned_gain.task_median.immune_hum_mou,0.005465986758773855,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.discriminator,0.1,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.reference,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.pooled,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.barycenter,30.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.mmd,300.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on immune_hum_mou"
+isolated_omitted.tuned_lam.immune_hum_mou.sinkhorn,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on immune_hum_mou"
+isolated_omitted.tuned_gain.task_median.sim1,0.007050681455002872,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on sim1"
+isolated_omitted.tuned_lam.sim1.discriminator,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on sim1"
+isolated_omitted.tuned_lam.sim1.reference,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on sim1"
+isolated_omitted.tuned_lam.sim1.pooled,0.3,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on sim1"
+isolated_omitted.tuned_lam.sim1.barycenter,1.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on sim1"
+isolated_omitted.tuned_lam.sim1.mmd,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on sim1"
+isolated_omitted.tuned_lam.sim1.sinkhorn,3.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on sim1"
+isolated_omitted.tuned_gain.task_median.sim2,0.011002148956058222,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median gain over the six penalties on sim2"
+isolated_omitted.tuned_lam.sim2.discriminator,3000.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of discriminator on sim2"
+isolated_omitted.tuned_lam.sim2.reference,0.1,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of reference on sim2"
+isolated_omitted.tuned_lam.sim2.pooled,0.1,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of pooled on sim2"
+isolated_omitted.tuned_lam.sim2.barycenter,0.1,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of barycenter on sim2"
+isolated_omitted.tuned_lam.sim2.mmd,0.1,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of mmd on sim2"
+isolated_omitted.tuned_lam.sim2.sinkhorn,1000.0,paper/figure_data_ruleb/tuned_gain_seed_noise.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned strength of sinkhorn on sim2"
+isolated_omitted.pairs.n_comparisons,120,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_comparisons"
+isolated_omitted.pairs.n_within_2se,79,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_within_2se"
+isolated_omitted.pairs.n_beyond_2se,41,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_2se"
+isolated_omitted.pairs.median_se,0.0041213621866636055,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; median_se"
+isolated_omitted.pairs.n_beyond_atac_small,10,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small"
+isolated_omitted.pairs.n_beyond_atac_small_js_above,5,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_atac_small_js_above"
+isolated_omitted.pairs.atac_small_js_above_min_diff,0.022526627461959214,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_min_diff"
+isolated_omitted.pairs.atac_small_js_above_max_diff,0.048466372064632224,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; atac_small_js_above_max_diff"
+isolated_omitted.pairs.n_beyond_outside_atac_small,31,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small"
+isolated_omitted.pairs.n_beyond_outside_atac_small_below_0.01,20,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_below_0.01"
+isolated_omitted.pairs.n_beyond_outside_atac_small_above_0.02,5,paper/figure_data_ruleb/tuned_pairwise_penalty_gaps.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); 15 pairs of penalties per task at tuned strengths, diff = S_a - S_b, se = sqrt(sd_a^2/n_a + sd_b^2/n_b), beyond = |z| > 2; n_beyond_outside_atac_small_above_0.02"
+isolated_omitted.conditioning.n_tasks_uncond_scvi_above,0,paper/figure_data/metric_scores.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_tasks_uncond_scvi_above"
+isolated_omitted.conditioning.n_uncond_penalty_above_cond_scvi,11,paper/figure_data/metric_scores.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_uncond_penalty_above_cond_scvi"
+isolated_omitted.conditioning.median_uncond_penalty_minus_cond_scvi,-0.023530911945774113,paper/figure_data/metric_scores.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_uncond_penalty_minus_cond_scvi"
+isolated_omitted.conditioning.n_cond_above_uncond_same_penalty,45,paper/figure_data/metric_scores.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; n_cond_above_uncond_same_penalty"
+isolated_omitted.conditioning.median_cond_minus_uncond_same_penalty,0.04380062319131023,paper/figure_data/metric_scores.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); seed-mean selection score S of conditioned/unconditioned scVI and of each penalty tuned separately on each decoder; median_cond_minus_uncond_same_penalty"
+isolated_omitted.fig4.n_batch_up,43,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_batch_up over the penalty-task rows"
+isolated_omitted.fig4.median_batch_change,0.03486847477968791,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_batch_change over the penalty-task rows"
+isolated_omitted.fig4.median_biology_change,0.0013053203056297424,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; median_biology_change over the penalty-task rows"
+isolated_omitted.fig4.n_biology_within_0.02,28,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_within_0.02 over the penalty-task rows"
+isolated_omitted.fig4.n_biology_loss_above_0.05,4,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tuned penalties on the conditioned decoder, dB and dC = batch and biology score minus conditioned scVI's; n_biology_loss_above_0.05 over the penalty-task rows"
+isolated_omitted.fig4.task_median_batch.pancreas,0.05104231954197924,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on pancreas"
+isolated_omitted.fig4.task_median_biology.pancreas,-0.00016933335636359903,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on pancreas"
+isolated_omitted.fig4.task_median_batch.lung,0.05203772574509913,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on lung"
+isolated_omitted.fig4.task_median_biology.lung,-0.008500450522739178,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on lung"
+isolated_omitted.fig4.task_median_batch.immune,0.022782695393683494,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on immune"
+isolated_omitted.fig4.task_median_biology.immune,0.05558239889401123,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on immune"
+isolated_omitted.fig4.task_median_batch.atac_small,0.15866240921493785,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on atac_small"
+isolated_omitted.fig4.task_median_biology.atac_small,-0.05738262111166653,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on atac_small"
+isolated_omitted.fig4.task_median_batch.atac_large,0.0977278529600617,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on atac_large"
+isolated_omitted.fig4.task_median_biology.atac_large,0.04435252976765619,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on atac_large"
+isolated_omitted.fig4.task_median_batch.immune_hum_mou,0.0245127550827971,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on immune_hum_mou"
+isolated_omitted.fig4.task_median_biology.immune_hum_mou,-0.00579774624472662,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on immune_hum_mou"
+isolated_omitted.fig4.task_median_batch.sim1,0.014327118660064031,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on sim1"
+isolated_omitted.fig4.task_median_biology.sim1,-0.00038202749884258536,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on sim1"
+isolated_omitted.fig4.task_median_batch.sim2,-0.0022734803365676015,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dB over the six penalties on sim2"
+isolated_omitted.fig4.task_median_biology.sim2,0.0315095221908156,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median dC over the six penalties on sim2"
+isolated_omitted.fig4.tool_median_batch.scvi_adv,0.017992400876368997,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dB (scvi-tools adversary)"
+isolated_omitted.fig4.tool_median_biology.scvi_adv,-0.0027505329819326185,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dC (scvi-tools adversary)"
+isolated_omitted.fig4.tool_median_batch.harmony50,-0.0008868151219882381,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dB (Harmony, 50 PCs)"
+isolated_omitted.fig4.tool_median_biology.harmony50,0.0017886554857650672,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dC (Harmony, 50 PCs)"
+isolated_omitted.fig4.tool_median_batch.scanorama100,-0.09471712943741784,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dB (Scanorama, 100 dims)"
+isolated_omitted.fig4.tool_median_biology.scanorama100,0.0039538328039495085,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dC (Scanorama, 100 dims)"
+isolated_omitted.fig4.tool_median_batch.sysvi10,-0.019365676986552616,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dB (sysVI)"
+isolated_omitted.fig4.tool_median_biology.sysvi10,0.01156408077657295,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dC (sysVI)"
+isolated_omitted.fig4.tool_median_batch.pca50,-0.22052007188202002,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dB (PCA, 50 dims)"
+isolated_omitted.fig4.tool_median_biology.pca50,-0.030109062399475084,paper/figure_data_ruleb/fig4_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the tool's dC (PCA, 50 dims)"
+isolated_omitted.scores.n_tasks_above_cond_scvi.scvi_adv,4,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, scvi-tools adversary) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.harmony50,4,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, Harmony, 50 PCs (default)) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.harmony10,4,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, Harmony, 10 dims (tuned)) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.scanorama100,1,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, Scanorama, 100 dims (default)) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.scanorama10,1,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, Scanorama, 10 dims (tuned)) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.sysvi10,4,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, sysVI, 10 dims (tuned)) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.pca50,0,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, PCA, 50 dims) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.pca10,0,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, PCA, 10 dims) - S(conditioned scVI) > 0"
+isolated_omitted.scores.n_tasks_above_cond_scvi.scanvi,8,paper/figure_data_ruleb/fig_scores_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S(tool, scANVI) - S(conditioned scVI) > 0"
+isolated_omitted.strong.median_max_batch_gain.discriminator,0.10284697688763761,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the discriminator curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_max_batch_gain.reference,0.07895714148717331,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the reference curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_max_batch_gain.pooled,0.0946211750308587,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the pooled curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_max_batch_gain.barycenter,0.029111036115114064,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the barycenter curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_max_batch_gain.mmd,0.04790614702475804,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the mmd curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_max_batch_gain.sinkhorn,0.03935087747884558,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of (highest batch score on the sinkhorn curve incl. strength 0) - conditioned scVI's batch score"
+isolated_omitted.strong.median_cost.pooled,-0.05568134677736836,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the biology kept by pooled at the shared batch level minus conditioned scVI's"
+isolated_omitted.strong.n_least_loss.pooled,2,paper/figure_data_ruleb/fig5_reach_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks on which pooled has the highest cost of the three"
+isolated_omitted.strong.median_cost.reference,-0.052362524025980295,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the biology kept by reference at the shared batch level minus conditioned scVI's"
+isolated_omitted.strong.n_least_loss.reference,3,paper/figure_data_ruleb/fig5_reach_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks on which reference has the highest cost of the three"
+isolated_omitted.strong.median_cost.discriminator,-0.11280301698875511,paper/figure_data_ruleb/fig5_strong_points.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the biology kept by discriminator at the shared batch level minus conditioned scVI's"
+isolated_omitted.strong.n_least_loss.discriminator,3,paper/figure_data_ruleb/fig5_reach_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks on which discriminator has the highest cost of the three"
+isolated_omitted.strong.n_weak_reaching_level,1,paper/figure_data_ruleb/fig5_reach_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); (task, penalty) pairs among mmd, sinkhorn and barycenter whose highest batch score reaches the shared level"
+isolated_omitted.loso.n_combinations,24,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks x 3 strong penalties"
+isolated_omitted.loso.s100.n_changed,4,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); combinations whose chosen strength differs from the all-seeds choice with seed 100 omitted"
+isolated_omitted.loso.s100.median_cost.pooled,-0.06793859464550916,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of pooled with seed 100 omitted"
+isolated_omitted.loso.s100.median_cost.reference,-0.06283507677269867,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of reference with seed 100 omitted"
+isolated_omitted.loso.s100.median_cost.discriminator,-0.14778116677249536,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of discriminator with seed 100 omitted"
+isolated_omitted.loso.s101.n_changed,7,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); combinations whose chosen strength differs from the all-seeds choice with seed 101 omitted"
+isolated_omitted.loso.s101.median_cost.pooled,-0.05196322686911603,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of pooled with seed 101 omitted"
+isolated_omitted.loso.s101.median_cost.reference,-0.03132931698226721,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of reference with seed 101 omitted"
+isolated_omitted.loso.s101.median_cost.discriminator,-0.0957673364638244,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of discriminator with seed 101 omitted"
+isolated_omitted.loso.s102.n_changed,4,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); combinations whose chosen strength differs from the all-seeds choice with seed 102 omitted"
+isolated_omitted.loso.s102.median_cost.pooled,-0.041996434212214884,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of pooled with seed 102 omitted"
+isolated_omitted.loso.s102.median_cost.reference,-0.05311061400967343,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of reference with seed 102 omitted"
+isolated_omitted.loso.s102.median_cost.discriminator,-0.09420228533500613,paper/figure_data_ruleb/strong_seed_omitted.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); median over tasks of the cost of discriminator with seed 102 omitted"
+isolated_omitted.rescaled.n_penalty_above_unscaled,47,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); penalty-task comparisons with S_gap > 0"
+isolated_omitted.rescaled.n_penalty_above_scaled,33,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); penalty-task comparisons with S_scaled_gap > 0"
+isolated_omitted.rescaled.n_tasks_above_unscaled.discriminator,8,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for discriminator"
+isolated_omitted.rescaled.n_tasks_above_scaled.discriminator,5,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for discriminator"
+isolated_omitted.rescaled.n_tasks_above_unscaled.reference,8,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for reference"
+isolated_omitted.rescaled.n_tasks_above_scaled.reference,5,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for reference"
+isolated_omitted.rescaled.n_tasks_above_unscaled.pooled,8,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for pooled"
+isolated_omitted.rescaled.n_tasks_above_scaled.pooled,5,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for pooled"
+isolated_omitted.rescaled.n_tasks_above_unscaled.barycenter,7,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for barycenter"
+isolated_omitted.rescaled.n_tasks_above_scaled.barycenter,5,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for barycenter"
+isolated_omitted.rescaled.n_tasks_above_unscaled.mmd,8,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for mmd"
+isolated_omitted.rescaled.n_tasks_above_scaled.mmd,6,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for mmd"
+isolated_omitted.rescaled.n_tasks_above_unscaled.sinkhorn,8,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for sinkhorn"
+isolated_omitted.rescaled.n_tasks_above_scaled.sinkhorn,7,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for sinkhorn"
+isolated_omitted.rescaled.n_tasks_above_unscaled.scvi_adv,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for scvi_adv"
+isolated_omitted.rescaled.n_tasks_above_scaled.scvi_adv,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for scvi_adv"
+isolated_omitted.rescaled.n_tasks_above_unscaled.harmony50,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for harmony50"
+isolated_omitted.rescaled.n_tasks_above_scaled.harmony50,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for harmony50"
+isolated_omitted.rescaled.n_tasks_above_unscaled.harmony10,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for harmony10"
+isolated_omitted.rescaled.n_tasks_above_scaled.harmony10,3,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for harmony10"
+isolated_omitted.rescaled.n_tasks_above_unscaled.scanorama100,1,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for scanorama100"
+isolated_omitted.rescaled.n_tasks_above_scaled.scanorama100,5,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for scanorama100"
+isolated_omitted.rescaled.n_tasks_above_unscaled.scanorama10,1,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for scanorama10"
+isolated_omitted.rescaled.n_tasks_above_scaled.scanorama10,3,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for scanorama10"
+isolated_omitted.rescaled.n_tasks_above_unscaled.sysvi10,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for sysvi10"
+isolated_omitted.rescaled.n_tasks_above_scaled.sysvi10,4,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for sysvi10"
+isolated_omitted.rescaled.n_tasks_above_unscaled.pca50,0,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for pca50"
+isolated_omitted.rescaled.n_tasks_above_scaled.pca50,1,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for pca50"
+isolated_omitted.rescaled.n_tasks_above_unscaled.pca10,0,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_gap > 0 for pca10"
+isolated_omitted.rescaled.n_tasks_above_scaled.pca10,0,paper/figure_data_ruleb/rescaled_score_check.csv,"eight tasks, biology score without the two isolated-label metrics (rule no_isolated; tuning redone); tasks with S_scaled_gap > 0 for pca10"
+fits.scored_total,3481,paper/figure_data/metric_scores.csv,metric_scores.csv rows + degenerate_embeddings.csv rows
+fits.sweep_total,3033,paper/figure_data/metric_scores.csv,experiment A1 rows of metric_scores.csv + the degenerate embeddings (all A1)
+fits.baseline_total,448,paper/figure_data/metric_scores.csv,scored fits that are not experiment A1
+fits.excluded_degenerate,5,paper/figure_data/degenerate_embeddings.csv,rows of degenerate_embeddings.csv
+fits.used_total,3476,paper/figure_data/metric_scores.csv,rows of metric_scores.csv
+fits.used.sinkhorn.cond1.sim2,31,paper/figure_data/metric_scores.csv,"metric_scores.csv rows: arm sinkhorn, cond 1, task sim2"
+note1.n_cell_types.pancreas,14,paper/figure_data/reference_batch_coverage.csv,distinct cell types of pancreas
+note1.reference_cell_types.pancreas,14,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of pancreas
+note1.n_cell_types.lung,11,paper/figure_data/reference_batch_coverage.csv,distinct cell types of lung
+note1.reference_cell_types.lung,11,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of lung
+note1.n_cell_types.immune,16,paper/figure_data/reference_batch_coverage.csv,distinct cell types of immune
+note1.reference_cell_types.immune,16,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of immune
+note1.n_cell_types.atac_small,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types of atac_small
+note1.reference_cell_types.atac_small,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of atac_small
+note1.n_cell_types.atac_large,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types of atac_large
+note1.reference_cell_types.atac_large,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of atac_large
+note1.n_cell_types.immune_hum_mou,19,paper/figure_data/reference_batch_coverage.csv,distinct cell types of immune_hum_mou
+note1.reference_cell_types.immune_hum_mou,14,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of immune_hum_mou
+note1.n_cell_types.sim1,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types of sim1
+note1.reference_cell_types.sim1,7,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of sim1
+note1.n_cell_types.sim2,4,paper/figure_data/reference_batch_coverage.csv,distinct cell types of sim2
+note1.reference_cell_types.sim2,3,paper/figure_data/reference_batch_coverage.csv,distinct cell types in the reference batch of sim2
+note1.n_tasks_reference_has_every_type,6,paper/figure_data/reference_batch_coverage.csv,tasks whose reference batch has every cell type of the task
+time.median_seconds.discriminator.pancreas,700.75,paper/figure_data/training_time.csv,median fit_seconds of discriminator on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.pancreas,1.061099333737129,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on pancreas
+time.median_seconds.discriminator.lung,451.9,paper/figure_data/training_time.csv,median fit_seconds of discriminator on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.lung,1.3660822249093107,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on lung
+time.median_seconds.discriminator.immune,845.2,paper/figure_data/training_time.csv,median fit_seconds of discriminator on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.immune,1.0018966334755808,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on immune
+time.median_seconds.discriminator.atac_small,777.5,paper/figure_data/training_time.csv,median fit_seconds of discriminator on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.atac_small,1.2461933002083667,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on atac_small
+time.median_seconds.discriminator.atac_large,1030.5,paper/figure_data/training_time.csv,median fit_seconds of discriminator on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.atac_large,2.345777373093558,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on atac_large
+time.median_seconds.discriminator.immune_hum_mou,945.6,paper/figure_data/training_time.csv,median fit_seconds of discriminator on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.immune_hum_mou,1.3736199883788496,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on immune_hum_mou
+time.median_seconds.discriminator.sim1,906.05,paper/figure_data/training_time.csv,median fit_seconds of discriminator on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.sim1,1.3217359591539022,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on sim1
+time.median_seconds.discriminator.sim2,942.85,paper/figure_data/training_time.csv,median fit_seconds of discriminator on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.discriminator.sim2,1.0695972773681226,paper/figure_data/training_time.csv,median fit time of discriminator / that of conditioned scVI on sim2
+time.median_ratio.discriminator,1.2839646296811345,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of discriminator
+time.median_seconds.reference.pancreas,3598.75,paper/figure_data/training_time.csv,median fit_seconds of reference on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.pancreas,5.4493488794669895,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on pancreas
+time.median_seconds.reference.lung,2373.1,paper/figure_data/training_time.csv,median fit_seconds of reference on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.lung,7.173821039903264,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on lung
+time.median_seconds.reference.immune,4770.6,paper/figure_data/training_time.csv,median fit_seconds of reference on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.immune,5.655049786628735,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on immune
+time.median_seconds.reference.atac_small,3394.8999999999996,paper/figure_data/training_time.csv,median fit_seconds of reference on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.atac_small,5.44141689373297,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on atac_small
+time.median_seconds.reference.atac_large,4796.8,paper/figure_data/training_time.csv,median fit_seconds of reference on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.atac_large,10.919189619849762,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on atac_large
+time.median_seconds.reference.immune_hum_mou,4713.35,paper/figure_data/training_time.csv,median fit_seconds of reference on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.immune_hum_mou,6.846818710052296,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on immune_hum_mou
+time.median_seconds.reference.sim1,3642.85,paper/figure_data/training_time.csv,median fit_seconds of reference on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.sim1,5.31415025528811,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on sim1
+time.median_seconds.reference.sim2,4677.75,paper/figure_data/training_time.csv,median fit_seconds of reference on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.reference.sim2,5.306579693703914,paper/figure_data/training_time.csv,median fit time of reference / that of conditioned scVI on sim2
+time.median_ratio.reference,5.552199333047862,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of reference
+time.median_seconds.pooled.pancreas,3117.05,paper/figure_data/training_time.csv,median fit_seconds of pooled on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.pancreas,4.719942459115688,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on pancreas
+time.median_seconds.pooled.lung,2016.75,paper/figure_data/training_time.csv,median fit_seconds of pooled on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.lung,6.096584038694075,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on lung
+time.median_seconds.pooled.immune,4157.2,paper/figure_data/training_time.csv,median fit_seconds of pooled on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.immune,4.927927927927928,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on immune
+time.median_seconds.pooled.atac_small,2900.5,paper/figure_data/training_time.csv,median fit_seconds of pooled on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.atac_small,4.64898220868729,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on atac_small
+time.median_seconds.pooled.atac_large,3934.1,paper/figure_data/training_time.csv,median fit_seconds of pooled on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.atac_large,8.955383564762121,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on atac_large
+time.median_seconds.pooled.immune_hum_mou,4200.35,paper/figure_data/training_time.csv,median fit_seconds of pooled on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.immune_hum_mou,6.101612434631029,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on immune_hum_mou
+time.median_seconds.pooled.sim1,3103.05,paper/figure_data/training_time.csv,median fit_seconds of pooled on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.sim1,4.526695842450766,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on sim1
+time.median_seconds.pooled.sim2,3970.0,paper/figure_data/training_time.csv,median fit_seconds of pooled on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.pooled.sim2,4.50368689733409,paper/figure_data/training_time.csv,median fit time of pooled / that of conditioned scVI on sim2
+time.median_ratio.pooled,4.823935193521808,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of pooled
+time.median_seconds.barycenter.pancreas,3295.35,paper/figure_data/training_time.csv,median fit_seconds of barycenter on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.pancreas,4.989930345245306,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on pancreas
+time.median_seconds.barycenter.lung,2160.55,paper/figure_data/training_time.csv,median fit_seconds of barycenter on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.lung,6.531287787182588,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on lung
+time.median_seconds.barycenter.immune,4628.05,paper/figure_data/training_time.csv,median fit_seconds of barycenter on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.immune,5.486071597913703,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on immune
+time.median_seconds.barycenter.atac_small,3210.1000000000004,paper/figure_data/training_time.csv,median fit_seconds of barycenter on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.atac_small,5.145215579419779,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on atac_small
+time.median_seconds.barycenter.atac_large,4835.4,paper/figure_data/training_time.csv,median fit_seconds of barycenter on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.atac_large,11.00705668108354,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on atac_large
+time.median_seconds.barycenter.immune_hum_mou,4960.15,paper/figure_data/training_time.csv,median fit_seconds of barycenter on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.immune_hum_mou,7.2053312027890755,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on immune_hum_mou
+time.median_seconds.barycenter.sim1,3644.35,paper/figure_data/training_time.csv,median fit_seconds of barycenter on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.sim1,5.31633843909555,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on sim1
+time.median_seconds.barycenter.sim2,4944.700000000001,paper/figure_data/training_time.csv,median fit_seconds of barycenter on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.barycenter.sim2,5.609415768576291,paper/figure_data/training_time.csv,median fit time of barycenter / that of conditioned scVI on sim2
+time.median_ratio.barycenter,5.547743683244997,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of barycenter
+time.median_seconds.mmd.pancreas,758.0,paper/figure_data/training_time.csv,median fit_seconds of mmd on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.pancreas,1.1477892186553604,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on pancreas
+time.median_seconds.mmd.lung,485.9,paper/figure_data/training_time.csv,median fit_seconds of mmd on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.lung,1.4688633615477629,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on lung
+time.median_seconds.mmd.immune,1021.5999999999999,paper/figure_data/training_time.csv,median fit_seconds of mmd on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.immune,1.2110004741583686,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on immune
+time.median_seconds.mmd.atac_small,733.05,paper/figure_data/training_time.csv,median fit_seconds of mmd on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.atac_small,1.1749479083186407,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on atac_small
+time.median_seconds.mmd.atac_large,1114.5,paper/figure_data/training_time.csv,median fit_seconds of mmd on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.atac_large,2.53699066697018,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on atac_large
+time.median_seconds.mmd.immune_hum_mou,941.85,paper/figure_data/training_time.csv,median fit_seconds of mmd on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.immune_hum_mou,1.3681725740848345,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on immune_hum_mou
+time.median_seconds.mmd.sim1,903.8,paper/figure_data/training_time.csv,median fit_seconds of mmd on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.sim1,1.3184536834427425,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on sim1
+time.median_seconds.mmd.sim2,878.9000000000001,paper/figure_data/training_time.csv,median fit_seconds of mmd on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.mmd.sim2,0.9970504821327284,paper/figure_data/training_time.csv,median fit time of mmd / that of conditioned scVI on sim2
+time.median_ratio.mmd,1.2647270788005556,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of mmd
+time.median_seconds.sinkhorn.pancreas,2186.65,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.pancreas,3.311099333737129,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on pancreas
+time.median_seconds.sinkhorn.lung,1461.65,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.lung,4.4185308343409915,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on lung
+time.median_seconds.sinkhorn.immune,2994.6000000000004,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.immune,3.5497866287339974,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on immune
+time.median_seconds.sinkhorn.atac_small,2094.9,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.atac_small,3.357749639365283,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on atac_small
+time.median_seconds.sinkhorn.atac_large,2333.5,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.atac_large,5.3118597769178235,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on atac_large
+time.median_seconds.sinkhorn.immune_hum_mou,3063.6000000000004,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.immune_hum_mou,4.450319581638583,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on immune_hum_mou
+time.median_seconds.sinkhorn.sim1,2262.3999999999996,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.sim1,3.3003646973012395,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on sim1
+time.median_seconds.sinkhorn.sim2,3107.8,paper/figure_data/training_time.csv,median fit_seconds of sinkhorn on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.sinkhorn.sim2,3.5255813953488375,paper/figure_data/training_time.csv,median fit time of sinkhorn / that of conditioned scVI on sim2
+time.median_ratio.sinkhorn,3.5376840120414172,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of sinkhorn
+time.median_seconds.scvi_adv.pancreas,703.0,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.pancreas,1.0645063597819504,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on pancreas
+time.median_seconds.scvi_adv.lung,427.3,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.lung,1.2917170495767836,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on lung
+time.median_seconds.scvi_adv.immune,883.2,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.immune,1.0469416785206258,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on immune
+time.median_seconds.scvi_adv.atac_small,529.0,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.atac_small,0.8478922904311589,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on atac_small
+time.median_seconds.scvi_adv.atac_large,941.4,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.atac_large,2.142954700660141,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on atac_large
+time.median_seconds.scvi_adv.immune_hum_mou,907.2,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.immune_hum_mou,1.3178384660081348,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on immune_hum_mou
+time.median_seconds.scvi_adv.sim1,612.8,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.sim1,0.8939460247994164,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on sim1
+time.median_seconds.scvi_adv.sim2,871.0,paper/figure_data/training_time.csv,median fit_seconds of scvi_adv on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.scvi_adv.sim2,0.9880884855360181,paper/figure_data/training_time.csv,median fit time of scvi_adv / that of conditioned scVI on sim2
+time.median_ratio.scvi_adv,1.0557240191512882,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of scvi_adv
+time.median_seconds.sysvi.pancreas,1350.3,paper/figure_data/training_time.csv,median fit_seconds of sysvi on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.pancreas,2.044669897032102,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on pancreas
+time.median_seconds.sysvi.lung,900.05,paper/figure_data/training_time.csv,median fit_seconds of sysvi on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.lung,2.7208282950423213,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on lung
+time.median_seconds.sysvi.immune,1804.05,paper/figure_data/training_time.csv,median fit_seconds of sysvi on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.immune,2.1385135135135136,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on immune
+time.median_seconds.sysvi.atac_small,1009.4000000000001,paper/figure_data/training_time.csv,median fit_seconds of sysvi on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.atac_small,1.6178874819682643,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on atac_small
+time.median_seconds.sysvi.atac_large,1819.0,paper/figure_data/training_time.csv,median fit_seconds of sysvi on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.atac_large,4.140678351923515,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on atac_large
+time.median_seconds.sysvi.immune_hum_mou,1810.8000000000002,paper/figure_data/training_time.csv,median fit_seconds of sysvi on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.immune_hum_mou,2.6304474142940153,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on immune_hum_mou
+time.median_seconds.sysvi.sim1,1081.5500000000002,paper/figure_data/training_time.csv,median fit_seconds of sysvi on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.sim1,1.577753464624362,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on sim1
+time.median_seconds.sysvi.sim2,1730.4,paper/figure_data/training_time.csv,median fit_seconds of sysvi on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.sysvi.sim2,1.9630175836642088,paper/figure_data/training_time.csv,median fit time of sysvi / that of conditioned scVI on sim2
+time.median_ratio.sysvi,2.0915917052728075,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of sysvi
+time.median_seconds.scanvi.pancreas,619.8,paper/figure_data/training_time.csv,median fit_seconds of scanvi on pancreas (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.pancreas,0.9385221078134464,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on pancreas
+time.median_seconds.scanvi.lung,354.0,paper/figure_data/training_time.csv,median fit_seconds of scanvi on lung (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.lung,1.0701330108827085,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on lung
+time.median_seconds.scanvi.immune,929.0,paper/figure_data/training_time.csv,median fit_seconds of scanvi on immune (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.immune,1.1012328117591275,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on immune
+time.median_seconds.scanvi.atac_small,424.2,paper/figure_data/training_time.csv,median fit_seconds of scanvi on atac_small (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.atac_small,0.6799166533098253,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on atac_small
+time.median_seconds.scanvi.atac_large,785.7,paper/figure_data/training_time.csv,median fit_seconds of scanvi on atac_large (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.atac_large,1.7885272023674028,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on atac_large
+time.median_seconds.scanvi.immune_hum_mou,798.9,paper/figure_data/training_time.csv,median fit_seconds of scanvi on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.immune_hum_mou,1.1605171411969786,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on immune_hum_mou
+time.median_seconds.scanvi.sim1,456.2,paper/figure_data/training_time.csv,median fit_seconds of scanvi on sim1 (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.sim1,0.6654996353026987,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on sim1
+time.median_seconds.scanvi.sim2,615.6,paper/figure_data/training_time.csv,median fit_seconds of scanvi on sim2 (fit_times.csv; see training_time.csv selector)
+time.ratio.scanvi.sim2,0.6983550765740216,paper/figure_data/training_time.csv,median fit time of scanvi / that of conditioned scVI on sim2
+time.median_ratio.scanvi,1.0043275593480774,paper/figure_data/training_time.csv,median over the eight tasks of the ratio of scanvi
+time.median_seconds.none.pancreas,660.4,paper/figure_data/training_time.csv,median fit_seconds of none on pancreas (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.lung,330.8,paper/figure_data/training_time.csv,median fit_seconds of none on lung (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.immune,843.6,paper/figure_data/training_time.csv,median fit_seconds of none on immune (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.atac_small,623.9,paper/figure_data/training_time.csv,median fit_seconds of none on atac_small (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.atac_large,439.3,paper/figure_data/training_time.csv,median fit_seconds of none on atac_large (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.immune_hum_mou,688.4,paper/figure_data/training_time.csv,median fit_seconds of none on immune_hum_mou (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.sim1,685.5,paper/figure_data/training_time.csv,median fit_seconds of none on sim1 (fit_times.csv; see training_time.csv selector)
+time.median_seconds.none.sim2,881.5,paper/figure_data/training_time.csv,median fit_seconds of none on sim2 (fit_times.csv; see training_time.csv selector)

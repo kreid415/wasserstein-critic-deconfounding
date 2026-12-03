@@ -11,13 +11,20 @@ sys.path.insert(0, HERE)
 import seed_noise_tuned as snt  # noqa: E402
 
 
+SIX = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
+
+
+def counts(g, p):
+    """(comparisons, gains above 0, gains beyond +2 SE, gains beyond -2 SE, pairs, pairs within 2 SE)."""
+    return len(g), (g.gain > 0).sum(), (g.z > 2).sum(), (g.z < -2).sum(), len(p), (p.z.abs() <= 2).sum()
+
+
 def test_reproduces_reported_counts(tmp_path):
     snt.main(FD, str(tmp_path))
     g = pd.read_csv(tmp_path / "tuned_gain_seed_noise.csv")
     p = pd.read_csv(tmp_path / "tuned_pairwise_penalty_gaps.csv")
-    assert len(g) == 36 and len(p) == 90
-    assert (g.gain > 0).sum() == 35 and (g.z > 2).sum() == 24 and (g.z < -2).sum() == 0  # refit (a); original run 33, 20, 0
-    assert (p.z.abs() <= 2).sum() == 76  # refit (a); original run 75
+    assert counts(g, p) == (48, 47, 27, 0, 120, 93)  # eight tasks
+    assert counts(g[g.task.isin(SIX)], p[p.task.isin(SIX)]) == (36, 35, 24, 0, 90, 76)  # the six non-simulated tasks: the numbers of the paper
 
 
 @pytest.mark.parametrize("drop, msg", [
@@ -38,6 +45,7 @@ def test_rule_b_drops_the_isolated_label_metrics_and_reproduces_the_committed_ru
     snt.main(FD, str(tmp_path), "no_isolated")
     g = pd.read_csv(tmp_path / "tuned_gain_seed_noise.csv")
     p = pd.read_csv(tmp_path / "tuned_pairwise_penalty_gaps.csv")
-    assert (g.gain > 0).sum() == 36 and (g.z > 2).sum() == 27 and (p.z.abs() <= 2).sum() == 63   # refit (b)
+    assert counts(g, p) == (48, 47, 31, 0, 120, 79)   # eight tasks, rule (b)
+    assert counts(g[g.task.isin(SIX)], p[p.task.isin(SIX)]) == (36, 36, 27, 0, 90, 63)   # refit (b), six tasks
     with pytest.raises(ValueError, match="rule must be"):
         snt.main(FD, str(tmp_path), "strict")

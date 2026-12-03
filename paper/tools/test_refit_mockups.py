@@ -35,7 +35,7 @@ def test_build_writes_into_the_run_folder_not_paper_figures(tmp_path):  # test-r
     before = {p.name: p.stat().st_mtime for p in (PAPER / "figures").glob("fig*.png")}
     data = tmp_path / "data"
     data.mkdir()
-    for f in ("curves", "transfer_strength", "single_methods"):
+    for f in ("curves", "transfer_strength", "single_methods", "metric_scores", "training_time"):    # fig_scores.py, fig4.py and the schematic read metric_scores.csv and training_time.csv since the to-do pass
         (data / f"{f}.csv").write_bytes((PAPER / "figure_data" / f"{f}.csv").read_bytes())
     pngs = rm.build("a", data, tmp_path / "out")
     assert all(p.is_file() for p in pngs.values()) and (data / "table1_tuned.csv").is_file()

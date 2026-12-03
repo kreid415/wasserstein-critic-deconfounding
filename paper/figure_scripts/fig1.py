@@ -1,5 +1,5 @@
 """Figure 1: the model and the six alignment penalties (Pass 40 redesign, option B as approved by the first author, 2026-11-16).
-Top row: scVI as a variational autoencoder, counts x -> encoder -> latent code z (shown before correction) -> decoder -> output,
+Top row: scVI as a variational autoencoder, counts x -> encoder -> latent vector z (shown before correction) -> decoder -> output,
 with the batch label s entering the decoder (dashed: the unconditioned decoder leaves it out). Middle row: the latent space before
 training, the alignment penalty, and after training (batches as colours, cell types as marker shapes). Bottom row: one card per
 penalty, grouped as network-based (JS discriminator; reference, pooled and barycenter Wasserstein critics) and explicit (MMD,
@@ -223,10 +223,13 @@ def sketch3(ax, kind, cx, cy):
         ax.add_patch(Polygon(left, closed=True, fc=tint(PURPLE, 0.14), ec="none", zorder=3))
         ax.add_patch(Polygon(right, closed=True, fc=tint(B_, 0.14), ec="none", zorder=3))
         ax.plot(bx, cy + t, color=col, lw=1.4, ls=(0, (3, 2)), zorder=5)
-        lp = pc(ax, cx - 0.29, cy, PURPLE, seed=1, sd=0.05, ms=MS); rp = pc(ax, cx + 0.29, cy, B_, seed=2, sd=0.05, ms=MS)
-        gap = 0.045
-        ta(ax, (cx - 0.29 + lp[:, 0].max() + gap, cy), (cx - 0.06, cy))
-        ta(ax, (cx + 0.29 + rp[:, 0].min() - gap, cy), (cx + 0.06, cy))
+        L, gap, tip = 0.085, 0.045, 0.06                  # arrow length, clearance from the cloud, distance of the tip from the boundary
+        r1 = np.random.default_rng(RNG_SEED + 1).normal(0, 0.05, size=(7, 2)) * np.array([1.2, 1.0])
+        r2 = np.random.default_rng(RNG_SEED + 4).normal(0, 0.05, size=(7, 2)) * np.array([1.2, 1.0])
+        x1 = cx - tip - L - gap - r1[:, 0].max(); x2 = cx + tip + L + gap - r2[:, 0].min()
+        pc(ax, x1, cy, PURPLE, seed=1, sd=0.05, ms=MS); pc(ax, x2, cy, B_, seed=4, sd=0.05, ms=MS)
+        ta(ax, (cx - tip - L, cy), (cx - tip, cy))
+        ta(ax, (cx + tip + L, cy), (cx + tip, cy))
         ax.text(cx, cy + hh + 0.08, "classifier", color=col, **TXT)
     elif kind == "reference":
         cloud(-0.28, 0.15, PURPLE, 4); cloud(-0.28, -0.15, B_, 5)
@@ -303,7 +306,7 @@ def draw():
     arrow(ax, (X(2.15), yc), (X(2.63), yc))
     rbox(ax, X(2.67), yc - 0.42, 1.30, 0.84, fc="#e3edf8", ec="#0072B2", lw=1.1, r=0.10, z=2)
     latent_pts(ax, X(3.32), yc, "before", scale=1.05, n=5, ms=4.8)
-    ax.text(X(3.32), yc - 0.50, "latent code $z$", ha="center", va="top", fontsize=FS["label"], color=INK)
+    ax.text(X(3.32), yc - 0.50, "latent vector $z$", ha="center", va="top", fontsize=FS["label"], color=INK)
     arrow(ax, (X(4.00), yc), (X(4.48), yc))
     trapezoid_b(ax, X(4.52), yc, 1.05, 0.86, 0.42, False, "decoder")
     arrow(ax, (X(5.60), yc), (X(5.85), yc))
