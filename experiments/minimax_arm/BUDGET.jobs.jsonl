@@ -2,3 +2,16 @@
 {"job": "37773374", "batch": "minimax-fits", "at": "2026-12-02T21:29:44+00:00"}
 {"job": "37773378", "batch": "minimax-fits", "at": "2026-12-02T21:29:44+00:00"}
 {"job": "37773379", "batch": "minimax-fits", "at": "2026-12-02T21:29:44+00:00"}
+{"ack": "2026-12-02 user card answer 'Override: score mm2 now (Recommended)': submit scoring arrays despite the CPU-busy < 85% miss in batches minimax-test-mmT (24%) and minimax-fits (mm2 52%); scoring is 1 CPU per latent; remaining latents scored as mm1 and mmL land", "at": "2026-12-03T03:13:01+00:00"}
+{"job": "37778956", "batch": "helper-scoring-mm2", "at": "2026-12-03T03:14:36+00:00"}
+{"job": "37778958", "batch": "scoring-mm2", "at": "2026-12-03T03:14:36+00:00"}
+{"job": "37778959", "batch": "scoring-mm2", "at": "2026-12-03T03:14:36+00:00"}
+{"job": "37778960", "batch": "scoring-mm2", "at": "2026-12-03T03:14:36+00:00"}
+{"job": "37779347", "batch": "helper-scoring-mm1", "at": "2026-12-03T03:53:16+00:00"}
+{"job": "37779350", "batch": "scoring-mm1", "at": "2026-12-03T03:53:16+00:00"}
+{"job": "37779351", "batch": "scoring-mm1", "at": "2026-12-03T03:53:16+00:00"}
+{"job": "37779352", "batch": "scoring-mm1", "at": "2026-12-03T03:53:16+00:00"}
+{"job": "37779353", "batch": "scoring-mm1", "at": "2026-12-03T03:53:16+00:00"}
+{"ack": "2026-12-03 user card answer 'Override: score last 9 now (Recommended)': submit scoring for the 9 atac_large_peaks minimax latents (1 CPU, 192 GB, 4 h each) despite the memory used/requested < 70% miss in batches scoring-mm1 and scoring-mm2; these tasks used 77-90% of 192 GB in the refit", "at": "2026-12-03T15:50:00+00:00"}
+{"job": "37817205", "batch": "helper-scoring-mmL", "at": "2026-12-03T15:50:43+00:00"}
+{"job": "37817206", "batch": "scoring-mmL", "at": "2026-12-03T15:50:43+00:00"}
