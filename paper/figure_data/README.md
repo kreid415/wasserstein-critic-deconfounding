@@ -176,3 +176,10 @@ D/sweep_analysis_todo_b_20261202 (isolated-label metrics omitted)).
 | metric_scores.csv (3,476 fits used) | `python paper/figure_scripts/prep_supp_figure_data.py --sweep $D/sweep_analysis_todo_a_20261202 --only metrics` |
 | degenerate_embeddings.csv | copy of $D/sweep_analysis_todo_a_20261202/inputs/failures.csv (status degenerate) |
 | fit_times.csv (wall-clock fit time of the 3,476 fits used, from each latent file's fit record) | `python paper/tools/fit_times_extract.py $D/sweep_analysis_todo_a_20261202/inputs/latents.tsv $D/sweep_analysis_todo_a_20261202/inputs/manifest.tsv paper/figure_data/fit_times.csv` |
+
+## To-do pass, sweep tables (2026-12-02; branch todo-pass)
+
+| File | Written by |
+|---|---|
+| curves, baseline_points, transfer_strength, single_methods, ranking_pairs, low_signal_pairs, label_transfer_curve, secondary, best_of_k(_real_mean), label_transfer_nearest_any_crossing, paper_numbers.json | `python paper/figure_scripts/copy_sweep_tables.py --refit-sweep $D/sweep_analysis_todo_a_20261202 --data paper/figure_data` (and `$D/sweep_analysis_todo_b_20261202 --data paper/figure_data_ruleb`) |
+| sensitivity_ranks.csv | `python paper/figure_scripts/prep_supp_figure_data.py --sweep $D/sweep_analysis_todo_a_20261202 --only sensitivity` |

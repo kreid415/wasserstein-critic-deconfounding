@@ -45,7 +45,7 @@
  },
  "_meta.git_sha": {
   "description": "git commit of the analysis code",
-  "value": "5e8b19fe29925063b69b3d5049c0caab35dab969"
+  "value": "06c10c87e3c1a26a1de967f73b38121b756f3e1b"
  },
  "_meta.label_transfer_debug_subset": {
   "description": "label transfer limited to this many embeddings per task (DEBUG run, not a result) or null",
@@ -57,7 +57,7 @@
  },
  "_meta.record_sha256": {
   "description": "SHA-256 of the analysis record these numbers were read from",
-  "value": "7d40744bd1e1d719e26774aefee9a432ffcad60a65f425ece99aec454c0458fe"
+  "value": "ebcdb45146734c8fcbb232ece6cbf5d7c67e1f650120cbd9d20953554d2d3b46"
  },
  "_meta.seeds": {
   "description": "sweep seeds",
@@ -2546,7 +2546,7 @@
  },
  "bio_at_bstar.barycenter.sim2.cond1": {
   "description": "biology at b* of barycenter on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.45800900704068714
+  "value": 0.46209712261319397
  },
  "bio_at_bstar.discriminator.atac_large.cond0": {
   "description": "biology at b* of discriminator on atac_large, unconditioned decoder (null = curve gives no reading)",
@@ -2610,7 +2610,7 @@
  },
  "bio_at_bstar.discriminator.sim2.cond1": {
   "description": "biology at b* of discriminator on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.49250177217511787
+  "value": 0.4939941841863669
  },
  "bio_at_bstar.mmd.atac_large.cond0": {
   "description": "biology at b* of mmd on atac_large, unconditioned decoder (null = curve gives no reading)",
@@ -2674,7 +2674,7 @@
  },
  "bio_at_bstar.mmd.sim2.cond1": {
   "description": "biology at b* of mmd on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.47392931336164235
+  "value": 0.4774164183491954
  },
  "bio_at_bstar.pooled.atac_large.cond0": {
   "description": "biology at b* of pooled on atac_large, unconditioned decoder (null = curve gives no reading)",
@@ -2738,7 +2738,7 @@
  },
  "bio_at_bstar.pooled.sim2.cond1": {
   "description": "biology at b* of pooled on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.4830506345932456
+  "value": 0.48573326095352864
  },
  "bio_at_bstar.reference.atac_large.cond0": {
   "description": "biology at b* of reference on atac_large, unconditioned decoder (null = curve gives no reading)",
@@ -2802,7 +2802,7 @@
  },
  "bio_at_bstar.reference.sim2.cond1": {
   "description": "biology at b* of reference on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.507776990064606
+  "value": 0.5111957088436755
  },
  "bio_at_bstar.sinkhorn.atac_large.cond0": {
   "description": "biology at b* of sinkhorn on atac_large, unconditioned decoder (null = curve gives no reading)",
@@ -2866,7 +2866,7 @@
  },
  "bio_at_bstar.sinkhorn.sim2.cond1": {
   "description": "biology at b* of sinkhorn on sim2, conditioned decoder (null = curve gives no reading)",
-  "value": 0.4944117623347405
+  "value": 0.4985790696419186
  },
  "collapse_ci.barycenter.atac_large.cond0": {
   "description": "exact Clopper-Pearson 95% interval of the collapse rate",
@@ -3543,6 +3543,7 @@
  "collapse_failed.barycenter.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3550,6 +3551,7 @@
  "collapse_failed.barycenter.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3557,6 +3559,7 @@
  "collapse_failed.barycenter.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3564,6 +3567,7 @@
  "collapse_failed.barycenter.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3571,6 +3575,7 @@
  "collapse_failed.barycenter.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3578,6 +3583,7 @@
  "collapse_failed.barycenter.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3585,6 +3591,7 @@
  "collapse_failed.barycenter.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3592,6 +3599,7 @@
  "collapse_failed.barycenter.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3599,6 +3607,7 @@
  "collapse_failed.barycenter.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3606,6 +3615,7 @@
  "collapse_failed.barycenter.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3613,6 +3623,7 @@
  "collapse_failed.barycenter.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3620,6 +3631,7 @@
  "collapse_failed.barycenter.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3627,6 +3639,7 @@
  "collapse_failed.barycenter.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3634,6 +3647,7 @@
  "collapse_failed.barycenter.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3641,6 +3655,7 @@
  "collapse_failed.barycenter.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3648,6 +3663,7 @@
  "collapse_failed.barycenter.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3655,6 +3671,7 @@
  "collapse_failed.discriminator.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3662,6 +3679,7 @@
  "collapse_failed.discriminator.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3669,6 +3687,7 @@
  "collapse_failed.discriminator.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3676,6 +3695,7 @@
  "collapse_failed.discriminator.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3683,6 +3703,7 @@
  "collapse_failed.discriminator.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3690,6 +3711,7 @@
  "collapse_failed.discriminator.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3697,6 +3719,7 @@
  "collapse_failed.discriminator.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3704,6 +3727,7 @@
  "collapse_failed.discriminator.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3711,6 +3735,7 @@
  "collapse_failed.discriminator.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3718,6 +3743,7 @@
  "collapse_failed.discriminator.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3725,6 +3751,7 @@
  "collapse_failed.discriminator.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3732,6 +3759,7 @@
  "collapse_failed.discriminator.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3739,6 +3767,7 @@
  "collapse_failed.discriminator.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3746,6 +3775,7 @@
  "collapse_failed.discriminator.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3753,6 +3783,7 @@
  "collapse_failed.discriminator.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3760,6 +3791,7 @@
  "collapse_failed.discriminator.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3767,6 +3799,7 @@
  "collapse_failed.mmd.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3774,6 +3807,7 @@
  "collapse_failed.mmd.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3781,6 +3815,7 @@
  "collapse_failed.mmd.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3788,6 +3823,7 @@
  "collapse_failed.mmd.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3795,6 +3831,7 @@
  "collapse_failed.mmd.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3802,6 +3839,7 @@
  "collapse_failed.mmd.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3809,6 +3847,7 @@
  "collapse_failed.mmd.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3816,6 +3855,7 @@
  "collapse_failed.mmd.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3823,6 +3863,7 @@
  "collapse_failed.mmd.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3830,6 +3871,7 @@
  "collapse_failed.mmd.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3837,6 +3879,7 @@
  "collapse_failed.mmd.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3844,6 +3887,7 @@
  "collapse_failed.mmd.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3851,6 +3895,7 @@
  "collapse_failed.mmd.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3858,6 +3903,7 @@
  "collapse_failed.mmd.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3865,6 +3911,7 @@
  "collapse_failed.mmd.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3872,6 +3919,7 @@
  "collapse_failed.mmd.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3879,6 +3927,7 @@
  "collapse_failed.pooled.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3886,6 +3935,7 @@
  "collapse_failed.pooled.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3893,6 +3943,7 @@
  "collapse_failed.pooled.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3900,6 +3951,7 @@
  "collapse_failed.pooled.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3907,6 +3959,7 @@
  "collapse_failed.pooled.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3914,6 +3967,7 @@
  "collapse_failed.pooled.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3921,6 +3975,7 @@
  "collapse_failed.pooled.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3928,6 +3983,7 @@
  "collapse_failed.pooled.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3935,6 +3991,7 @@
  "collapse_failed.pooled.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3942,6 +3999,7 @@
  "collapse_failed.pooled.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3949,6 +4007,7 @@
  "collapse_failed.pooled.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3956,6 +4015,7 @@
  "collapse_failed.pooled.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3963,6 +4023,7 @@
  "collapse_failed.pooled.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3970,6 +4031,7 @@
  "collapse_failed.pooled.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3977,6 +4039,7 @@
  "collapse_failed.pooled.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3984,6 +4047,7 @@
  "collapse_failed.pooled.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3991,6 +4055,7 @@
  "collapse_failed.reference.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -3998,6 +4063,7 @@
  "collapse_failed.reference.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4005,6 +4071,7 @@
  "collapse_failed.reference.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4012,6 +4079,7 @@
  "collapse_failed.reference.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4019,6 +4087,7 @@
  "collapse_failed.reference.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4026,6 +4095,7 @@
  "collapse_failed.reference.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4033,6 +4103,7 @@
  "collapse_failed.reference.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4040,6 +4111,7 @@
  "collapse_failed.reference.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4047,6 +4119,7 @@
  "collapse_failed.reference.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4054,6 +4127,7 @@
  "collapse_failed.reference.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4061,6 +4135,7 @@
  "collapse_failed.reference.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4068,6 +4143,7 @@
  "collapse_failed.reference.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4075,6 +4151,7 @@
  "collapse_failed.reference.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4082,6 +4159,7 @@
  "collapse_failed.reference.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4089,6 +4167,7 @@
  "collapse_failed.reference.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4096,6 +4175,7 @@
  "collapse_failed.reference.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4103,6 +4183,7 @@
  "collapse_failed.sinkhorn.atac_large.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4110,6 +4191,7 @@
  "collapse_failed.sinkhorn.atac_large.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4117,6 +4199,7 @@
  "collapse_failed.sinkhorn.atac_small.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4124,6 +4207,7 @@
  "collapse_failed.sinkhorn.atac_small.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4131,6 +4215,7 @@
  "collapse_failed.sinkhorn.immune.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4138,6 +4223,7 @@
  "collapse_failed.sinkhorn.immune.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4145,6 +4231,7 @@
  "collapse_failed.sinkhorn.immune_hum_mou.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4152,6 +4239,7 @@
  "collapse_failed.sinkhorn.immune_hum_mou.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4159,6 +4247,7 @@
  "collapse_failed.sinkhorn.lung.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4166,6 +4255,7 @@
  "collapse_failed.sinkhorn.lung.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4173,6 +4263,7 @@
  "collapse_failed.sinkhorn.pancreas.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4180,6 +4271,7 @@
  "collapse_failed.sinkhorn.pancreas.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4187,6 +4279,7 @@
  "collapse_failed.sinkhorn.sim1.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4194,6 +4287,7 @@
  "collapse_failed.sinkhorn.sim1.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4201,6 +4295,7 @@
  "collapse_failed.sinkhorn.sim2.cond0": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 0,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4208,6 +4303,7 @@
  "collapse_failed.sinkhorn.sim2.cond1": {
   "description": "failed runs by type among the collapsed",
   "value": {
+   "degenerate": 5,
    "diverged": 0,
    "nonfinite_latent": 0
   }
@@ -4978,7 +5074,7 @@
  },
  "crossings.sinkhorn.sim2.cond1": {
   "description": "times the curve crosses or touches b*",
-  "value": 3
+  "value": 2
  },
  "hypervolume.barycenter.atac_large.cond0": {
   "description": "hypervolume (Zitzler and Thiele 1998; Li et al. 2022) from the corner (b0, c0 - 0.10) over the common batch range (null in low-signal pairs)",
@@ -5426,7 +5522,7 @@
  },
  "label_transfer_distance.barycenter.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.002665257588584491
+  "value": 0.0018056693585319916
  },
  "label_transfer_distance.discriminator.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5490,7 +5586,7 @@
  },
  "label_transfer_distance.discriminator.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.011960343586201017
+  "value": 0.012819931816253516
  },
  "label_transfer_distance.mmd.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5554,7 +5650,7 @@
  },
  "label_transfer_distance.mmd.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.003643156857930707
+  "value": 0.002783568627878208
  },
  "label_transfer_distance.none.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5618,7 +5714,7 @@
  },
  "label_transfer_distance.none.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.004415543753247597
+  "value": 0.003555955523195098
  },
  "label_transfer_distance.pooled.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5682,7 +5778,7 @@
  },
  "label_transfer_distance.pooled.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.0008328902220530177
+  "value": 2.6698007999481632e-05
  },
  "label_transfer_distance.reference.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5746,7 +5842,7 @@
  },
  "label_transfer_distance.reference.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.005324231525889567
+  "value": 0.004464643295837067
  },
  "label_transfer_distance.scvi_adv.atac_large.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5778,7 +5874,7 @@
  },
  "label_transfer_distance.scvi_adv.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.0010707584457499975
+  "value": 0.00021117021569749816
  },
  "label_transfer_distance.sinkhorn.atac_large.cond0": {
   "description": "distance of the embedding's seed-mean batch score from b*",
@@ -5842,7 +5938,7 @@
  },
  "label_transfer_distance.sinkhorn.sim2.cond1": {
   "description": "distance of the embedding's seed-mean batch score from b*",
-  "value": 0.0018147641423489347
+  "value": 0.0009551759122964354
  },
  "label_transfer_f1.barycenter.atac_large.cond0": {
   "description": "macro F1 of 15-nearest-neighbour label transfer, barycenter at its matched strength on atac_large, unconditioned decoder",
@@ -6930,7 +7026,7 @@
  },
  "local_minus_global.barycenter.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.5122711816388468
+  "value": -0.5127241597298332
  },
  "local_minus_global.discriminator.atac_large.cond0": {
   "description": "local minus global batch removal at the crossing",
@@ -6994,7 +7090,7 @@
  },
  "local_minus_global.discriminator.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.4998296918585093
+  "value": -0.5013754067624692
  },
  "local_minus_global.mmd.atac_large.cond0": {
   "description": "local minus global batch removal at the crossing",
@@ -7058,7 +7154,7 @@
  },
  "local_minus_global.mmd.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.5069381107350432
+  "value": -0.5071754595794848
  },
  "local_minus_global.pooled.atac_large.cond0": {
   "description": "local minus global batch removal at the crossing",
@@ -7122,7 +7218,7 @@
  },
  "local_minus_global.pooled.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.5055106206026125
+  "value": -0.5063600131396964
  },
  "local_minus_global.reference.atac_large.cond0": {
   "description": "local minus global batch removal at the crossing",
@@ -7186,7 +7282,7 @@
  },
  "local_minus_global.reference.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.501450750902263
+  "value": -0.5020732392726281
  },
  "local_minus_global.sinkhorn.atac_large.cond0": {
   "description": "local minus global batch removal at the crossing",
@@ -7250,7 +7346,7 @@
  },
  "local_minus_global.sinkhorn.sim2.cond1": {
   "description": "local minus global batch removal at the crossing",
-  "value": -0.5061716322776466
+  "value": -0.5068580411744665
  },
  "loso_m.barycenter.atac_large.cond0": {
   "description": "leave-one-seed-out repeats with a reading",
@@ -8040,40 +8136,40 @@
   "value": 0
  },
  "n_failed.atac_large": {
-  "description": "sweep fits on atac_large that failed (diverged or non-finite latent)",
+  "description": "sweep fits on atac_large that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.atac_small": {
-  "description": "sweep fits on atac_small that failed (diverged or non-finite latent)",
+  "description": "sweep fits on atac_small that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.immune": {
-  "description": "sweep fits on immune that failed (diverged or non-finite latent)",
+  "description": "sweep fits on immune that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.immune_hum_mou": {
-  "description": "sweep fits on immune_hum_mou that failed (diverged or non-finite latent)",
+  "description": "sweep fits on immune_hum_mou that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.lung": {
-  "description": "sweep fits on lung that failed (diverged or non-finite latent)",
+  "description": "sweep fits on lung that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.pancreas": {
-  "description": "sweep fits on pancreas that failed (diverged or non-finite latent)",
+  "description": "sweep fits on pancreas that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.sim1": {
-  "description": "sweep fits on sim1 that failed (diverged or non-finite latent)",
+  "description": "sweep fits on sim1 that failed (diverged, non-finite latent or degenerate embedding)",
   "value": 0
  },
  "n_failed.sim2": {
-  "description": "sweep fits on sim2 that failed (diverged or non-finite latent)",
-  "value": 0
+  "description": "sweep fits on sim2 that failed (diverged, non-finite latent or degenerate embedding)",
+  "value": 5
  },
  "n_failed.total": {
   "description": "sweep fits that failed",
-  "value": 0
+  "value": 5
  },
  "n_fits.atac_large": {
   "description": "sweep fits (rows) on atac_large, both decoders, all strengths and seeds",
@@ -8924,8 +9020,8 @@
   "value": 0.4
  },
  "nondominated_share.sinkhorn.sim2.cond1": {
-  "description": "share of the penalty's strengths that no other of its strengths beats on both batch and biology (5 of 12)",
-  "value": 0.4166666666666667
+  "description": "share of the penalty's strengths that no other of its strengths beats on both batch and biology (4 of 12)",
+  "value": 0.3333333333333333
  },
  "pair.atac_large.cond0.b0": {
   "description": "plain scVI's mean batch score, atac_large, unconditioned decoder",
@@ -9173,11 +9269,11 @@
  },
  "pair.sim2.cond1.b_common": {
   "description": "highest batch score all six penalties reach, sim2, conditioned decoder",
-  "value": 0.6645641317488905
+  "value": 0.6628449552887855
  },
  "pair.sim2.cond1.bstar": {
   "description": "matched batch-removal target b* (half-way from b0 to b_common), sim2, conditioned decoder",
-  "value": 0.6601485879956429
+  "value": 0.6592889997655904
  },
  "pair.sim2.cond1.low_signal": {
   "description": "pair is low-signal (b_common - b0 < 0.02): not ranked, sim2, conditioned decoder",
@@ -12969,6 +13065,6 @@
  },
  "width_decades.sinkhorn.sim2.cond1": {
   "description": "good-strength width in decades (window of strengths within the best point's 95% t interval)",
-  "value": 3.4771212547196626
+  "value": 4.477121254719663
  }
 }
