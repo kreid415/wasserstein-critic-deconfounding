@@ -1,11 +1,17 @@
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S1a}%
 \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4a.png}
-\caption{Individual metrics with the batch-conditioned decoder. Rows show unscaled batch (1--5) and biology metrics (6--13), each on one vertical scale across tasks (columns). Lines join three-seed means against log penalty strength. Dotted lines mark conditioned scVI. Cell-cycle panels cover only the four real RNA tasks, trajectory panels only the two immune tasks. Lung has no isolated-label panels (Supplementary Note 3).}\label{fig:s4a}
+\caption{Individual metrics with the batch-conditioned decoder. Rows show unscaled batch (1--5) and biology metrics (6--13), each on one vertical scale across tasks (columns). Lines join three-seed means against log penalty strength. Dotted lines mark conditioned scVI. Cell-cycle panels cover only pancreas, lung and the two immune tasks, trajectory panels only the two immune tasks. Lung has no isolated-label panels (Supplementary Note 3).}\label{fig:s4a}
 \end{figure}
 
 \begin{figure}[p]
 \centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S1b}%
 \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS4b.png}
 \caption{Unconditioned decoder. Layout and metric definitions follow Supplementary Figure S1a. Dotted lines mark unconditioned scVI.}\label{fig:s4b}
+\end{figure}
+
+\begin{figure}[p]
+\centering\renewcommand{\figurename}{Supplementary Figure}\renewcommand{\thefigure}{S2}%
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/figS_value_grids.png}
+\caption{Batch and biology scores on each task relative to conditioned scVI, with the batch-conditioned decoder. Each cell shows the batch score \textbf{(a)} or the biology score \textbf{(b)} minus that of conditioned scVI on the same task, as a printed value and as a color, blue above zero and red below, darker for larger differences. Rows give the six penalties at their tuned strengths and five other tools: the scvi-tools adversary, Harmony with 50 principal components, Scanorama with 100 dimensions, sysVI and principal component analysis (PCA) with 50 dimensions. Columns give the eight tasks.}\label{fig:s2}
 \end{figure}

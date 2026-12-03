@@ -2,7 +2,7 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S2}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
-\caption{Original training settings. Part A covers backbone settings shared by conditioned and unconditioned scVI, the penalties and the scvi-tools adversary, and Parts B and C give method and task settings. Part D lists seeds and available fit counts for the sweep, input pilots and baselines. Supplementary Notes 1 and 2 give losses and training procedures, and Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\
+\caption{Training settings. Part A covers backbone settings shared by conditioned and unconditioned scVI, the penalties and the scvi-tools adversary, and Parts B and C give method and task settings. Part C gives cells and epochs of the scIB files and Supplementary Table S13 those of the four RNA tasks after keeping integer counts. Part D lists seeds and available fit counts for the sweep, input pilots and baselines. Supplementary Notes 1 and 2 give losses and training procedures, and Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\
 \toprule
 \multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\
 \midrule
@@ -11,16 +11,16 @@ Encoder and decoder & 1 hidden layer of 128 units each \\
 Likelihood & zero-inflated negative binomial \\
 Training split & 90\% of cells for training, the rest for validation; no early stopping: every fit trains for its task's epochs (Part C) \\
 Minibatch & 128 cells \\
-Encoder and decoder optimiser & Adam, learning rate $10^{-3}$, betas (0.9, 0.999), epsilon 0.01, weight decay $10^{-6}$ \\
+Encoder and decoder optimizer & Adam, learning rate $10^{-3}$, betas (0.9, 0.999), epsilon 0.01, weight decay $10^{-6}$ \\
 KL warm-up & linear from 0 to 1 over 400 epochs (scvi-tools default); the penalty is not scaled by it \\
-Adversary input & posterior mean, no per-dimension standardisation (the six penalties; the scvi-tools adversary reads a posterior sample, as in scvi-tools; Supplementary Note 1) \\
+Adversary input & posterior mean, no per-dimension standardization (the six penalties; the scvi-tools adversary reads a posterior sample, as in scvi-tools; Supplementary Note 1) \\
 Scored embedding & posterior mean of every cell (training and validation cells) \\
 \bottomrule
 \end{longtable}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
 \multicolumn{5}{@{}l}{\textbf{Part B: settings by method}} \\
 \toprule
-Method & Adversary steps per encoder step & Adversary optimiser & Gradient penalty weight & Other \\
+Method & Adversary steps per encoder step & Adversary optimizer & Gradient penalty weight & Other \\
 \midrule
 Conditioned and unconditioned scVI & -- & -- & -- & strength $\lambda=0$ \\
 JS discriminator & 1 & Adam, learning rate $10^{-3}$, betas (0.9, 0.999), epsilon 0.01, weight decay $10^{-6}$ & -- & head: 2 hidden layers of 128 units \\

@@ -24,6 +24,7 @@ PEN_LABEL = {"discriminator": "JS discriminator", "reference": "Reference critic
 SIMS = ["sim1", "sim2"]
 DEC_LABEL = {1: "batch-conditioned", 0: "unconditioned"}
 REAL = ["pancreas", "lung", "immune", "atac_small", "atac_large", "immune_hum_mou"]
+TASKS = REAL + SIMS                                   # the columns of Tables S5, S7 and S8
 TASK_LABEL = {"pancreas": "Pancreas", "lung": "Lung", "immune": "Immune", "atac_small": "ATAC small",
               "atac_large": "ATAC large", "immune_hum_mou": "Human--mouse immune", "sim1": "Simulation 1",
               "sim2": "Simulation 2"}
@@ -70,11 +71,11 @@ def method_rows(cond, tr, sm):
 
 
 def tuned_cells(cond):
-    """Tuned scores by real task and the number above scVI with the same decoder."""
+    """Tuned scores by task and the number of tasks above scVI with the same decoder."""
     cells, cnt = {}, {}
     for label, rows, prefix in method_rows(cond, read("transfer_strength.csv"), read("single_methods.csv")):
-        g = rows.loc[REAL]
-        cells[label] = {t: f3(g.loc[t, prefix + "S"]) for t in REAL}
+        g = rows.loc[TASKS]
+        cells[label] = {t: f3(g.loc[t, prefix + "S"]) for t in TASKS}
         cnt[label] = int((g[prefix + "S_minus_plain_scvi"] > 0).sum())
     return cells, cnt
 
@@ -84,13 +85,13 @@ ORDER = ([REF[1], REF[0], "scvi-tools adversary"] + [PEN_LABEL[p] for p in PEN] 
 
 def tabular(cond):
     cells, cnt = tuned_cells(cond)
-    out = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}l" + "c" * len(REAL) + r"c@{}}", r"\toprule",
-           "Method & " + " & ".join(TASK_LABEL[t] for t in REAL) + f" & Above {REF[cond][0].lower()}{REF[cond][1:]}" + r" \\", r"\midrule"]
+    out = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{@{}l" + "c" * len(TASKS) + r"c@{}}", r"\toprule",
+           "Method & " + " & ".join(TASK_LABEL[t] for t in TASKS) + f" & Above {REF[cond][0].lower()}{REF[cond][1:]}" + r" \\", r"\midrule"]
     for m in (x for x in ORDER if x in cells):
         if m in ("Harmony", "scANVI (labels)", PEN_LABEL["discriminator"]):
             out.append(r"\midrule")
         extra = "" if m == REF[cond] else f" & {cnt[m]}"
-        out.append(m + " & " + " & ".join(cells[m][t] for t in REAL) + extra + r" \\")
+        out.append(m + " & " + " & ".join(cells[m][t] for t in TASKS) + extra + r" \\")
     out += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(out), cells
 
@@ -99,11 +100,11 @@ CAP_COND = (r"Selection scores with the batch-conditioned decoder (Supplementary
             r"For scVI and the six penalties, scores are three-seed means of $0.4B+0.6C$, where B and C are batch and biology scores. "
             r"Each penalty uses the strength with the highest mean selection score per task. Harmony, Scanorama and sysVI use the setting with the highest mean selection score on their own grids at 10 dimensions. "
             r"Label-trained scANVI and PCA use their primary settings and the scvi-tools adversary its fixed setting (Supplementary Notes 6 and 7). "
-            r"The last column counts real tasks on which each method scores above conditioned scVI.")
+            r"The last column counts the tasks, out of eight, on which each method scores above conditioned scVI.")
 CAP_UNCOND = (r"Selection scores with the unconditioned decoder (conditioned comparison in Supplementary Table~\ref{tab:4}). "
               r"For scVI and the six penalties, scores are three-seed means of $0.4B+0.6C$, where B and C are batch and biology scores. "
               r"Each penalty uses the strength with the highest mean selection score per task (Supplementary Note 6). "
-              r"The scANVI, sysVI, Harmony, Scanorama and PCA rows repeat Supplementary Table~\ref{tab:4}. There is no scvi-tools adversary row (Supplementary Note 7). The last column counts real tasks on which each method scores above unconditioned scVI.")
+              r"The scANVI, sysVI, Harmony, Scanorama and PCA rows repeat Supplementary Table~\ref{tab:4}. There is no scvi-tools adversary row (Supplementary Note 7). The last column counts the tasks, out of eight, on which each method scores above unconditioned scVI.")
 
 
 def make_table(cond):
@@ -124,21 +125,21 @@ def make_s8():
     """Selection scores of the three settings at each tool's default size (Supplementary Note 7), which are not tuned,
     beside conditioned scVI."""
     sm = read("single_methods.csv")
-    sm = sm[(sm.cond == 1) & sm.task.isin(REAL)].set_index(["name", "task"])
+    sm = sm[(sm.cond == 1) & sm.task.isin(TASKS)].set_index(["name", "task"])
     rows, above = [], {}
     for name, label in [("none|0|10", "Conditioned scVI")] + SENSITIVITY:
-        g = sm.loc[name].loc[REAL]
+        g = sm.loc[name].loc[TASKS]
         above[name] = int((g.S_minus_plain_scvi > 0).sum())
         n = "--" if name == "none|0|10" else str(above[name])
         rows.append(f"{label} & " + " & ".join(f3(x) for x in g.S) + f" & {n} \\\\")
-    cap = (r"Selection scores at fixed default sizes for Harmony ($\theta=2$, 50 principal components), Scanorama (20 neighbours, 100 dimensions) and PCA (50 components). "
-           r"Each tool contributes one run and conditioned scVI a mean over three seeds. The last column counts real tasks on which the tool scores above conditioned scVI. "
+    cap = (r"Selection scores at fixed default sizes for Harmony ($\theta=2$, 50 principal components), Scanorama (20 neighbors, 100 dimensions) and PCA (50 components). "
+           r"Each tool contributes one run and conditioned scVI a mean over three seeds. The last column counts the tasks, out of eight, on which the tool scores above conditioned scVI. "
            r"Supplementary Table~\ref{tab:4} gives the 10-dimension comparison (Supplementary Note 7).")
     tex = [r"% generated by paper/tools/make_supp_tables.py; do not edit",
            r"\begin{table}[t]", r"\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S8}%",
            rf"\caption{{{cap}}}\label{{tab:s15}}", r"\setlength{\tabcolsep}{3pt}",
-           r"\begin{tabular}{@{}l" + "c" * len(REAL) + r"c@{}}", r"\toprule",
-           "Setting & " + " & ".join(TASK_LABEL[t] for t in REAL) + r" & Above conditioned scVI \\", r"\midrule", *rows,
+           r"\begin{tabular}{@{}l" + "c" * len(TASKS) + r"c@{}}", r"\toprule",
+           "Setting & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & Above conditioned scVI \\", r"\midrule", *rows,
            r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (OUT / "tableS8.tex").write_text("\n".join(tex) + "\n")
     return above
@@ -147,7 +148,7 @@ def make_s8():
 CAP_SIM = (r"Scores by decoder on the simulated tasks (Supplementary Note 11). B and C denote batch and biology scores, S the selection score $0.4B+0.6C$, "
            r"and Gain the difference in S from scVI with the same decoder. Scores for scVI and the penalties average three seeds. "
            r"Strength gives the setting with the highest mean selection score per task for each penalty and for Harmony, Scanorama and sysVI at 10 dimensions. "
-           r"For the tools it gives the diversity penalty, neighbour count and cycle-consistency weight, respectively. The scANVI rows use cell-type labels. The scvi-tools adversary appears in Part A only (Supplementary Note 7).")
+           r"For the tools it gives the diversity penalty, neighbor count and cycle-consistency weight, respectively. The scANVI rows use cell-type labels. The scvi-tools adversary appears in Part A only (Supplementary Note 7).")
 
 
 def make_s12():
@@ -188,13 +189,13 @@ def check_fig_scores():
     names = {PEN_LABEL[p]: PEN_LABEL[p].replace("Reference", "reference").replace("Pooled", "pooled").replace("Barycenter", "barycenter")
              for p in PEN}
     names.update({"Harmony": "Harmony, 10 dims (tuned)", "Scanorama": "Scanorama, 10 dims (tuned)", "sysVI": "sysVI, 10 dims (tuned)"})
-    ref = {t: float(tuned_cells(1)[0][REF[1]][t]) for t in REAL}
+    ref = {t: float(tuned_cells(1)[0][REF[1]][t]) for t in TASKS}
     n = 0
     for cond in (1, 0):
         cells, _ = tuned_cells(cond)
         g = fp[fp.decoder == f"{DEC_LABEL[cond]} decoder"]
         for label, fig_name in names.items():
-            for t in REAL:
+            for t in TASKS:
                 v = g[(g.method == fig_name) & (g.task == t)].d
                 if len(v) != 1:
                     continue  # a tool row that Figure 6 draws for one decoder only

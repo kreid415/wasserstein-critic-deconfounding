@@ -2,17 +2,17 @@
 {\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S1}%
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}r>{\raggedright\arraybackslash}p{0.11\textwidth}r>{\raggedright\arraybackslash}p{0.08\textwidth}l>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
-\caption{Integration tasks from scIB (figshare article 12420968, version 8). Batches gives the variable and batch count, including sub-batches nested within parent batches in simulation 2. Features counts selected RNA genes or all gene-activity features. Non-integer counts batches with non-integer values, which the original fits retained as distributed (Supplementary Notes 3 and 12). Family groups related tasks (Supplementary Note 3). Shared cells match by batch and barcode after dropping the suffix following the first hyphen.}\label{tab:s1}\\
+\caption{Integration tasks from scIB (figshare article 12420968, version 8). Batches gives the variable and batch count, including sub-batches nested within parent batches in simulation 2. Features counts selected RNA genes or all gene-activity features. Non-integer counts batches whose counts layer holds non-integer values (Supplementary Notes 3 and 12). Family groups related tasks (Supplementary Note 3). Shared cells match by batch and barcode after dropping the suffix following the first hyphen.}\label{tab:s1}\\
 \toprule Task & Kind & Cells & Batches & Cell types & Features & Non-integer & Family; shared batches \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{Part A: task contents}} \\
 \midrule
-Pancreas & real, RNA & 16,382 & 9 (tech) & 14 & 2,000 of 19,093 & 4 of 9 & pancreas \\
-Lung & real, RNA & 32,472 & 16 (batch) & 17 & 2,000 of 15,148 & 12 of 16 & lung \\
-Immune & real, RNA & 33,506 & 10 (batch) & 16 & 2,000 of 12,303 & 1 of 10 & immune; all cells and batches also in Human--mouse immune \\
-ATAC small & real, gene activity & 11,270 & 3 (batchname\_all) & 7 & all 3,429 & 0 of 3 & atac; all cells and batches also in ATAC large \\
-ATAC large & real, gene activity & 84,813 & 11 (batchname\_all) & 7 & all 3,580 & 0 of 11 & atac; holds all cells and batches of ATAC small \\
-Human--mouse immune & real, RNA & 97,861 & 23 (batch) & 19 & 2,000 of 8,135 & 1 of 23 & immune; holds all cells and batches of Immune \\
+Pancreas & RNA & 16,382 & 9 (tech) & 14 & 2,000 of 19,093 & 4 of 9 & pancreas \\
+Lung & RNA & 32,472 & 16 (batch) & 17 & 2,000 of 15,148 & 12 of 16 & lung \\
+Immune & RNA & 33,506 & 10 (batch) & 16 & 2,000 of 12,303 & 1 of 10 & immune; all cells and batches also in Human--mouse immune \\
+ATAC small & gene activity & 11,270 & 3 (batchname\_all) & 7 & all 3,429 & 0 of 3 & atac; all cells and batches also in ATAC large \\
+ATAC large & gene activity & 84,813 & 11 (batchname\_all) & 7 & all 3,580 & 0 of 11 & atac; holds all cells and batches of ATAC small \\
+Human--mouse immune & RNA & 97,861 & 23 (batch) & 19 & 2,000 of 8,135 & 1 of 23 & immune; holds all cells and batches of Immune \\
 Simulation 1 & simulated, RNA & 12,097 & 6 (Batch) & 7 & 2,000 of 9,979 & 0 of 6 & -- \\
 Simulation 2 & simulated, RNA & 19,318 & 16 (SubBatch) in 4 & 4 & 2,000 of 10,000 & 0 of 16 & -- \\
 \bottomrule

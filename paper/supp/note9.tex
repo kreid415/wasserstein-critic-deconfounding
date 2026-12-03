@@ -1,12 +1,10 @@
 \medskip\noindent\textbf{Supplementary Note 9. Software, hardware and run counts.}\par\smallskip
 \begingroup\small\setlength{\parskip}{3pt}
-Original training used scvi-tools 1.4.2, PyTorch 2.13.0 (builds 2.13.0+cu130 or 2.13.0+cu126), lightning 2.6.5 and pyro-ppl 1.9.1. Each task used one type of graphics processing unit throughout the sweep and replication, NVIDIA GeForce RTX 3080 (10 GB) or NVIDIA L40S (46 GB). Central processing unit (CPU) tools used PyTorch 2.4.1+cu121, harmony-pytorch 0.1.7 and Scanorama 1.7.4.
+Training used scvi-tools 1.4.2, PyTorch 2.13.0 (builds 2.13.0+cu130 or 2.13.0+cu126), lightning 2.6.5 and pyro-ppl 1.9.1. Each task used one type of graphics processing unit for all its fits: an NVIDIA GeForce RTX 3080 (10 GB) for the small ATAC task and simulation 1, and NVIDIA L40S cards (46 GB) for the other six tasks. Central processing unit (CPU) tools used PyTorch 2.4.1+cu121, harmony-pytorch 0.1.7 and Scanorama 1.7.4.
 
 We used Python 3.11.15, scanpy 1.11.5 and scikit-learn 1.9.0, with scib 1.1.7, R 4.5.2, kBET 0.99.6 and rpy2 3.6.7 for scoring. Fitting and analysis used anndata 0.12.19, numpy 2.4.6, scipy 1.17.1, pandas 2.3.3, numba 0.67.0 and pynndescent 0.6.0. Scoring used anndata 0.11.4, numpy 1.26.4, scipy 1.14.1, pandas 1.5.3, numba 0.66.0 and pynndescent 0.5.13, and the CPU tools also used anndata 0.11.4 and numpy 1.26.4.
 
 For tasks scored on two computers, we fixed the LISI seed and combined scores only after five embeddings gave identical values in all 19 metric columns on both computers. Agreement was verified only for those embeddings.
 
-The original sweep comprised 3,033 fits, and the input pilots added 108 posterior-sample and 180 standardised-input fits. The later standardised-latent pilot added 132 fits (Supplementary Note~2), and all 448 planned baseline fits ran. Replication comprised 855 planned fits and 40 extension fits, giving 895 fits. No fit failed, and scaling required no new fits (Supplementary Table S4 gives original sweep and baseline coverage by task).
-
-We scored all 1,915 fits of the count-only refit (1,745 on the four real RNA tasks and 170 on ATAC peak matrices).
+The sweep comprised 3,033 fits and the baselines 448 fits, and the ATAC peak-matrix check comprised 170 fits (Supplementary Note~12). No fit failed, and Supplementary Table S4 gives sweep and baseline coverage by task.
 \par\endgroup

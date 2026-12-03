@@ -11,9 +11,10 @@ Step 1, --collect (on the workstation; Python with h5py, numpy and pandas, e.g. 
   10a1ca5, the figshare download record at 3202725, the rule constants of the sweep analysis at 8595a16, the
   replication run list at a475ea3 and the input-pilot plan at 10a1ca5
 and writes paper/figure_data/supp_methods/ (tasks.csv, settings.csv, manifest.tsv, baseline_coverage.csv,
-sources.json, MANIFEST.sha256, and scib_<version>/: the scib metric files the scorer ran, with their MIT licence). Every training setting in settings.csv is the value recorded in the fits' own latent
+sources.json, MANIFEST.sha256, and scib_<version>/: the scib metric files the scorer ran, with their MIT license). Every training setting in settings.csv is the value recorded in the fits' own latent
 files (the resolved training plan of each fit), counted over all fits.
-Step 2 (default) reads paper/figure_data/supp_methods and writes paper/supp/tableS1.tex, tableS2.tex, tableS3.tex, tableS4.tex;
+Step 2 (default) reads paper/figure_data/supp_methods and paper/figure_data/degenerate_embeddings.csv (the fits excluded as
+degenerate, counted in the Table S4 caption) and writes paper/supp/tableS1.tex, tableS2.tex, tableS3.tex, tableS4.tex;
 --check exits 1 when a committed table differs from the regenerated one (and writes nothing).
 Usage, from the repository root:
   python paper/tools/make_supp_supp-methods.py --collect [--data-root D]
@@ -36,6 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]                     # .../paper
 REPO = ROOT.parent
 DATA = ROOT / "figure_data" / "supp_methods"
+DEGENERATE = ROOT / "figure_data" / "degenerate_embeddings.csv"   # fits excluded from every analysis (Supplementary Note 3)
 OUT = ROOT / "supp"
 DATA_ROOT = "/home/kendall/experiment_data/wasserstein-critic-deconfounding"
 SWEEP = "sweep_analysis_final_20261112"   # Pass 35; before it sweep_analysis_final_20261105 (447 of 448 baseline fits)
@@ -261,7 +263,7 @@ def collect(data_root=DATA_ROOT, out=DATA, tasks=TASKS, site=SCIB):
     src.update({f"git:{rev}:{p}": hashlib.sha256(git_show(rev, p).encode()).hexdigest() for rev, p in GIT.values()})
     (out / "sources.json").write_text(json.dumps(dict(data_root=str(d), sha256=src), indent=1) + "\n")
     files = ["tasks.csv", "settings.csv", "manifest.tsv", "baseline_coverage.csv", "sources.json"]
-    # the scib metric code the scorer ran (version from every score row), copied with its MIT licence for Note 3
+    # the scib metric code the scorer ran (version from every score row), copied with its MIT license for Note 3
     version = scores.scorer_versions.map(lambda v: json.loads(v)["scib"]).unique()
     info = Path(site) / f"scib-{version[0]}.dist-info"
     if len(version) != 1 or not info.is_dir():
@@ -302,7 +304,7 @@ def sci(x):
 
 
 def adam(o):
-    """One Adam optimiser record (cls, param_groups) as text."""
+    """One Adam optimizer record (cls, param_groups) as text."""
     if o["cls"] != "Adam" or len(o["param_groups"]) != 1:
         raise ValueError(f"unexpected optimiser {o}")
     g = o["param_groups"][0]
@@ -345,7 +347,7 @@ def table_s1(tasks):
     cells = dict(zip(tasks.task, tasks.cells))
     body, ck = [], []
     for r in tasks.itertuples():
-        kind = r.kind + (", gene activity" if r.modality == "atac" else ", RNA")
+        kind = ("simulated, " if r.kind == "simulated" else "") + ("gene activity" if r.modality == "atac" else "RNA")
         feats = f"all {n(r.features)}" if r.features == r.genes_in_file else f"{n(r.features)} of {n(r.genes_in_file)}"
         batches = f"{r.batches} ({tex(r.batch_key)})" + (f" in {r.parent_batches}" if r.parent_batches else "")
         rel = [r.family or "--"] + [relation(r, u, int(k), cells) for u, k in
@@ -358,7 +360,7 @@ def table_s1(tasks):
                        for r in tasks.itertuples() if r.nonint_batches)
     return "\n".join([
         HEAD, OPEN % "S1", r"\setlength{\tabcolsep}{3pt}", r"\begin{longtable}{@{}" + P(0.11) + P(0.08) + "r" + P(0.11) + "r" + P(0.08) + "l" + P(0.27) + "@{}}",
-        r"\caption{Integration tasks from scIB (figshare article 12420968, version 8). Batches gives the variable and batch count, including sub-batches nested within parent batches in simulation 2. Features counts selected RNA genes or all gene-activity features. Non-integer counts batches with non-integer values, which the original fits retained as distributed (Supplementary Notes 3 and 12). Family groups related tasks (Supplementary Note 3). Shared cells match by batch and barcode after dropping the suffix following the first hyphen.}\label{tab:s1}\\",
+        r"\caption{Integration tasks from scIB (figshare article 12420968, version 8). Batches gives the variable and batch count, including sub-batches nested within parent batches in simulation 2. Features counts selected RNA genes or all gene-activity features. Non-integer counts batches whose counts layer holds non-integer values (Supplementary Notes 3 and 12). Family groups related tasks (Supplementary Note 3). Shared cells match by batch and barcode after dropping the suffix following the first hyphen.}\label{tab:s1}\\",
         r"\toprule Task & Kind & Cells & Batches & Cell types & Features & Non-integer & Family; shared batches \\",
         r"\midrule", r"\multicolumn{8}{@{}l}{\textbf{Part A: task contents}} \\", r"\midrule", *body, r"\bottomrule",
         r"\end{longtable}", "}", ""])
@@ -376,7 +378,7 @@ def table_s2(tasks, manifest, settings):
     warm = setting(settings, "none", "fit.n_epochs_kl_warmup", "A1")
     for a in PEN + ["scvi_adv"]:
         if setting(settings, a, "fit.optimizer0") != gen or setting(settings, a, "fit.n_epochs_kl_warmup") != warm:
-            raise ValueError(f"{a}: encoder optimiser or KL warm-up differs from plain scVI")
+            raise ValueError(f"{a}: encoder optimizer or KL warm-up differs from plain scVI")
     shared = [
         ("Latent dimensions", str(one["n_latent"])),
         ("Encoder and decoder", f"{one['n_layers']} hidden layer of {one['n_hidden']} units each"),
@@ -384,12 +386,12 @@ def table_s2(tasks, manifest, settings):
         ("Training split", f"{one['train_size']:.0%}".replace("%", r"\%") + " of cells for training, the rest for "
          "validation; no early stopping: every fit trains for its task's epochs (Part C)"),
         ("Minibatch", f"{one['batch_size']} cells"),
-        ("Encoder and decoder optimiser", adam(gen)),
+        ("Encoder and decoder optimizer", adam(gen)),
         ("KL warm-up", f"linear from {setting(settings, 'none', 'fit.min_kl_weight', 'A1'):g} to "
                        f"{setting(settings, 'none', 'fit.max_kl_weight', 'A1'):g} over {warm} epochs (scvi-tools "
                        "default); the penalty is not scaled by it"),
         ("Adversary input", ("posterior mean" if one["adv_input"] == "mean" else "posterior sample")
-         + (", no per-dimension standardisation" if one["zstd"] == 0 else ", standardised per dimension")
+         + (", no per-dimension standardization" if one["zstd"] == 0 else ", standardized per dimension")
          + " (the six penalties; the scvi-tools adversary reads a posterior sample, as in scvi-tools; Supplementary Note 1)"),
         ("Scored embedding", "posterior mean of every cell (training and validation cells)")]
     d, rows = int(one["n_latent"]), [("Conditioned and unconditioned scVI", "--", "--", "--", r"strength $\lambda=0$")]
@@ -427,12 +429,12 @@ def table_s2(tasks, manifest, settings):
     return "\n".join([
         HEAD, OPEN % "S2", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.2) + P(0.76) + "@{}}",
-        r"\caption{Original training settings. Part A covers backbone settings shared by conditioned and unconditioned scVI, the penalties and the scvi-tools adversary, and Parts B and C give method and task settings. Part D lists seeds and available fit counts for the sweep, input pilots and baselines. Supplementary Notes 1 and 2 give losses and training procedures, and Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\",
+        r"\caption{Training settings. Part A covers backbone settings shared by conditioned and unconditioned scVI, the penalties and the scvi-tools adversary, and Parts B and C give method and task settings. Part C gives cells and epochs of the scIB files and Supplementary Table S13 those of the four RNA tasks after keeping integer counts. Part D lists seeds and available fit counts for the sweep, input pilots and baselines. Supplementary Notes 1 and 2 give losses and training procedures, and Supplementary Table S3 gives baseline settings.}\label{tab:s2}\\",
         r"\toprule", r"\multicolumn{2}{@{}l}{\textbf{Part A: shared settings}} \\", r"\midrule",
         *[f"{k} & {v} \\\\" for k, v in shared], r"\bottomrule", r"\end{longtable}",
         r"\begin{longtable}{@{}" + P(0.13) + P(0.09) + P(0.35) + P(0.09) + P(0.28) + "@{}}",
         r"\multicolumn{5}{@{}l}{\textbf{Part B: settings by method}} \\", r"\toprule",
-        r"Method & Adversary steps per encoder step & Adversary optimiser & Gradient penalty weight & Other \\",
+        r"Method & Adversary steps per encoder step & Adversary optimizer & Gradient penalty weight & Other \\",
         r"\midrule", *[" & ".join(r) + r" \\" for r in rows], r"\bottomrule", r"\end{longtable}",
         r"\begin{longtable}{@{}lrrr@{}}", r"\multicolumn{4}{@{}l}{\textbf{Part C: settings by task}} \\", r"\toprule",
         r"Task & Cells & Epochs & KL weight in the last epoch \\", r"\midrule", *per_task, r"\bottomrule",
@@ -448,11 +450,11 @@ TOOLS = [("scvi_adv", "scvi-tools adversary", "none (weight $1-\\beta$)"),
          ("scanvi", "scANVI (uses cell-type labels)", "none"),
          ("sysvi", "sysVI", "cycle-consistency weight"),
          ("harmony", "Harmony", r"diversity penalty $\theta$"),
-         ("scanorama", "Scanorama", "neighbours (knn)"),
+         ("scanorama", "Scanorama", "neighbors (knn)"),
          ("pca", "PCA (uncorrected)", "none")]
 INPUT = {"scvi_adv": "counts; batch-conditioned decoder", "scanvi": "counts and cell-type labels; scVI pre-training",
-         "sysvi": "scIB's normalised values; Gaussian likelihood", "harmony": "PCA of scIB's normalised values",
-         "scanorama": "scIB's normalised values", "pca": "scIB's normalised values"}
+         "sysvi": "scIB's normalized values; Gaussian likelihood", "harmony": "PCA of scIB's normalized values",
+         "scanorama": "scIB's normalized values", "pca": "scIB's normalized values"}
 VERSION = {"scvi_adv": "scvi-tools", "scanvi": "scvi-tools", "sysvi": "scvi-tools", "harmony": "harmony-pytorch",
            "scanorama": "scanorama", "pca": "scanpy"}
 
@@ -482,9 +484,10 @@ def table_s4(manifest, settings, coverage):
         ""])
 
 
-def table_s5(manifest, coverage):
-    """Run counts per method, decoder and task: sweep fits of the analysed run list (collect checks one score row per
-    run-list row) and baseline fits scored of planned (baseline coverage table)."""
+def table_s5(manifest, coverage, degenerate=None):
+    """Run counts per method, decoder and task: sweep fits of the analyzed run list (collect checks one score row per
+    run-list row) and baseline fits scored of planned (baseline coverage table). With `degenerate` (a tag column: fits
+    excluded as degenerate, each a run-list row), the caption also counts the scored, excluded and used fits."""
     if int(coverage.failed.sum()):
         raise ValueError("a baseline fit failed; Table S4 has no column for failed fits")
     sweep, base = manifest[manifest.experiment == "A1"], manifest[manifest.experiment != "A1"]
@@ -515,11 +518,18 @@ def table_s5(manifest, coverage):
         n(c.scored) if c.scored == c.expected else f"{n(c.scored)} of {n(c.expected)}" for c in allb) + r" \\"]
     missing = "; ".join(f"{r.missing} of {dict((a, x) for a, x, _ in TOOLS)[r.arm]} on {TASK_LABEL[r.task]}"
                         for r in coverage.itertuples() if r.missing)
+    excluded = ""
+    if degenerate is not None:   # .loc raises KeyError for a degenerate tag that is not a run-list row
+        bad = manifest.set_index("tag").loc[degenerate.tag].groupby(["arm", "cond", "task"]).size()
+        total, k = len(sweep) + int(coverage.scored.sum()), int(bad.sum())
+        where = "; ".join(f"{lab[a]} with the {DEC_LABEL[c]} decoder on {TASK_LABEL[t].lower()}, "
+                          f"{cnt[(a, c, t)] - m} of {cnt[(a, c, t)]} used" for (a, c, t), m in bad.items())
+        excluded = f"Of the {n(total)} scored fits, {k} were excluded as degenerate ({where}), so {n(total - k)} were used. "
     num = r">{\raggedleft\arraybackslash}p{0.074\textwidth}"
     return "\n".join([
         HEAD, OPEN % "S4", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{@{}" + P(0.12) + P(0.1) + num * len(TASKS) + "r@{}}",
-        r"\caption{Fit counts by method, decoder and task across all original sweep strengths. Baseline entries count scored fits and include planned counts where these differ. A dash denotes a method without a decoder. Supplementary Notes 4, 7 and 9 describe designs and coverage; Supplementary Table~S10 gives replication results.}\label{tab:s5}\\",
+        r"\caption{Fit counts by method, decoder and task across all sweep strengths. Baseline entries count scored fits and include planned counts where these differ. A dash denotes a method without a decoder. " + excluded + r"Supplementary Notes 4, 7 and 9 describe designs and coverage; Supplementary Table~S10 gives replication results.}\label{tab:s5}\\",
         r"\toprule Method & Decoder & " + " & ".join(TASK_LABEL[t] for t in TASKS) + r" & All \\", r"\midrule",
         *body, r"\bottomrule", r"\end{longtable}", "}", ""])
 
@@ -532,7 +542,8 @@ def build(data=DATA):
     settings = pd.read_csv(data / "settings.csv", keep_default_na=False)
     coverage = pd.read_csv(data / "baseline_coverage.csv")
     return {"tableS1.tex": table_s1(tasks), "tableS2.tex": table_s2(tasks, manifest, settings),
-            "tableS3.tex": table_s4(manifest, settings, coverage), "tableS4.tex": table_s5(manifest, coverage)}
+            "tableS3.tex": table_s4(manifest, settings, coverage),
+            "tableS4.tex": table_s5(manifest, coverage, pd.read_csv(DEGENERATE))}
 
 
 def main(argv=None):

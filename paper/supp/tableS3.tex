@@ -7,10 +7,10 @@
 \midrule
 scvi-tools adversary & none (weight $1-\beta$) & -- & 10 & -- & 0--4 & 40 & 40 & counts; batch-conditioned decoder & scvi-tools 1.4.2 \\
 scANVI (uses cell-type labels) & none & -- & 10 & -- & 0--4 & 40 & 40 & counts and cell-type labels; scVI pre-training & scvi-tools 1.4.2 \\
-sysVI & cycle-consistency weight & 1, 2, 5, 10, 20, 50 & 10 & -- & 0--4 & 240 & 240 & scIB's normalised values; Gaussian likelihood & scvi-tools 1.4.2 \\
-Harmony & diversity penalty $\theta$ & 0, 0.5, 1, 2, 4, 8 & 10 & 2 at 50 dimensions & 0 & 56 & 56 & PCA of scIB's normalised values & harmony-pytorch 0.1.7 \\
-Scanorama & neighbours (knn) & 2, 5, 10, 20, 40, 80 & 10 & 20 at 100 dimensions & 0 & 56 & 56 & scIB's normalised values & scanorama 1.7.4 \\
-PCA (uncorrected) & none & -- & 10 & 50 dimensions & 0 & 16 & 16 & scIB's normalised values & scanpy 1.11.5 \\
+sysVI & cycle-consistency weight & 1, 2, 5, 10, 20, 50 & 10 & -- & 0--4 & 240 & 240 & scIB's normalized values; Gaussian likelihood & scvi-tools 1.4.2 \\
+Harmony & diversity penalty $\theta$ & 0, 0.5, 1, 2, 4, 8 & 10 & 2 at 50 dimensions & 0 & 56 & 56 & PCA of scIB's normalized values & harmony-pytorch 0.1.7 \\
+Scanorama & neighbors (knn) & 2, 5, 10, 20, 40, 80 & 10 & 20 at 100 dimensions & 0 & 56 & 56 & scIB's normalized values & scanorama 1.7.4 \\
+PCA (uncorrected) & none & -- & 10 & 50 dimensions & 0 & 16 & 16 & scIB's normalized values & scanpy 1.11.5 \\
 \midrule
 All & & & & & & 448 & 448 & & \\
 \bottomrule

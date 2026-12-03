@@ -1,23 +1,23 @@
 % generated from paper/figure_data/rescaled_score_check_summary.csv (paper/tools/rescaled_score_check.py)
 \begin{table}[t]
 \centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S9}%
-\caption{Each column counts the real tasks, out of six, on which a method scored above conditioned scVI. Unscaled uses the main-text selection score. As in scIB, scaling uses each metric's minimum and maximum within each task across the 15 methods of the conditioned comparison in Figure 3a,b. Both columns use the same tuned penalty strengths and Figure 3 tool settings (Supplementary Note 5).}\label{tab:s9}
+\caption{Each column counts the tasks, out of eight, on which a method scored above conditioned scVI. Unscaled uses the main-text selection score. As in the original scIB rescaling, scaling uses each metric's minimum and maximum within each task across the 15 methods of the conditioned comparison in Figure 3. Both columns use the same tuned penalty strengths and Figure 3 tool settings (Supplementary Note 5).}\label{tab:s9}
 \begin{tabular}{lcc}
 \toprule
 Method & Unscaled & Min--max scaled \\
 \midrule
-JS discriminator & 6 & 2 \\
-reference critic & 6 & 2 \\
-pooled critic & 6 & 4 \\
-barycenter critic & 6 & 4 \\
-MMD & 5 & 4 \\
-Sinkhorn & 6 & 5 \\
-scvi-tools adversary & 3 & 3 \\
-Harmony, 10 dims (tuned) & 2 & 1 \\
+JS discriminator & 8 & 4 \\
+reference critic & 8 & 4 \\
+pooled critic & 8 & 6 \\
+barycenter critic & 8 & 6 \\
+MMD & 7 & 6 \\
+Sinkhorn & 8 & 7 \\
+scvi-tools adversary & 4 & 4 \\
+Harmony, 10 dims (tuned) & 3 & 3 \\
 Harmony, 50 PCs (default) & 4 & 3 \\
-Scanorama, 10 dims (tuned) & 0 & 2 \\
+Scanorama, 10 dims (tuned) & 0 & 3 \\
 Scanorama, 100 dims (default) & 1 & 2 \\
-sysVI, 10 dims (tuned) & 2 & 2 \\
+sysVI, 10 dims (tuned) & 4 & 4 \\
 PCA, 10 dims & 0 & 0 \\
 PCA, 50 dims & 1 & 1 \\
 \bottomrule
