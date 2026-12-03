@@ -55,3 +55,18 @@ prescribes (Supplementary Note 2, Supplementary Note 10, Supplementary Tables S1
 
 - `make_supp_tables.py`: `TASKS = REAL + SIMS` used for the columns and counts of Tables S5, S7, S8 and for the Figure 3 cross-check (now 120 cells compared); captions count tasks out of eight; "neighbors"/"neighbor count". `simulation_tuned.csv` unchanged.
 - `make_supp_supp-methods.py`: Table S1 kind column (`RNA`, `gene activity`, `simulated, RNA`; the data value `real` in tasks.csv is unchanged) and caption; Table S2 caption and spellings; Table S3 spellings; Table S4 caption, with the excluded-fit sentence computed from `paper/figure_data/degenerate_embeddings.csv` and the run list (new optional argument `degenerate` of `table_s5`, read by `build`).
+
+## Fact-review fixes
+
+| # | Where | Change |
+|---|---|---|
+| 1 | Discussion, paragraph 2 | "larger differences occurred only on the small ATAC task" replaced by the 0.02 threshold and the JS discriminator's margins over the other five penalties on the small ATAC task and simulation 1 (by 0.006 to 0.031) |
+| 2 | Results, "Conditioned scVI is a strong default"; Conclusions | "more than half of the tasks" -> "more than four of the eight tasks"; Conclusions: "the best scored above it on only half of the tasks" |
+| 3 | Results, "The gain is extra batch removal at little cost to biology" | added the simulation 2 sentence (median changes $-0.001$ batch, $+0.025$ biology) |
+| 4 | Supplementary Note 6, "Selection scores at tuned strengths" | added the seven tuned strengths at an end of the fitted grid |
+| 5 | Methods, "Training time"; Table S15 caption | GPU sharing described as not held fixed; added the conditioned scVI fit count and that scANVI time includes its scVI pretraining |
+| 6 | Results, Abstract, Discussion paragraph 3 | "removed the most batch effect" scoped to the median over tasks |
+| 7 | Limitations | "the three shorter tasks" -> the immune, human--mouse immune and large ATAC tasks (Supplementary Tables S2 and S13) |
+| 8 | Supplementary Note 2, paragraph 1 | "Each network" -> "The encoder and decoder each" |
+| 9 | Results, "The choice of penalty makes little difference at tuned strengths" | removed `(Table~\ref{tab:tuned})` after "93 of 120 comparisons" |
+| 10 | `make_supp_tables.py`, Table S8; `tableS15.tex` | Duplicate label: Table S15's label renamed to tab:s15time; Table S8 keeps tab:s15 (a standing test reads it). |

@@ -1,0 +1,22 @@
+% values copied from paper/figure_data/training_time_table.csv
+\begin{table}[t]
+\centering\scriptsize\renewcommand{\tablename}{Supplementary Table}\renewcommand{\thetable}{S15}%
+\caption{Training time by method and task. Each cell gives the median wall-clock training time in minutes over a method's fits on the task and, in parentheses, its ratio to the median of conditioned scVI on the same task. The penalties use their fits with the batch-conditioned decoder at all strengths and seeds. Fits shared graphics processing units with other fits, and the number running together was not held fixed; the small ATAC task and simulation 1 ran on an NVIDIA GeForce RTX 3080 and the other tasks on NVIDIA L40S cards, so ratios are compared within a task (Methods). The time of scANVI includes the training of the scVI model it starts from.}\label{tab:s15time}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Method & Pancreas & Lung & Immune & ATAC small & ATAC large & Hum.--mouse imm. & Sim.~1 & Sim.~2 \\
+\midrule
+Conditioned scVI & 11.0 (1.00) & 5.5 (1.00) & 14.1 (1.00) & 10.4 (1.00) & 7.3 (1.00) & 11.5 (1.00) & 11.4 (1.00) & 14.7 (1.00) \\
+JS discriminator & 11.7 (1.06) & 7.5 (1.37) & 14.1 (1.00) & 13.0 (1.25) & 17.2 (2.35) & 15.8 (1.37) & 15.1 (1.32) & 15.7 (1.07) \\
+Reference critic & 60.0 (5.45) & 39.6 (7.17) & 79.5 (5.66) & 56.6 (5.44) & 79.9 (10.92) & 78.6 (6.85) & 60.7 (5.31) & 78.0 (5.31) \\
+Pooled critic & 52.0 (4.72) & 33.6 (6.10) & 69.3 (4.93) & 48.3 (4.65) & 65.6 (8.96) & 70.0 (6.10) & 51.7 (4.53) & 66.2 (4.50) \\
+Barycenter critic & 54.9 (4.99) & 36.0 (6.53) & 77.1 (5.49) & 53.5 (5.15) & 80.6 (11.01) & 82.7 (7.21) & 60.7 (5.32) & 82.4 (5.61) \\
+MMD & 12.6 (1.15) & 8.1 (1.47) & 17.0 (1.21) & 12.2 (1.17) & 18.6 (2.54) & 15.7 (1.37) & 15.1 (1.32) & 14.6 (1.00) \\
+Sinkhorn & 36.4 (3.31) & 24.4 (4.42) & 49.9 (3.55) & 34.9 (3.36) & 38.9 (5.31) & 51.1 (4.45) & 37.7 (3.30) & 51.8 (3.53) \\
+scvi-tools adversary & 11.7 (1.06) & 7.1 (1.29) & 14.7 (1.05) & 8.8 (0.85) & 15.7 (2.14) & 15.1 (1.32) & 10.2 (0.89) & 14.5 (0.99) \\
+sysVI & 22.5 (2.04) & 15.0 (2.72) & 30.1 (2.14) & 16.8 (1.62) & 30.3 (4.14) & 30.2 (2.63) & 18.0 (1.58) & 28.8 (1.96) \\
+scANVI & 10.3 (0.94) & 5.9 (1.07) & 15.5 (1.10) & 7.1 (0.68) & 13.1 (1.79) & 13.3 (1.16) & 7.6 (0.67) & 10.3 (0.70) \\
+\bottomrule
+\end{tabular}
+\end{table}
