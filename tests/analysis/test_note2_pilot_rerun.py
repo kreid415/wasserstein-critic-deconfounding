@@ -183,7 +183,7 @@ def test_refusals(case):  # test-reason: a strength off the R1 base grid or an u
             bm.split(pilot, list(pilot.tag))
 
 
-def test_job_commands_exclude_the_stalling_node_and_match_their_tags(tmp_path, monkeypatch, capsys):
+def test_job_commands_exclude_the_stalling_node_and_match_their_tags(tmp_path, monkeypatch, capsys):  # test-reason: only test that checks the generated job header excludes compute-172 and that each job's experiments and tasks equal what its tag list spans
     jobs = ["n2pT", "n2p1", "n2p2", "n2p3", "n2p4", "crr1"]       # crr1: an earlier job gets the same header line
     repo = tmp_path / "repo"
     for j in jobs:
